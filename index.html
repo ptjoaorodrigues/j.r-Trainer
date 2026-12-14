@@ -36,6 +36,12 @@ footer{text-align:center;padding:20px;color:#888;font-size:12px}
 <label>Email</label><input id="email" type="email" autocomplete="username" required>
 <label>Palavra-passe</label><input id="password" type="password" autocomplete="current-password" required>
 <button class="primary" id="loginBtn">Entrar</button>
+<p><button type="button" class="secondary" id="forgotBtn">Esqueci-me da palavra-passe</button></p>
+<div id="recoveryBox" class="hidden panel">
+ <h3>Definir nova palavra-passe</h3>
+ <label>Nova palavra-passe</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password">
+ <button type="button" class="primary" id="savePasswordBtn">Guardar nova palavra-passe</button>
+</div>
 <p id="loginMsg" class="muted"></p>
 </section>
 
@@ -90,8 +96,14 @@ async function init(){
  }
  try{
   db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+  db.auth.onAuthStateChange((event, session)=>{
+   if(event==='PASSWORD_RECOVERY'){
+    $('recoveryBox').classList.remove('hidden');
+    msg('Define agora uma nova palavra-passe.');
+   }
+  });
   const {data:{session},error}=await db.auth.getSession();if(error)throw error;
-  if(session)await enterApp(session.user);else msg('Introduz as tuas credenciais.');
+  if(session && !location.hash.includes('type=recovery'))await enterApp(session.user);else if(!session)msg('Introduz as tuas credenciais.');
  }catch(e){msg('Erro de ligação: '+e.message)}
 }
 async function enterApp(user){
@@ -106,6 +118,22 @@ async function enterApp(user){
  $('welcome').textContent=isAdmin?'Bem-vindo à J.R Trainer':'Bem-vindo à tua área de treino';
  await loadAll();
 }
+$('forgotBtn').onclick=async()=>{
+ if(!db){await init();if(!db)return}
+ const email=$('email').value.trim();
+ if(!email){msg('Escreve primeiro o teu email e depois carrega em “Esqueci-me da palavra-passe”.');return}
+ msg('A enviar email de recuperação…');
+ const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:'https://ptjoaorodrigues.github.io/j.r-Trainer/'});
+ msg(error?'Erro ao enviar: '+error.message:'Email enviado. Abre o link recebido para definires uma nova palavra-passe.');
+};
+$('savePasswordBtn').onclick=async()=>{
+ const password=$('newPassword').value;
+ if(password.length<8){msg('A nova palavra-passe deve ter pelo menos 8 caracteres.');return}
+ const {error}=await db.auth.updateUser({password});
+ if(error){msg('Não foi possível alterar: '+error.message);return}
+ $('recoveryBox').classList.add('hidden');
+ msg('Palavra-passe atualizada. Já podes entrar com a nova palavra-passe.');
+};
 $('loginBtn').onclick=async()=>{
  if(!db){await init();if(!db)return}
  msg('A iniciar sessão…');
