@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
@@ -6,539 +5,148 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>J.R Trainer</title>
 <style>
-:root {
-  --green:#35483D;
-  --sage:#899783;
-  --beige:#D8CBB7;
-  --taupe:#A99B8C;
-  --orange:#D98245;
-  --background:#F5F3EF;
-  --white:#FFFFFF;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--background);
-  color:#303630;
-}
-header{
-  background:var(--green);
-  color:white;
-  padding:25px 6%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:15px;
-}
-header h1{margin:0;font-size:26px}
-header span{font-size:13px;color:#D8CBB7}
-.layout{display:flex;min-height:calc(100vh - 85px)}
-nav{
-  width:230px;
-  background:#fff;
-  padding:25px 15px;
-  flex-shrink:0;
-}
-nav button{
-  display:block;
-  width:100%;
-  border:0;
-  background:transparent;
-  padding:14px;
-  text-align:left;
-  font-size:15px;
-  border-radius:9px;
-  cursor:pointer;
-  color:var(--green);
-  margin-bottom:5px;
-}
-nav button.active,nav button:hover{
-  background:var(--green);
-  color:white;
-}
-main{padding:30px;width:100%;max-width:1300px;margin:auto}
-h2{color:var(--green);margin-top:0}
-.page{display:none}
-.page.active{display:block}
-.cards{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
-  gap:15px;
-  margin:20px 0;
-}
-.card{
-  background:white;
-  border-radius:13px;
-  padding:20px;
-  box-shadow:0 2px 9px #0000000a;
-}
-.card small{color:#777}
-.card strong{
-  display:block;
-  font-size:27px;
-  color:var(--green);
-  margin-top:10px;
-}
-.panel{
-  background:white;
-  padding:22px;
-  border-radius:13px;
-  margin:18px 0;
-}
-button.primary{
-  background:var(--orange);
-  color:white;
-  border:0;
-  border-radius:8px;
-  padding:12px 18px;
-  cursor:pointer;
-  font-weight:bold;
-}
-button.secondary{
-  background:var(--sage);
-  color:white;
-  border:0;
-  border-radius:8px;
-  padding:9px 13px;
-  cursor:pointer;
-}
-input,select,textarea{
-  width:100%;
-  padding:12px;
-  border:1px solid #ddd;
-  border-radius:8px;
-  margin:7px 0 15px;
-  font:inherit;
-  background:white;
-}
-label{font-size:13px;color:#555}
-table{width:100%;border-collapse:collapse}
-th,td{
-  padding:12px 9px;
-  border-bottom:1px solid #eee;
-  text-align:left;
-  font-size:14px;
-}
-th{color:var(--green)}
-.table-wrap{overflow-x:auto}
-.tag{
-  background:#e9eee8;
-  color:var(--green);
-  border-radius:20px;
-  padding:5px 9px;
-  font-size:12px;
-}
-.empty{color:#888;padding:20px 0}
-.form-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
-  gap:10px;
-}
-.exercise{
-  border:1px solid #eee;
-  border-radius:10px;
-  padding:14px;
-  margin:10px 0;
-}
-footer{
-  text-align:center;
-  padding:25px;
-  color:#888;
-  font-size:12px;
-}
-@media(max-width:700px){
-  .layout{display:block}
-  nav{
-    width:100%;
-    display:flex;
-    overflow-x:auto;
-    padding:10px;
-  }
-  nav button{min-width:max-content;width:auto}
-  main{padding:18px}
-  header{padding:20px}
-}
+:root{--green:#35483D;--sage:#899783;--beige:#D8CBB7;--taupe:#A99B8C;--orange:#D98245;--bg:#F5F3EF;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#303630}
+header{background:var(--green);color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:25px}header small{color:var(--beige)}
+button{border:0;border-radius:8px;padding:11px 15px;cursor:pointer;font-weight:600}
+.primary{background:var(--orange);color:white}.secondary{background:var(--sage);color:white}.danger{background:#8c5144;color:white}
+.layout{display:flex;min-height:calc(100vh - 75px)}nav{width:220px;background:white;padding:18px 12px;flex-shrink:0}
+nav button{display:block;width:100%;text-align:left;background:transparent;color:var(--green);margin:3px 0}
+nav button.active,nav button:hover{background:var(--green);color:white}
+main{padding:25px;width:100%;max-width:1400px;margin:auto}h2{color:var(--green);margin-top:0}
+.page{display:none}.page.active{display:block}.panel,.card{background:white;border-radius:13px;padding:18px;margin:15px 0;box-shadow:0 2px 9px #0000000a}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.card small{color:#777}.card strong{display:block;font-size:26px;color:var(--green);margin-top:8px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;margin:6px 0 14px;font:inherit;background:white}
+label{font-size:13px;color:#555}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid #eee;font-size:14px}.tablewrap{overflow-x:auto}
+.exercise{border:1px solid #eee;border-radius:10px;padding:14px;margin:10px 0}.muted{color:#777}.hidden{display:none!important}
+#login{max-width:430px;margin:8vh auto;padding:25px;background:white;border-radius:14px;box-shadow:0 2px 14px #0001}
+.notice{padding:12px;background:#f6eee5;border-left:4px solid var(--orange);border-radius:7px;margin:12px 0}
+footer{text-align:center;padding:20px;color:#888;font-size:12px}
+@media(max-width:720px){.layout{display:block}nav{width:100%;display:flex;overflow-x:auto;gap:4px}nav button{white-space:nowrap;width:auto}main{padding:15px}}
 </style>
 </head>
 <body>
+<header><div><h1>J.R TRAINER</h1><small>PERSONAL TRAINING MANAGEMENT</small></div><div id="userArea"></div></header>
 
-<header>
-  <div>
-    <h1>J.R TRAINER</h1>
-    <span>PERSONAL TRAINING MANAGEMENT</span>
-  </div>
-  <div>Área de gestão do Personal Trainer</div>
-</header>
+<section id="login">
+<h2>Acesso J.R Trainer</h2>
+<p class="muted">Entra com o email e a palavra-passe que te foram atribuídos.</p>
+<label>Email</label><input id="email" type="email" autocomplete="username" required>
+<label>Palavra-passe</label><input id="password" type="password" autocomplete="current-password" required>
+<button class="primary" id="loginBtn">Entrar</button>
+<p id="loginMsg" class="muted"></p>
+</section>
 
-<div class="layout">
-<nav>
-  <button class="active" onclick="showPage('dashboard',this)">⌂ Dashboard</button>
-  <button onclick="showPage('students',this)">♙ Alunos</button>
-  <button onclick="showPage('calendar',this)">▦ Calendário</button>
-  <button onclick="showPage('payments',this)">€ Pagamentos</button>
-  <button onclick="showPage('workouts',this)">♧ Planos de treino</button>
-  <button onclick="showPage('exercises',this)">＋ Exercícios</button>
+<div id="app" class="layout hidden">
+<nav id="nav">
+<button class="active" data-page="dashboard">⌂ Dashboard</button>
+<button data-page="students" class="admin-only">♙ Alunos</button>
+<button data-page="calendar" class="admin-only">▦ Calendário</button>
+<button data-page="payments" class="admin-only">€ Pagamentos</button>
+<button data-page="workouts">♧ Planos de treino</button>
+<button data-page="exercises">＋ Exercícios</button>
+<button data-page="progress">↗ Minha evolução</button>
 </nav>
-
 <main>
+<section id="dashboard" class="page active"><h2 id="welcome">Bem-vindo</h2><p>O teu espaço de gestão profissional.</p>
+<div class="cards"><div class="card admin-only"><small>Total de alunos</small><strong id="totalStudents">0</strong></div><div class="card admin-only"><small>Sessões</small><strong id="totalSessions">0</strong></div><div class="card admin-only"><small>Pagamentos registados</small><strong id="totalPaid">0 €</strong></div><div class="card"><small>Exercícios disponíveis</small><strong id="totalExercises">0</strong></div></div>
+<div class="panel"><h3>Próximas sessões</h3><div id="upcoming" class="muted">A carregar…</div></div></section>
 
-<section id="dashboard" class="page active">
-  <h2>Bem-vindo à J.R Trainer</h2>
-  <p>O teu espaço de gestão profissional.</p>
-  <div class="cards">
-    <div class="card"><small>Total de alunos</small><strong id="totalStudents">0</strong></div>
-    <div class="card"><small>Sessões agendadas</small><strong id="totalSessions">0</strong></div>
-    <div class="card"><small>Pagamentos registados</small><strong id="totalPaid">0 €</strong></div>
-    <div class="card"><small>Exercícios</small><strong id="totalExercises">0</strong></div>
-  </div>
-  <div class="panel">
-    <h3>Atalhos rápidos</h3>
-    <button class="primary" onclick="showPage('students')">Adicionar aluno</button>
-    <button class="secondary" onclick="showPage('calendar')">Consultar calendário</button>
-  </div>
-  <div class="panel">
-    <h3>Próximas sessões</h3>
-    <div id="upcomingSessions" class="empty">Ainda não existem sessões registadas.</div>
-  </div>
-</section>
+<section id="students" class="page admin-only"><h2>Gestão de alunos</h2><div class="panel"><h3>Adicionar aluno</h3>
+<form id="studentForm"><div class="grid"><div><label>Nome completo</label><input id="studentName" required></div><div><label>Email</label><input id="studentEmail" type="email"></div><div><label>Telefone</label><input id="studentPhone"></div><div><label>Objetivo</label><select id="studentGoal"><option>Hipertrofia</option><option>Perda de gordura</option><option>Recomposição corporal</option><option>Condição física</option><option>Saúde e bem-estar</option></select></div><div><label>Utilizador Supabase (UUID)</label><input id="studentAuthId" placeholder="Associar depois de criar o acesso"></div></div><button class="primary">Guardar aluno</button></form>
+<p class="muted">Cria primeiro a conta do aluno em Supabase → Authentication → Users. Depois associa aqui o respetivo User UID.</p></div><div class="panel"><h3>Lista de alunos</h3><div class="tablewrap"><table><thead><tr><th>Nome</th><th>Email</th><th>Telefone</th><th>Objetivo</th></tr></thead><tbody id="studentList"></tbody></table></div></div></section>
 
-<section id="students" class="page">
-  <h2>Gestão de alunos</h2>
-  <div class="panel">
-    <h3>Adicionar novo aluno</h3>
-    <form id="studentForm">
-      <div class="form-grid">
-        <div><label>Nome completo</label><input id="studentName" required></div>
-        <div><label>Email</label><input id="studentEmail" type="email"></div>
-        <div><label>Contacto telefónico</label><input id="studentPhone"></div>
-        <div><label>Objetivo</label>
-          <select id="studentGoal">
-            <option>Hipertrofia</option>
-            <option>Perda de gordura</option>
-            <option>Recomposição corporal</option>
-            <option>Condição física</option>
-            <option>Saúde e bem-estar</option>
-          </select>
-        </div>
-      </div>
-      <button class="primary">Guardar aluno</button>
-    </form>
-  </div>
-  <div class="panel">
-    <h3>Lista de alunos</h3>
-    <input id="studentSearch" placeholder="Pesquisar aluno..." oninput="renderStudents()">
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Nome</th><th>Contacto</th><th>Objetivo</th><th>Ação</th></tr></thead>
-        <tbody id="studentList"></tbody>
-      </table>
-    </div>
-  </div>
-</section>
+<section id="calendar" class="page admin-only"><h2>Calendário de sessões</h2><div class="panel"><h3>Adicionar sessão</h3><form id="sessionForm"><label>Aluno</label><select id="sessionStudent" required></select><div class="grid"><div><label>Data</label><input id="sessionDate" type="date" required></div><div><label>Hora</label><input id="sessionTime" type="time" required></div><div><label>Duração</label><select id="sessionDuration"><option>30 minutos</option><option>45 minutos</option><option selected>60 minutos</option></select></div></div><button class="primary">Agendar sessão</button></form></div><div class="panel"><h3>Sessões registadas</h3><div class="tablewrap"><table><thead><tr><th>Data</th><th>Hora</th><th>Aluno</th><th>Duração</th><th>Presença</th></tr></thead><tbody id="sessionList"></tbody></table></div></div></section>
 
-<section id="calendar" class="page">
-  <h2>Calendário de sessões</h2>
-  <div class="panel">
-    <h3>Adicionar sessão</h3>
-    <form id="sessionForm">
-      <label>Aluno</label><select id="sessionStudent" required></select>
-      <div class="form-grid">
-        <div><label>Data</label><input type="date" id="sessionDate" required></div>
-        <div><label>Hora</label><input type="time" id="sessionTime" required></div>
-        <div><label>Duração</label>
-          <select id="sessionDuration">
-            <option>30 minutos</option>
-            <option>45 minutos</option>
-            <option selected>60 minutos</option>
-          </select>
-        </div>
-      </div>
-      <button class="primary">Agendar sessão</button>
-    </form>
-  </div>
-  <div class="panel">
-    <h3>Sessões registadas</h3>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Data</th><th>Hora</th><th>Aluno</th><th>Duração</th><th>Presença</th><th>Ação</th></tr></thead>
-        <tbody id="sessionList"></tbody>
-      </table>
-    </div>
-  </div>
-</section>
+<section id="payments" class="page admin-only"><h2>Gestão de pagamentos</h2><div class="panel"><h3>Registar pagamento</h3><form id="paymentForm"><label>Aluno</label><select id="paymentStudent" required></select><div class="grid"><div><label>Valor (€)</label><input id="paymentAmount" type="number" min="0" step=".01" required></div><div><label>Data</label><input id="paymentDate" type="date" required></div><div><label>Descrição</label><input id="paymentDescription" placeholder="Mensalidade, sessões…"></div></div><button class="primary">Registar pagamento</button></form></div><div class="panel"><h3>Histórico</h3><div class="tablewrap"><table><thead><tr><th>Aluno</th><th>Data</th><th>Descrição</th><th>Valor</th></tr></thead><tbody id="paymentList"></tbody></table></div></div></section>
 
-<section id="payments" class="page">
-  <h2>Gestão de pagamentos</h2>
-  <div class="panel">
-    <h3>Registar pagamento</h3>
-    <form id="paymentForm">
-      <label>Aluno</label><select id="paymentStudent" required></select>
-      <div class="form-grid">
-        <div><label>Valor (€)</label><input type="number" id="paymentAmount" min="0" step="0.01" required></div>
-        <div><label>Data</label><input type="date" id="paymentDate" required></div>
-        <div><label>Descrição</label><input id="paymentDescription" placeholder="Mensalidade, sessões..."></div>
-      </div>
-      <button class="primary">Registar pagamento</button>
-    </form>
-  </div>
-  <div class="panel">
-    <h3>Histórico de pagamentos</h3>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Aluno</th><th>Data</th><th>Descrição</th><th>Valor</th></tr></thead>
-        <tbody id="paymentList"></tbody>
-      </table>
-    </div>
-  </div>
-</section>
+<section id="workouts" class="page"><h2>Planos de treino</h2><div class="panel admin-only"><h3>Criar plano</h3><form id="workoutForm"><label>Aluno</label><select id="workoutStudent" required></select><label>Nome do plano</label><input id="workoutName" required placeholder="Plano A — Membros superiores"><label>Exercícios e prescrição</label><textarea id="workoutDetails" rows="6" required placeholder="Supino — 3 séries x 12 repetições"></textarea><button class="primary">Guardar plano</button></form></div><div id="workoutList"></div></section>
 
-<section id="workouts" class="page">
-  <h2>Planos de treino</h2>
-  <div class="panel">
-    <h3>Criar plano de treino</h3>
-    <form id="workoutForm">
-      <label>Aluno</label><select id="workoutStudent" required></select>
-      <label>Nome do plano</label><input id="workoutName" placeholder="Ex.: Plano A - Membros superiores" required>
-      <label>Exercícios e prescrição</label>
-      <textarea id="workoutDetails" rows="6" placeholder="Ex.: Supino - 3 séries x 12 repetições&#10;Remada - 3 séries x 10 repetições" required></textarea>
-      <button class="primary">Guardar plano</button>
-    </form>
-  </div>
-  <div class="panel">
-    <h3>Planos criados</h3>
-    <div id="workoutList" class="empty">Ainda não existem planos.</div>
-  </div>
-</section>
+<section id="exercises" class="page"><h2>Biblioteca de exercícios</h2><div class="panel admin-only"><h3>Adicionar exercício</h3><form id="exerciseForm"><label>Nome</label><input id="exerciseName" required><div class="grid"><div><label>Grupo muscular</label><select id="exerciseMuscle"><option>Peito</option><option>Costas</option><option>Ombros</option><option>Bíceps</option><option>Tríceps</option><option>Pernas</option><option>Glúteos</option><option>Abdómen</option><option>Corpo inteiro</option></select></div><div><label>Equipamento</label><input id="exerciseEquipment" placeholder="Halteres, máquina, elástico…"></div><div><label>Objetivo</label><select id="exerciseGoal"><option>Hipertrofia</option><option>Força</option><option>Emagrecimento</option><option>Mobilidade</option><option>Resistência</option></select></div><div><label>Dificuldade</label><select id="exerciseLevel"><option>Iniciante</option><option>Intermédio</option><option>Avançado</option></select></div></div><label>Instruções</label><textarea id="exerciseInstructions" rows="3"></textarea><label>Link de fotografia ou vídeo</label><input id="exerciseMedia" type="url" placeholder="https://…"><button class="primary">Adicionar exercício</button></form></div><div class="panel"><input id="exerciseSearch" placeholder="Pesquisar exercício…" /><div id="exerciseList"></div></div></section>
 
-<section id="exercises" class="page">
-  <h2>Biblioteca de exercícios</h2>
-  <div class="panel">
-    <h3>Adicionar exercício</h3>
-    <form id="exerciseForm">
-      <label>Nome do exercício</label><input id="exerciseName" required>
-      <div class="form-grid">
-        <div><label>Grupo muscular</label>
-          <select id="exerciseMuscle">
-            <option>Peito</option><option>Costas</option><option>Ombros</option>
-            <option>Bíceps</option><option>Tríceps</option><option>Pernas</option>
-            <option>Glúteos</option><option>Abdómen</option><option>Corpo inteiro</option>
-          </select>
-        </div>
-        <div><label>Equipamento</label><input id="exerciseEquipment" placeholder="Ex.: Halteres"></div>
-      </div>
-      <label>Instruções</label><textarea id="exerciseInstructions" rows="3"></textarea>
-      <label>Link de vídeo ou fotografia</label><input id="exerciseMedia" type="url" placeholder="https://...">
-      <button class="primary">Adicionar exercício</button>
-    </form>
-  </div>
-  <div class="panel">
-    <h3>Exercícios disponíveis</h3>
-    <div id="exerciseList" class="empty">Ainda não existem exercícios.</div>
-  </div>
-</section>
-
-</main>
-</div>
-
+<section id="progress" class="page"><h2>Minha evolução</h2><div class="panel"><p class="muted">Regista a carga e as repetições realizadas nos teus exercícios. Estes registos ficam associados à tua conta.</p><form id="progressForm"><label>Exercício / referência</label><input id="progressExercise" required><div class="grid"><div><label>Carga (kg)</label><input id="progressWeight" type="number" min="0" step=".5"></div><div><label>Repetições realizadas</label><input id="progressReps" type="number" min="0"></div></div><label>Notas</label><textarea id="progressNotes" rows="2"></textarea><button class="primary">Guardar evolução</button></form></div><div id="progressList"></div></section>
+</main></div>
 <footer>J.R Trainer · Personal Training Management</footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const getData = key => JSON.parse(localStorage.getItem('jr_'+key) || '[]');
-const saveData = (key,data) => localStorage.setItem('jr_'+key,JSON.stringify(data));
+/* CONFIGURAÇÃO: substituir pelos dados Project URL e Publishable key do teu projeto Supabase. */
+const SUPABASE_URL = 'COLOCA_AQUI_O_PROJECT_URL';
+const SUPABASE_PUBLISHABLE_KEY = 'COLOCA_AQUI_A_PUBLISHABLE_KEY';
+let db = null, currentUser = null, currentProfile = null, isAdmin = false;
+let students=[], sessions=[], payments=[], workouts=[], exercises=[], progress=[];
 
-let students=getData('students');
-let sessions=getData('sessions');
-let payments=getData('payments');
-let workouts=getData('workouts');
-let exercises=getData('exercises');
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function msg(t){$('loginMsg').textContent=t}
+function page(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(id)?.classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id))}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
 
-function showPage(id,button){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-  if(button)button.classList.add('active');
-  refresh();
+async function init(){
+ if(SUPABASE_URL.startsWith('COLOCA_') || SUPABASE_PUBLISHABLE_KEY.startsWith('COLOCA_')){
+   msg('Falta configurar o Project URL e a Publishable key no ficheiro.');return;
+ }
+ try{
+  db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+  const {data:{session},error}=await db.auth.getSession();if(error)throw error;
+  if(session)await enterApp(session.user);else msg('Introduz as tuas credenciais.');
+ }catch(e){msg('Erro de ligação: '+e.message)}
 }
-
-function escapeHTML(value){
-  return String(value??'').replace(/[&<>"']/g,c=>({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-  })[c]);
+async function enterApp(user){
+ currentUser=user;
+ const {data:profile,error}=await db.from('profiles').select('*').eq('id',user.id).single();
+ if(error)throw error;
+ currentProfile=profile;isAdmin=profile.role==='admin';
+ $('login').classList.add('hidden');$('app').classList.remove('hidden');
+ $('userArea').innerHTML=`${esc(profile.full_name||user.email)} <button class="secondary" id="logoutBtn">Sair</button>`;
+ $('logoutBtn').onclick=async()=>{await db.auth.signOut();location.reload()};
+ document.querySelectorAll('.admin-only').forEach(el=>el.classList.toggle('hidden',!isAdmin));
+ $('welcome').textContent=isAdmin?'Bem-vindo à J.R Trainer':'Bem-vindo à tua área de treino';
+ await loadAll();
 }
-
-function studentOptions(id){
-  const el=document.getElementById(id);
-  el.innerHTML=students.map(s=>`<option value="${s.id}">${escapeHTML(s.name)}</option>`).join('');
-  if(!students.length)el.innerHTML='<option value="">Adiciona primeiro um aluno</option>';
+$('loginBtn').onclick=async()=>{
+ if(!db){await init();if(!db)return}
+ msg('A iniciar sessão…');
+ const {data,error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});
+ if(error){msg('Não foi possível entrar: '+error.message);return}
+ try{await enterApp(data.user)}catch(e){msg('Erro ao carregar perfil: '+e.message)}
+};
+async function rows(table,query){const {data,error}=await query;if(error)throw error;return data||[]}
+async function loadAll(){
+ try{
+  students=await rows('students',db.from('students').select('*').order('full_name'));
+  sessions=await rows('sessions',db.from('sessions').select('*').order('session_date'));
+  payments=await rows('payments',db.from('payments').select('*').order('payment_date',{ascending:false}));
+  workouts=await rows('workout_plans',db.from('workout_plans').select('*').order('created_at',{ascending:false}));
+  exercises=await rows('exercises',db.from('exercises').select('*').order('name'));
+  progress=await rows('training_progress',db.from('training_progress').select('*').order('recorded_at',{ascending:false}));
+  render();
+ }catch(e){alert('Erro ao carregar dados. Confirma as colunas e políticas RLS no Supabase: '+e.message)}
 }
-
-document.getElementById('studentForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  students.push({
-    id:Date.now(),
-    name:document.getElementById('studentName').value,
-    email:document.getElementById('studentEmail').value,
-    phone:document.getElementById('studentPhone').value,
-    goal:document.getElementById('studentGoal').value
-  });
-  saveData('students',students);
-  e.target.reset();
-  refresh();
-});
-
-function renderStudents(){
-  const q=(document.getElementById('studentSearch')?.value||'').toLowerCase();
-  document.getElementById('studentList').innerHTML=students
-  .filter(s=>s.name.toLowerCase().includes(q))
-  .map(s=>`<tr>
-    <td>${escapeHTML(s.name)}</td>
-    <td>${escapeHTML(s.phone)}</td>
-    <td>${escapeHTML(s.goal)}</td>
-    <td><button class="secondary" onclick="deleteStudent(${s.id})">Eliminar</button></td>
-  </tr>`).join('');
+function studentName(id){return students.find(s=>s.id===id)?.full_name||students.find(s=>s.id===id)?.name||'Aluno'}
+function fillSelect(id){$(id).innerHTML=students.map(s=>`<option value="${esc(s.id)}">${esc(s.full_name||s.name)}</option>`).join('')||'<option value="">Sem alunos</option>'}
+function render(){
+ if(isAdmin){$('totalStudents').textContent=students.length;$('totalSessions').textContent=sessions.length;$('totalPaid').textContent=payments.reduce((a,p)=>a+Number(p.amount||0),0).toFixed(2)+' €'}
+ $('totalExercises').textContent=exercises.length;
+ ['sessionStudent','paymentStudent','workoutStudent'].forEach(fillSelect);
+ $('studentList').innerHTML=students.map(s=>`<tr><td>${esc(s.full_name||s.name)}</td><td>${esc(s.email)}</td><td>${esc(s.phone)}</td><td>${esc(s.objective||s.goal)}</td></tr>`).join('');
+ $('sessionList').innerHTML=sessions.map(s=>`<tr><td>${esc(s.session_date)}</td><td>${esc(s.session_time)}</td><td>${esc(studentName(s.student_id))}</td><td>${esc(s.duration_minutes)} min</td><td>${esc(s.attendance)}</td></tr>`).join('');
+ $('paymentList').innerHTML=payments.map(p=>`<tr><td>${esc(studentName(p.student_id))}</td><td>${esc(p.payment_date)}</td><td>${esc(p.description)}</td><td>${Number(p.amount||0).toFixed(2)} €</td></tr>`).join('');
+ $('workoutList').innerHTML=workouts.map(w=>`<div class="exercise"><strong>${esc(w.name)}</strong><p>${esc(studentName(w.student_id))}</p><p>${esc(w.notes||w.details||'')}</p></div>`).join('')||'<p class="muted">Ainda não existem planos.</p>';
+ const q=($('exerciseSearch').value||'').toLowerCase();
+ $('exerciseList').innerHTML=exercises.filter(x=>(x.name||'').toLowerCase().includes(q)).map(x=>`<div class="exercise"><strong>${esc(x.name)}</strong><p>${esc(x.muscle_group)} · ${esc(x.equipment)}</p><p>${esc(x.instructions)}</p>${x.image_url?`<img src="${esc(x.image_url)}" alt="${esc(x.name)}" style="max-width:220px;border-radius:8px">`:''}${x.video_url?`<p><a href="${esc(x.video_url)}" target="_blank" rel="noopener">Ver vídeo</a></p>`:''}</div>`).join('')||'<p class="muted">Ainda não existem exercícios.</p>';
+ $('upcoming').innerHTML=sessions.slice(0,6).map(s=>`<p>${esc(s.session_date)} · ${esc(s.session_time)} · ${esc(studentName(s.student_id))}</p>`).join('')||'Sem sessões registadas.';
+ $('progressList').innerHTML=progress.map(p=>`<div class="exercise">${esc(p.weight)} kg · ${esc(p.reps_completed)} repetições <small>${esc(p.notes)}</small></div>`).join('');
 }
-
-function deleteStudent(id){
-  if(!confirm('Queres eliminar este aluno?'))return;
-  students=students.filter(s=>s.id!==id);
-  saveData('students',students);
-  refresh();
-}
-
-document.getElementById('sessionForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  sessions.push({
-    id:Date.now(),
-    studentId:Number(sessionStudent.value),
-    date:sessionDate.value,
-    time:sessionTime.value,
-    duration:sessionDuration.value,
-    attendance:'Por confirmar'
-  });
-  saveData('sessions',sessions);
-  e.target.reset();
-  refresh();
-});
-
-function markAttendance(id,status){
-  sessions=sessions.map(s=>s.id===id?{...s,attendance:status}:s);
-  saveData('sessions',sessions);
-  refresh();
-}
-
-function deleteSession(id){
-  sessions=sessions.filter(s=>s.id!==id);
-  saveData('sessions',sessions);
-  refresh();
-}
-
-document.getElementById('paymentForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  payments.push({
-    id:Date.now(),
-    studentId:Number(paymentStudent.value),
-    date:paymentDate.value,
-    amount:Number(paymentAmount.value),
-    description:paymentDescription.value
-  });
-  saveData('payments',payments);
-  e.target.reset();
-  refresh();
-});
-
-document.getElementById('workoutForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  workouts.push({
-    id:Date.now(),
-    studentId:Number(workoutStudent.value),
-    name:workoutName.value,
-    details:workoutDetails.value
-  });
-  saveData('workouts',workouts);
-  e.target.reset();
-  refresh();
-});
-
-document.getElementById('exerciseForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  exercises.push({
-    id:Date.now(),
-    name:exerciseName.value,
-    muscle:exerciseMuscle.value,
-    equipment:exerciseEquipment.value,
-    instructions:exerciseInstructions.value,
-    media:exerciseMedia.value
-  });
-  saveData('exercises',exercises);
-  e.target.reset();
-  refresh();
-});
-
-function refresh(){
-  students=getData('students');
-  sessions=getData('sessions');
-  payments=getData('payments');
-  workouts=getData('workouts');
-  exercises=getData('exercises');
-
-  ['sessionStudent','paymentStudent','workoutStudent'].forEach(studentOptions);
-  renderStudents();
-
-  document.getElementById('sessionList').innerHTML=sessions
-  .sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))
-  .map(s=>{
-    const student=students.find(x=>x.id===s.studentId);
-    return `<tr>
-      <td>${escapeHTML(s.date)}</td><td>${escapeHTML(s.time)}</td>
-      <td>${escapeHTML(student?.name||'Aluno removido')}</td>
-      <td>${escapeHTML(s.duration)}</td>
-      <td>
-        <select onchange="markAttendance(${s.id},this.value)">
-          ${['Por confirmar','Presente','Falta','Cancelada'].map(v=>`<option ${s.attendance===v?'selected':''}>${v}</option>`).join('')}
-        </select>
-      </td>
-      <td><button class="secondary" onclick="deleteSession(${s.id})">Eliminar</button></td>
-    </tr>`;
-  }).join('');
-
-  document.getElementById('paymentList').innerHTML=payments.map(p=>{
-    const student=students.find(x=>x.id===p.studentId);
-    return `<tr><td>${escapeHTML(student?.name||'Aluno removido')}</td>
-    <td>${escapeHTML(p.date)}</td><td>${escapeHTML(p.description)}</td>
-    <td>${p.amount.toFixed(2)} €</td></tr>`;
-  }).join('');
-
-  document.getElementById('workoutList').innerHTML=workouts.map(w=>{
-    const student=students.find(x=>x.id===w.studentId);
-    return `<div class="exercise"><strong>${escapeHTML(w.name)}</strong>
-    <p>${escapeHTML(student?.name||'Aluno removido')}</p>
-    <p>${escapeHTML(w.details).replace(/\n/g,'<br>')}</p></div>`;
-  }).join('')||'<p class="empty">Ainda não existem planos.</p>';
-
-  document.getElementById('exerciseList').innerHTML=exercises.map(x=>
-    `<div class="exercise"><strong>${escapeHTML(x.name)}</strong>
-    <p>${escapeHTML(x.muscle)} · ${escapeHTML(x.equipment)}</p>
-    <p>${escapeHTML(x.instructions)}</p>
-    ${x.media?`<a href="${escapeHTML(x.media)}" target="_blank" rel="noopener">Ver fotografia/vídeo</a>`:''}
-    </div>`
-  ).join('')||'<p class="empty">Ainda não existem exercícios.</p>';
-
-  document.getElementById('totalStudents').textContent=students.length;
-  document.getElementById('totalSessions').textContent=sessions.length;
-  document.getElementById('totalPaid').textContent=payments.reduce((sum,p)=>sum+p.amount,0).toFixed(2)+' €';
-  document.getElementById('totalExercises').textContent=exercises.length;
-
-  const upcoming=sessions.filter(s=>s.date>=new Date().toISOString().slice(0,10));
-  document.getElementById('upcomingSessions').innerHTML=upcoming.length?
-    upcoming.slice(0,5).map(s=>{
-      const student=students.find(x=>x.id===s.studentId);
-      return `<p>${escapeHTML(s.date)} · ${escapeHTML(s.time)} · ${escapeHTML(student?.name||'Aluno')}</p>`;
-    }).join(''):'Ainda não existem sessões futuras.';
-}
-
-refresh();
+$('exerciseSearch').addEventListener('input',()=>{if(exercises.length)render()});
+$('studentForm').addEventListener('submit',async e=>{e.preventDefault();const row={full_name:$('studentName').value,email:$('studentEmail').value,phone:$('studentPhone').value,objective:$('studentGoal').value,auth_user_id:$('studentAuthId').value||null};const {error}=await db.from('students').insert(row);if(error)alert(error.message);else{e.target.reset();await loadAll()}});
+$('sessionForm').addEventListener('submit',async e=>{e.preventDefault();const {error}=await db.from('sessions').insert({student_id:$('sessionStudent').value,session_date:$('sessionDate').value,session_time:$('sessionTime').value,duration_minutes:parseInt($('sessionDuration').value),attendance:'Por confirmar'});if(error)alert(error.message);else{e.target.reset();await loadAll()}});
+$('paymentForm').addEventListener('submit',async e=>{e.preventDefault();const {error}=await db.from('payments').insert({student_id:$('paymentStudent').value,amount:Number($('paymentAmount').value),payment_date:$('paymentDate').value,description:$('paymentDescription').value});if(error)alert(error.message);else{e.target.reset();await loadAll()}});
+$('workoutForm').addEventListener('submit',async e=>{e.preventDefault();const {error}=await db.from('workout_plans').insert({student_id:$('workoutStudent').value,name:$('workoutName').value,notes:$('workoutDetails').value});if(error)alert(error.message);else{e.target.reset();await loadAll()}});
+$('exerciseForm').addEventListener('submit',async e=>{e.preventDefault();const {error}=await db.from('exercises').insert({name:$('exerciseName').value,muscle_group:$('exerciseMuscle').value,equipment:$('exerciseEquipment').value,instructions:$('exerciseInstructions').value,image_url:$('exerciseMedia').value||null});if(error)alert(error.message);else{e.target.reset();await loadAll()}});
+$('progressForm').addEventListener('submit',async e=>{e.preventDefault();const {error}=await db.from('training_progress').insert({student_id:students[0]?.id,plan_exercise_id:null,weight:Number($('progressWeight').value)||null,reps_completed:Number($('progressReps').value)||null,notes:$('progressExercise').value+' — '+$('progressNotes').value});if(error)alert(error.message);else{e.target.reset();await loadAll()}});
+init();
 </script>
-</body>
-</html>
+</body></html>
