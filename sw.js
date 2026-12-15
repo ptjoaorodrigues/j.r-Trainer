@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jr-trainer-shell-v68';;
+const CACHE_NAME = 'jr-trainer-shell-v69';;
 self.addEventListener('push', event => {
   let data = {};
   try { data = event.data ? event.data.json() : {}; }
@@ -44,7 +44,7 @@ self.addEventListener('notificationclick', event => {
     await clients.openWindow(appUrl);
   })());
 });
-const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './home-icon.svg', './app-icon-2026.png', './apple-touch-icon-v2.png', './jr-trainer-icon-180-clean.png?v=8'];
+const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './home-icon.svg', './app-icon-2026.png', './apple-touch-icon-v2.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
 });
