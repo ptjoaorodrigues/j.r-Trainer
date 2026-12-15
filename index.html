@@ -1053,6 +1053,58 @@ body.jr-dark{background:#171d19!important;color:#e7ece7!important}body.jr-dark m
  #userArea .account-menu{left:auto!important;right:0!important;transform:none!important;top:calc(100% + 9px)!important}
 }
 
+
+/* Cabeçalho mobile: logótipo centrado e avatar no canto superior direito,
+   ambos integralmente dentro da faixa verde, respeitando a safe area do iPhone. */
+@media(max-width:800px){
+ body>header{
+  position:sticky!important;top:0!important;z-index:500!important;
+  box-sizing:border-box!important;
+  height:calc(66px + env(safe-area-inset-top))!important;
+  min-height:calc(66px + env(safe-area-inset-top))!important;
+  padding:env(safe-area-inset-top) 14px 0!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  overflow:visible!important;background:#123d2e!important;
+ }
+ body>header .brand-lockup{
+  position:absolute!important;left:50%!important;top:calc(env(safe-area-inset-top) + 33px)!important;
+  transform:translate(-50%,-50%)!important;z-index:2!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:max-content!important;max-width:60%!important;margin:0!important;
+ }
+ body>header .brand-lockup img{
+  display:block!important;width:112px!important;height:52px!important;
+  object-fit:contain!important;object-position:center center!important;
+ }
+ body>header #userArea{
+  position:relative!important;z-index:4!important;
+  align-self:center!important;margin:0 0 0 auto!important;
+  display:flex!important;align-items:center!important;justify-content:flex-end!important;
+  height:48px!important;flex:0 0 auto!important;
+ }
+ body>header #userArea .account-menu-wrap{
+  height:100%!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;
+ }
+ body>header #userArea .account-menu-trigger{
+  width:48px!important;min-width:48px!important;height:48px!important;
+  padding:3px!important;margin:0!important;display:flex!important;
+  align-items:center!important;justify-content:center!important;gap:0!important;
+  border:0!important;border-radius:50%!important;background:transparent!important;
+ }
+ body>header #userArea .account-menu-trigger .account-avatar{
+  display:grid!important;place-items:center!important;
+  width:42px!important;height:42px!important;flex:0 0 42px!important;
+  border-radius:50%!important;background:linear-gradient(145deg,#e7b28a,#c87943)!important;
+  color:#fff!important;font-size:18px!important;font-weight:800!important;
+ }
+ body>header #userArea .account-menu-trigger .account-menu-name{display:none!important}
+ body>header #userArea .account-menu-trigger>svg{
+  position:absolute!important;right:-2px!important;bottom:-1px!important;
+  width:14px!important;height:14px!important;stroke:#fff!important;
+  fill:#123629!important;background:#123629!important;border-radius:50%!important;padding:2px!important;
+ }
+}
+
 </style>
 </head>
 <body>
