@@ -92,7 +92,7 @@ footer{text-align:center;padding:20px;color:#888;font-size:12px}
 .chat-layout{display:grid;grid-template-columns:minmax(210px,280px) minmax(0,1fr);gap:14px;align-items:start}.chat-main{min-width:0}.chat-heading{font-weight:700;color:var(--green);padding-bottom:12px;border-bottom:1px solid #eee}.chat-messages{height: min(58vh,560px);min-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:15px 2px}.chat-bubble{max-width:82%;padding:11px 13px;border-radius:14px;overflow-wrap:anywhere;white-space:pre-wrap}.chat-bubble.mine{align-self:flex-end;background:#e8eee7;color:#2f4537;border-bottom-right-radius:4px}.chat-bubble.theirs{align-self:flex-start;background:#f3eee7;color:#39352f;border-bottom-left-radius:4px}.chat-bubble small{display:block;margin-top:7px;font-size:10px;opacity:.7}.chat-compose{border-top:1px solid #eee;padding-top:12px}.chat-compose textarea{margin-bottom:8px}.chat-actions{display:flex;gap:8px;flex-wrap:wrap}.chat-actions button{margin:0}.chat-compose audio{max-width:100%}.chat-audio-player{display:block;width:min(260px,100%);height:40px;margin-top:5px}.chat-student{display:block;width:100%;text-align:left;background:#f7f6f3;color:#35483D;margin:6px 0;padding:12px}.chat-student.selected{background:#e8eee7;outline:1px solid var(--sage)}.chat-student small{display:block;color:#777;font-weight:400;margin-top:5px;overflow:hidden;text-overflow:ellipsis}.chat-empty{margin:auto;text-align:center}@media(max-width:760px){.chat-layout{grid-template-columns:1fr}.chat-layout>.admin-only{max-height:210px;overflow-y:auto}.chat-messages{height:48vh;min-height:220px}.chat-bubble{max-width:92%}}.booking-card{display:flex;justify-content:space-between;align-items:center;gap:14px;background:white;border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 2px 9px #0000000a}.booking-card p{margin:6px 0;color:#777;font-size:13px}.booking-actions{display:flex;gap:8px;flex-wrap:wrap}.booking-pending,.booking-confirmed,.booking-rejected{display:inline-block;border-radius:20px;padding:6px 10px;font-size:11px;font-weight:700}.booking-pending{background:#fff0df;color:#96551f}.booking-confirmed{background:#e8eee7;color:#38553d}.booking-rejected{background:#f5e7e4;color:#8c5144}@media(max-width:600px){.booking-card{align-items:flex-start;flex-direction:column}.booking-actions{width:100%}.booking-actions button{flex:1}}</style>
 </head>
 <body>
-<header><div class="brand-lockup"><img src="./icon.svg" alt="Logótipo j.r Trainer"><div><h1>j.r Trainer</h1><small>PERSONAL TRAINING MANAGEMENT</small></div></div><div id="userArea"></div></header>
+<header><div class="brand-lockup"><img src="./icon.svg" alt="Logótipo j.r Trainer"></div><div id="userArea"></div></header>
 
 <section id="login">
 <div class="login-brand"><img src="./icon.svg" alt="Logótipo j.r Trainer"><h2>Acesso j.r Trainer</h2></div>
@@ -128,7 +128,7 @@ footer{text-align:center;padding:20px;color:#888;font-size:12px}
 <button data-page="progress">↗ Minha evolução</button>
 </nav>
 <main>
-<section id="dashboard" class="page active"><h2 id="welcome">Bem-vindo</h2><p>O teu espaço de gestão profissional.</p>
+<section id="dashboard" class="page active"><h2 id="welcome">Bem-vindo a JR Trainer</h2>
 <div class="cards"><div class="card admin-only"><small>Total de alunos</small><strong id="totalStudents">0</strong></div><div class="card admin-only"><small>Sessões</small><strong id="totalSessions">0</strong></div><div class="card admin-only"><small>Pagamentos registados</small><strong id="totalPaid">0 €</strong></div><div class="card"><small>Exercícios disponíveis</small><strong id="totalExercises">0</strong></div></div>
 <div class="panel admin-only"><h3>Resumo financeiro do mês</h3><div class="grid"><div><label for="dashboardFinanceMonth">Mês</label><input id="dashboardFinanceMonth" type="month"></div><div><small class="muted">Total recebido</small><strong id="dashboardMonthIncome" style="display:block;color:var(--green);font-size:23px">0,00 €</strong></div><div><small class="muted">Renda do ginásio</small><strong style="display:block;color:#B94A3B;font-size:23px">-500,00 €</strong></div><div><small class="muted">Recebido após renda</small><strong id="dashboardMonthBalance" style="display:block;color:var(--green);font-size:23px">-500,00 €</strong></div></div></div>
 <div class="panel admin-only"><h3>🎂 Aniversários próximos</h3><p class="muted">Lembretes dos aniversários de hoje e dos próximos 7 dias.</p><div id="birthdayReminders"></div></div><div class="panel"><h3>Próximas sessões</h3><div id="upcoming" class="muted">A carregar…</div></div></section>
@@ -215,7 +215,7 @@ async function enterApp(user){
  $('logoutBtn').onclick=async()=>{await db.auth.signOut();location.reload()};
  document.querySelectorAll('.admin-only').forEach(el=>el.classList.toggle('hidden',!isAdmin));
  $('myBookingsNav').classList.toggle('hidden',isAdmin);
- $('welcome').textContent=isAdmin?'Bem-vindo à j.r Trainer':'Bem-vindo à tua área de treino';
+ $('welcome').textContent=isAdmin?'Bem-vindo a JR Trainer':'Bem-vindo à tua área de treino';
  await loadAll();
  if(chatChannel)db.removeChannel(chatChannel);
  chatChannel=db.channel('jr-trainer-live').on('postgres_changes',{event:'*',schema:'public',table:'chat_messages'},()=>{loadAll()}).on('postgres_changes',{event:'*',schema:'public',table:'sessions'},()=>{loadAll()}).subscribe();
