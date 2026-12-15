@@ -621,7 +621,8 @@ async function loadAll(){
   workoutCompletions=await rows('workout_completions',db.from('workout_completions').select('*').order('completed_at',{ascending:false}));
   chatMessages=await rows('chat_messages',db.from('chat_messages').select('*').order('created_at',{ascending:true}));
   studentProfiles=await rows('student_profiles',db.from('student_profiles').select('*'));
-  ptContracts=await rows('pt_contracts',db.from('pt_contracts').select('*').order('created_at',{ascending:false}));\n  nutritionRequests=await rows('nutrition_requests',db.from('nutrition_requests').select('*').order('created_at',{ascending:false}));
+  ptContracts=await rows('pt_contracts',db.from('pt_contracts').select('*').order('created_at',{ascending:false}));
+  nutritionRequests=await rows('nutrition_requests',db.from('nutrition_requests').select('*').order('created_at',{ascending:false}));
   nutritionPlans=await rows('nutrition_plans',db.from('nutrition_plans').select('*').order('created_at',{ascending:false}));
   if(isAdmin)nutritionGuidelines=await rows('nutrition_ai_guidelines',db.from('nutrition_ai_guidelines').select('*').order('created_at',{ascending:false}));
   if(isAdmin&&!selectedChatStudentId&&students.length)selectedChatStudentId=students[0].id;
@@ -977,7 +978,8 @@ function render(){
  renderStudentBookings();
  renderWeeklyMessages();
  if(isAdmin)renderStudentProfilesAdmin();else renderMyStudentProfile();
- renderPtContracts();\n renderNutritionRequests();
+ renderPtContracts();
+ renderNutritionRequests();
  renderNutritionWorkspace();
  $('paymentList').innerHTML=payments.map(p=>`<tr><td>${esc(studentName(p.student_id))}</td><td>${esc(p.payment_date)}</td><td>${esc(p.description)}</td><td>${Number(p.amount||0).toFixed(2)} €</td><td><button type="button" class="secondary" data-edit-payment="${esc(p.id)}">Editar</button> <button type="button" class="danger" data-delete-payment="${esc(p.id)}">Eliminar</button></td></tr>`).join('');
  renderMonthlyFinance();
