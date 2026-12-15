@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#35483D">
 <meta name="description" content="j.r Trainer — gestão de treino pessoal, alunos e evolução.">
-<link rel="manifest" href="./manifest.webmanifest?v=11">
-<link rel="icon" type="image/png" sizes="180x180" href="./jr-trainer-icon-180-clean.png?v=11">
-<link rel="apple-touch-icon" sizes="180x180" href="./jr-trainer-icon-180-clean.png?v=11">
+<link rel="manifest" href="./manifest.webmanifest?v=12">
+<link rel="icon" type="image/png" sizes="180x180" href="./jr-trainer-icon-180-clean.png?v=12">
+<link rel="apple-touch-icon" sizes="180x180" href="./jr-trainer-icon-180-clean.png?v=12">
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -194,7 +194,7 @@ body #mobileLogoutBtn{display:block!important;position:fixed!important;right:18p
 <header><div class="brand-lockup"><img src="./icon.svg?v=11" alt="j.r Trainer"></div><div id="userArea"></div></header>
 
 <section id="login">
-<div class="login-brand"><img src="./jr-trainer-icon-180-clean.png?v=11" alt="Logótipo j.r Trainer"><h2>Acesso j.r Trainer</h2></div>
+<div class="login-brand"><img src="./jr-trainer-icon-180-clean.png?v=12" alt="Logótipo j.r Trainer"><h2>Acesso j.r Trainer</h2></div>
 <p class="muted">Entra com o email e a palavra-passe que te foram atribuídos.</p>
 <form id="loginForm" autocomplete="on">
 <label>Email</label><input id="email" name="username" type="email" autocomplete="username" required>
@@ -535,11 +535,29 @@ $('savePasswordBtn').onclick=async()=>{
 };
 $('loginForm').addEventListener('submit',async e=>{
  e.preventDefault();
- if(!db){await init();if(!db)return}
+ const button=$('loginBtn');
+ if(button.disabled)return;
+ button.disabled=true;
+ button.textContent='A validar…';
  msg('A iniciar sessão…');
- const {data,error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});
- if(error){msg('Não foi possível entrar: '+error.message);return}
- try{await enterApp(data.user)}catch(e){msg('Erro ao carregar perfil: '+e.message)}
+ try{
+  if(!db){await init();if(!db)throw new Error('Não foi possível estabelecer ligação ao serviço de autenticação. Atualiza a página e tenta novamente.');}
+  // Elimina apenas credenciais locais antigas deste dispositivo antes de iniciar uma sessão nova.
+  await db.auth.signOut({scope:'local'}).catch(()=>{});
+  const email=$('email').value.trim();
+  const password=$('password').value;
+  const {data,error}=await db.auth.signInWithPassword({email,password});
+  if(error)throw error;
+  if(!data?.user)throw new Error('A autenticação não devolveu um utilizador. Tenta novamente.');
+  msg('Sessão iniciada. A carregar a tua área…');
+  await enterApp(data.user);
+ }catch(error){
+  console.error('Falha no início de sessão:',error);
+  msg('Não foi possível abrir a plataforma: '+(error?.message||'erro inesperado')+'. Confirma os dados e tenta novamente.');
+ }finally{
+  button.disabled=false;
+  button.textContent='Entrar';
+ }
 });
 $('showSignupBtn').onclick=()=>{$('signupBox').classList.remove('hidden');$('signupEmail').value=$('email').value.trim();$('signupMsg').textContent='';};
 $('hideSignupBtn').onclick=()=>{$('signupBox').classList.add('hidden');};
