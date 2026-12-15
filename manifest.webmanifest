@@ -12,7 +12,7 @@
   "theme_color": "#35483D",
   "icons": [
     {
-      "src": "./jr-trainer-icon-180-clean.png?v=26",
+      "src": "./jr-trainer-icon-180-clean.png?v=28",
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
