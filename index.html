@@ -125,10 +125,14 @@ table td,table th{padding:12px;border-bottom:1px solid #edf0eb}
 footer{color:#829086;padding:26px}
 @media(max-width:800px){.layout{display:block}nav{width:100%;display:flex;gap:6px;overflow-x:auto;padding:10px 12px;border-right:0;border-bottom:1px solid #e7eae4;white-space:nowrap}nav button{display:inline-block;width:auto;flex:0 0 auto;margin:0;padding:10px 13px}main{padding:16px}header{padding:12px 16px}}
 @media(max-width:480px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:14px}.card strong{font-size:23px}#login{margin:24px 14px}.panel{padding:15px}}
+
+/* Header logo: lettering only, transparent background, over the existing green header */
+header .brand-lockup{display:flex!important;align-items:center;flex:0 0 auto}
+header .brand-lockup img{display:block;width:118px;height:64px;object-fit:contain;object-position:left center;border:0;border-radius:0;padding:0;margin:0;background:transparent;box-shadow:none}
 </style>
 </head>
 <body>
-<header><div class="brand-lockup" aria-hidden="true"></div><div id="userArea"></div></header>
+<header><div class="brand-lockup"><img src="./icon.svg?v=11" alt="j.r Trainer"></div><div id="userArea"></div></header>
 
 <section id="login">
 <div class="login-brand"><img src="./jr-trainer-icon-180-clean.png?v=7" alt="Logótipo j.r Trainer"><h2>Acesso j.r Trainer</h2></div>
