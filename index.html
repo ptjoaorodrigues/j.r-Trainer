@@ -214,7 +214,7 @@ async function enterApp(user){
  $('welcome').textContent=isAdmin?'Bem-vindo à J.R Trainer':'Bem-vindo à tua área de treino';
  await loadAll();
  if(chatChannel)db.removeChannel(chatChannel);
- chatChannel=db.channel('jr-trainer-chat').on('postgres_changes',{event:'*',schema:'public',table:'chat_messages'},()=>{loadAll()}).subscribe();
+ chatChannel=db.channel('jr-trainer-live').on('postgres_changes',{event:'*',schema:'public',table:'chat_messages'},()=>{loadAll()}).on('postgres_changes',{event:'*',schema:'public',table:'sessions'},()=>{loadAll()}).subscribe();
 }
 $('forgotBtn').onclick=async()=>{
  if(!db){await init();if(!db)return}
