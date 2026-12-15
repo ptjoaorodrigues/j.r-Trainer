@@ -496,26 +496,46 @@ $('enablePushBtn').addEventListener('click',enablePushNotifications);
 
 async function enterApp(user){
  currentUser=user;
- const {data:profile,error}=await db.from('profiles').select('*').eq('id',user.id).single();
- if(error)throw error;
+ const loginStatus=$('loginMsg');
+ const showStatus=(text)=>{
+  if(loginStatus){loginStatus.textContent=text;loginStatus.style.display='block';loginStatus.style.color='#b45309';}
+ };
+ showStatus('Autenticação aceite. A carregar o teu perfil…');
+ let profileResult;
+ try{
+  profileResult=await Promise.race([
+   db.from('profiles').select('*').eq('id',user.id).maybeSingle(),
+   new Promise((_,reject)=>setTimeout(()=>reject(new Error('O Supabase demorou demasiado tempo a carregar o perfil. Verifica a ligação e tenta novamente.')),12000))
+  ]);
+ }catch(e){showStatus('A sessão foi iniciada, mas não foi possível carregar o perfil: '+(e.message||e));throw e;}
+ const {data:profile,error}=profileResult;
+ if(error){showStatus('A sessão foi iniciada, mas ocorreu um erro ao consultar o perfil: '+error.message);throw error;}
+ if(!profile){const e=new Error('Não existe um perfil associado a esta conta. Contacta o suporte antes de criar outra conta.');showStatus(e.message);throw e;}
  currentProfile=profile;isAdmin=profile.role==='admin';
  $('myProfileNav').classList.toggle('hidden',isAdmin);
  $('userArea').innerHTML=`${esc(profile.full_name||user.email)} <button class="secondary" id="logoutBtn">Sair</button>`;
  $('logoutBtn').onclick=async()=>{await db.auth.signOut();location.reload()};
-  document.getElementById('mobileLogoutBtn')?.remove();
-  const mobileLogout=document.createElement('button');
-  mobileLogout.id='mobileLogoutBtn'; mobileLogout.type='button'; mobileLogout.className='secondary';
-  mobileLogout.textContent='Sair'; mobileLogout.setAttribute('aria-label','Terminar sessão');
-  mobileLogout.onclick=async()=>{mobileLogout.disabled=true;await db.auth.signOut();location.reload()};
-  document.body.appendChild(mobileLogout);
+ document.getElementById('mobileLogoutBtn')?.remove();
+ const mobileLogout=document.createElement('button');
+ mobileLogout.id='mobileLogoutBtn';mobileLogout.type='button';mobileLogout.className='secondary';
+ mobileLogout.textContent='Sair';mobileLogout.setAttribute('aria-label','Terminar sessão');
+ mobileLogout.onclick=async()=>{mobileLogout.disabled=true;await db.auth.signOut();location.reload()};
+ document.body.appendChild(mobileLogout);
  document.querySelectorAll('.admin-only').forEach(el=>el.classList.toggle('hidden',!isAdmin));
  $('myBookingsNav').classList.toggle('hidden',isAdmin);
  $('welcome').textContent=isAdmin?'Bem-vindo a JR Trainer':'Bem-vindo à tua área de treino';
- refreshPushStatus();
- await loadAll();
  $('login').classList.add('hidden');$('app').classList.remove('hidden');
+ showStatus('Sessão iniciada. A carregar os dados da plataforma…');
+ refreshPushStatus();
+ try{
+  await Promise.race([
+   loadAll(),
+   new Promise((_,reject)=>setTimeout(()=>reject(new Error('O carregamento dos dados está a demorar mais do que o esperado. A sessão está ativa; atualiza a página para tentar novamente.')),30000))
+  ]);
+ }catch(e){showStatus('Entraste na conta, mas alguns dados não carregaram: '+(e.message||e));}
  if(chatChannel)db.removeChannel(chatChannel);
  chatChannel=db.channel('jr-trainer-live').on('postgres_changes',{event:'*',schema:'public',table:'chat_messages'},()=>{loadAll()}).on('postgres_changes',{event:'*',schema:'public',table:'sessions'},()=>{loadAll()}).subscribe();
+ if(loginStatus)loginStatus.textContent='';
 }
 $('forgotBtn').onclick=async()=>{
  if(!db){await init();if(!db)return}
