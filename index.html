@@ -302,26 +302,24 @@ body #mobileLogoutBtn{display:block!important;position:fixed!important;right:18p
 
 <section id="myProfile" class="page"><h2>O meu perfil</h2><p class="muted">Completa os teus dados para o teu Personal Trainer te acompanhar melhor. Os campos são opcionais.</p><div class="panel"><div id="profileAvatarPreview" style="width:112px;height:112px;border-radius:50%;background:#e8eee7;display:grid;place-items:center;overflow:hidden;margin:0 auto 14px;color:#35503f;font-size:38px">👤</div><form id="studentProfileForm"><label for="profileAvatar">Fotografia de perfil (opcional)</label><input id="profileAvatar" type="file" accept="image/jpeg,image/png,image/webp"><div class="grid"><div><label for="profilePhone">Telemóvel</label><input id="profilePhone" type="tel"></div><div><label for="profileAddress">Morada (opcional)</label><input id="profileAddress" autocomplete="street-address" placeholder="Rua, código postal e localidade"></div><div><label for="profileNif">NIF (opcional)</label><input id="profileNif" inputmode="numeric" maxlength="9" placeholder="9 dígitos"></div><div><label for="profileGender">Género (opcional)</label><select id="profileGender"><option value="">Prefiro não indicar</option><option>Feminino</option><option>Masculino</option><option>Outro</option></select></div><div><label for="profileProfession">Profissão (opcional)</label><input id="profileProfession"></div><div><label for="profileExperience">Experiência de treino (opcional)</label><select id="profileExperience"><option value="">Selecionar</option><option>Iniciante</option><option>Intermédia</option><option>Avançada</option></select></div><div><label for="profileWeight">Peso atual (kg, opcional)</label><input id="profileWeight" type="number" min="20" max="400" step="0.1" placeholder="Ex.: 72.5"></div></div><label for="profileNotes">Observações que queiras partilhar (opcional)</label><textarea id="profileNotes" rows="3" placeholder="Informação relevante para o acompanhamento…"></textarea><div class="grid"><div><label>Data de nascimento</label><input id="profileBirthDate" disabled></div><div><label>Altura registada</label><input id="profileHeight" disabled></div><div><label>Objetivo atual</label><input id="profileObjective" disabled></div></div><button class="primary" id="saveStudentProfileBtn">Guardar perfil</button> <button type="button" class="secondary" id="removeProfileAvatarBtn">Remover fotografia</button><p id="studentProfileStatus" class="muted" aria-live="polite"></p></form></div></section>
 <section id="contracts" class="page">
- <h2>Contrato de adesão ao Personal Training</h2><p class="muted">Consulta, escolhe a duração do acompanhamento e regista a tua aceitação digital.</p>
+ <h2>Contrato de adesão ao Personal Training</h2><p class="muted">O Personal Trainer prepara a proposta e o aluno consulta e aceita digitalmente as condições.</p>
  <div id="contractStudentArea" class="panel"><div id="contractCurrent"></div>
-  <div id="contractAcceptance"><h3>Nova adesão</h3><p class="muted">O compromisso mínimo é de 3 meses. Escolhe o período que pretendes contratar.</p>
-   <form id="ptContractForm"><label for="contractTerm">Duração do acompanhamento</label>
-    <select id="contractTerm" required><option value="3">3 meses</option><option value="6">6 meses</option><option value="9">9 meses</option><option value="12">12 meses</option></select>
-    <div id="contractPreview" class="notice"></div>
-    <div style="background:#f7f7f3;border:1px solid #e8ebe5;border-radius:12px;padding:14px;margin:12px 0">
-     <h3 style="margin-top:0">Condições da adesão</h3><div style="font-size:13px;line-height:1.65;color:#5d685f">
-      <p><strong>1. Duração.</strong> O acompanhamento é contratado por um período fixo de 3, 6, 9 ou 12 meses, escolhido pelo aluno. A duração mínima é de 3 meses.</p>
-      <p><strong>2. Pagamento.</strong> O valor mensal apresentado antes da aceitação corresponde à mensalidade definida pelo Personal Trainer. Os pagamentos são devidos de acordo com o plano e calendário acordados entre as partes.</p>
-      <p><strong>3. Comunicação de cancelamento do acompanhamento.</strong> O aluno compromete-se a comunicar por escrito a intenção de terminar o acompanhamento, sempre que possível, com pelo menos 30 dias de antecedência. Este prazo é solicitado por consideração pelo trabalho do Personal Trainer e para permitir a organização da agenda e a gestão dos horários, não constituindo, por si só, uma penalização ou obrigação automática de pagamento de mensalidades futuras.</p>
-      <p><strong>4. Cancelamento e alteração de sessões.</strong> Qualquer cancelamento ou pedido de alteração de uma sessão individual deverá ser comunicado com, pelo menos, 12 horas de antecedência. Quando respeitado este prazo, será procurada uma alternativa para realizar a sessão durante a mesma semana, de acordo com a disponibilidade de ambas as partes. A transferência para semanas posteriores não é garantida e só poderá ser considerada excecionalmente quando não exista disponibilidade para a reposição na mesma semana.</p>
-      <p><strong>5. Cancelamento com menos de 12 horas ou não comparência.</strong> Quando o aluno cancela uma sessão com menos de 12 horas de antecedência ou não comparece, a sessão será considerada como realizada, não havendo lugar a reposição ou compensação. Excecionalmente, poderá ser acordado um reagendamento entre o aluno e o Personal Trainer, apenas se este último considerar existir disponibilidade.</p>
-      <p><strong>6. Cessação antecipada.</strong> As consequências financeiras de uma cessação antes do fim do período contratado serão determinadas pelas condições específicas acordadas entre as partes e pela legislação aplicável; esta aceitação não cria, por si só, uma penalização automática pelos meses restantes.</p>
-      <p><strong>7. Registo digital.</strong> Ao aceitar, o aluno confirma que leu e compreendeu as condições apresentadas. A plataforma guarda a duração escolhida, a versão do texto, a data e hora da aceitação.</p>
-     </div></div>
-    <label style="display:flex;align-items:flex-start;gap:9px;font-size:13px;line-height:1.45;color:#35483D"><input id="contractConsent" type="checkbox" required style="width:19px;height:19px;flex:none;margin:1px 0 0;accent-color:#35483D"><span>Li e aceito as condições de adesão ao Personal Training e confirmo a duração que escolhi.</span></label>
-    <button class="primary" id="acceptContractBtn" type="submit" style="margin-top:14px">Aceitar e registar contrato</button><p id="contractStatus" class="muted" aria-live="polite"></p>
-   </form></div></div>
- <div id="contractAdminArea" class="panel admin-only"><h3>Contratos dos alunos</h3><p class="muted">Consulta a duração, datas, valor mensal e registo de aceitação de cada aluno.</p><div class="tablewrap"><table><thead><tr><th>Aluno</th><th>Duração</th><th>Início</th><th>Fim</th><th>Mensalidade</th><th>Aceite em</th><th>Contrato</th></tr></thead><tbody id="contractAdminList"></tbody></table></div></div>
+  <div id="contractAcceptance" class="hidden"></div>
+ </div>
+ <div id="contractAdminArea" class="panel admin-only">
+  <h3>Criar proposta de contrato</h3><p class="muted">Escolhe o aluno, a duração e a mensalidade. A proposta fica pendente até o aluno iniciar sessão e aceitar.</p>
+  <form id="adminPtContractForm">
+   <label for="contractAdminStudent">Aluno</label><select id="contractAdminStudent" required></select>
+   <div class="grid">
+    <div><label for="contractAdminTerm">Duração</label><select id="contractAdminTerm" required><option value="3">3 meses</option><option value="6">6 meses</option><option value="9">9 meses</option><option value="12">12 meses</option><option value="open">Sem termo (mínimo inicial de 3 meses)</option></select></div>
+    <div><label for="contractAdminFee">Mensalidade (€)</label><input id="contractAdminFee" type="number" min="0" step="0.01" required></div>
+   </div>
+   <div id="contractAdminPreview" class="notice"></div>
+   <button class="primary" type="submit" id="createPtContractBtn">Criar proposta para o aluno</button><p id="contractAdminStatus" class="muted" aria-live="polite"></p>
+  </form>
+  <h3 style="margin-top:24px">Contratos dos alunos</h3><p class="muted">Consulta o estado, duração, datas, valor mensal e registo de aceitação.</p>
+  <div class="tablewrap"><table><thead><tr><th>Aluno</th><th>Duração</th><th>Estado</th><th>Início</th><th>Fim</th><th>Mensalidade</th><th>Aceite em</th><th>Contrato</th></tr></thead><tbody id="contractAdminList"></tbody></table></div>
+ </div>
 </section>
 <section id="myBookings" class="page"><h2>As minhas marcações</h2><p class="muted">Consulta as sessões que o teu Personal Trainer te propôs e confirma se podes comparecer.</p><div id="studentBookingList"></div></section>
 <section id="agenda" class="page admin-only"><h2>Agenda de treino</h2><div class="panel"><h3>Agenda de treino</h3><p class="muted">Consulta todos os treinos por dia. As cores identificam os locais e podes editar ou eliminar diretamente cada sessão.</p><div class="agenda-toolbar"><button type="button" class="secondary" id="agendaPrev">← Anterior</button><button type="button" class="secondary" id="agendaToday">Hoje</button><button type="button" class="secondary" id="agendaNext">Seguinte →</button><div class="agenda-range" id="agendaRange"></div><div><label for="agendaView">Vista</label><select id="agendaView"><option value="day">Dia</option><option value="week" selected>Semana</option><option value="month">Mês</option></select></div><div><label for="agendaDate">Escolher data</label><input id="agendaDate" type="date"></div><div><label for="agendaStudentFilter">Filtrar aluno</label><select id="agendaStudentFilter"><option value="">Todos os alunos</option></select></div><div><label for="agendaLocationFilter">Filtrar local</label><select id="agendaLocationFilter"><option value="">Todos os locais</option></select></div></div><div id="agendaSummary" class="agenda-summary"></div><div id="weeklyAgenda" class="agenda-grid"></div></div></section>
@@ -534,41 +532,90 @@ async function loadAll(){
  }catch(e){alert('Erro ao carregar dados. Confirma as colunas e políticas RLS no Supabase: '+e.message)}
 }
 
-const PT_CONTRACT_VERSION='2026-12-15-v2';
+const PT_CONTRACT_VERSION='2026-12-15-v3';
 function ptContractDates(months){
  const start=new Date();start.setHours(0,0,0,0);
+ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ if(months===null)return {start:iso(start),end:null};
  const end=new Date(start.getFullYear(),start.getMonth(),1);end.setMonth(end.getMonth()+months);
  const day=Math.min(start.getDate(),new Date(end.getFullYear(),end.getMonth()+1,0).getDate());end.setDate(day-1);
- const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
  return {start:iso(start),end:iso(end)};
 }
 function ptContractText(months,fee){
  const money=Number(fee||0).toLocaleString('pt-PT',{style:'currency',currency:'EUR'});
- return 'Contrato de adesão ao acompanhamento de Personal Training. Duração escolhida: '+months+' meses (mínimo 3 meses). Mensalidade registada no momento da aceitação: '+money+'. Os pagamentos são devidos de acordo com o plano e calendário acordados. O aluno compromete-se a comunicar por escrito a intenção de terminar o acompanhamento, sempre que possível, com pelo menos 30 dias de antecedência. Este prazo é solicitado por consideração pelo trabalho do Personal Trainer e para permitir a organização da agenda e a gestão dos horários, não constituindo, por si só, uma penalização ou obrigação automática de pagamento de mensalidades futuras. Qualquer cancelamento ou pedido de alteração de uma sessão individual deverá ser comunicado com, pelo menos, 12 horas de antecedência. Quando respeitado este prazo, será procurada uma alternativa para realizar a sessão durante a mesma semana, de acordo com a disponibilidade de ambas as partes. A transferência para semanas posteriores não é garantida e só poderá ser considerada excecionalmente quando não exista disponibilidade para a reposição na mesma semana. Quando o aluno cancela uma sessão com menos de 12 horas de antecedência ou não comparece, a sessão será considerada como realizada, não havendo lugar a reposição ou compensação. Excecionalmente, poderá ser acordado um reagendamento entre o aluno e o Personal Trainer, apenas se este último considerar existir disponibilidade. As consequências financeiras de uma cessação antes do fim do período contratado serão determinadas pelas condições específicas acordadas entre as partes e pela legislação aplicável; esta aceitação não cria, por si só, uma penalização automática pelos meses restantes. O aluno confirma que leu e aceitou estas condições.';
+ const duration=months===null?'Sem termo, com período mínimo inicial de 3 meses':'Duração escolhida: '+months+' meses (mínimo 3 meses)';
+ return 'Contrato de adesão ao acompanhamento de Personal Training. '+duration+'. Mensalidade registada na proposta: '+money+'. Os pagamentos são devidos de acordo com o plano e calendário acordados. No regime sem termo, após o período mínimo inicial de 3 meses, qualquer das partes poderá comunicar por escrito a intenção de terminar o acompanhamento, sendo solicitado, sempre que possível, um aviso prévio de 30 dias para organização da agenda; este aviso não constitui, por si só, uma penalização ou obrigação automática de pagamento de mensalidades futuras. Nos contratos com duração fixa, o aluno compromete-se a comunicar por escrito a intenção de terminar o acompanhamento, sempre que possível, com pelo menos 30 dias de antecedência, sem penalização automática pelos meses restantes. Qualquer cancelamento ou pedido de alteração de uma sessão individual deverá ser comunicado com, pelo menos, 12 horas de antecedência. Quando respeitado este prazo, será procurada uma alternativa para realizar a sessão durante a mesma semana, de acordo com a disponibilidade de ambas as partes. A transferência para semanas posteriores não é garantida e só poderá ser considerada excecionalmente quando não exista disponibilidade para a reposição na mesma semana. Quando o aluno cancela uma sessão com menos de 12 horas de antecedência ou não comparece, a sessão será considerada como realizada, não havendo lugar a reposição ou compensação. Excecionalmente, poderá ser acordado um reagendamento entre o aluno e o Personal Trainer, apenas se este último considerar existir disponibilidade. As consequências financeiras de uma cessação antes do fim do período mínimo ou fixo serão determinadas pelas condições específicas acordadas entre as partes e pela legislação aplicável; esta aceitação não cria, por si só, uma penalização automática pelos meses restantes. O aluno confirma que leu e aceitou estas condições.';
 }
 function renderPtContracts(){
- const student=students.find(x=>x.auth_user_id===currentUser?.id),form=$('contractAcceptance'),admin=$('contractAdminArea');
- if(form)form.classList.toggle('hidden',isAdmin);if(admin)admin.classList.toggle('hidden',!isAdmin);
+ const student=students.find(x=>x.auth_user_id===currentUser?.id);
+ const studentArea=$('contractStudentArea'),admin=$('contractAdminArea');
+ if(studentArea)studentArea.classList.toggle('hidden',isAdmin);
+ if(admin)admin.classList.toggle('hidden',!isAdmin);
  if(isAdmin){
-  $('contractCurrent').innerHTML='<p class="muted">Como administrador, podes consultar os contratos na tabela abaixo.</p>';
-  $('contractAdminList').innerHTML=ptContracts.map(c=>'<tr><td>'+esc(c.student_name)+'</td><td>'+c.term_months+' meses</td><td>'+esc(new Date(c.start_date+'T00:00:00').toLocaleDateString('pt-PT'))+'</td><td>'+esc(new Date(c.end_date+'T00:00:00').toLocaleDateString('pt-PT'))+'</td><td>'+Number(c.monthly_fee||0).toLocaleString('pt-PT',{style:'currency',currency:'EUR'})+'</td><td>'+esc(new Date(c.accepted_at).toLocaleString('pt-PT'))+'</td><td><details><summary>Ver termos</summary><p style="white-space:pre-wrap;font-size:12px">'+esc(c.terms_text)+'</p><small>Versão: '+esc(c.terms_version)+'</small></details></td></tr>').join('')||'<tr><td colspan="7">Ainda não existem contratos aceites.</td></tr>';return;
+  const sel=$('contractAdminStudent'),chosen=students.find(s=>String(s.id)===sel?.value);
+  if(sel){
+   const current=sel.value;
+   sel.innerHTML='<option value="">Selecionar aluno</option>'+students.filter(s=>s.is_active!==false).map(s=>'<option value="'+esc(s.id)+'">'+esc(s.full_name||s.name)+'</option>').join('');
+   if(students.some(s=>String(s.id)===current))sel.value=current;
+  }
+  if(chosen&&!$('contractAdminFee').dataset.edited)$('contractAdminFee').value=Number(chosen.monthly_fee||0).toFixed(2);
+  const rows=ptContracts.map(c=>{
+   const term=c.term_months==null?'Sem termo · mínimo 3 meses':c.term_months+' meses';
+   const state=c.status==='accepted'?'Aceite':c.status==='cancelled'?'Cancelado':'Pendente';
+   const accepted=c.accepted_at?new Date(c.accepted_at).toLocaleString('pt-PT'):'—';
+   const end=c.end_date?new Date(c.end_date+'T00:00:00').toLocaleDateString('pt-PT'):'Sem término';
+   return '<tr><td>'+esc(c.student_name)+'</td><td>'+term+'</td><td>'+state+'</td><td>'+esc(new Date(c.start_date+'T00:00:00').toLocaleDateString('pt-PT'))+'</td><td>'+end+'</td><td>'+Number(c.monthly_fee||0).toLocaleString('pt-PT',{style:'currency',currency:'EUR'})+'</td><td>'+esc(accepted)+'</td><td><details><summary>Ver termos</summary><p style="white-space:pre-wrap;font-size:12px">'+esc(c.terms_text)+'</p><small>Versão: '+esc(c.terms_version)+'</small></details></td></tr>';
+  }).join('');
+  $('contractAdminList').innerHTML=rows||'<tr><td colspan="8">Ainda não existem propostas ou contratos.</td></tr>';
+  updateAdminContractPreview();return;
  }
- const own=ptContracts.filter(c=>c.student_id===student?.id),latest=own[0];
- $('contractCurrent').innerHTML=latest?'<div class="notice"><strong>Contrato registado · '+latest.term_months+' meses</strong><p style="margin:7px 0">Período: '+esc(new Date(latest.start_date+'T00:00:00').toLocaleDateString('pt-PT'))+' a '+esc(new Date(latest.end_date+'T00:00:00').toLocaleDateString('pt-PT'))+'</p><p style="margin:0">Mensalidade registada: '+Number(latest.monthly_fee||0).toLocaleString('pt-PT',{style:'currency',currency:'EUR'})+' · Aceite em '+esc(new Date(latest.accepted_at).toLocaleString('pt-PT'))+'</p></div>':'<p class="muted">Ainda não tens um contrato de adesão registado.</p>';
- if(!student){$('contractCurrent').innerHTML+='<p class="muted">A tua conta ainda não está associada a uma ficha de aluno. Contacta o teu Personal Trainer.</p>';form?.classList.add('hidden');return;}
- const fee=Number(student.monthly_fee||0);
- $('contractPreview').textContent='Mensalidade atual: '+(fee>0?fee.toLocaleString('pt-PT',{style:'currency',currency:'EUR'}):'a definir com o Personal Trainer')+'. Início previsto: '+new Date().toLocaleDateString('pt-PT')+'.';
+ if(!student){$('contractCurrent').innerHTML='<p class="muted">A tua conta ainda não está associada a uma ficha de aluno. Contacta o teu Personal Trainer.</p>';return;}
+ const own=ptContracts.filter(c=>c.student_id===student.id);
+ const pending=own.find(c=>c.status==='pending');
+ const latest=own[0];
+ const money=c=>Number(c.monthly_fee||0).toLocaleString('pt-PT',{style:'currency',currency:'EUR'});
+ const duration=c=>c.term_months==null?'Sem termo · mínimo inicial de 3 meses':c.term_months+' meses';
+ const date=d=>d?new Date(d+'T00:00:00').toLocaleDateString('pt-PT'):'Sem término';
+ let current=latest?'<div class="notice"><strong>'+duration(latest)+' · '+(latest.status==='pending'?'À tua espera para aceitação':latest.status==='accepted'?'Contrato aceite':'Contrato cancelado')+'</strong><p>Período: '+date(latest.start_date)+' a '+date(latest.end_date)+'</p><p>Mensalidade: '+money(latest)+'</p>'+(latest.accepted_at?'<p>Aceite em: '+new Date(latest.accepted_at).toLocaleString('pt-PT')+'</p>':'')+'</div>':'<p class="muted">Ainda não tens uma proposta de contrato. O teu Personal Trainer irá preparar uma.</p>';
+ if(pending){
+  current+='<div class="panel" style="margin-top:14px"><h3>Proposta à tua espera</h3><p>Revê as condições e confirma a aceitação digital.</p><details><summary>Ler todas as condições</summary><p style="white-space:pre-wrap;font-size:13px">'+esc(pending.terms_text)+'</p></details><label style="display:flex;align-items:flex-start;gap:9px;margin-top:12px"><input id="studentContractConsent" type="checkbox" style="width:19px;height:19px;flex:none"><span>Li e aceito os termos desta proposta.</span></label><button class="primary" id="acceptPendingContractBtn" type="button" style="margin-top:12px">Aceitar contrato</button><p id="studentContractStatus" class="muted" aria-live="polite"></p></div>';
+ }
+ $('contractCurrent').innerHTML=current;
 }
-$('ptContractForm')?.addEventListener('submit',async e=>{
- e.preventDefault();const status=$('contractStatus'),button=$('acceptContractBtn'),student=students.find(x=>x.auth_user_id===currentUser?.id),months=Number($('contractTerm').value);
- if(!student){status.textContent='A tua conta ainda não está associada a uma ficha de aluno.';return;}
- if(![3,6,9,12].includes(months)||!$('contractConsent').checked){status.textContent='Escolhe a duração e confirma que aceitaste as condições.';return;}
- if(!confirm('Confirmas a adesão ao acompanhamento de Personal Training por '+months+' meses?'))return;
- const dates=ptContractDates(months),fee=Number(student.monthly_fee||0),terms=ptContractText(months,fee);
- button.disabled=true;status.textContent='A registar a tua aceitação…';
- const {error}=await db.from('pt_contracts').insert({student_id:student.id,accepted_by:currentUser.id,student_name:student.full_name||student.name||currentUser.email,student_email:student.email||currentUser.email,term_months:months,start_date:dates.start,end_date:dates.end,monthly_fee:fee,terms_version:PT_CONTRACT_VERSION,terms_text:terms});
- button.disabled=false;if(error){status.textContent='Não foi possível registar o contrato: '+error.message;return;}
- status.textContent='Aceitação registada com sucesso.';$('contractConsent').checked=false;await loadAll();
+function updateAdminContractPreview(){
+ const id=$('contractAdminStudent')?.value,student=students.find(s=>String(s.id)===String(id));
+ const raw=$('contractAdminTerm')?.value,months=raw==='open'?null:Number(raw);
+ const fee=Number($('contractAdminFee')?.value||0),dates=ptContractDates(months);
+ $('contractAdminPreview').textContent=student?'Aluno: '+(student.full_name||student.name)+' · Duração: '+(months===null?'Sem termo, mínimo inicial de 3 meses':months+' meses')+' · Início: '+new Date(dates.start+'T00:00:00').toLocaleDateString('pt-PT')+' · Fim: '+(dates.end?new Date(dates.end+'T00:00:00').toLocaleDateString('pt-PT'):'Sem término')+' · Mensalidade: '+fee.toLocaleString('pt-PT',{style:'currency',currency:'EUR'}):'Seleciona um aluno para preparar a proposta.';
+}
+$('contractAdminStudent')?.addEventListener('change',()=>{$('contractAdminFee').dataset.edited='';const s=students.find(x=>String(x.id)===$('contractAdminStudent').value);$('contractAdminFee').value=Number(s?.monthly_fee||0).toFixed(2);updateAdminContractPreview();});
+$('contractAdminTerm')?.addEventListener('change',updateAdminContractPreview);
+$('contractAdminFee')?.addEventListener('input',()=>{$('contractAdminFee').dataset.edited='1';updateAdminContractPreview();});
+$('adminPtContractForm')?.addEventListener('submit',async e=>{
+ e.preventDefault();const student=students.find(s=>String(s.id)===$('contractAdminStudent').value);
+ const raw=$('contractAdminTerm').value,months=raw==='open'?null:Number(raw),fee=Number($('contractAdminFee').value);
+ const status=$('contractAdminStatus'),button=$('createPtContractBtn');
+ if(!student||!(months===null||[3,6,9,12].includes(months))||!Number.isFinite(fee)||fee<0){status.textContent='Confirma o aluno, a duração e a mensalidade.';return;}
+ if(ptContracts.some(c=>c.student_id===student.id&&c.status==='pending')){status.textContent='Este aluno já tem uma proposta pendente. Aguarda a resposta antes de criar outra.';return;}
+ if(!confirm('Criar proposta de contrato para '+(student.full_name||student.name)+'? O aluno terá de a aceitar na plataforma.'))return;
+ const dates=ptContractDates(months),terms=ptContractText(months,fee);
+ button.disabled=true;status.textContent='A criar proposta…';
+ const {error}=await db.from('pt_contracts').insert({student_id:student.id,accepted_by:null,accepted_at:null,created_by:currentUser.id,status:'pending',student_name:student.full_name||student.name||student.email,student_email:student.email||null,term_months:months,start_date:dates.start,end_date:dates.end,monthly_fee:fee,terms_version:PT_CONTRACT_VERSION,terms_text:terms});
+ button.disabled=false;
+ if(error){status.textContent='Não foi possível criar a proposta: '+error.message;return;}
+ status.textContent='Proposta criada. Ficará pendente até o aluno aceitar.';$('contractAdminFee').dataset.edited='';await loadAll();
+});
+$('contractCurrent')?.addEventListener('click',async e=>{
+ const button=e.target.closest('#acceptPendingContractBtn');if(!button)return;
+ const student=students.find(x=>x.auth_user_id===currentUser?.id);
+ const pending=ptContracts.find(c=>c.student_id===student?.id&&c.status==='pending');
+ const consent=$('studentContractConsent'),status=$('studentContractStatus');
+ if(!pending||!consent?.checked){status.textContent='Lê a proposta e assinala a caixa de aceitação.';return;}
+ if(!confirm('Confirmas que leste e aceitas esta proposta de contrato?'))return;
+ button.disabled=true;status.textContent='A registar aceitação…';
+ const {error}=await db.from('pt_contracts').update({status:'accepted'}).eq('id',pending.id).eq('status','pending');
+ if(error){button.disabled=false;status.textContent='Não foi possível aceitar: '+error.message;return;}
+ await loadAll();
 });
 
 function renderStudentBookings(){
