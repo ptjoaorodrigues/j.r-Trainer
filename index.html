@@ -1600,10 +1600,10 @@ $('nutritionGuidelinesList').addEventListener('click',async e=>{
 $('nutritionPlansList').addEventListener('click',e=>{
  const b=e.target.closest('[data-nutrition-edit-plan]');if(!b)return;
  const p=nutritionPlans.find(x=>x.id===b.dataset.nutritionEditPlan);if(!p)return;
- editingNutritionPlanId=p.id;$('nutritionPlanStudent').value=p.student_id;$('nutritionPlanRequest').value=p.nutrition_request_id||'';
+ editingNutritionPlanId=p.status==='draft'?p.id:null;$('nutritionPlanStudent').value=p.student_id;$('nutritionPlanRequest').value=p.nutrition_request_id||'';
  $('nutritionPlanTitle').value=p.title;$('nutritionPlanContent').value=p.content?.text||'';
  $('nutritionDietStyle').value=p.content?.diet_style||'flexivel';
- $('nutritionPlanStatus').textContent='A editar a versão '+p.version+'. As alterações ficam em rascunho até nova aprovação.';
+ $('nutritionPlanStatus').textContent=p.status==='published'?'A consultar a versão publicada '+p.version+'. Ao guardar, será criada uma nova versão em rascunho; a versão atual continua visível para o aluno.':'A editar o rascunho v'+p.version+'. As alterações só serão publicadas após aprovação.';
 });
 const PLATFORM_URL='https://ptjoaorodrigues.github.io/j.r-Trainer/';
 const PLATFORM_QR_URL='https://api.qrserver.com/v1/create-qr-code/?size=600x600&format=png&data='+encodeURIComponent(PLATFORM_URL);
