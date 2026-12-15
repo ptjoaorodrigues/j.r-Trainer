@@ -73,7 +73,7 @@ footer{text-align:center;padding:20px;color:#888;font-size:12px}
 <form id="studentForm"><div class="grid"><div><label>Nome completo</label><input id="studentName" required></div><div><label>Email</label><input id="studentEmail" type="email"></div><div><label>Telefone</label><input id="studentPhone"></div><div><label>Objetivo</label><select id="studentGoal"><option>Hipertrofia</option><option>Perda de gordura</option><option>Recomposição corporal</option><option>Condição física</option><option>Saúde e bem-estar</option></select></div><div><label>Mensalidade (€)</label><input id="studentMonthlyFee" type="number" min="0" step=".01" placeholder="Ex.: 150"></div><div><label>Utilizador Supabase (UUID)</label><input id="studentAuthId" placeholder="Associar depois de criar o acesso"></div></div><button class="primary">Guardar aluno</button></form>
 <p class="muted">Cria primeiro a conta do aluno em Supabase → Authentication → Users. Depois associa aqui o respetivo User UID.</p></div><div class="panel"><h3>Lista de alunos</h3><div class="tablewrap"><table><thead><tr><th>Nome</th><th>Email</th><th>Telefone</th><th>Objetivo</th></tr></thead><tbody id="studentList"></tbody></table></div></div></section>
 
-<section id="calendar" class="page admin-only"><h2>Calendário de sessões</h2><div class="panel"><h3>Adicionar sessão</h3><form id="sessionForm"><label>Aluno</label><select id="sessionStudent" required></select><div class="grid"><div><label>Data</label><input id="sessionDate" type="date" required></div><div><label>Hora</label><input id="sessionTime" type="time" required></div><div><label>Duração</label><select id="sessionDuration"><option>30 minutos</option><option>45 minutos</option><option selected>60 minutos</option></select></div><div style="position:relative"><label>Local de treino</label><input id="sessionLocation" autocomplete="off" placeholder="Começa a escrever o local…"><div id="locationSuggestions" class="location-suggestions hidden"></div><small class="muted">Escreve para procurar um local já utilizado ou introduz um novo.</small></div><div><label>Cor deste local</label><input id="sessionLocationColor" type="color" value="#899783" style="height:44px;padding:4px"></div></div><p class="muted">A cor fica associada ao local e será sugerida automaticamente nos próximos treinos nesse mesmo local.</p><button class="primary" id="saveSessionBtn">Agendar sessão</button> <button type="button" class="secondary hidden" id="cancelSessionEditBtn">Cancelar edição</button></form></div><div class="panel"><h3>Agenda semanal</h3><p class="muted">Consulta todos os treinos por dia. As cores identificam os locais e podes editar ou eliminar diretamente cada sessão.</p><div class="agenda-toolbar"><button type="button" class="secondary" id="agendaPrev">← Anterior</button><button type="button" class="secondary" id="agendaToday">Hoje</button><button type="button" class="secondary" id="agendaNext">Seguinte →</button><div class="agenda-range" id="agendaRange"></div><div><label for="agendaStudentFilter">Filtrar aluno</label><select id="agendaStudentFilter"><option value="">Todos os alunos</option></select></div><div><label for="agendaLocationFilter">Filtrar local</label><select id="agendaLocationFilter"><option value="">Todos os locais</option></select></div></div><div id="agendaSummary" class="agenda-summary"></div><div id="weeklyAgenda" class="agenda-grid"></div></div><div class="panel"><h3>Sessões registadas</h3><div class="tablewrap"><table><thead><tr><th>Data</th><th>Hora</th><th>Aluno</th><th>Duração</th><th>Local</th><th>Presença</th><th>Ações</th></tr></thead><tbody id="sessionList"></tbody></table></div></div><div class="panel"><h3>Enviar horários aos alunos</h3><p class="muted">Escolhe o primeiro dia do período de 7 dias. Preparamos uma mensagem individual por aluno. O envio é feito por ti através do WhatsApp ou email, sem custos de SMS.</p><label>Início do período</label><input id="messageWeekStart" type="date"><div id="weeklyMessageList" class="muted">A carregar horários…</div></div></section>
+<section id="calendar" class="page admin-only"><h2>Calendário de sessões</h2><div class="panel"><h3>Adicionar sessão</h3><form id="sessionForm"><label>Aluno</label><select id="sessionStudent" required></select><div class="grid"><div><label>Data</label><input id="sessionDate" type="date" required></div><div><label>Hora</label><input id="sessionTime" type="time" required></div><div><label>Duração</label><select id="sessionDuration"><option>30 minutos</option><option>45 minutos</option><option selected>60 minutos</option></select></div><div style="position:relative"><label>Local de treino</label><input id="sessionLocation" autocomplete="off" placeholder="Começa a escrever o local…"><div id="locationSuggestions" class="location-suggestions hidden"></div><small class="muted">Escreve para procurar um local já utilizado ou introduz um novo.</small></div><div><label>Cor deste local</label><input id="sessionLocationColor" type="color" value="#899783" style="height:44px;padding:4px"></div></div><p class="muted">A cor fica associada ao local e será sugerida automaticamente nos próximos treinos nesse mesmo local.</p><button class="primary" id="saveSessionBtn">Agendar sessão</button> <button type="button" class="secondary hidden" id="cancelSessionEditBtn">Cancelar edição</button></form></div><div class="panel"><h3>Agenda semanal</h3><p class="muted">Consulta todos os treinos por dia. As cores identificam os locais e podes editar ou eliminar diretamente cada sessão.</p><div class="agenda-toolbar"><button type="button" class="secondary" id="agendaPrev">← Anterior</button><button type="button" class="secondary" id="agendaToday">Hoje</button><button type="button" class="secondary" id="agendaNext">Seguinte →</button><div class="agenda-range" id="agendaRange"></div><div><label for="agendaView">Vista</label><select id="agendaView"><option value="day">Dia</option><option value="week" selected>Semana</option><option value="month">Mês</option></select></div><div><label for="agendaDate">Escolher data</label><input id="agendaDate" type="date"></div><div><label for="agendaStudentFilter">Filtrar aluno</label><select id="agendaStudentFilter"><option value="">Todos os alunos</option></select></div><div><label for="agendaLocationFilter">Filtrar local</label><select id="agendaLocationFilter"><option value="">Todos os locais</option></select></div></div><div id="agendaSummary" class="agenda-summary"></div><div id="weeklyAgenda" class="agenda-grid"></div></div><div class="panel"><h3>Sessões registadas</h3><div class="tablewrap"><table><thead><tr><th>Data</th><th>Hora</th><th>Aluno</th><th>Duração</th><th>Local</th><th>Presença</th><th>Ações</th></tr></thead><tbody id="sessionList"></tbody></table></div></div><div class="panel"><h3>Enviar horários aos alunos</h3><p class="muted">Escolhe o primeiro dia do período de 7 dias. Preparamos uma mensagem individual por aluno. O envio é feito por ti através do WhatsApp ou email, sem custos de SMS.</p><label>Início do período</label><input id="messageWeekStart" type="date"><div id="weeklyMessageList" class="muted">A carregar horários…</div></div></section>
 
 <section id="payments" class="page admin-only"><h2>Gestão de pagamentos</h2><div class="panel"><h3>Registar pagamento</h3><form id="paymentForm"><label>Aluno</label><select id="paymentStudent" required></select><div class="grid"><div><label>Valor (€)</label><input id="paymentAmount" type="number" min="0" step=".01" required></div><div><label>Data</label><input id="paymentDate" type="date" required></div><div><label>Descrição</label><input id="paymentDescription" placeholder="Mensalidade, sessões…"></div></div><button class="primary">Registar pagamento</button></form></div><div class="panel"><h3>Lembretes de pagamento por WhatsApp</h3><p class="muted">Seleciona o mês para identificar mensalidades em falta. A mensagem fica preparada para cada aluno e só é enviada quando confirmares no WhatsApp.</p><label>Mês a consultar</label><input id="paymentReminderMonth" type="month"><div id="paymentReminderList" class="muted">A carregar lembretes…</div></div><div class="panel"><h3>Histórico</h3><div class="tablewrap"><table><thead><tr><th>Aluno</th><th>Data</th><th>Descrição</th><th>Valor</th></tr></thead><tbody id="paymentList"></tbody></table></div></div></section>
 
@@ -203,17 +203,28 @@ function renderWeeklyMessages(){
  box.innerHTML=html||'<p>Não existem sessões agendadas neste período.</p>';
 }
 
-let agendaWeekStart = null;
+let agendaAnchorDate = new Date();
 function dateOnlyLocal(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
 function dateKey(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');}
 function startOfWeek(d){const x=dateOnlyLocal(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return x;}
-function shiftAgendaWeek(days){const d=agendaWeekStart?new Date(agendaWeekStart):startOfWeek(new Date());d.setDate(d.getDate()+days);agendaWeekStart=startOfWeek(d);renderWeeklyAgenda();}
+function shiftAgendaPeriod(direction){
+ const view=$('agendaView').value;
+ const d=new Date(agendaAnchorDate);
+ if(view==='day')d.setDate(d.getDate()+direction);
+ else if(view==='week')d.setDate(d.getDate()+7*direction);
+ else d.setMonth(d.getMonth()+direction,1);
+ agendaAnchorDate=d;$('agendaDate').value=dateKey(d);renderWeeklyAgenda();
+}
 function renderWeeklyAgenda(){
  const box=$('weeklyAgenda');if(!box)return;
- if(!agendaWeekStart)agendaWeekStart=startOfWeek(new Date());
- const start=new Date(agendaWeekStart),end=new Date(start);end.setDate(end.getDate()+7);
- const startKey=dateKey(start),endKey=dateKey(end);
- const studentFilter=$('agendaStudentFilter').value,locationFilter=$('agendaLocationFilter').value;
+ if(!$('agendaDate').value)$('agendaDate').value=dateKey(agendaAnchorDate);
+ agendaAnchorDate=new Date($('agendaDate').value+'T12:00:00');
+ const view=$('agendaView').value;
+ let first,lastExclusive;
+ if(view==='day'){first=dateOnlyLocal(agendaAnchorDate);lastExclusive=new Date(first);lastExclusive.setDate(lastExclusive.getDate()+1);}
+ else if(view==='month'){const monthStart=new Date(agendaAnchorDate.getFullYear(),agendaAnchorDate.getMonth(),1);first=startOfWeek(monthStart);lastExclusive=new Date(startOfWeek(new Date(agendaAnchorDate.getFullYear(),agendaAnchorDate.getMonth()+1,0)));lastExclusive.setDate(lastExclusive.getDate()+7);}
+ else {first=startOfWeek(agendaAnchorDate);lastExclusive=new Date(first);lastExclusive.setDate(lastExclusive.getDate()+7);}
+ const startKey=dateKey(first),endKey=dateKey(lastExclusive);
  const studentSelect=$('agendaStudentFilter'),oldStudent=studentSelect.value;
  studentSelect.innerHTML='<option value="">Todos os alunos</option>'+students.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.full_name||s.name)+'</option>').join('');
  if(students.some(s=>String(s.id)===oldStudent))studentSelect.value=oldStudent;
@@ -224,21 +235,30 @@ function renderWeeklyAgenda(){
  const sf=studentSelect.value,lf=locationSelect.value;
  const filtered=sessions.filter(s=>s.session_date>=startKey&&s.session_date<endKey&&(!sf||String(s.student_id)===sf)&&(!lf||(s.location||'')===lf)).sort((a,b)=>(a.session_date+(a.session_time||'')).localeCompare(b.session_date+(b.session_time||'')));
  const monthFmt=d=>d.toLocaleDateString('pt-PT',{day:'2-digit',month:'short'});
- $('agendaRange').textContent=monthFmt(start)+' — '+monthFmt(new Date(end.getTime()-86400000))+' '+start.getFullYear();
- $('agendaSummary').innerHTML='<span class="agenda-chip">'+filtered.length+' treino(s) nesta semana</span><span class="agenda-chip">'+new Set(filtered.map(s=>s.student_id)).size+' aluno(s) com treino</span>';
+ if(view==='day')$('agendaRange').textContent=agendaAnchorDate.toLocaleDateString('pt-PT',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+ else if(view==='month')$('agendaRange').textContent=agendaAnchorDate.toLocaleDateString('pt-PT',{month:'long',year:'numeric'});
+ else $('agendaRange').textContent=monthFmt(first)+' — '+monthFmt(new Date(lastExclusive.getTime()-86400000))+' '+first.getFullYear();
+ const periodLabel=view==='day'?'neste dia':view==='month'?'neste mês':'nesta semana';
+ $('agendaSummary').innerHTML='<span class="agenda-chip">'+filtered.length+' treino(s) '+periodLabel+'</span><span class="agenda-chip">'+new Set(filtered.map(s=>s.student_id)).size+' aluno(s) com treino</span>';
  const names=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
- box.innerHTML=Array.from({length:7},(_,i)=>{
-  const day=new Date(start);day.setDate(day.getDate()+i);const key=dateKey(day),items=filtered.filter(s=>s.session_date===key),today=key===dateKey(new Date());
+ const count=Math.round((lastExclusive-first)/86400000);
+ box.style.gridTemplateColumns=view==='day'?'minmax(240px,1fr)':view==='month'?'repeat(7,minmax(115px,1fr))':'repeat(7,minmax(150px,1fr))';
+ box.innerHTML=Array.from({length:count},(_,i)=>{
+  const day=new Date(first);day.setDate(day.getDate()+i);const key=dateKey(day),items=filtered.filter(s=>s.session_date===key),today=key===dateKey(new Date());
   const cards=items.map(s=>{
    const color=/^#[0-9a-f]{6}$/i.test(s.location_color||'')?s.location_color:'#899783';
    return '<div class="agenda-session" style="border-left-color:'+color+'"><div class="agenda-session-time">'+esc((s.session_time||'').slice(0,5))+'</div><div class="agenda-session-name">'+esc(studentName(s.student_id))+'</div><div class="agenda-session-meta">'+esc(s.duration_minutes||60)+' min'+(s.location?' · '+esc(s.location):'')+'<br>'+esc(s.attendance||'Por confirmar')+'</div><div class="agenda-actions"><button type="button" class="secondary" data-edit-session="'+esc(s.id)+'">Editar</button><button type="button" class="danger" data-delete-session="'+esc(s.id)+'">Eliminar</button></div></div>';
   }).join('');
-  return '<div class="agenda-day'+(today?' today':'')+'"><div class="agenda-day-head"><strong>'+names[i]+'</strong><span>'+day.getDate()+'/'+String(day.getMonth()+1).padStart(2,'0')+'</span></div>'+(cards||'<div class="agenda-empty">Sem treinos</div>')+'</div>';
+  const heading=view==='day'?day.toLocaleDateString('pt-PT',{weekday:'long'}):names[(day.getDay()+6)%7];
+  const outside=view==='month'&&day.getMonth()!==agendaAnchorDate.getMonth();
+  return '<div class="agenda-day'+(today?' today':'')+'" style="'+(outside?'opacity:.48;':'')+'"><div class="agenda-day-head"><strong>'+heading+'</strong><span>'+day.getDate()+'/'+String(day.getMonth()+1).padStart(2,'0')+'</span></div>'+(cards||'<div class="agenda-empty">Sem treinos</div>')+'</div>';
  }).join('');
 }
-$('agendaPrev').addEventListener('click',()=>shiftAgendaWeek(-7));
-$('agendaNext').addEventListener('click',()=>shiftAgendaWeek(7));
-$('agendaToday').addEventListener('click',()=>{agendaWeekStart=startOfWeek(new Date());renderWeeklyAgenda();});
+$('agendaPrev').addEventListener('click',()=>shiftAgendaPeriod(-1));
+$('agendaNext').addEventListener('click',()=>shiftAgendaPeriod(1));
+$('agendaToday').addEventListener('click',()=>{agendaAnchorDate=new Date();$('agendaDate').value=dateKey(agendaAnchorDate);renderWeeklyAgenda();});
+$('agendaView').addEventListener('change',renderWeeklyAgenda);
+$('agendaDate').addEventListener('change',renderWeeklyAgenda);
 $('agendaStudentFilter').addEventListener('change',renderWeeklyAgenda);
 $('agendaLocationFilter').addEventListener('change',renderWeeklyAgenda);
 
