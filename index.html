@@ -1037,6 +1037,20 @@ body.jr-dark{background:#171d19!important;color:#e7ece7!important}body.jr-dark m
 #dashboard .dashboard-finance-month input[type="month"]::-webkit-datetime-edit{display:flex!important;justify-content:center!important;align-items:center!important;width:100%!important;text-align:center!important}
 #dashboard .dashboard-finance-month input[type="month"]::-webkit-datetime-edit-fields-wrapper{display:flex!important;justify-content:center!important;align-items:center!important;margin-inline:auto!important}
 
+
+/* Cabeçalho mobile: marca à esquerda e fotografia centrada */
+@media(max-width:800px){
+ header{position:sticky!important;isolation:isolate!important;display:flex!important;justify-content:flex-start!important;align-items:center!important;min-height:66px!important;height:66px!important;padding:7px 14px!important}
+ header .brand-lockup{position:relative!important;z-index:2!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;width:auto!important;max-width:42%!important}
+ header .brand-lockup img{width:84px!important;height:50px!important;object-fit:contain!important;object-position:left center!important}
+ header #userArea{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;z-index:4!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important;width:48px!important;height:48px!important}
+ #userArea .account-menu-wrap{width:100%!important;height:100%!important;display:flex!important;align-items:center!important;justify-content:center!important}
+ #userArea .account-menu-trigger{width:44px!important;height:44px!important;padding:3px!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important;border:2px solid #e4d4bd!important;border-radius:50%!important;background:#ffffff18!important;box-shadow:0 2px 9px #10271d38!important}
+ #userArea .account-menu-trigger .account-avatar{width:36px!important;height:36px!important;flex:0 0 36px!important}
+ #userArea .account-menu-trigger .account-menu-name,#userArea .account-menu-trigger>svg{display:none!important}
+ #userArea .account-menu{left:50%!important;right:auto!important;transform:translateX(-50%)!important;top:calc(100% + 9px)!important}
+}
+
 </style>
 </head>
 <body>
@@ -1411,6 +1425,25 @@ function page(id,track=true){
  document.querySelectorAll('#mobileAppNav [data-mobile-page]').forEach(x=>x.classList.toggle('active',x.dataset.mobilePage===id));
  document.getElementById('mobileMoreSheet')?.classList.remove('open');document.getElementById('globalSearchPanel')?.classList.add('hidden');document.getElementById('globalSearchInput')?.blur();
 }
+
+/* Gesto horizontal para regressar à página anterior no telemóvel */
+(()=>{
+ let startX=0,startY=0,startAt=0;
+ document.addEventListener('touchstart',e=>{
+  if(e.touches.length!==1)return;
+  const t=e.target;
+  if(t.closest('input,textarea,select,button,a,[contenteditable="true"],#trainerProfilePhotoPreview,.account-menu'))return;
+  startX=e.touches[0].clientX;startY=e.touches[0].clientY;startAt=Date.now();
+ },{passive:true});
+ document.addEventListener('touchend',e=>{
+  if(!startAt||!e.changedTouches.length)return;
+  const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;
+  const elapsed=Date.now()-startAt;startAt=0;
+  if(dx>85&&Math.abs(dx)>Math.abs(dy)*1.35&&elapsed<850&&window.jrPageHistory?.length){
+   returnToPreviousPage();
+  }
+ },{passive:true});
+})();
 function returnToPreviousPage(){
  let target='';while(window.jrPageHistory.length&&!target){const candidate=window.jrPageHistory.pop();if($(candidate)&&candidate!==document.querySelector('.page.active')?.id)target=candidate;}
  page(target||'dashboard',false);
@@ -1515,7 +1548,7 @@ async function enterApp(user){
  $('myProfileNav').classList.toggle('hidden',isAdmin);
  const accountName=profile.full_name||user.email||'Conta';
  const initials=accountName.split(/[\\s@._-]+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'JR';
- $('userArea').innerHTML=`<div class="account-menu-wrap"><button type="button" class="account-menu-trigger" id="accountMenuTrigger" aria-expanded="false" aria-label="Abrir menu da conta"><span class="account-avatar">${esc(initials)}</span><span class="account-menu-name">${esc(accountName)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button><div class="account-menu hidden" id="accountMenu"><div class="account-menu-heading"><span class="account-avatar large">${esc(initials)}</span><span><strong>${esc(accountName)}</strong><small>${isAdmin?'Área de treinador':'Área de aluno'}</small></span></div>${isAdmin?'<button type="button" class="account-profile-action" data-account-action="trainerProfile"><span class="account-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/></svg></span><span class="account-action-copy"><strong>O meu perfil profissional</strong><small>Apresentação e dados de treinador</small></span><b aria-hidden="true">›</b></button>':''}<button type="button" data-account-action="back"><span class="account-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m14 5-7 7 7 7M7 12h14"/></svg></span><span class="account-action-copy"><strong>Navegação</strong><small>Voltar à página anterior</small></span><b aria-hidden="true">›</b></button>${isAdmin?'<button type="button" data-account-action="tools"><span class="account-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/><path d="m19.4 13.5 1.1.9-1.6 2.8-1.4-.5a7.7 7.7 0 0 1-1.7 1l-.2 1.5h-3.2l-.3-1.5a7.7 7.7 0 0 1-1.7-1l-1.4.5-1.6-2.8 1.1-.9a7 7 0 0 1 0-2l-1.1-.9 1.6-2.8 1.4.5a7.7 7.7 0 0 1 1.7-1l.3-1.5h3.2l.2 1.5a7.7 7.7 0 0 1 1.7 1l1.4-.5 1.6 2.8-1.1.9a7 7 0 0 1 0 2Z"/></svg></span><span class="account-action-copy"><strong>Ferramentas e definições</strong><small>Personalizar a tua plataforma</small></span><b aria-hidden="true">›</b></button>':''}<button type="button" class="account-logout" data-account-action="logout"><span class="account-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 5H5.5A1.5 1.5 0 0 0 4 6.5v11A1.5 1.5 0 0 0 5.5 19H10"/><path d="M13 16l4-4-4-4m4 4H9"/></svg></span> Terminar sessão</button></div></div>`;
+ $('userArea').innerHTML=`<div class="account-menu-wrap"><button type="button" class="account-menu-trigger" id="accountMenuTrigger" aria-expanded="false" aria-label="Abrir menu da conta"><span class="account-avatar">${esc(initials)}</span><span class="account-menu-name">${esc(accountName)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button><div class="account-menu hidden" id="accountMenu"><div class="account-menu-heading"><span class="account-avatar large">${esc(initials)}</span><span><strong>${esc(accountName)}</strong><small>${isAdmin?'Área de treinador':'Área de aluno'}</small></span></div>${isAdmin?'<button type="button" class="account-profile-action" data-account-action="trainerProfile"><span class="account-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/></svg></span><span class="account-action-copy"><strong>O meu perfil profissional</strong><small>Apresentação e dados de treinador</small></span><b aria-hidden="true">›</b></button>':''}${isAdmin?'<button type="button" data-account-action="tools"><span class="account-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/><path d="m19.4 13.5 1.1.9-1.6 2.8-1.4-.5a7.7 7.7 0 0 1-1.7 1l-.2 1.5h-3.2l-.3-1.5a7.7 7.7 0 0 1-1.7-1l-1.4.5-1.6-2.8 1.1-.9a7 7 0 0 1 0-2l-1.1-.9 1.6-2.8 1.4.5a7.7 7.7 0 0 1 1.7-1l.3-1.5h3.2l.2 1.5a7.7 7.7 0 0 1 1.7 1l1.4-.5 1.6 2.8-1.1.9a7 7 0 0 1 0 2Z"/></svg></span><span class="account-action-copy"><strong>Ferramentas e definições</strong><small>Personalizar a tua plataforma</small></span><b aria-hidden="true">›</b></button>':''}<button type="button" class="account-logout" data-account-action="logout"><span class="account-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 5H5.5A1.5 1.5 0 0 0 4 6.5v11A1.5 1.5 0 0 0 5.5 19H10"/><path d="M13 16l4-4-4-4m4 4H9"/></svg></span> Terminar sessão</button></div></div>`;
  const menu=$('accountMenu'),trigger=$('accountMenuTrigger');
  if(isAdmin){let avatarData={};try{avatarData=JSON.parse(localStorage.getItem(TRAINER_PROFILE_KEY)||'{}')||{};}catch{}setAccountAvatar(avatarData.photo,avatarData.photoZoom,avatarData.photoX,avatarData.photoY);}
  trigger.onclick=()=>{const show=menu.classList.contains('hidden');if(show){$('globalSearchPanel')?.classList.add('hidden');$('globalSearchInput')?.blur();}menu.classList.toggle('hidden',!show);trigger.setAttribute('aria-expanded',String(show));};
