@@ -145,6 +145,7 @@ header .brand-lockup img{display:block;width:118px;height:64px;object-fit:contai
 #userArea #logoutBtn{display:none!important}
 body #mobileLogoutBtn{display:block!important;position:fixed!important;right:18px!important;bottom:calc(22px + env(safe-area-inset-bottom))!important;top:auto!important;left:auto!important;z-index:2147483000!important;min-width:92px!important;min-height:52px!important;padding:14px 22px!important;border-radius:999px!important;background:#173d2e!important;color:#fff!important;border:2px solid #e9dcc4!important;box-shadow:0 5px 24px #0005!important;font-size:16px!important;font-weight:800!important;opacity:1!important;pointer-events:auto!important}
 }
+.chat-read-status{display:inline-block;margin-left:5px;font-weight:800;color:#718777;letter-spacing:.1px}.chat-bubble.mine .chat-read-status{color:#315d42}
 </style>
 </head>
 <body>
@@ -446,9 +447,13 @@ function renderStudentBookings(){
  box.innerHTML=own.length?own.map(x=>{const date=new Date(x.session_date+'T00:00:00').toLocaleDateString('pt-PT',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});const pending=x.booking_status==='pending';const rejected=x.booking_status==='rejected';const status=pending?'<span class="booking-pending">A aguardar a tua confirmação</span>':rejected?'<span class="booking-rejected">Recusaste esta proposta</span>':'<span class="booking-confirmed">Treino confirmado</span>';return `<article class="booking-card"><div><strong>${esc(date)} · ${esc(x.session_time)}</strong><p>${esc(x.duration_minutes)} minutos ${x.location?'· '+esc(x.location):''}</p>${status}</div>${pending?`<div class="booking-actions"><button type="button" class="primary" data-booking-response="confirmed" data-booking-id="${esc(x.id)}">Aceitar</button><button type="button" class="secondary" data-booking-response="rejected" data-booking-id="${esc(x.id)}">Não posso</button></div>`:''}</article>`}).join(''):'<div class="panel"><p class="muted">Ainda não tens marcações propostas.</p></div>';
 }
 async function renderChat(){
- if(selectedChatStudentId){
+ if(selectedChatStudentId && $('chat') && !$('chat').classList.contains('hidden')){
   const {error:readError}=await db.rpc('mark_chat_messages_read',{p_student_id:selectedChatStudentId});
   if(readError)console.warn('Não foi possível atualizar o estado de leitura:',readError.message);
+  else {
+   const fresh=await db.from('chat_messages').select('*').eq('student_id',selectedChatStudentId).order('created_at',{ascending:true});
+   if(!fresh.error)chatMessages=chatMessages.filter(m=>m.student_id!==selectedChatStudentId).concat(fresh.data||[]).sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
+  }
  }
  const selected=students.find(x=>x.id===selectedChatStudentId);
  if($('chatHeading'))$('chatHeading').textContent=selected?(isAdmin?'Conversa com '+(selected.full_name||selected.name):'Conversa com o teu Personal Trainer'):'Seleciona um aluno';
@@ -465,7 +470,7 @@ async function renderChat(){
      media=!error&&data?.signedUrl?'<audio class="chat-audio-player" controls preload="none" src="'+esc(data.signedUrl)+'"></audio>':'<small>Áudio indisponível neste momento.</small>';
     }
     const body=m.audio_path?'<div>🎙️ Mensagem de áudio</div>'+media:'<div>'+esc(m.body)+'</div>';
-    const readStatus=mine?(m.read_at?' · ✓✓ Lida':' · ✓ Enviada'):'';
+    const readStatus=mine?'<span class="chat-read-status">'+(m.read_at?'✓✓ Lida':'✓ Enviada')+'</span>':'';
     return '<div class="chat-bubble '+(mine?'mine':'theirs')+'">'+body+'<small>'+(mine?'Tu':(isAdmin?'Aluno':'Personal Trainer'))+' · '+new Date(m.created_at).toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'})+readStatus+'</small></div>';
    }));
    $('chatMessages').innerHTML=rendered.join('');
