@@ -985,7 +985,7 @@ async function renderStudentProfilesAdmin(){
 }
 $('studentProfileForm').addEventListener('submit',async e=>{
  e.preventDefault();const st=students.find(x=>x.auth_user_id===currentUser?.id);if(!st)return;
- const nif=$('profileNif').value.trim();if(nif&&!/^\\d{9}$/.test(nif)){$('studentProfileStatus').textContent='O NIF deve conter exatamente 9 algarismos.';return;}
+ const nif=$('profileNif').value.trim();if(nif&&!/^\d{9}$/.test(nif)){$('studentProfileStatus').textContent='O NIF deve conter exatamente 9 algarismos.';return;}
  const file=$('profileAvatar').files?.[0];if(file&&(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5242880)){$('studentProfileStatus').textContent='Escolhe uma imagem JPG, PNG ou WEBP até 5 MB.';return;}
  const btn=$('saveStudentProfileBtn');btn.disabled=true;$('studentProfileStatus').textContent='A guardar…';
  try{
@@ -996,7 +996,6 @@ $('studentProfileForm').addEventListener('submit',async e=>{
   const row={student_id:st.id,contact_phone:$('profilePhone').value.trim()||null,address:$('profileAddress').value.trim()||null,nif:nif||null,gender:$('profileGender').value||null,profession:$('profileProfession').value.trim()||null,training_experience:$('profileExperience').value||null,personal_notes:$('profileNotes').value.trim()||null,avatar_path:avatarPath,updated_at:new Date().toISOString()};
   const {error}=await db.from('student_profiles').upsert(row,{onConflict:'student_id'});if(error)throw error;
   if(file&&previous.avatar_path)await db.storage.from('student-avatars').remove([previous.avatar_path]);
-  if($('profilePhone').value.trim()!==String(st.phone||'')){const {error:phoneError}=await db.from('students').update({phone:$('profilePhone').value.trim()||null}).eq('id',st.id);if(phoneError)console.warn('Telefone guardado no perfil, mas não atualizado na ficha base:',phoneError.message);}
   $('profileAvatar').value='';$('studentProfileStatus').textContent='Perfil guardado com sucesso.';await loadAll();
  }catch(err){$('studentProfileStatus').textContent='Não foi possível guardar o perfil: '+(err.message||err);}
  finally{btn.disabled=false;}
