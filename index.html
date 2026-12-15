@@ -430,9 +430,18 @@ async function init(){
     msg('Define agora uma nova palavra-passe.');
    }
   });
-  const {data:{session},error}=await db.auth.getSession();if(error)throw error;
+  const {data:{session},error}=await db.auth.getSession();
+  if(error){
+   const detail=String(error.message||error);
+   if(/refresh token|invalid.*token|session.*not found/i.test(detail)){
+    await db.auth.signOut({scope:'local'}).catch(()=>{});
+    msg('A sessão anterior expirou. Introduz novamente o teu email e palavra-passe.');
+    return;
+   }
+   throw error;
+  }
   if(session && !location.hash.includes('type=recovery'))await enterApp(session.user);else if(!session)msg('Introduz as tuas credenciais.');
- }catch(e){msg('Erro de ligação: '+e.message)}
+ }catch(e){msg('Erro de ligação: '+(e.message||e))}
 }
 async function refreshPushStatus(){
  const status=$('pushStatus'),btn=$('enablePushBtn');
