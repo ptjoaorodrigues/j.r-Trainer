@@ -140,6 +140,11 @@ header .brand-lockup img{display:block;width:118px;height:64px;object-fit:contai
     box-shadow:0 6px 22px #102f2440;font-weight:700;
   }
 }
+#mobileLogoutBtn{display:none}
+@media(max-width:800px){
+#userArea #logoutBtn{display:none!important}
+body #mobileLogoutBtn{display:block!important;position:fixed!important;right:18px!important;bottom:calc(22px + env(safe-area-inset-bottom))!important;top:auto!important;left:auto!important;z-index:2147483000!important;min-width:92px!important;min-height:52px!important;padding:14px 22px!important;border-radius:999px!important;background:#173d2e!important;color:#fff!important;border:2px solid #e9dcc4!important;box-shadow:0 5px 24px #0005!important;font-size:16px!important;font-weight:800!important;opacity:1!important;pointer-events:auto!important}
+}
 </style>
 </head>
 <body>
@@ -354,6 +359,12 @@ async function enterApp(user){
  $('login').classList.add('hidden');$('app').classList.remove('hidden');
  $('userArea').innerHTML=`${esc(profile.full_name||user.email)} <button class="secondary" id="logoutBtn">Sair</button>`;
  $('logoutBtn').onclick=async()=>{await db.auth.signOut();location.reload()};
+  document.getElementById('mobileLogoutBtn')?.remove();
+  const mobileLogout=document.createElement('button');
+  mobileLogout.id='mobileLogoutBtn'; mobileLogout.type='button'; mobileLogout.className='secondary';
+  mobileLogout.textContent='Sair'; mobileLogout.setAttribute('aria-label','Terminar sessão');
+  mobileLogout.onclick=async()=>{mobileLogout.disabled=true;await db.auth.signOut();location.reload()};
+  document.body.appendChild(mobileLogout);
  document.querySelectorAll('.admin-only').forEach(el=>el.classList.toggle('hidden',!isAdmin));
  $('myBookingsNav').classList.toggle('hidden',isAdmin);
  $('welcome').textContent=isAdmin?'Bem-vindo a JR Trainer':'Bem-vindo à tua área de treino';
