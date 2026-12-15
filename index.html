@@ -358,8 +358,19 @@ body #mobileLogoutBtn{display:block!important;position:fixed!important;right:18p
  <div class="panel"><h3>Os meus pedidos</h3><div id="nutritionStudentRequests" class="muted">A carregar…</div></div>
 </div>
 <div id="nutritionAdminArea" class="hidden">
- <div class="panel"><h3>Pedidos dos alunos</h3><p class="muted">Consulta as respostas, acompanha o estado e prepara o plano após a tua análise.</p><div id="nutritionAdminRequests">A carregar…</div></div>
+ <div class="panel"><h3>Pedidos dos alunos</h3><p class="muted">Consulta os dados e escolhe o aluno para criar um plano alimentar.</p><div id="nutritionAdminRequests">A carregar…</div></div>
+ <div class="panel"><h3>Editor de plano alimentar</h3>
+  <div class="grid"><div><label for="nutritionPlanStudent">Aluno</label><select id="nutritionPlanStudent"><option value="">Seleciona um aluno</option></select></div><div><label for="nutritionPlanRequest">Pedido / avaliação</label><select id="nutritionPlanRequest"><option value="">Sem pedido associado</option></select></div><div><label for="nutritionDietStyle">Estilo alimentar</label><select id="nutritionDietStyle"><option value="flexivel">Flexível / variado</option><option value="proteico">Rico em proteína</option><option value="vegetariano">Vegetariano</option><option value="ovolacto">Ovo-lacto-vegetariano</option><option value="vegan">Vegan</option><option value="pescetariano">Pescetariano</option><option value="economico">Económico</option><option value="sem_lactose">Sem lactose</option><option value="sem_gluten">Sem glúten</option></select></div></div>
+  <label for="nutritionPlanTitle">Título do plano</label><input id="nutritionPlanTitle" value="Plano alimentar personalizado" placeholder="Ex.: Plano alimentar — recomposição corporal">
+  <label for="nutritionPlanContent">Plano alimentar (podes escrever ou editar manualmente)</label><textarea id="nutritionPlanContent" rows="16" placeholder="Pequeno-almoço — alimentos e quantidades&#10;Almoço — alimentos e quantidades&#10;Lanche — alimentos e quantidades&#10;Jantar — alimentos e quantidades&#10;&#10;Inclui alternativas e substituições para cada refeição."></textarea>
+  <div class="notice"><strong>Modo manual + Assistente IA</strong><p style="margin:5px 0">Podes escrever o plano do zero ou pedir alterações à IA. A IA deve oferecer variedade real: carnes magras, peixe, ovos, laticínios, leguminosas, tofu, tempeh, seitan, cereais, tubérculos, fruta, vegetais e opções vegan/vegetarianas, respeitando sempre o perfil do aluno.</p></div>
+  <label for="nutritionAICommand">Instruções para a IA</label><textarea id="nutritionAICommand" rows="3" placeholder="Ex.: AI, cria 3 alternativas para cada refeição. Uma opção vegan, uma vegetariana e uma rica em proteína. Se não houver peixe, sugere outras fontes proteicas com quantidades equivalentes."></textarea>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="secondary" id="nutritionAIGenerateBtn">✨ Gerar / ajustar com IA</button><button type="button" class="primary" id="nutritionSaveDraftBtn">Guardar rascunho</button><button type="button" class="primary" id="nutritionPublishBtn">Aprovar e publicar</button></div><p id="nutritionPlanStatus" class="muted" aria-live="polite"></p>
+ </div>
+ <div class="panel"><h3>Orientações permanentes da IA</h3><p class="muted">Guarda as tuas regras e preferências para serem consideradas nos próximos planos. Ex.: “apresentar sempre alternativas doces e salgadas” ou “variar as fontes de proteína”.</p><label for="nutritionGuidelineInput">Nova orientação</label><textarea id="nutritionGuidelineInput" rows="2" placeholder="Escreve uma regra que a IA deve respeitar nos próximos planos"></textarea><button type="button" class="secondary" id="nutritionAddGuidelineBtn">Guardar orientação</button><div id="nutritionGuidelinesList"></div></div>
+ <div class="panel"><h3>Planos e versões guardadas</h3><div id="nutritionPlansList" class="muted">A carregar…</div></div>
 </div>
+<div id="nutritionStudentPlans" class="panel"><h3>O meu plano alimentar</h3><div id="nutritionPublishedPlan" class="muted">A carregar…</div></div>
 </section>
 \n<section id="bioimpedance" class="page"><h2>Avaliação corporal</h2>
 <div class="panel admin-only"><h3>Registar avaliação de bioimpedância</h3>
@@ -395,7 +406,7 @@ body #mobileLogoutBtn{display:block!important;position:fixed!important;right:18p
 const SUPABASE_URL = 'https://vohpgedzntdstjnvmmli.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZvaHBnZWR6bnRkc3RqbnZtbWxpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNzk1OTcsImV4cCI6MjExMjg1NTU5N30.tviOg70lcajLu7ZAswlNj8TQr28uFgSok1QA9AUl6G0';
 let db = null, currentUser = null, currentProfile = null, isAdmin = false, editingSessionId = null, editingStudentId = null;
-let students=[], sessions=[], payments=[], workouts=[], exercises=[], progress=[], bioAssessments=[], workoutCompletions=[], chatMessages=[], selectedChatStudentId=null, chatChannel=null, studentProfiles=[], ptContracts=[], nutritionRequests=[];
+let students=[], sessions=[], payments=[], workouts=[], exercises=[], progress=[], bioAssessments=[], workoutCompletions=[], chatMessages=[], selectedChatStudentId=null, chatChannel=null, studentProfiles=[], ptContracts=[], nutritionRequests=[], nutritionPlans=[], nutritionGuidelines=[], editingNutritionPlanId=null;
 
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -561,6 +572,8 @@ async function loadAll(){
   chatMessages=await rows('chat_messages',db.from('chat_messages').select('*').order('created_at',{ascending:true}));
   studentProfiles=await rows('student_profiles',db.from('student_profiles').select('*'));
   ptContracts=await rows('pt_contracts',db.from('pt_contracts').select('*').order('created_at',{ascending:false}));\n  nutritionRequests=await rows('nutrition_requests',db.from('nutrition_requests').select('*').order('created_at',{ascending:false}));
+  nutritionPlans=await rows('nutrition_plans',db.from('nutrition_plans').select('*').order('created_at',{ascending:false}));
+  if(isAdmin)nutritionGuidelines=await rows('nutrition_ai_guidelines',db.from('nutrition_ai_guidelines').select('*').order('created_at',{ascending:false}));
   if(isAdmin&&!selectedChatStudentId&&students.length)selectedChatStudentId=students[0].id;
   if(!isAdmin)selectedChatStudentId=students.find(x=>x.auth_user_id===currentUser?.id)?.id||null;
   render();
@@ -860,6 +873,18 @@ function renderMonthlyFinance(){
  if($('dashboardMonthIncome'))$('dashboardMonthIncome').textContent=fmt(income);
  if($('dashboardMonthBalance'))$('dashboardMonthBalance').textContent=fmt(balance);
 }
+function renderNutritionWorkspace(){
+ const studentArea=$('nutritionStudentPlans');
+ if(isAdmin){
+  $('nutritionPlanStudent').innerHTML='<option value="">Seleciona um aluno</option>'+students.map(st=>'<option value="'+esc(st.id)+'">'+esc(st.full_name||st.name)+'</option>').join('');
+  $('nutritionPlanRequest').innerHTML='<option value="">Sem pedido associado</option>'+nutritionRequests.map(r=>'<option value="'+esc(r.id)+'">'+esc(studentName(r.student_id))+' · '+esc(new Date(r.created_at).toLocaleDateString('pt-PT'))+'</option>').join('');
+  $('nutritionPlansList').innerHTML=nutritionPlans.length?nutritionPlans.map(p=>'<div class="notice"><strong>'+esc(studentName(p.student_id))+'</strong> · '+esc(p.title)+' · v'+p.version+' · '+(p.status==='published'?'Publicado':p.status==='draft'?'Rascunho':'Arquivado')+'<br><button type="button" class="secondary" data-nutrition-edit-plan="'+esc(p.id)+'">Abrir / editar</button></div>').join(''):'Ainda não existem planos guardados.';
+  $('nutritionGuidelinesList').innerHTML=nutritionGuidelines.map(g=>'<div class="notice">'+esc(g.instruction)+' <button type="button" class="danger" data-nutrition-delete-guideline="'+esc(g.id)+'">Eliminar</button></div>').join('');
+ }else{
+  const own=nutritionPlans.filter(p=>p.status==='published'&&p.student_id===students.find(st=>st.auth_user_id===currentUser?.id)?.id);
+  $('nutritionPublishedPlan').innerHTML=own.length?own.map(p=>'<article class="exercise"><h3>'+esc(p.title)+'</h3><p class="muted">Versão '+p.version+' · Publicado em '+new Date(p.published_at||p.created_at).toLocaleDateString('pt-PT')+'</p><div style="white-space:pre-wrap;line-height:1.7">'+esc(p.content?.text||'')+'</div></article>').join(''):'O teu Personal Trainer ainda não publicou um plano alimentar.';
+ }
+}
 function renderNutritionRequests(){
  const studentArea=$('nutritionStudentArea'),adminArea=$('nutritionAdminArea');
  if(studentArea)studentArea.classList.toggle('hidden',isAdmin);
@@ -903,6 +928,7 @@ function render(){
  renderWeeklyMessages();
  if(isAdmin)renderStudentProfilesAdmin();else renderMyStudentProfile();
  renderPtContracts();\n renderNutritionRequests();
+ renderNutritionWorkspace();
  $('paymentList').innerHTML=payments.map(p=>`<tr><td>${esc(studentName(p.student_id))}</td><td>${esc(p.payment_date)}</td><td>${esc(p.description)}</td><td>${Number(p.amount||0).toFixed(2)} €</td><td><button type="button" class="secondary" data-edit-payment="${esc(p.id)}">Editar</button> <button type="button" class="danger" data-delete-payment="${esc(p.id)}">Eliminar</button></td></tr>`).join('');
  renderMonthlyFinance();
  renderPaymentReminders();
@@ -1523,11 +1549,63 @@ $('nutritionAdminRequests').addEventListener('click',async e=>{
  const view=e.target.closest('[data-nutrition-view]'),review=e.target.closest('[data-nutrition-review]');
  const id=(view||review)?.dataset.nutritionView||(review?.dataset.nutritionReview);if(!id)return;
  const r=nutritionRequests.find(x=>String(x.id)===String(id));if(!r)return;
- if(view){const st=students.find(x=>x.id===r.student_id),d=r.form_data||{};const lines=Object.entries(d).map(([k,v])=>k+': '+(v||'—')).join('\n');alert('Pedido de '+(st?.full_name||'aluno')+'\n\n'+lines);return;}
+ if(view){const st=students.find(x=>x.id===r.student_id),d=r.form_data||{};const lines=Object.entries(d).map(([k,v])=>k+': '+(v||'—')).join('\n');alert('Pedido de '+(st?.full_name||'aluno')+'\n\n'+lines);$('nutritionPlanStudent').value=r.student_id;$('nutritionPlanRequest').value=r.id;return;}
  const {error}=await db.from('nutrition_requests').update({status:'in_review',reviewed_at:new Date().toISOString()}).eq('id',id);
  if(error){alert('Não foi possível atualizar o pedido: '+error.message);return;}await loadAll();
 });
-\nconst PLATFORM_URL='https://ptjoaorodrigues.github.io/j.r-Trainer/';
+$('nutritionPlanStudent').addEventListener('change',()=>{editingNutritionPlanId=null;$('nutritionPlanContent').value='';$('nutritionPlanTitle').value='Plano alimentar personalizado';});
+$('nutritionSaveDraftBtn').addEventListener('click',()=>saveNutritionPlan(false));
+$('nutritionPublishBtn').addEventListener('click',()=>saveNutritionPlan(true));
+async function saveNutritionPlan(publish){
+ const studentId=$('nutritionPlanStudent').value,status=$('nutritionPlanStatus');
+ if(!studentId){status.textContent='Seleciona primeiro um aluno.';return;}
+ const text=$('nutritionPlanContent').value.trim();if(!text){status.textContent='Escreve ou gera o conteúdo do plano antes de guardar.';return;}
+ status.textContent='A guardar…';
+ let row={student_id:studentId,nutrition_request_id:$('nutritionPlanRequest').value||null,title:$('nutritionPlanTitle').value.trim()||'Plano alimentar',content:{text,diet_style:$('nutritionDietStyle').value},status:'draft',updated_at:new Date().toISOString()};
+ if(editingNutritionPlanId){const {error}=await db.from('nutrition_plans').update(row).eq('id',editingNutritionPlanId);if(error){status.textContent='Erro: '+error.message;return;}}
+ else{const version=1+Math.max(0,...nutritionPlans.filter(p=>p.student_id===studentId).map(p=>Number(p.version)||1));row.version=version;const {data,error}=await db.from('nutrition_plans').insert(row).select().single();if(error){status.textContent='Erro: '+error.message;return;}editingNutritionPlanId=data.id;}
+ if(publish){
+  const {error:archiveError}=await db.from('nutrition_plans').update({status:'archived'}).eq('student_id',studentId).eq('status','published').neq('id',editingNutritionPlanId);
+  if(archiveError){status.textContent='Rascunho guardado, mas não foi possível arquivar a versão anterior: '+archiveError.message;return;}
+  const {error}=await db.from('nutrition_plans').update({status:'published',published_at:new Date().toISOString()}).eq('id',editingNutritionPlanId);
+  if(error){status.textContent='Rascunho guardado, mas não foi possível publicar: '+error.message;return;}
+  status.textContent='Plano aprovado e publicado para o aluno.';
+ }else status.textContent='Rascunho guardado. Ainda não está visível para o aluno.';
+ await loadAll();
+}
+$('nutritionAIGenerateBtn').addEventListener('click',async()=>{
+ const status=$('nutritionPlanStatus'),studentId=$('nutritionPlanStudent').value;
+ if(!studentId){status.textContent='Seleciona um aluno antes de pedir ajuda à IA.';return;}
+ const command=$('nutritionAICommand').value.trim();
+ if(!command){status.textContent='Escreve a instrução para a IA.';return;}
+ status.textContent='A IA está a preparar uma proposta…';
+ const {data,error}=await db.functions.invoke('nutrition-ai',{body:{action:'generate',student_id:studentId,nutrition_request_id:$('nutritionPlanRequest').value||null,instruction:command,diet_style:$('nutritionDietStyle').value,draft_content:$('nutritionPlanContent').value}});
+ if(error||!data?.content){status.textContent='Não foi possível gerar: '+(data?.error||error?.message||'erro desconhecido');return;}
+ $('nutritionPlanContent').value=data.content;
+ if(data.title)$('nutritionPlanTitle').value=data.title;
+ status.textContent='Proposta criada como rascunho. Revê tudo antes de guardar ou publicar.';
+});
+$('nutritionAddGuidelineBtn').addEventListener('click',async()=>{
+ const instruction=$('nutritionGuidelineInput').value.trim();if(!instruction)return;
+ const {error}=await db.from('nutrition_ai_guidelines').insert({instruction,category:'preferencia'});
+ if(error){alert('Não foi possível guardar a orientação: '+error.message);return;}
+ $('nutritionGuidelineInput').value='';await loadAll();
+});
+$('nutritionGuidelinesList').addEventListener('click',async e=>{
+ const b=e.target.closest('[data-nutrition-delete-guideline]');if(!b)return;
+ if(!confirm('Eliminar esta orientação permanente?'))return;
+ const {error}=await db.from('nutrition_ai_guidelines').delete().eq('id',b.dataset.nutritionDeleteGuideline);
+ if(error){alert('Erro ao eliminar: '+error.message);return;}await loadAll();
+});
+$('nutritionPlansList').addEventListener('click',e=>{
+ const b=e.target.closest('[data-nutrition-edit-plan]');if(!b)return;
+ const p=nutritionPlans.find(x=>x.id===b.dataset.nutritionEditPlan);if(!p)return;
+ editingNutritionPlanId=p.id;$('nutritionPlanStudent').value=p.student_id;$('nutritionPlanRequest').value=p.nutrition_request_id||'';
+ $('nutritionPlanTitle').value=p.title;$('nutritionPlanContent').value=p.content?.text||'';
+ $('nutritionDietStyle').value=p.content?.diet_style||'flexivel';
+ $('nutritionPlanStatus').textContent='A editar a versão '+p.version+'. As alterações ficam em rascunho até nova aprovação.';
+});
+const PLATFORM_URL='https://ptjoaorodrigues.github.io/j.r-Trainer/';
 const PLATFORM_QR_URL='https://api.qrserver.com/v1/create-qr-code/?size=600x600&format=png&data='+encodeURIComponent(PLATFORM_URL);
 $('sharePlatformBtn').addEventListener('click',async()=>{
  const status=$('sharePlatformStatus');const title='j.r Trainer';const text='Acede à plataforma j.r Trainer através deste QR code ou link: '+PLATFORM_URL;
