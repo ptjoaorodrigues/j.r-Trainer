@@ -525,6 +525,43 @@ body>footer{padding:24px 16px 30px;color:#89968d;text-align:center;font-size:13p
  #login .login-share-card{padding:16px 12px}
  #login .login-qr-card img{width:100px;height:100px}
 }
+
+/* CORREÇÃO DEFINITIVA: o cartão de acesso ocupa a largura real do ecrã */
+html,body{width:100%!important;max-width:100%!important;margin:0!important;overflow-x:hidden!important}
+body>#login{
+ box-sizing:border-box!important;
+ display:block!important;
+ width: min(760px, calc(100vw - 32px))!important;
+ max-width: min(760px, calc(100vw - 32px))!important;
+ min-width:0!important;
+ margin:24px auto 30px!important;
+ padding:clamp(20px,4vw,32px)!important;
+}
+body>#login,body>#login *{box-sizing:border-box}
+#login .login-brand,#login>p.muted,#login form,#login>div:has(#showSignupBtn),
+#login .login-password-note,#login>div:has(#forgotBtn),#login #loginMsg,
+#login .login-share-card{width:100%!important;max-width:none!important}
+#login form input{width:100%!important;max-width:none!important}
+#login #showSignupBtn,#login #forgotBtn{width:100%!important;max-width:none!important}
+#login .login-share-card{padding:20px!important}
+#login .login-qr-card{width:min(100%,390px)!important;max-width:390px!important}
+@media(max-width:800px){
+ body>#login{
+  width:calc(100vw - 28px)!important;
+  max-width:calc(100vw - 28px)!important;
+  margin:20px auto 28px!important;
+  padding:22px 20px 24px!important;
+ }
+ #login .login-brand img{width:138px!important;height:138px!important}
+ #login>p.muted{font-size:18px!important}
+ #login form label{font-size:15px!important}
+ #login form input{height:54px!important;font-size:17px!important}
+ #login .login-share-card{padding:18px 14px!important}
+ #login .login-qr-card{width:min(100%,360px)!important}
+}
+@media(max-width:380px){
+ body>#login{width:calc(100vw - 24px)!important;max-width:calc(100vw - 24px)!important;padding:20px 16px 22px!important}
+}
 </style>
 </head>
 <body>
