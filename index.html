@@ -975,15 +975,26 @@ async function renderMyStudentProfile(){
 }
 async function renderStudentProfilesAdmin(){
  const box=$('studentProfileAdminList');if(!box)return;
- const cards=await Promise.all(students.map(async st=>{
-  const p=studentProfiles.find(x=>x.student_id===st.id)||{};
-  let avatar='<span style="width:42px;height:42px;flex:none;border-radius:50%;background:#e8eee7;display:grid;place-items:center;font-size:20px">👤</span>';
-  if(p.avatar_path){const {data}=await db.storage.from('student-avatars').createSignedUrl(p.avatar_path,3600);if(data?.signedUrl)avatar='<img src="'+esc(data.signedUrl)+'" alt="" style="width:42px;height:42px;flex:none;object-fit:cover;border-radius:50%">';}
-  return '<details class="panel admin-student-profile-details" style="margin:0 0 10px;padding:0;overflow:hidden"><summary style="display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;padding:14px 16px;color:#173d2e;font-weight:700"><span>'+avatar+'</span><span style="flex:1;min-width:0">'+esc(st.full_name||st.name)+'</span><span class="muted" style="font-size:12px;font-weight:500">'+(st.auth_user_id?'Conta ligada':'Sem conta ligada')+'</span><span aria-hidden="true" style="font-size:18px;color:#829486">＋</span></summary><div style="padding:0 16px 16px;border-top:1px solid #edf0eb"><form class="admin-student-profile-form" data-student-id="'+esc(st.id)+'" style="padding-top:14px"><label>Fotografia do aluno</label><input type="file" name="avatar" accept="image/jpeg,image/png,image/webp"><div class="grid"><div><label>Telemóvel</label><input name="contact_phone" type="tel" value="'+esc(p.contact_phone||st.phone||'')+'"></div><div><label>Morada (opcional)</label><input name="address" value="'+esc(p.address||'')+'" autocomplete="street-address"></div><div><label>NIF (opcional)</label><input name="nif" inputmode="numeric" maxlength="9" value="'+esc(p.nif||'')+'" placeholder="9 algarismos"></div><div><label>Género</label><select name="gender"><option value="">Não indicado</option>'+['Feminino','Masculino','Outro'].map(v=>'<option '+(p.gender===v?'selected':'')+'>'+v+'</option>').join('')+'</select></div><div><label>Profissão</label><input name="profession" value="'+esc(p.profession||'')+'"></div><div><label>Experiência de treino</label><select name="training_experience"><option value="">Selecionar</option>'+['Iniciante','Intermédia','Avançada'].map(v=>'<option '+(p.training_experience===v?'selected':'')+'>'+v+'</option>').join('')+'</select></div><div><label>Peso atual (kg)</label><input name="current_weight_kg" type="number" min="20" max="400" step="0.1" value="'+esc(p.current_weight_kg??'')+'"></div></div><label>Observações</label><textarea name="personal_notes" rows="2">'+esc(p.personal_notes||'')+'</textarea><button class="primary" type="submit">Guardar perfil do aluno</button> <span class="muted admin-profile-status" aria-live="polite"></span></form></div></details>';
+ const selectedId=window.jrSelectedAdminProfileId||'';
+ const selected=students.find(st=>String(st.id)===String(selectedId));
+ const names=students.map(st=>{
+  const active=selected&&String(selected.id)===String(st.id);
+  return '<button type="button" class="admin-profile-name '+(active?'secondary':'')+'" data-open-admin-profile="'+esc(st.id)+'" style="display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;margin:0 0 8px;padding:14px 16px;background:'+(active?'#e8eee7':'#fff')+';color:#173d2e;border:1px solid #e5eae3;border-radius:12px"><strong>'+esc(st.full_name||st.name)+'</strong><span style="font-size:12px;color:#829486">'+(active?'A visualizar':'Ver perfil  ›')+'</span></button>';
+ }).join('');
+ let profile='';
+ if(selected){
+  const st=selected,p=studentProfiles.find(x=>x.student_id===st.id)||{};
+  let avatar='<div style="width:64px;height:64px;border-radius:50%;background:#e8eee7;display:grid;place-items:center;font-size:25px;overflow:hidden">👤</div>';
+  if(p.avatar_path){const {data}=await db.storage.from('student-avatars').createSignedUrl(p.avatar_path,3600);if(data?.signedUrl)avatar='<img src="'+esc(data.signedUrl)+'" alt="Foto de '+esc(st.full_name||st.name)+'" style="width:64px;height:64px;object-fit:cover;border-radius:50%">';}
+  profile='<section class="panel" style="margin-top:16px"><div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">'+avatar+'<div><h3 style="margin:0">'+esc(st.full_name||st.name)+'</h3><div class="muted" style="font-size:12px">'+(st.auth_user_id?'Conta de aluno ligada':'Ainda sem conta de aluno ligada')+'</div></div></div><form class="admin-student-profile-form" data-student-id="'+esc(st.id)+'"><label>Fotografia do aluno</label><input type="file" name="avatar" accept="image/jpeg,image/png,image/webp"><div class="grid"><div><label>Telemóvel</label><input name="contact_phone" type="tel" value="'+esc(p.contact_phone||st.phone||'')+'"></div><div><label>Morada (opcional)</label><input name="address" value="'+esc(p.address||'')+'" autocomplete="street-address"></div><div><label>NIF (opcional)</label><input name="nif" inputmode="numeric" maxlength="9" value="'+esc(p.nif||'')+'" placeholder="9 algarismos"></div><div><label>Género</label><select name="gender"><option value="">Não indicado</option>'+['Feminino','Masculino','Outro'].map(v=>'<option '+(p.gender===v?'selected':'')+'>'+v+'</option>').join('')+'</select></div><div><label>Profissão</label><input name="profession" value="'+esc(p.profession||'')+'"></div><div><label>Experiência de treino</label><select name="training_experience"><option value="">Selecionar</option>'+['Iniciante','Intermédia','Avançada'].map(v=>'<option '+(p.training_experience===v?'selected':'')+'>'+v+'</option>').join('')+'</select></div><div><label>Peso atual (kg)</label><input name="current_weight_kg" type="number" min="20" max="400" step="0.1" value="'+esc(p.current_weight_kg??'')+'"></div></div><label>Observações</label><textarea name="personal_notes" rows="2">'+esc(p.personal_notes||'')+'</textarea><button class="primary" type="submit">Guardar perfil do aluno</button> <span class="muted admin-profile-status" aria-live="polite"></span></form></section>';
+ }
+ box.innerHTML='<div class="admin-profile-name-list">'+(names||'<p class="muted">Ainda não existem alunos.</p>')+'</div>'+profile;
+ box.querySelectorAll('[data-open-admin-profile]').forEach(button=>button.addEventListener('click',()=>{
+  window.jrSelectedAdminProfileId=button.dataset.openAdminProfile;renderStudentProfilesAdmin();
  }));
- box.innerHTML=cards.join('')||'<p class="muted">Ainda não existem alunos.</p>';
- box.querySelectorAll('.admin-student-profile-form').forEach(form=>form.addEventListener('submit',async e=>{
-  e.preventDefault();const st=students.find(x=>x.id===form.dataset.studentId);if(!st)return;
+ const form=box.querySelector('.admin-student-profile-form');
+ if(form)form.addEventListener('submit',async e=>{
+  e.preventDefault();const st=students.find(x=>String(x.id)===String(form.dataset.studentId));if(!st)return;
   const val=name=>form.elements.namedItem(name)?.value?.trim()||null;
   const nif=val('nif');const status=form.querySelector('.admin-profile-status');
   if(nif&&!/^\\d{9}$/.test(nif)){status.textContent=' O NIF deve ter 9 algarismos.';return;}
@@ -999,7 +1010,7 @@ async function renderStudentProfilesAdmin(){
    status.textContent=' Perfil guardado.';await loadAll();
   }catch(err){status.textContent=' Erro: '+(err.message||err);}
   finally{btn.disabled=false;}
- }));
+ });
 }
 $('studentProfileForm').addEventListener('submit',async e=>{
  e.preventDefault();const st=students.find(x=>x.auth_user_id===currentUser?.id);if(!st)return;
