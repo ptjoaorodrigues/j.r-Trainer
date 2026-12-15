@@ -371,114 +371,86 @@ main{font-size:calc(15px * var(--app-font-scale,1))}
 }
 @media(max-width:380px){.mobile-app-nav button{font-size:9px}.mobile-app-nav button .mobile-tab-icon{font-size:17px}.mobile-more-list{grid-template-columns:1fr}}
 
-/* Login mais limpo: apenas acesso e partilha, sem conteúdo interno da plataforma */
-#login{max-width:430px;width:calc(100% - 28px);margin:clamp(20px,5vh,48px) auto;padding:24px 20px}
-.login-share-card{max-width:280px;margin:18px auto 0!important;padding:14px!important;text-align:center;border-radius:16px!important;background:#fff}
-.login-share-heading{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 0 8px;color:var(--green);text-align:left}
-.login-share-mark{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:var(--green);color:#fff;font-size:13px;font-weight:800;letter-spacing:-.6px}
-.login-share-heading>span:last-child{display:flex;flex-direction:column;gap:1px}
-.login-share-heading strong{font-size:13px}.login-share-heading small{font-size:10px;color:#899187}
-.login-share-card img{display:block;width:76px;height:76px;object-fit:contain;margin:8px auto 5px;padding:4px;border:1px solid #eee9df;border-radius:9px;background:#fff}
-.login-share-card p{font-size:10px;color:#81877e;margin:4px 0 9px}
-.login-share-card a{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:10px;border-radius:10px;text-decoration:none;font-size:12px;font-weight:750}
-.login-share-card>#sharePlatformLinkBtn{width:100%;margin-top:7px;padding:8px;background:#f0f2ed;color:var(--green);font-size:11px}
-.login-share-card #sharePlatformStatus{margin:5px 0 0;font-size:10px}
-@media(max-width:800px){
- #login{margin:18px auto 28px;padding:21px 17px;border-radius:20px}
- .login-brand img{width:92px;height:92px}
- .login-share-card{max-width:245px;padding:12px!important;margin-top:14px!important}
- .login-share-card img{width:68px;height:68px}
- .mobile-app-nav{padding-left:10px;padding-right:10px;background:rgba(255,255,255,.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
- .mobile-app-nav button{font-size:10px;letter-spacing:-.1px}
- .mobile-app-nav button.active{background:#edf1eb}
- main{padding:14px 13px calc(28px + env(safe-area-inset-bottom))}
- .panel,.card{border-radius:15px}
-}
-
-
-/* J.R TRAINER — layout de acesso limpo, responsivo e sem sobreposições */
+/* J.R TRAINER — reposição do layout aprovado no iPhone */
 html,body{width:100%;min-width:0;max-width:100%;overflow-x:hidden}
-body{display:block;width:100%;min-height:100vh;margin:0;padding:0;background:#f1f3ef;color:#303a33}
+body{display:block;min-height:100vh;margin:0;padding:0;background:#f1f3ef;color:#303a33;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
 body>header{
- display:flex;position:relative;top:auto;z-index:5;
- width:100%;min-height:74px;height:auto;padding:8px clamp(18px,4vw,42px);
- align-items:center;justify-content:space-between;gap:14px;flex-wrap:nowrap;
- background:#123d2e;box-shadow:0 5px 18px #193d2d18
+ display:flex;position:relative;top:auto;z-index:5;width:100%;
+ height:100px;min-height:100px;padding:8px clamp(20px,5vw,48px);
+ align-items:center;justify-content:flex-start;gap:12px;flex-wrap:nowrap;
+ background:#123d2e;box-shadow:none;border-bottom:1px solid #dfe5dd
 }
-body>header .brand-lockup{display:flex;align-items:center;flex:0 1 auto;min-width:0}
+body>header .brand-lockup{display:flex;align-items:center;flex:0 0 auto;min-width:0}
 body>header .brand-lockup img{
- display:block;width:118px;height:58px;max-width:100%;
- object-fit:contain;object-position:left center
+ display:block;width:132px;height:86px;max-width:100%;
+ object-fit:contain;object-position:left center;border:0;border-radius:0;
+ background:transparent;padding:0;box-shadow:none
 }
 body>header #userArea{display:flex;align-items:center;justify-content:flex-end;min-width:0;margin-left:auto}
 body>#app.hidden{display:none!important;visibility:hidden!important}
 body>#login{
  display:block;position:relative;float:none;clear:both;
- width:min(520px,calc(100% - 32px));min-width:0;height:auto;max-height:none;
- margin:28px auto 36px;padding:26px 26px 22px;overflow:visible;
- background:#fff;border:1px solid #e6e9e2;border-radius:22px;
- box-shadow:0 8px 28px #173d2e12
+ width:calc(100% - 32px);max-width:760px;min-width:0;height:auto;max-height:none;
+ margin:28px auto 34px;padding:24px 24px 26px;overflow:visible;
+ background:#fff;border:1px solid #e4e9e2;border-radius:26px;
+ box-shadow:0 7px 26px #173d2e0c
 }
 #login *{box-sizing:border-box;min-width:0}
 #login .login-brand{
  display:flex;flex-direction:column;align-items:center;justify-content:center;
- width:100%;margin:0 0 16px;text-align:center
+ width:100%;margin:0 0 18px;text-align:center
 }
 #login .login-brand img{
- display:block;width:104px;height:104px;max-width:100%;
- object-fit:contain;margin:0 auto 12px;padding:0;
- border:0;border-radius:20px;background:transparent;box-shadow:none
+ display:block;width:138px;height:138px;max-width:100%;
+ object-fit:contain;margin:0 auto 17px;padding:0;
+ border:0;border-radius:0;background:transparent;box-shadow:none
 }
 #login .login-brand h2{
- display:block;margin:0;color:#183f31;font-size:23px;
- line-height:1.25;font-weight:750;text-align:center
+ display:block;margin:0;color:#183f31;font-size:25px;
+ line-height:1.25;font-weight:750;text-align:center;letter-spacing:-.5px
 }
 #login>p.muted{
- display:block;width:100%;margin:12px 0 18px;
- color:#858b86;font-size:14px;line-height:1.5;text-align:left
+ display:block;width:100%;margin:17px 0 20px;
+ color:#858585;font-size:18px;line-height:1.5;text-align:left
 }
-#login form{
- display:flex;flex-direction:column;align-items:stretch;
- width:100%;max-width:none;gap:0;margin:0
-}
+#login form{display:flex;flex-direction:column;align-items:stretch;width:100%;max-width:none;gap:0;margin:0}
 #login form label{
- display:block;width:100%;margin:10px 0 6px;
- color:#59635c;font-size:13px;font-weight:650;line-height:1.35
+ display:block;width:100%;margin:10px 0 7px;
+ color:#626262;font-size:15px;font-weight:500;line-height:1.35
 }
 #login form input{
- display:block;width:100%;max-width:none;height:48px;margin:0;
- padding:11px 13px;border:1px solid #dfe5dd;border-radius:11px;
- background:#fbfcfa;color:#303a33;font-size:16px;line-height:1.3
+ display:block;width:100%;max-width:none;height:52px;margin:0;
+ padding:11px 14px;border:1.5px solid #dfe5dd;border-radius:13px;
+ background:#fff;color:#303a33;font-size:17px;line-height:1.3
 }
+#login form input:focus{border-color:#829486;box-shadow:0 0 0 3px #82948620;outline:none}
 #login form #loginBtn{
- display:inline-flex;align-items:center;justify-content:center;
- align-self:flex-start;width:auto;min-width:82px;height:46px;
- margin:16px 0 0;padding:0 24px;border:0;border-radius:11px;
- background:#c1844d;color:#fff;font-size:14px;font-weight:700
+ display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;
+ width:auto;min-width:70px;height:48px;margin:16px 0 0;padding:0 22px;
+ border:0;border-radius:13px;background:#c1844d;color:#fff;
+ font-size:15px;font-weight:700
 }
-#login>div:has(#showSignupBtn){
- display:block;width:100%;margin:14px 0 10px;text-align:center
-}
+#login>div:has(#showSignupBtn){display:block;width:100%;margin:16px 0 12px;text-align:center}
 #login #showSignupBtn{
- display:flex;align-items:center;justify-content:center;
- width:100%;min-height:48px;margin:0;padding:11px 15px;
- border:0;border-radius:11px;background:#123d2e;color:#fff;
- font-size:14px;line-height:1.4;text-align:center;white-space:normal
+ display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;
+ margin:0;padding:12px 16px;border:0;border-radius:13px;
+ background:#123d2e;color:#fff;font-size:16px;line-height:1.35;
+ font-weight:700;text-align:center;white-space:normal
 }
 #login .login-password-note{
- display:block;width:100%;margin:11px 0 14px;
- color:#858b86;font-size:12px;line-height:1.5;text-align:left
+ display:block;width:100%;margin:12px 0 16px;
+ color:#858585;font-size:14px;line-height:1.45;text-align:left
 }
-#login>div:has(#forgotBtn){display:block;width:100%;margin:10px 0}
+#login>div:has(#forgotBtn){display:block;width:100%;margin:12px 0}
 #login #forgotBtn{
- display:flex;align-items:center;justify-content:center;
- width:100%;min-height:48px;margin:0;padding:10px 14px;
- border:0;border-radius:11px;background:#7d9283;color:#fff;
- font-size:12px;line-height:1.4;letter-spacing:0;text-align:center;
- white-space:normal
+ display:flex!important;align-items:center;justify-content:center;
+ width:100%;min-height:54px;margin:0;padding:11px 14px;
+ border:0;border-radius:13px;background:#7d9283;color:#fff;
+ font-size:14px;line-height:1.35;font-weight:700;letter-spacing:.1px;
+ text-align:center;white-space:normal
 }
 #login #signupBox,#login #recoveryBox{
- display:block;width:100%;margin:14px 0 0;padding:16px;
+ display:block;width:100%;margin:15px 0 0;padding:16px;
  border:1px solid #e6eae3;border-radius:14px;background:#f9faf7
 }
 #login #signupBox.hidden,#login #recoveryBox.hidden{display:none!important}
@@ -487,67 +459,71 @@ body>#login{
  font-size:13px;line-height:1.45;text-align:center;overflow-wrap:anywhere
 }
 #login .login-share-card{
- display:flex;flex-direction:column;align-items:center;
- width:100%;max-width:none;margin:17px 0 0;padding:15px 0 0;
- border:0;border-top:1px solid #ecefe9;border-radius:0;
- box-shadow:none;background:transparent
+ display:flex;flex-direction:column;align-items:stretch;
+ width:100%;max-width:none;margin:20px 0 0;padding:20px 18px;
+ border:1px solid #e4e9e2;border-radius:20px;
+ box-shadow:none;background:#fff;text-align:center
 }
-#login .login-share-heading{display:none}
-#login .login-share-card img{
- display:block;width:64px;height:64px;max-width:100%;
- object-fit:contain;margin:2px auto 7px;padding:3px;
- border:1px solid #eee9df;border-radius:8px;background:#fff
+#login .login-share-card h3{margin:0 0 10px;color:#183f31;font-size:22px;line-height:1.25}
+#login .login-share-intro{margin:0 auto 16px;max-width:460px;color:#858585;font-size:15px;line-height:1.45}
+#login .login-qr-card{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ width:min(100%,390px);margin:0 auto;padding:15px;
+ border:1px solid #dfd1bd;border-radius:18px;background:#f3f0e9
 }
-#login .login-share-card p{
- display:block;width:100%;margin:3px 0 9px;
- color:#81877e;font-size:11px;line-height:1.4;text-align:center
+#login .login-qr-card>strong{
+ display:block;width:100%;padding:10px 12px;border-radius:12px;
+ background:#35483d;color:#f4ead7;font-size:18px;letter-spacing:1.3px
 }
-#login .login-share-card a{
- display:flex;align-items:center;justify-content:center;
- width:100%;min-height:42px;margin:0;padding:9px 12px;
- border-radius:11px;font-size:13px;line-height:1.35;text-align:center
+#login .login-qr-card>span{display:block;margin:6px 0 10px;color:#8a8a80;font-size:10px;letter-spacing:1.4px}
+#login .login-qr-card img{
+ display:block;width:112px;height:112px;max-width:100%;object-fit:contain;
+ margin:0 auto 12px;padding:5px;border:1px solid #eee9df;border-radius:12px;background:#fff
 }
-#login .login-share-card>#sharePlatformLinkBtn{
- display:block;width:100%;min-height:38px;margin:7px 0 0;
- padding:8px 12px;border-radius:10px;font-size:12px
+#login .login-qr-card a{
+ display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;
+ padding:10px 14px;border:0;border-radius:11px;background:#c1844d;color:#fff;
+ text-decoration:none;font-size:14px;font-weight:750
 }
-#login .login-share-card #sharePlatformStatus{
- display:block;width:100%;margin:6px 0 0;
- font-size:11px;line-height:1.4;text-align:center;overflow-wrap:anywhere
-}
+#login .login-share-actions{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;margin:14px 0 0}
+#login .login-share-actions button{min-height:43px;padding:10px 15px;border-radius:11px;font-size:13px;font-weight:700}
+#login .login-share-actions #sharePlatformBtn{background:#c1844d;color:#fff}
+#login .login-share-actions #sharePlatformLinkBtn,#login .login-share-actions #downloadPlatformQrBtn{background:#7d9283;color:#fff}
+#login .login-share-card #sharePlatformStatus{display:block;width:100%;margin:8px 0 0;color:#81877e;font-size:11px;line-height:1.4;text-align:center}
+body>footer{padding:24px 16px 30px;color:#89968d;text-align:center;font-size:13px}
 @media(max-width:800px){
- html,body{width:100%;min-width:0;max-width:100%;overflow-x:hidden}
- body{display:block;min-height:100vh;padding:0;background:#f1f3ef}
- body>header{
-  position:relative;top:auto;width:100%;height:74px;min-height:74px;
-  padding:8px 20px;justify-content:flex-start;gap:10px
- }
- body>header .brand-lockup img{width:104px;height:56px;object-position:left center}
+ body{background:#f1f3ef}
+ body>header{height:100px;min-height:100px;padding:7px 24px;justify-content:flex-start;gap:10px}
+ body>header .brand-lockup img{width:132px;height:86px;object-position:left center}
  body>header #userArea{margin-left:auto}
- body>#login{
-  display:block;width:calc(100% - 28px);max-width:520px;min-width:0;
-  margin:20px auto 30px;padding:22px 20px 19px;
-  border-radius:20px;overflow:visible
- }
- #login .login-brand{margin-bottom:15px}
- #login .login-brand img{width:96px;height:96px;margin-bottom:10px}
- #login .login-brand h2{font-size:22px}
- #login>p.muted{font-size:14px;line-height:1.5;margin:12px 0 17px}
- #login form label{margin:10px 0 6px;font-size:13px}
- #login form input{height:48px;font-size:16px}
- #login form #loginBtn{height:46px;margin-top:15px}
- #login>div:has(#showSignupBtn){margin:13px 0 10px}
- #login #showSignupBtn{min-height:48px;padding:11px 13px;font-size:14px}
- #login .login-password-note{font-size:12px;line-height:1.5}
- #login #forgotBtn{min-height:48px;font-size:12px}
- #login .login-share-card{margin-top:15px;padding-top:13px}
+ body>#login{width:calc(100% - 32px);max-width:760px;margin:28px auto 30px;padding:24px 24px 25px;border-radius:25px}
+ #login .login-brand{margin-bottom:18px}
+ #login .login-brand img{width:138px;height:138px;margin-bottom:17px}
+ #login .login-brand h2{font-size:25px}
+ #login>p.muted{font-size:18px;line-height:1.5;margin:17px 0 20px}
+ #login form label{margin:10px 0 7px;font-size:15px}
+ #login form input{height:52px;font-size:17px}
+ #login form #loginBtn{height:48px;margin-top:16px}
+ #login #showSignupBtn{min-height:52px;font-size:16px}
+ #login .login-password-note{font-size:14px;line-height:1.45}
+ #login #forgotBtn{min-height:54px;font-size:14px}
+ #login .login-share-card{margin-top:20px;padding:18px 15px}
+ #login .login-share-card h3{font-size:21px}
+ #login .login-share-intro{font-size:14px}
+ #login .login-qr-card{max-width:330px;padding:13px}
+ #login .login-qr-card img{width:108px;height:108px}
+ #login .login-share-actions{gap:8px}
+ #login .login-share-actions button{flex:1 1 125px}
 }
 @media(max-width:380px){
- body>header{padding-left:16px;padding-right:16px}
- body>header .brand-lockup img{width:94px;height:52px}
- body>#login{width:calc(100% - 24px);padding:19px 16px 17px}
- #login .login-brand img{width:88px;height:88px}
- #login .login-brand h2{font-size:21px}
+ body>header{padding-left:20px;padding-right:20px}
+ body>header .brand-lockup img{width:120px;height:82px}
+ body>#login{width:calc(100% - 28px);padding:21px 18px 22px}
+ #login .login-brand img{width:128px;height:128px}
+ #login .login-brand h2{font-size:23px}
+ #login>p.muted{font-size:17px}
+ #login .login-share-card{padding:16px 12px}
+ #login .login-qr-card img{width:100px;height:100px}
 }
 </style>
 </head>
@@ -587,12 +563,19 @@ body>#login{
 </div>
 <p id="loginMsg" class="muted"></p>
 <div class="panel login-share-card" id="publicSharePanel">
- <div class="login-share-heading"><span class="login-share-mark">j.r</span><span><strong>j.r Trainer</strong><small>A tua área de treino</small></span></div>
- <img id="platformQr" src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&format=png&data=https%3A%2F%2Fptjoaorodrigues.github.io%2Fj.r-Trainer%2F" alt="QR code para aceder à j.r Trainer">
- <p>Lê o código com a câmara para abrir a plataforma.</p>
- <a id="openPlatformDirect" href="https://ptjoaorodrigues.github.io/j.r-Trainer/" target="_blank" rel="noopener" class="primary">Abrir plataforma <span aria-hidden="true">↗</span></a>
- <button type="button" class="secondary" id="sharePlatformLinkBtn">Partilhar link</button>
- <div class="hidden"><button type="button" id="sharePlatformBtn"></button><button type="button" id="downloadPlatformQrBtn"></button></div>
+ <h3>Partilha a j.r Trainer</h3>
+ <p class="login-share-intro">Partilha o link ou lê o QR Code para abrir a plataforma.</p>
+ <div class="login-qr-card">
+  <strong>j.r TRAINER</strong>
+  <span>ACESSO À PLATAFORMA</span>
+  <img id="platformQr" src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&format=png&data=https%3A%2F%2Fptjoaorodrigues.github.io%2Fj.r-Trainer%2F" alt="QR code para aceder à j.r Trainer">
+  <a id="openPlatformDirect" href="https://ptjoaorodrigues.github.io/j.r-Trainer/" target="_blank" rel="noopener" class="primary">Abrir plataforma ↗</a>
+ </div>
+ <div class="login-share-actions">
+  <button type="button" class="primary" id="sharePlatformBtn">Partilhar QR Code</button>
+  <button type="button" class="secondary" id="sharePlatformLinkBtn">Partilhar link</button>
+  <button type="button" class="secondary" id="downloadPlatformQrBtn">Guardar QR Code</button>
+ </div>
  <p id="sharePlatformStatus" class="muted" aria-live="polite"></p>
 </div>
 </section>
