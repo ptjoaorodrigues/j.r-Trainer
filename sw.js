@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jr-trainer-shell-v77';;
+const CACHE_NAME = 'jr-trainer-shell-v78';;
 self.addEventListener('push', event => {
   let data = {};
   try { data = event.data ? event.data.json() : {}; }
