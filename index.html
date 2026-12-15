@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#35483D">
 <meta name="description" content="j.r Trainer — gestão de treino pessoal, alunos e evolução.">
-<link rel="manifest" href="./manifest.webmanifest?v=20">
-<link rel="icon" type="image/png" sizes="180x180" href="./jr-trainer-icon-180-clean.png?v=20">
+<link rel="manifest" href="./manifest.webmanifest?v=21">
+<link rel="icon" type="image/png" sizes="180x180" href="./jr-trainer-icon-180-clean.png?v=21">
 <link rel="apple-touch-icon" sizes="180x180" href="./jr-trainer-icon-180-clean.png?v=13">
 
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -763,7 +763,7 @@ async function renderChat(){
  }
  const selected=students.find(x=>x.id===selectedChatStudentId);
  if($('chatHeading'))$('chatHeading').textContent=selected?(isAdmin?'Conversa com '+(selected.full_name||selected.name):'Conversa com o teu Personal Trainer'):'Seleciona um aluno';
- if($('chatStudentList'))$('chatStudentList').innerHTML=students.map(st=>{const last=chatMessages.filter(m=>m.student_id===st.id).slice(-1)[0];const preview=last?(last.audio_path?(/\.(mp4|mov|webm)$/i.test(last.audio_path)?'🎥 Vídeo':/\.(jpg|jpeg|png|webp|heic|heif)$/i.test(last.audio_path)?'📷 Fotografia':'🎙️ Mensagem de áudio'):last.body):'Sem mensagens';return `<button type="button" class="chat-student ${st.id===selectedChatStudentId?'selected':''}" data-chat-student="${esc(st.id)}"><span class="chat-student-avatar">${esc((st.full_name||st.name||'A').trim().split(/\\s+/).slice(0,2).map(v=>v[0]||'').join('').toUpperCase())}</span><span class="chat-student-copy"><strong>${esc(st.full_name||st.name)}</strong><small>${esc(preview.slice(0,55))}</small></span><span class="chat-student-arrow">›</span></button>`}).join('')||'<p class="muted">Ainda não existem alunos.</p>';
+ if($('chatStudentList'))$('chatStudentList').innerHTML=students.map(st=>{const last=chatMessages.filter(m=>m.student_id===st.id).slice(-1)[0];const preview=last?(last.audio_path?(/\.(mp4|mov|webm)$/i.test(last.audio_path)?'🎥 Vídeo':/\.(jpg|jpeg|png|webp|heic|heif)$/i.test(last.audio_path)?'📷 Fotografia':'🎙️ Mensagem de áudio'):last.body):'Sem mensagens';return `<button type="button" class="chat-student ${st.id===selectedChatStudentId?'selected':''}" data-chat-student="${esc(st.id)}"><span class="chat-student-avatar">${esc((st.full_name||st.name||'A').trim().split(/\s+/).slice(0,2).map(v=>v[0]||'').join('').toUpperCase())}</span><span class="chat-student-copy"><strong>${esc(st.full_name||st.name)}</strong><small>${esc(preview.slice(0,55))}</small></span><span class="chat-student-arrow">›</span></button>`}).join('')||'<p class="muted">Ainda não existem alunos.</p>';
  const own=chatMessages.filter(m=>m.student_id===selectedChatStudentId);
  if($('chatMessages')){
   if(!own.length)$('chatMessages').innerHTML='<p class="muted chat-empty">Ainda não existem mensagens. Podes começar a conversa aqui.</p>';
