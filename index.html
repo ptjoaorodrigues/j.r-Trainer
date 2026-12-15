@@ -487,7 +487,7 @@ $('bioForm').addEventListener('submit',async e=>{
  const value=id=>$(id).value.trim()===''?null:Number($(id).value);
  const row={student_id:$('bioStudent').value,assessment_date:$('bioDate').value,weight_kg:value('bioWeight'),body_fat_percentage:value('bioFatPct'),fat_mass_kg:value('bioFatMass'),muscle_mass_kg:value('bioMuscle'),visceral_fat_level:value('bioVisceral'),notes:$('bioNotes').value.trim()||null};
  if(!row.student_id){alert('Seleciona um aluno.');return}
- if(Object.values(row).every(v=>v===null||v==='')){alert('Preenche pelo menos um indicador.');return}
+ if([row.weight_kg,row.body_fat_percentage,row.fat_mass_kg,row.muscle_mass_kg,row.visceral_fat_level].every(v=>v===null)){alert('Preenche pelo menos um indicador.');return}
  const {error}=await db.from('bioimpedance_assessments').insert(row);
  if(error){alert('Não foi possível guardar a avaliação: '+error.message);return}
  e.target.reset();$('bioDate').value=new Date().toISOString().slice(0,10);await loadAll();
