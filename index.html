@@ -75,7 +75,7 @@ footer{text-align:center;padding:20px;color:#888;font-size:12px}
 
 <section id="calendar" class="page admin-only"><h2>Calendário de sessões</h2><div class="panel"><h3>Adicionar sessão</h3><form id="sessionForm"><label>Aluno</label><select id="sessionStudent" required></select><div class="grid"><div><label>Data</label><input id="sessionDate" type="date" required></div><div><label>Hora</label><input id="sessionTime" type="time" required></div><div><label>Duração</label><select id="sessionDuration"><option>30 minutos</option><option>45 minutos</option><option selected>60 minutos</option></select></div><div><label>Local de treino</label><input id="sessionLocation" list="trainingLocations" placeholder="Ex.: Outdoor, VivaGym Parque das Nações"><datalist id="trainingLocations"></datalist></div><div><label>Cor deste local</label><input id="sessionLocationColor" type="color" value="#899783" style="height:44px;padding:4px"></div></div><p class="muted">A cor fica associada ao local e será sugerida automaticamente nos próximos treinos nesse mesmo local.</p><button class="primary">Agendar sessão</button></form></div><div class="panel"><h3>Sessões registadas</h3><div class="tablewrap"><table><thead><tr><th>Data</th><th>Hora</th><th>Aluno</th><th>Duração</th><th>Local</th><th>Presença</th></tr></thead><tbody id="sessionList"></tbody></table></div></div><div class="panel"><h3>Enviar horários aos alunos</h3><p class="muted">Escolhe o primeiro dia do período de 7 dias. Preparamos uma mensagem individual por aluno. O envio é feito por ti através do WhatsApp ou email, sem custos de SMS.</p><label>Início do período</label><input id="messageWeekStart" type="date"><div id="weeklyMessageList" class="muted">A carregar horários…</div></div></section>
 
-<section id="payments" class="page admin-only"><h2>Gestão de pagamentos</h2><div class="panel"><h3>Registar pagamento</h3><form id="paymentForm"><label>Aluno</label><select id="paymentStudent" required></select><div class="grid"><div><label>Valor (€)</label><input id="paymentAmount" type="number" min="0" step=".01" required></div><div><label>Data</label><input id="paymentDate" type="date" required></div><div><label>Descrição</label><input id="paymentDescription" placeholder="Mensalidade, sessões…"></div></div><button class="primary">Registar pagamento</button></form></div><div class="panel"><h3>Histórico</h3><div class="tablewrap"><table><thead><tr><th>Aluno</th><th>Data</th><th>Descrição</th><th>Valor</th></tr></thead><tbody id="paymentList"></tbody></table></div></div></section>
+<section id="payments" class="page admin-only"><h2>Gestão de pagamentos</h2><div class="panel"><h3>Registar pagamento</h3><form id="paymentForm"><label>Aluno</label><select id="paymentStudent" required></select><div class="grid"><div><label>Valor (€)</label><input id="paymentAmount" type="number" min="0" step=".01" required></div><div><label>Data</label><input id="paymentDate" type="date" required></div><div><label>Descrição</label><input id="paymentDescription" placeholder="Mensalidade, sessões…"></div></div><button class="primary">Registar pagamento</button></form></div><div class="panel"><h3>Lembretes de pagamento por WhatsApp</h3><p class="muted">Seleciona o mês para identificar mensalidades em falta. A mensagem fica preparada para cada aluno e só é enviada quando confirmares no WhatsApp.</p><label>Mês a consultar</label><input id="paymentReminderMonth" type="month"><div id="paymentReminderList" class="muted">A carregar lembretes…</div></div><div class="panel"><h3>Histórico</h3><div class="tablewrap"><table><thead><tr><th>Aluno</th><th>Data</th><th>Descrição</th><th>Valor</th></tr></thead><tbody id="paymentList"></tbody></table></div></div></section>
 
 <section id="bioimpedance" class="page"><h2>Avaliação corporal</h2>
 <div class="panel admin-only"><h3>Registar avaliação de bioimpedância</h3>
@@ -202,6 +202,27 @@ function renderWeeklyMessages(){
  }).join('');
  box.innerHTML=html||'<p>Não existem sessões agendadas neste período.</p>';
 }
+function renderPaymentReminders(){
+ const box=$('paymentReminderList');if(!box)return;
+ const month=$('paymentReminderMonth').value||new Date().toISOString().slice(0,7);
+ if(!$('paymentReminderMonth').value)$('paymentReminderMonth').value=month;
+ const due=students.map(st=>{
+  const fee=Number(st.monthly_fee||0);
+  if(fee<=0)return null;
+  const paid=payments.filter(p=>p.student_id===st.id&&String(p.payment_date||'').slice(0,7)===month).reduce((sum,p)=>sum+Number(p.amount||0),0);
+  const remaining=Math.max(0,Math.round((fee-paid)*100)/100);
+  return remaining>0?{st,fee,paid,remaining}:null;
+ }).filter(Boolean);
+ if(!due.length){box.innerHTML='<p>Não há mensalidades em falta para o mês selecionado. Confirma se os valores mensais estão preenchidos nos perfis dos alunos.</p>';return;}
+ box.innerHTML=due.map(({st,fee,paid,remaining})=>{
+  let phone=String(st.phone||'').replace(/\\D/g,'');
+  if(phone.length===9&&phone.startsWith('9'))phone='351'+phone;
+  const monthLabel=new Date(month+'-01T00:00:00').toLocaleDateString('pt-PT',{month:'long',year:'numeric'});
+  const body='Olá '+(st.full_name||st.name||'')+'! 😊\\n\\nPasso para te lembrar que a mensalidade dos treinos J.R Trainer referente a '+monthLabel+' ainda tem um valor pendente de '+remaining.toFixed(2).replace('.',',')+' €.\\n\\nQuando tiveres oportunidade, agradeço que regularizes o pagamento. Obrigado!\\nJ.R Trainer';
+  const link=phone?'https://wa.me/'+phone+'?text='+encodeURIComponent(body):'';
+  return '<div class="exercise"><strong>'+esc(st.full_name||st.name||'Aluno')+'</strong><p>Mensalidade: '+fee.toFixed(2)+' € · Pago: '+paid.toFixed(2)+' € · <strong style="color:#D98245">Em falta: '+remaining.toFixed(2)+' €</strong></p>'+(link?'<a class="button-link" href="'+link+'" target="_blank" rel="noopener">Preparar WhatsApp</a>':'<small>Falta o número de telemóvel no perfil deste aluno.</small>')+'</div>';
+ }).join('');
+}
 function render(){
  if(isAdmin){$('totalStudents').textContent=students.length;$('totalSessions').textContent=sessions.length;$('totalPaid').textContent=payments.reduce((a,p)=>a+Number(p.amount||0),0).toFixed(2)+' €'}
  $('totalExercises').textContent=exercises.length;
@@ -214,6 +235,7 @@ function render(){
  $('sessionList').innerHTML=[...sessions].sort((a,b)=>(a.session_date+a.session_time).localeCompare(b.session_date+b.session_time)).map(s=>`<tr><td>${esc(s.session_date)}</td><td>${esc(s.session_time)}</td><td>${esc(studentName(s.student_id))}</td><td>${esc(s.duration_minutes)} min</td><td><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${/^#[0-9a-f]{6}$/i.test(s.location_color||'')?s.location_color:'#899783'};margin-right:6px"></span>${esc(s.location||'—')}</td><td>${esc(s.attendance)}</td></tr>`).join('');
  renderWeeklyMessages();
  $('paymentList').innerHTML=payments.map(p=>`<tr><td>${esc(studentName(p.student_id))}</td><td>${esc(p.payment_date)}</td><td>${esc(p.description)}</td><td>${Number(p.amount||0).toFixed(2)} €</td></tr>`).join('');
+ renderPaymentReminders();
  $('workoutList').innerHTML=workouts.map(w=>`<div class="exercise"><strong>${esc(w.name)}</strong><p>${esc(studentName(w.student_id))}</p><p>${esc(w.notes||w.details||'')}</p></div>`).join('')||'<p class="muted">Ainda não existem planos.</p>';
  const q=($('exerciseSearch').value||'').toLowerCase();
  const group=$('exerciseGroupFilter').value||'';
@@ -485,6 +507,8 @@ $('exerciseGroupFilter').addEventListener('change',()=>{if(exercises.length)rend
 $('studentForm').addEventListener('submit',async e=>{e.preventDefault();const row={full_name:$('studentName').value,email:$('studentEmail').value,phone:$('studentPhone').value,objective:$('studentGoal').value,auth_user_id:$('studentAuthId').value||null};const {error}=await db.from('students').insert(row);if(error)alert(error.message);else{e.target.reset();await loadAll()}});
 $('sessionLocation').addEventListener('input',()=>{const name=$('sessionLocation').value.trim().toLocaleLowerCase('pt-PT');const previous=[...sessions].reverse().find(s=>(s.location||'').trim().toLocaleLowerCase('pt-PT')===name&&s.location_color);if(previous)$('sessionLocationColor').value=previous.location_color;});
 $('sessionForm').addEventListener('submit',async e=>{e.preventDefault();const {error}=await db.from('sessions').insert({student_id:$('sessionStudent').value,session_date:$('sessionDate').value,session_time:$('sessionTime').value,duration_minutes:parseInt($('sessionDuration').value),location:$('sessionLocation').value.trim()||null,location_color:$('sessionLocationColor').value||'#899783',attendance:'Por confirmar'});if(error)alert(error.message);else{e.target.reset();await loadAll()}});
+$('paymentReminderMonth').value=new Date().toISOString().slice(0,7);
+$('paymentReminderMonth').addEventListener('change',renderPaymentReminders);
 $('paymentForm').addEventListener('submit',async e=>{e.preventDefault();const {error}=await db.from('payments').insert({student_id:$('paymentStudent').value,amount:Number($('paymentAmount').value),payment_date:$('paymentDate').value,description:$('paymentDescription').value});if(error)alert(error.message);else{e.target.reset();await loadAll()}});
 $('workoutForm').addEventListener('submit',async e=>{e.preventDefault();const {error}=await db.from('workout_plans').insert({student_id:$('workoutStudent').value,name:$('workoutName').value,notes:$('workoutDetails').value});if(error)alert(error.message);else{e.target.reset();await loadAll()}});
 $('exerciseForm').addEventListener('submit',async e=>{e.preventDefault();const {error}=await db.from('exercises').insert({name:$('exerciseName').value,muscle_group:$('exerciseMuscle').value,equipment:$('exerciseEquipment').value,instructions:$('exerciseInstructions').value,image_url:$('exerciseMedia').value||null,video_url:$('exerciseVideo').value.trim()||null});if(error)alert(error.message);else{e.target.reset();await loadAll()}});
