@@ -1,5 +1,29 @@
-const CACHE_NAME = 'jr-trainer-shell-v34';
-self.addEventListener('push', event => {\n  let data = {};\n  try { data = event.data ? event.data.json() : {}; } catch (_) { data = { body: event.data ? event.data.text() : 'Tens uma nova atualização.' }; }\n  event.waitUntil(self.registration.showNotification(data.title || 'j.r Trainer', { body: data.body || 'Tens uma nova mensagem.', icon: './app-icon-2026.png', badge: './app-icon-2026.png', data: { url: data.url || './' } }));\n});\nself.addEventListener('notificationclick', event => {\n  event.notification.close();\n  const target = new URL(event.notification.data?.url || './', self.location.origin).href;\n  event.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => { for (const client of list) { if (client.url.startsWith(self.location.origin) && 'focus' in client) { client.navigate(target); return client.focus(); } } return clients.openWindow(target); }));\n});\nconst APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './app-icon-2026.png', './apple-touch-icon.png'];
+const CACHE_NAME = 'jr-trainer-shell-v35';
+self.addEventListener('push', event => {
+  let data = {};
+  try { data = event.data ? event.data.json() : {}; }
+  catch (_) { data = { body: event.data ? event.data.text() : 'Tens uma nova atualização.' }; }
+  event.waitUntil(self.registration.showNotification(data.title || 'j.r Trainer', {
+    body: data.body || 'Tens uma nova mensagem.',
+    icon: './app-icon-2026.png',
+    badge: './app-icon-2026.png',
+    data: { url: data.url || './' }
+  }));
+});
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  const target = new URL(event.notification.data?.url || './', self.location.origin).href;
+  event.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+    for (const client of list) {
+      if (client.url.startsWith(self.location.origin) && 'focus' in client) {
+        client.navigate(target);
+        return client.focus();
+      }
+    }
+    return clients.openWindow(target);
+  }));
+});
+const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './app-icon-2026.png', './apple-touch-icon.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
 });
