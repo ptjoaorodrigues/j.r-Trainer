@@ -500,7 +500,6 @@ async function enterApp(user){
  if(error)throw error;
  currentProfile=profile;isAdmin=profile.role==='admin';
  $('myProfileNav').classList.toggle('hidden',isAdmin);
- $('login').classList.add('hidden');$('app').classList.remove('hidden');
  $('userArea').innerHTML=`${esc(profile.full_name||user.email)} <button class="secondary" id="logoutBtn">Sair</button>`;
  $('logoutBtn').onclick=async()=>{await db.auth.signOut();location.reload()};
   document.getElementById('mobileLogoutBtn')?.remove();
@@ -514,6 +513,7 @@ async function enterApp(user){
  $('welcome').textContent=isAdmin?'Bem-vindo a JR Trainer':'Bem-vindo à tua área de treino';
  refreshPushStatus();
  await loadAll();
+ $('login').classList.add('hidden');$('app').classList.remove('hidden');
  if(chatChannel)db.removeChannel(chatChannel);
  chatChannel=db.channel('jr-trainer-live').on('postgres_changes',{event:'*',schema:'public',table:'chat_messages'},()=>{loadAll()}).on('postgres_changes',{event:'*',schema:'public',table:'sessions'},()=>{loadAll()}).subscribe();
 }
@@ -542,18 +542,21 @@ $('loginForm').addEventListener('submit',async e=>{
  msg('A iniciar sessão…');
  try{
   if(!db){await init();if(!db)throw new Error('Não foi possível estabelecer ligação ao serviço de autenticação. Atualiza a página e tenta novamente.');}
-  // Elimina apenas credenciais locais antigas deste dispositivo antes de iniciar uma sessão nova.
-  await db.auth.signOut({scope:'local'}).catch(()=>{});
-  const email=$('email').value.trim();
+  // Não terminar a sessão local antes do login: isso podia provocar um ciclo de autenticação no iOS.
+  const email=$('email').value.trim().toLowerCase();
   const password=$('password').value;
   const {data,error}=await db.auth.signInWithPassword({email,password});
   if(error)throw error;
   if(!data?.user)throw new Error('A autenticação não devolveu um utilizador. Tenta novamente.');
-  msg('Sessão iniciada. A carregar a tua área…');
+  msg('Credenciais aceites. A abrir a área de treinador…');
   await enterApp(data.user);
+  msg('');
  }catch(error){
   console.error('Falha no início de sessão:',error);
-  msg('Não foi possível abrir a plataforma: '+(error?.message||'erro inesperado')+'. Confirma os dados e tenta novamente.');
+  $('login').classList.remove('hidden');
+  $('app').classList.add('hidden');
+  const detail=error?.message||'erro inesperado';
+  msg('A autenticação foi iniciada, mas não foi possível abrir a área: '+detail+'. Tenta novamente; se persistir, envia esta mensagem ao suporte.');
  }finally{
   button.disabled=false;
   button.textContent='Entrar';
