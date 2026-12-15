@@ -395,38 +395,38 @@ main{font-size:calc(15px * var(--app-font-scale,1))}
  .panel,.card{border-radius:15px}
 }
 
-/* Login mobile em coluna única — leitura e ações sempre de cima para baixo */
-@media(max-width:900px){
+
+/* Login restaurado: fluxo normal, vertical e compatível com iPhone e Android */
+#login{display:block;width:calc(100% - 28px);max-width:430px;margin:22px auto 30px;padding:24px 20px;background:#fff;border:1px solid #e8e9e3;border-radius:20px;box-shadow:0 8px 28px #26392d0c}
+#login .login-brand{text-align:center;margin:0 0 12px}
+#login .login-brand img{display:block;width:84px;height:84px;object-fit:contain;margin:0 auto 8px}
+#login .login-brand h2{font-size:22px;line-height:1.2;margin:0;color:var(--green)}
+#login>p.muted{font-size:13px;line-height:1.45;text-align:center;margin:8px 0 17px}
+#login form{display:flex;flex-direction:column;align-items:stretch;width:100%}
+#login form label{display:block;margin:11px 0 6px;font-size:13px;font-weight:650;color:var(--green)}
+#login form input{display:block;width:100%;height:48px;padding:12px 14px;border:1px solid #e1e5de;border-radius:12px;background:#fbfcfa;font-size:16px}
+#login form #loginBtn{display:block;width:100%;height:48px;margin:16px 0 0;border-radius:12px;font-size:15px}
+#login>div:has(#showSignupBtn){display:block;width:100%;margin:9px 0 4px;text-align:center}
+#login #showSignupBtn{display:block;width:100%;padding:11px 8px;background:#f0f3ee;color:var(--green);font-size:13px;border-radius:11px}
+#login>div:has(#forgotBtn){display:block;width:100%;margin:7px 0}
+#login #forgotBtn{display:block;width:100%;min-height:42px;padding:9px 10px;border-radius:11px;background:#e8ede7;color:var(--green);font-size:11px;letter-spacing:0}
+#login #recoveryBox{width:100%;padding:14px;border-radius:13px}
+#login #loginMsg{font-size:12px;line-height:1.4;margin:8px 0;text-align:center}
+#login .login-share-card{display:flex;flex-direction:column;align-items:center;width:100%;max-width:none;margin:13px 0 0;padding:12px 0 0;border:0;border-top:1px solid #eeeee8;border-radius:0;box-shadow:none;background:transparent}
+#login .login-share-heading{display:none}
+#login .login-share-card img{display:block;width:62px;height:62px;object-fit:contain;margin:3px auto 5px;padding:3px;border:1px solid #eee9df;border-radius:8px;background:#fff}
+#login .login-share-card p{font-size:10px;line-height:1.35;text-align:center;margin:3px 0 7px}
+#login .login-share-card a{display:flex;align-items:center;justify-content:center;width:100%;height:40px;padding:8px;border-radius:11px;font-size:12px}
+#login .login-share-card>#sharePlatformLinkBtn{display:block;width:100%;height:36px;margin-top:6px;border-radius:10px}
+@media(max-width:800px){
  html,body{width:100%;min-width:0;max-width:100%;overflow-x:hidden}
- body:has(#login:not(.hidden)){display:block!important;min-height:100svh;background:var(--bg)!important;padding:calc(18px + env(safe-area-inset-top)) 0 calc(24px + env(safe-area-inset-bottom))!important}
- body:has(#login:not(.hidden))>header{display:none!important}
- body:has(#login:not(.hidden))>#app,
- body:has(#login:not(.hidden))>footer{display:none!important}
- body:has(#login:not(.hidden))>#login{display:block!important;visibility:visible!important;width:calc(100% - 28px)!important;max-width:420px!important;margin:14px auto!important;padding:23px 19px 18px!important;border:1px solid #e8e9e3;border-radius:22px!important;background:#fff!important;box-shadow:0 8px 28px #26392d0c!important}
- #login .login-brand{display:flex;flex-direction:column;align-items:center;text-align:center;margin:0 0 12px}
- #login .login-brand img{width:78px;height:78px;object-fit:contain;margin:0 0 7px}
- #login .login-brand h2{font-size:22px;line-height:1.2;margin:0;color:var(--green)}
- #login>p.muted{font-size:13px;line-height:1.45;text-align:center;margin:8px 0 17px}
- #login form{display:flex;flex-direction:column;align-items:stretch;width:100%;gap:0}
- #login form label{display:block;margin:11px 0 6px;font-size:13px;font-weight:650;color:var(--green)}
- #login form input{display:block;width:100%;height:48px;padding:12px 14px;border:1px solid #e1e5de;border-radius:12px;background:#fbfcfa;font-size:16px}
- #login form #loginBtn{display:block;width:100%;height:48px;margin:16px 0 0;border-radius:12px;font-size:15px}
- #login>div:has(#showSignupBtn){display:block!important;width:100%;margin:9px 0 4px!important;text-align:center}
- #login #showSignupBtn{display:block;width:100%;padding:11px 8px;background:#f0f3ee;color:var(--green);font-size:13px;border-radius:11px}
- #login>div:has(#forgotBtn){display:block!important;width:100%;margin:7px 0!important}
- #login #forgotBtn{display:block!important;width:100%;min-height:42px;padding:9px 10px;border-radius:11px;background:#e8ede7!important;color:var(--green)!important;font-size:11px;letter-spacing:0}
- #login #recoveryBox{width:100%;padding:14px;border-radius:13px}
- #login #loginMsg{font-size:12px;line-height:1.4;margin:8px 0;text-align:center}
- #login .login-share-card{display:flex;flex-direction:column;align-items:center;width:100%;max-width:none;margin:13px 0 0!important;padding:12px 0 0!important;border:0!important;border-top:1px solid #eeeee8!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
- #login .login-share-heading{display:none}
- #login .login-share-card img{display:block;width:62px;height:62px;object-fit:contain;margin:3px auto 5px;padding:3px;border:1px solid #eee9df;border-radius:8px;background:#fff}
- #login .login-share-card p{font-size:10px;line-height:1.35;text-align:center;margin:3px 0 7px}
- #login .login-share-card a{display:flex;align-items:center;justify-content:center;width:100%;height:40px;padding:8px;border-radius:11px;font-size:12px}
- #login .login-share-card>#sharePlatformLinkBtn{display:block;width:100%;height:36px;margin-top:6px;border-radius:10px}
- #login #signupBox{width:100%}
-}
-@media(min-width:901px){
- body:has(#login:not(.hidden))>#app{display:none!important}
+ body{display:block!important;min-height:100vh;background:var(--bg)!important;padding:0!important}
+ body>header{position:relative;display:flex!important;min-height:58px;padding:7px 14px;justify-content:flex-start;background:var(--green)}
+ body>#app.hidden{display:none!important}
+ body>#login{display:block!important;visibility:visible!important;width:calc(100% - 28px)!important;max-width:430px!important;margin:18px auto 28px!important;padding:21px 17px 17px!important;border-radius:20px!important;background:#fff!important}
+ #login .login-brand img{width:76px;height:76px}
+ #login>p.muted{font-size:13px}
+ #login form input{font-size:16px}
 }
 </style>
 </head>
