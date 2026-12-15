@@ -227,16 +227,18 @@ body #mobileLogoutBtn{display:block!important;position:fixed!important;right:18p
 <div class="panel" id="publicSharePanel" style="text-align:center;margin-top:22px">
  <h3 style="color:var(--green);margin-top:0">Partilha a j.r Trainer</h3>
  <p class="muted" style="font-size:13px">Os teus alunos podem ler o QR Code com a câmara ou tocar no botão para abrir diretamente a plataforma.</p>
- <div style="max-width:390px;margin:14px auto;padding:16px;background:#F5F3EF;border:1px solid #D8CBB7;border-radius:18px">
-  <div style="background:#35483D;color:#F2EBD8;border-radius:13px;padding:15px;margin-bottom:12px">
-   <div style="font-size:23px;font-weight:800;letter-spacing:1px">j.r TRAINER</div>
-   <div style="font-size:11px;color:#D8CBB7;margin-top:6px">APONTA A CÂMARA E ACede À PLATAFORMA</div>
+ <div style="max-width:320px;margin:12px auto;padding:12px;background:linear-gradient(145deg,#F7F5F0,#ECE8DF);border:1px solid #D8CBB7;border-radius:18px;box-shadow:0 8px 22px rgba(39,55,45,.08)">
+  <div style="background:#35483D;color:#F2EBD8;border-radius:12px;padding:11px;margin-bottom:9px;text-align:center">
+   <div style="font-size:20px;font-weight:800;letter-spacing:1.2px">j.r TRAINER</div>
+   <div style="font-size:9px;letter-spacing:.7px;color:#D8CBB7;margin-top:4px">ACESSO À PLATAFORMA</div>
   </div>
-  <img id="platformQr" src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&format=png&data=https%3A%2F%2Fptjoaorodrigues.github.io%2Fj.r-Trainer%2F" alt="QR code para aceder à j.r Trainer" style="display:block;width:min(230px,90%);height:auto;margin:12px auto;border:8px solid white;border-radius:12px">
-  <div style="height:5px;width:55%;margin:12px auto;background:#D98245;border-radius:5px"></div>
-  <div style="color:#35483D;font-weight:800;font-size:16px;margin:8px 0">ACESSO À PLATAFORMA</div>
-  <div style="color:#667064;font-size:12px;margin-bottom:13px">Partilha este cartão com os teus alunos</div>
-  <a id="openPlatformDirect" href="https://ptjoaorodrigues.github.io/j.r-Trainer/" target="_blank" rel="noopener" class="primary" style="display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;padding:14px;border-radius:12px;font-weight:800">
+  <div style="display:flex;justify-content:center;align-items:center;padding:8px 0 4px">
+   <img id="platformQr" src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&format=png&data=https%3A%2F%2Fptjoaorodrigues.github.io%2Fj.r-Trainer%2F" alt="QR code para aceder à j.r Trainer" style="display:block;width:min(168px,76%);height:auto;margin:0 auto;border:6px solid #fff;border-radius:10px;box-shadow:0 3px 12px rgba(39,55,45,.10)">
+  </div>
+  <div style="height:3px;width:42%;margin:9px auto;background:#D98245;border-radius:5px"></div>
+  <div style="color:#35483D;font-weight:800;font-size:13px;letter-spacing:.4px;margin:6px 0 3px;text-align:center">ENTRA NA J.R TRAINER</div>
+  <div style="color:#667064;font-size:11px;margin-bottom:10px;text-align:center">Lê o QR Code com a câmara do telemóvel</div>
+  <a id="openPlatformDirect" href="https://ptjoaorodrigues.github.io/j.r-Trainer/" target="_blank" rel="noopener" class="primary" style="display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;padding:11px;border-radius:10px;font-weight:800;font-size:12px">
    <span aria-hidden="true">↗</span> ACEDER À PLATAFORMA
   </a>
  </div>
