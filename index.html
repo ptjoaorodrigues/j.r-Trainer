@@ -140,6 +140,7 @@ footer{text-align:center;padding:20px;color:#888;font-size:12px}
 </nav>
 <main>
 <section id="dashboard" class="page active"><h2 id="welcome">Bem-vindo a JR Trainer</h2>
+<div class="panel" id="pushSettingsPanel"><h3>🔔 Notificações</h3><p class="muted">Ativa as notificações para receber avisos de novas mensagens e novidades da j.r Trainer, mesmo quando não tens a plataforma aberta.</p><button type="button" class="primary" id="enablePushBtn">Ativar notificações</button><span id="pushStatus" class="muted" style="display:block;margin-top:8px;font-size:12px"></span></div>
 <div class="cards"><div class="card admin-only"><small>Total de alunos</small><strong id="totalStudents">0</strong></div><div class="card admin-only"><small>Sessões</small><strong id="totalSessions">0</strong></div><div class="card admin-only"><small>Pagamentos registados</small><strong id="totalPaid">0 €</strong></div><div class="card"><small>Exercícios disponíveis</small><strong id="totalExercises">0</strong></div></div>
 <div class="panel admin-only"><h3>Resumo financeiro do mês</h3><div class="grid"><div><label for="dashboardFinanceMonth">Mês</label><input id="dashboardFinanceMonth" type="month"></div><div><small class="muted">Total recebido</small><strong id="dashboardMonthIncome" style="display:block;color:var(--green);font-size:23px">0,00 €</strong></div><div><small class="muted">Renda do ginásio</small><strong style="display:block;color:#B94A3B;font-size:23px">-500,00 €</strong></div><div><small class="muted">Recebido após renda</small><strong id="dashboardMonthBalance" style="display:block;color:var(--green);font-size:23px">-500,00 €</strong></div></div></div>
 <div class="panel admin-only"><h3>🎂 Aniversários próximos</h3><p class="muted">Lembretes dos aniversários de hoje e dos próximos 7 dias.</p><div id="birthdayReminders"></div></div><div class="panel"><h3>Próximas sessões</h3><div id="upcoming" class="muted">A carregar…</div></div></section>
@@ -216,6 +217,27 @@ async function init(){
   if(session && !location.hash.includes('type=recovery'))await enterApp(session.user);else if(!session)msg('Introduz as tuas credenciais.');
  }catch(e){msg('Erro de ligação: '+e.message)}
 }
+async function enablePushNotifications(){
+ const status=$('pushStatus'),btn=$('enablePushBtn');
+ if(!('serviceWorker' in navigator)||!('PushManager' in window)){status.textContent='Este navegador não suporta notificações push.';return;}
+ if(!window.isSecureContext){status.textContent='As notificações exigem ligação segura HTTPS.';return;}
+ btn.disabled=true;status.textContent='A preparar notificações…';
+ try{
+  const permission=await Notification.requestPermission();
+  if(permission!=='granted'){status.textContent='Permissão não concedida. Podes ativá-la nas definições do navegador.';return;}
+  const registration=await navigator.serviceWorker.ready;
+  const {data:keyData,error:keyError}=await db.functions.invoke('web-push',{body:{action:'publicKey'}});
+  if(keyError)throw keyError;
+  let subscription=await registration.pushManager.getSubscription();
+  if(!subscription)subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(atob(keyData.publicKey.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))});
+  const {error}=await db.functions.invoke('web-push',{body:{action:'subscribe',subscription:subscription.toJSON()}});
+  if(error)throw error;
+  status.textContent='Notificações ativadas neste dispositivo.';
+ }catch(e){status.textContent='Não foi possível ativar: '+(e.message||e);}
+ finally{btn.disabled=false;}
+}
+$('enablePushBtn').addEventListener('click',enablePushNotifications);
+
 async function enterApp(user){
  currentUser=user;
  const {data:profile,error}=await db.from('profiles').select('*').eq('id',user.id).single();
@@ -965,7 +987,7 @@ $('chatSendAudio').addEventListener('click',async()=>{
  finally{btn.textContent='Enviar áudio';btn.disabled=!recordedAudioBlob||!selectedChatStudentId;}
 });
 $('chatCancelAudio').addEventListener('click',()=>{resetChatAudio();$('chatAudioStatus').textContent='Gravação cancelada.';});
-$('chatForm').addEventListener('submit',async e=>{e.preventDefault();const body=$('chatInput').value.trim();if(!body||!selectedChatStudentId)return;const send=e.target.querySelector('button[type="submit"]');send.disabled=true;const {error}=await db.from('chat_messages').insert({student_id:selectedChatStudentId,sender_id:currentUser.id,body});send.disabled=false;if(error){alert('Não foi possível enviar a mensagem: '+error.message);return;}$('chatInput').value='';await loadAll();});
+$('chatForm').addEventListener('submit',async e=>{e.preventDefault();const body=$('chatInput').value.trim();if(!body||!selectedChatStudentId)return;const send=e.target.querySelector('button[type="submit"]');send.disabled=true;const {error}=await db.from('chat_messages').insert({student_id:selectedChatStudentId,sender_id:currentUser.id,body});send.disabled=false;if(error){alert('Não foi possível enviar a mensagem: '+error.message);return;}$('chatInput').value='';if(isAdmin){const {error:pushError}=await db.functions.invoke('web-push',{body:{action:'send',student_id:selectedChatStudentId,message:body}});if(pushError)console.warn('Push não enviado:',pushError.message);}await loadAll();});
 
 const PLATFORM_URL='https://ptjoaorodrigues.github.io/j.r-Trainer/';
 const PLATFORM_QR_URL='https://ptjoaorodrigues.github.io/j.r-Trainer/jr-trainer-qr.png';
