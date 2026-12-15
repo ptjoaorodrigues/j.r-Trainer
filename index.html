@@ -446,6 +446,10 @@ function renderStudentBookings(){
  box.innerHTML=own.length?own.map(x=>{const date=new Date(x.session_date+'T00:00:00').toLocaleDateString('pt-PT',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});const pending=x.booking_status==='pending';const rejected=x.booking_status==='rejected';const status=pending?'<span class="booking-pending">A aguardar a tua confirmação</span>':rejected?'<span class="booking-rejected">Recusaste esta proposta</span>':'<span class="booking-confirmed">Treino confirmado</span>';return `<article class="booking-card"><div><strong>${esc(date)} · ${esc(x.session_time)}</strong><p>${esc(x.duration_minutes)} minutos ${x.location?'· '+esc(x.location):''}</p>${status}</div>${pending?`<div class="booking-actions"><button type="button" class="primary" data-booking-response="confirmed" data-booking-id="${esc(x.id)}">Aceitar</button><button type="button" class="secondary" data-booking-response="rejected" data-booking-id="${esc(x.id)}">Não posso</button></div>`:''}</article>`}).join(''):'<div class="panel"><p class="muted">Ainda não tens marcações propostas.</p></div>';
 }
 async function renderChat(){
+ if(selectedChatStudentId){
+  const {error:readError}=await db.rpc('mark_chat_messages_read',{p_student_id:selectedChatStudentId});
+  if(readError)console.warn('Não foi possível atualizar o estado de leitura:',readError.message);
+ }
  const selected=students.find(x=>x.id===selectedChatStudentId);
  if($('chatHeading'))$('chatHeading').textContent=selected?(isAdmin?'Conversa com '+(selected.full_name||selected.name):'Conversa com o teu Personal Trainer'):'Seleciona um aluno';
  if($('chatStudentList'))$('chatStudentList').innerHTML=students.map(st=>{const last=chatMessages.filter(m=>m.student_id===st.id).slice(-1)[0];const preview=last?(last.audio_path?'🎙️ Mensagem de áudio':last.body):'Sem mensagens';return `<button type="button" class="chat-student ${st.id===selectedChatStudentId?'selected':''}" data-chat-student="${esc(st.id)}"><strong>${esc(st.full_name||st.name)}</strong><small>${esc(preview.slice(0,55))}</small></button>`}).join('')||'<p class="muted">Ainda não existem alunos.</p>';
@@ -461,7 +465,8 @@ async function renderChat(){
      media=!error&&data?.signedUrl?'<audio class="chat-audio-player" controls preload="none" src="'+esc(data.signedUrl)+'"></audio>':'<small>Áudio indisponível neste momento.</small>';
     }
     const body=m.audio_path?'<div>🎙️ Mensagem de áudio</div>'+media:'<div>'+esc(m.body)+'</div>';
-    return '<div class="chat-bubble '+(mine?'mine':'theirs')+'">'+body+'<small>'+(mine?'Tu':(isAdmin?'Aluno':'Personal Trainer'))+' · '+new Date(m.created_at).toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'})+'</small></div>';
+    const readStatus=mine?(m.read_at?' · ✓✓ Lida':' · ✓ Enviada'):'';
+    return '<div class="chat-bubble '+(mine?'mine':'theirs')+'">'+body+'<small>'+(mine?'Tu':(isAdmin?'Aluno':'Personal Trainer'))+' · '+new Date(m.created_at).toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'})+readStatus+'</small></div>';
    }));
    $('chatMessages').innerHTML=rendered.join('');
    $('chatMessages').scrollTop=$('chatMessages').scrollHeight;
