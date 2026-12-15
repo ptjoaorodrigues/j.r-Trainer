@@ -210,6 +210,8 @@ async function enterApp(user){
  document.querySelectorAll('.admin-only').forEach(el=>el.classList.toggle('hidden',!isAdmin));
  $('welcome').textContent=isAdmin?'Bem-vindo à J.R Trainer':'Bem-vindo à tua área de treino';
  await loadAll();
+ if(chatChannel)db.removeChannel(chatChannel);
+ chatChannel=db.channel('jr-trainer-chat').on('postgres_changes',{event:'*',schema:'public',table:'chat_messages'},()=>{loadAll()}).subscribe();
 }
 $('forgotBtn').onclick=async()=>{
  if(!db){await init();if(!db)return}
