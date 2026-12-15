@@ -25,7 +25,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;bor
 .notice{padding:12px;background:#f6eee5;border-left:4px solid var(--orange);border-radius:7px;margin:12px 0}
 footer{text-align:center;padding:20px;color:#888;font-size:12px}
 @media(max-width:720px){.layout{display:block}nav{width:100%;display:flex;overflow-x:auto;gap:4px}nav button{white-space:nowrap;width:auto}main{padding:15px}}
-</style>
+.button-link{display:inline-block;background:var(--green);color:white;text-decoration:none;padding:10px 13px;border-radius:8px;font-weight:600;font-size:14px}</style>
 </head>
 <body>
 <header><div><h1>J.R TRAINER</h1><small>PERSONAL TRAINING MANAGEMENT</small></div><div id="userArea"></div></header>
@@ -64,7 +64,7 @@ footer{text-align:center;padding:20px;color:#888;font-size:12px}
 <form id="studentForm"><div class="grid"><div><label>Nome completo</label><input id="studentName" required></div><div><label>Email</label><input id="studentEmail" type="email"></div><div><label>Telefone</label><input id="studentPhone"></div><div><label>Objetivo</label><select id="studentGoal"><option>Hipertrofia</option><option>Perda de gordura</option><option>Recomposição corporal</option><option>Condição física</option><option>Saúde e bem-estar</option></select></div><div><label>Utilizador Supabase (UUID)</label><input id="studentAuthId" placeholder="Associar depois de criar o acesso"></div></div><button class="primary">Guardar aluno</button></form>
 <p class="muted">Cria primeiro a conta do aluno em Supabase → Authentication → Users. Depois associa aqui o respetivo User UID.</p></div><div class="panel"><h3>Lista de alunos</h3><div class="tablewrap"><table><thead><tr><th>Nome</th><th>Email</th><th>Telefone</th><th>Objetivo</th></tr></thead><tbody id="studentList"></tbody></table></div></div></section>
 
-<section id="calendar" class="page admin-only"><h2>Calendário de sessões</h2><div class="panel"><h3>Adicionar sessão</h3><form id="sessionForm"><label>Aluno</label><select id="sessionStudent" required></select><div class="grid"><div><label>Data</label><input id="sessionDate" type="date" required></div><div><label>Hora</label><input id="sessionTime" type="time" required></div><div><label>Duração</label><select id="sessionDuration"><option>30 minutos</option><option>45 minutos</option><option selected>60 minutos</option></select></div></div><button class="primary">Agendar sessão</button></form></div><div class="panel"><h3>Sessões registadas</h3><div class="tablewrap"><table><thead><tr><th>Data</th><th>Hora</th><th>Aluno</th><th>Duração</th><th>Presença</th></tr></thead><tbody id="sessionList"></tbody></table></div></div></section>
+<section id="calendar" class="page admin-only"><h2>Calendário de sessões</h2><div class="panel"><h3>Adicionar sessão</h3><form id="sessionForm"><label>Aluno</label><select id="sessionStudent" required></select><div class="grid"><div><label>Data</label><input id="sessionDate" type="date" required></div><div><label>Hora</label><input id="sessionTime" type="time" required></div><div><label>Duração</label><select id="sessionDuration"><option>30 minutos</option><option>45 minutos</option><option selected>60 minutos</option></select></div></div><button class="primary">Agendar sessão</button></form></div><div class="panel"><h3>Sessões registadas</h3><div class="tablewrap"><table><thead><tr><th>Data</th><th>Hora</th><th>Aluno</th><th>Duração</th><th>Presença</th></tr></thead><tbody id="sessionList"></tbody></table></div></div><div class="panel"><h3>Enviar horários aos alunos</h3><p class="muted">Escolhe o primeiro dia do período de 7 dias. Preparamos uma mensagem individual por aluno. O envio é feito por ti através do WhatsApp ou email, sem custos de SMS.</p><label>Início do período</label><input id="messageWeekStart" type="date"><div id="weeklyMessageList" class="muted">A carregar horários…</div></div></section>
 
 <section id="payments" class="page admin-only"><h2>Gestão de pagamentos</h2><div class="panel"><h3>Registar pagamento</h3><form id="paymentForm"><label>Aluno</label><select id="paymentStudent" required></select><div class="grid"><div><label>Valor (€)</label><input id="paymentAmount" type="number" min="0" step=".01" required></div><div><label>Data</label><input id="paymentDate" type="date" required></div><div><label>Descrição</label><input id="paymentDescription" placeholder="Mensalidade, sessões…"></div></div><button class="primary">Registar pagamento</button></form></div><div class="panel"><h3>Histórico</h3><div class="tablewrap"><table><thead><tr><th>Aluno</th><th>Data</th><th>Descrição</th><th>Valor</th></tr></thead><tbody id="paymentList"></tbody></table></div></div></section>
 
@@ -155,12 +155,30 @@ async function loadAll(){
 }
 function studentName(id){return students.find(s=>s.id===id)?.full_name||students.find(s=>s.id===id)?.name||'Aluno'}
 function fillSelect(id){$(id).innerHTML=students.map(s=>`<option value="${esc(s.id)}">${esc(s.full_name||s.name)}</option>`).join('')||'<option value="">Sem alunos</option>'}
+function renderWeeklyMessages(){
+ const box=$('weeklyMessageList'); if(!box)return;
+ const start=$('messageWeekStart').value;
+ if(!start){box.innerHTML='<p>Escolhe a data de início.</p>';return;}
+ const from=new Date(start+'T00:00:00'); const to=new Date(from);to.setDate(to.getDate()+7);
+ const fmt=d=>d.toLocaleDateString('pt-PT',{weekday:'long',day:'2-digit',month:'2-digit'});
+ const html=students.map(st=>{
+  const own=sessions.filter(s=>s.student_id===st.id && s.session_date>=start && s.session_date<to.toISOString().slice(0,10)).sort((a,b)=>(a.session_date+a.session_time).localeCompare(b.session_date+b.session_time));
+  if(!own.length)return '';
+  const body='Olá '+(st.full_name||st.name||'')+'! Aqui está o teu horário de treinos:\n'+own.map(s=>'• '+fmt(new Date(s.session_date+'T00:00:00'))+' às '+s.session_time+' ('+(s.duration_minutes||60)+' min)').join('\n')+'\nBons treinos! 💪\nJ.R Trainer';
+  const phone=String(st.phone||'').replace(/\D/g,''); const email=String(st.email||'').trim();
+  const wa=phone?'<a class="button-link" target="_blank" rel="noopener" href="https://wa.me/'+phone+'?text='+encodeURIComponent(body)+'">Abrir WhatsApp</a>':'';
+  const em=email?'<a class="button-link" href="mailto:'+encodeURIComponent(email)+'?subject='+encodeURIComponent('O teu horário de treinos')+'&body='+encodeURIComponent(body)+'">Preparar email</a>':'';
+  return '<div class="exercise"><strong>'+esc(st.full_name||st.name)+'</strong><p>'+own.length+' sessão(ões) neste período</p>'+own.map(s=>'<p>'+esc(fmt(new Date(s.session_date+'T00:00:00')))+' · '+esc(s.session_time)+'</p>').join('')+'<div style="display:flex;gap:8px;flex-wrap:wrap">'+wa+em+(!wa&&!em?'<small>Adiciona telefone ou email ao perfil.</small>':'')+'</div></div>';
+ }).join('');
+ box.innerHTML=html||'<p>Não existem sessões agendadas neste período.</p>';
+}
 function render(){
  if(isAdmin){$('totalStudents').textContent=students.length;$('totalSessions').textContent=sessions.length;$('totalPaid').textContent=payments.reduce((a,p)=>a+Number(p.amount||0),0).toFixed(2)+' €'}
  $('totalExercises').textContent=exercises.length;
  ['sessionStudent','paymentStudent','workoutStudent'].forEach(fillSelect);
  $('studentList').innerHTML=students.map(s=>`<tr><td>${esc(s.full_name||s.name)}</td><td>${esc(s.email)}</td><td>${esc(s.phone)}</td><td>${esc(s.objective||s.goal)}</td></tr>`).join('');
  $('sessionList').innerHTML=sessions.map(s=>`<tr><td>${esc(s.session_date)}</td><td>${esc(s.session_time)}</td><td>${esc(studentName(s.student_id))}</td><td>${esc(s.duration_minutes)} min</td><td>${esc(s.attendance)}</td></tr>`).join('');
+ renderWeeklyMessages();
  $('paymentList').innerHTML=payments.map(p=>`<tr><td>${esc(studentName(p.student_id))}</td><td>${esc(p.payment_date)}</td><td>${esc(p.description)}</td><td>${Number(p.amount||0).toFixed(2)} €</td></tr>`).join('');
  $('workoutList').innerHTML=workouts.map(w=>`<div class="exercise"><strong>${esc(w.name)}</strong><p>${esc(studentName(w.student_id))}</p><p>${esc(w.notes||w.details||'')}</p></div>`).join('')||'<p class="muted">Ainda não existem planos.</p>';
  const q=($('exerciseSearch').value||'').toLowerCase();
@@ -415,6 +433,8 @@ $('seedExercisesBtn').addEventListener('click',async()=>{
  status.textContent=missing.length+' exercícios adicionados com sucesso.';
  await loadAll();
 });
+$('messageWeekStart').value=new Date().toISOString().slice(0,10);
+$('messageWeekStart').addEventListener('change',renderWeeklyMessages);
 $('exerciseSearch').addEventListener('input',()=>{if(exercises.length)render()});
 $('studentForm').addEventListener('submit',async e=>{e.preventDefault();const row={full_name:$('studentName').value,email:$('studentEmail').value,phone:$('studentPhone').value,objective:$('studentGoal').value,auth_user_id:$('studentAuthId').value||null};const {error}=await db.from('students').insert(row);if(error)alert(error.message);else{e.target.reset();await loadAll()}});
 $('sessionForm').addEventListener('submit',async e=>{e.preventDefault();const {error}=await db.from('sessions').insert({student_id:$('sessionStudent').value,session_date:$('sessionDate').value,session_time:$('sessionTime').value,duration_minutes:parseInt($('sessionDuration').value),attendance:'Por confirmar'});if(error)alert(error.message);else{e.target.reset();await loadAll()}});
