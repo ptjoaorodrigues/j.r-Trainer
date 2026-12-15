@@ -89,10 +89,46 @@ footer{text-align:center;padding:20px;color:#888;font-size:12px}
 .workout-completion-row:last-child{border-bottom:0}
 .workout-completion-row p{margin:5px 0 0;color:#777;font-size:12px}
 .workout-completion-check{white-space:nowrap;color:#456548;background:#edf2eb;border-radius:20px;padding:7px 10px;font-size:11px;font-weight:800}
-.chat-layout{display:grid;grid-template-columns:minmax(210px,280px) minmax(0,1fr);gap:14px;align-items:start}.chat-main{min-width:0}.chat-heading{font-weight:700;color:var(--green);padding-bottom:12px;border-bottom:1px solid #eee}.chat-messages{height: min(58vh,560px);min-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:15px 2px}.chat-bubble{max-width:82%;padding:11px 13px;border-radius:14px;overflow-wrap:anywhere;white-space:pre-wrap}.chat-bubble.mine{align-self:flex-end;background:#e8eee7;color:#2f4537;border-bottom-right-radius:4px}.chat-bubble.theirs{align-self:flex-start;background:#f3eee7;color:#39352f;border-bottom-left-radius:4px}.chat-bubble small{display:block;margin-top:7px;font-size:10px;opacity:.7}.chat-compose{border-top:1px solid #eee;padding-top:12px}.chat-compose textarea{margin-bottom:8px}.chat-actions{display:flex;gap:8px;flex-wrap:wrap}.chat-actions button{margin:0}.chat-compose audio{max-width:100%}.chat-audio-player{display:block;width:min(260px,100%);height:40px;margin-top:5px}.chat-student{display:block;width:100%;text-align:left;background:#f7f6f3;color:#35483D;margin:6px 0;padding:12px}.chat-student.selected{background:#e8eee7;outline:1px solid var(--sage)}.chat-student small{display:block;color:#777;font-weight:400;margin-top:5px;overflow:hidden;text-overflow:ellipsis}.chat-empty{margin:auto;text-align:center}@media(max-width:760px){.chat-layout{grid-template-columns:1fr}.chat-layout>.admin-only{max-height:210px;overflow-y:auto}.chat-messages{height:48vh;min-height:220px}.chat-bubble{max-width:92%}}.booking-card{display:flex;justify-content:space-between;align-items:center;gap:14px;background:white;border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 2px 9px #0000000a}.booking-card p{margin:6px 0;color:#777;font-size:13px}.booking-actions{display:flex;gap:8px;flex-wrap:wrap}.booking-pending,.booking-confirmed,.booking-rejected{display:inline-block;border-radius:20px;padding:6px 10px;font-size:11px;font-weight:700}.booking-pending{background:#fff0df;color:#96551f}.booking-confirmed{background:#e8eee7;color:#38553d}.booking-rejected{background:#f5e7e4;color:#8c5144}@media(max-width:600px){.booking-card{align-items:flex-start;flex-direction:column}.booking-actions{width:100%}.booking-actions button{flex:1}}</style>
+.chat-layout{display:grid;grid-template-columns:minmax(210px,280px) minmax(0,1fr);gap:14px;align-items:start}.chat-main{min-width:0}.chat-heading{font-weight:700;color:var(--green);padding-bottom:12px;border-bottom:1px solid #eee}.chat-messages{height: min(58vh,560px);min-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:15px 2px}.chat-bubble{max-width:82%;padding:11px 13px;border-radius:14px;overflow-wrap:anywhere;white-space:pre-wrap}.chat-bubble.mine{align-self:flex-end;background:#e8eee7;color:#2f4537;border-bottom-right-radius:4px}.chat-bubble.theirs{align-self:flex-start;background:#f3eee7;color:#39352f;border-bottom-left-radius:4px}.chat-bubble small{display:block;margin-top:7px;font-size:10px;opacity:.7}.chat-compose{border-top:1px solid #eee;padding-top:12px}.chat-compose textarea{margin-bottom:8px}.chat-actions{display:flex;gap:8px;flex-wrap:wrap}.chat-actions button{margin:0}.chat-compose audio{max-width:100%}.chat-audio-player{display:block;width:min(260px,100%);height:40px;margin-top:5px}.chat-student{display:block;width:100%;text-align:left;background:#f7f6f3;color:#35483D;margin:6px 0;padding:12px}.chat-student.selected{background:#e8eee7;outline:1px solid var(--sage)}.chat-student small{display:block;color:#777;font-weight:400;margin-top:5px;overflow:hidden;text-overflow:ellipsis}.chat-empty{margin:auto;text-align:center}@media(max-width:760px){.chat-layout{grid-template-columns:1fr}.chat-layout>.admin-only{max-height:210px;overflow-y:auto}.chat-messages{height:48vh;min-height:220px}.chat-bubble{max-width:92%}}.booking-card{display:flex;justify-content:space-between;align-items:center;gap:14px;background:white;border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 2px 9px #0000000a}.booking-card p{margin:6px 0;color:#777;font-size:13px}.booking-actions{display:flex;gap:8px;flex-wrap:wrap}.booking-pending,.booking-confirmed,.booking-rejected{display:inline-block;border-radius:20px;padding:6px 10px;font-size:11px;font-weight:700}.booking-pending{background:#fff0df;color:#96551f}.booking-confirmed{background:#e8eee7;color:#38553d}.booking-rejected{background:#f5e7e4;color:#8c5144}@media(max-width:600px){.booking-card{align-items:flex-start;flex-direction:column}.booking-actions{width:100%}.booking-actions button{flex:1}}
+/* Visual refresh — layout and styling only */
+:root{--green:#123629;--sage:#829486;--beige:#E9DCC4;--taupe:#A99B8C;--orange:#C58A57;--bg:#F3F4F0;--white:#fff}
+body{background:linear-gradient(180deg,#edf1ec 0%,#f7f6f2 340px);color:#29352f;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+header{min-height:74px;background:linear-gradient(115deg,#102f24,#1b4434);padding:14px clamp(16px,4vw,48px);box-shadow:0 5px 22px #102f2424;border-bottom:1px solid #ffffff18}
+header .brand-lockup{display:none}
+#userArea{margin-left:auto;color:#f4ead9;font-size:14px;display:flex;align-items:center;gap:12px}
+#userArea button{border:1px solid #e9dcc466;background:#ffffff12;color:#f7efdf;border-radius:999px;padding:9px 16px}
+.layout{min-height:calc(100vh - 74px);gap:0}
+nav{width:238px;background:#fff;padding:22px 14px;border-right:1px solid #e7eae4;box-shadow:5px 0 22px #1a332008}
+nav button{padding:12px 14px;border-radius:11px;margin:4px 0;color:#43594c;transition:background .18s ease,transform .18s ease}
+nav button.active,nav button:hover{background:#173d2e;color:#f6eddd;transform:translateX(2px)}
+main{padding:clamp(18px,3vw,38px);max-width:1500px}
+h2{font-size:clamp(22px,2.2vw,29px);letter-spacing:-.5px;color:#173d2e;margin-bottom:18px}
+h3{color:#254a39}
+.panel,.card{border:1px solid #e8ebe5;border-radius:18px;padding:clamp(16px,2vw,24px);margin:14px 0;box-shadow:0 8px 26px #1b38250a;background:rgba(255,255,255,.96)}
+.cards{gap:16px}
+.card{transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 12px 28px #1b382514}
+.card strong{font-size:clamp(25px,3vw,32px);color:#173d2e}
+button{border-radius:11px;transition:filter .15s ease,transform .15s ease}
+button:hover{filter:brightness(1.04)}
+button:active{transform:scale(.985)}
+.primary{background:linear-gradient(135deg,#c58a57,#ad7142);color:white}
+.secondary{background:#718777;color:white}
+input,select,textarea{border:1px solid #dfe5dd;border-radius:11px;padding:12px 13px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#718777;box-shadow:0 0 0 3px #71877722}
+table th{color:#234735;background:#f3f6f1;font-weight:700}
+table td,table th{padding:12px;border-bottom:1px solid #edf0eb}
+.exercise{border:1px solid #e8ebe5;border-radius:14px;background:#fff}
+#login{margin:clamp(28px,7vh,72px) auto;padding:clamp(22px,4vw,34px);border:1px solid #e6e9e2;border-radius:22px;box-shadow:0 18px 50px #173d2e16}
+.login-brand img{border-radius:26px;box-shadow:0 10px 24px #12362925}
+.login-brand h2{font-size:22px;margin-top:3px}
+footer{color:#829086;padding:26px}
+@media(max-width:800px){.layout{display:block}nav{width:100%;display:flex;gap:6px;overflow-x:auto;padding:10px 12px;border-right:0;border-bottom:1px solid #e7eae4;white-space:nowrap}nav button{display:inline-block;width:auto;flex:0 0 auto;margin:0;padding:10px 13px}main{padding:16px}header{padding:12px 16px}}
+@media(max-width:480px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:14px}.card strong{font-size:23px}#login{margin:24px 14px}.panel{padding:15px}}
+</style>
 </head>
 <body>
-<header><div class="brand-lockup"><img src="./icon.svg?v=8" alt="Logótipo j.r Trainer"></div><div id="userArea"></div></header>
+<header><div class="brand-lockup" aria-hidden="true"></div><div id="userArea"></div></header>
 
 <section id="login">
 <div class="login-brand"><img src="./jr-trainer-icon-180-clean.png?v=7" alt="Logótipo j.r Trainer"><h2>Acesso j.r Trainer</h2></div>
