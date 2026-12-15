@@ -41,9 +41,12 @@ footer{text-align:center;padding:20px;color:#888;font-size:12px}
 <section id="login">
 <h2>Acesso J.R Trainer</h2>
 <p class="muted">Entra com o email e a palavra-passe que te foram atribuídos.</p>
-<label>Email</label><input id="email" type="email" autocomplete="username" required>
-<label>Palavra-passe</label><input id="password" type="password" autocomplete="current-password" required>
-<button class="primary" id="loginBtn">Entrar</button>
+<form id="loginForm" autocomplete="on">
+<label>Email</label><input id="email" name="username" type="email" autocomplete="username" required>
+<label>Palavra-passe</label><input id="password" name="password" type="password" autocomplete="current-password" required>
+<button class="primary" id="loginBtn" type="submit">Entrar</button>
+</form>
+<p class="muted" style="font-size:12px">Podes guardar os dados de acesso no gestor de palavras-passe seguro do iPhone, Android ou navegador. A J.R Trainer não guarda a tua palavra-passe.</p>
 <div style="display:block!important;margin:14px 0"><button type="button" class="secondary" id="forgotBtn" style="display:inline-block!important;visibility:visible!important;opacity:1!important">RECUPERAR ACESSO / ESQUECI-ME DA PALAVRA-PASSE</button></div>
 <div id="recoveryBox" class="hidden panel">
  <h3>Definir nova palavra-passe</h3>
@@ -105,7 +108,7 @@ footer{text-align:center;padding:20px;color:#888;font-size:12px}
 
 <section id="exercises" class="page"><h2>Biblioteca de exercícios</h2><div class="panel admin-only"><h3>Biblioteca inicial</h3><p class="muted">Carrega um conjunto inicial de exercícios por grupo muscular. Os exercícios já existentes não serão duplicados.</p><button type="button" class="primary" id="seedExercisesBtn">Carregar exercícios iniciais</button><p id="seedExercisesMsg" class="muted"></p></div><div class="panel admin-only"><h3>Adicionar exercício</h3><form id="exerciseForm"><label>Nome</label><input id="exerciseName" required><div class="grid"><div><label>Grupo muscular</label><select id="exerciseMuscle"><option>Peito</option><option>Costas</option><option>Ombros</option><option>Bíceps</option><option>Tríceps</option><option>Pernas</option><option>Glúteos</option><option>Abdómen</option><option>Corpo inteiro</option></select></div><div><label>Equipamento</label><input id="exerciseEquipment" placeholder="Halteres, máquina, elástico…"></div><div><label>Objetivo</label><select id="exerciseGoal"><option>Hipertrofia</option><option>Força</option><option>Emagrecimento</option><option>Mobilidade</option><option>Resistência</option></select></div><div><label>Dificuldade</label><select id="exerciseLevel"><option>Iniciante</option><option>Intermédio</option><option>Avançado</option></select></div></div><label>Instruções</label><textarea id="exerciseInstructions" rows="3"></textarea><label>Link de fotografia (opcional)</label><input id="exerciseMedia" type="url" placeholder="https://…"><label>Link do vídeo de demonstração (YouTube)</label><input id="exerciseVideo" type="url" placeholder="https://www.youtube.com/watch?v=…"><button class="primary">Adicionar exercício</button></form></div><div class="panel"><div class="grid"><div><label for="exerciseSearch">Pesquisar exercício</label><input id="exerciseSearch" placeholder="Pesquisar pelo nome…" /></div><div><label for="exerciseGroupFilter">Filtrar por grupo muscular</label><select id="exerciseGroupFilter"><option value="">Todos os grupos musculares</option></select></div></div><div id="exerciseCount" class="muted"></div><div id="exerciseList"></div></div></section>
 
-<section id="progress" class="page"><h2 id="progressHeading">Minha evolução</h2><div class="panel admin-only"><label for="progressStudentFilter">Consultar evolução do aluno</label><select id="progressStudentFilter"><option value="">Seleciona um aluno</option></select><p class="muted">Seleciona o aluno para consultar os registos de carga, repetições e evolução.</p></div><div class="panel"><p class="muted" id="progressIntro">Regista a carga e as repetições realizadas nos teus exercícios. Estes registos ficam associados à tua conta.</p><form id="progressForm"><div class="admin-only"><label for="progressStudentEntry">Aluno</label><select id="progressStudentEntry"></select></div><label>Exercício</label><input id="progressExercise" list="progressExerciseOptions" autocomplete="off" placeholder="Escreve para pesquisar, por exemplo agachamento ou chest…" required><datalist id="progressExerciseOptions"></datalist><div class="grid"><div><label>Carga (kg)</label><input id="progressWeight" type="number" min="0" step=".5"></div><div><label>Repetições realizadas</label><input id="progressReps" type="number" min="0"></div></div><label>Notas</label><textarea id="progressNotes" rows="2"></textarea><button class="primary">Guardar evolução</button></form></div><div id="progressList"></div></section>
+<section id="progress" class="page"><h2 id="progressHeading">Minha evolução</h2><div class="panel admin-only"><label for="progressStudentFilter">Consultar evolução do aluno</label><select id="progressStudentFilter"><option value="">Seleciona um aluno</option></select><p class="muted">Seleciona o aluno para consultar os registos de carga, repetições e evolução.</p></div><div class="panel"><p class="muted" id="progressIntro">Regista a carga e as repetições realizadas nos teus exercícios. Estes registos ficam associados à tua conta.</p><form id="progressForm"><div class="admin-only"><label for="progressStudentEntry">Aluno</label><select id="progressStudentEntry"></select></div><label>Exercício</label><input id="progressExercise" list="progressExerciseOptions" autocomplete="off" placeholder="Escreve para pesquisar, por exemplo agachamento ou chest…" required><datalist id="progressExerciseOptions"></datalist><div class="grid"><div><label>Carga (kg)</label><input id="progressWeight" type="number" min="0" step=".5"></div><div><label>Repetições realizadas</label><input id="progressReps" type="number" min="0"></div></div><label>Notas</label><textarea id="progressNotes" rows="2"></textarea><button class="primary">Guardar evolução</button></form></div><div id="progressExerciseDetail" class="panel hidden"></div><div id="progressList"></div></section>
 </main></div>
 <footer>J.R Trainer · Personal Training Management</footer>
 
@@ -167,13 +170,14 @@ $('savePasswordBtn').onclick=async()=>{
  $('recoveryBox').classList.add('hidden');
  msg('Palavra-passe atualizada. Já podes entrar com a nova palavra-passe.');
 };
-$('loginBtn').onclick=async()=>{
+$('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();
  if(!db){await init();if(!db)return}
  msg('A iniciar sessão…');
  const {data,error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});
  if(error){msg('Não foi possível entrar: '+error.message);return}
  try{await enterApp(data.user)}catch(e){msg('Erro ao carregar perfil: '+e.message)}
-};
+});
 async function rows(table,query){const {data,error}=await query;if(error)throw error;return data||[]}
 async function loadAll(){
  try{
@@ -360,13 +364,25 @@ function render(){
  }
  const selectedProgressStudent=isAdmin?progressStudent.value:students[0]?.id;
  const shownProgress=selectedProgressStudent?progress.filter(p=>String(p.student_id)===String(selectedProgressStudent)):[];
+ const exerciseGroups=new Map();
+ shownProgress.forEach(p=>{
+  const label=String(p.notes||'Exercício').split(' — ')[0].trim()||'Exercício';
+  if(!exerciseGroups.has(label))exerciseGroups.set(label,[]);
+  exerciseGroups.get(label).push(p);
+ });
+ const exerciseCards=[...exerciseGroups.entries()].sort((a,b)=>a[0].localeCompare(b[0],'pt-PT')).map(([name,items])=>'<button type="button" class="exercise" data-progress-exercise="'+esc(name)+'" style="display:block;width:100%;text-align:left;background:white;color:#35483D;border:1px solid #e8e4dc;margin:7px 0"><strong>'+esc(name)+'</strong><br><small class="muted">'+items.length+' registo(s) · último: '+esc(items[0].recorded_at?new Date(items[0].recorded_at).toLocaleDateString('pt-PT'):'—')+' · Carrega para ver evolução</small></button>').join('');
+ const chosenExercise=window.jrSelectedProgressExercise||'';
+ const chosenRows=chosenExercise?shownProgress.filter(p=>String(p.notes||'Exercício').split(' — ')[0].trim()===chosenExercise):[];
+ const exerciseDetail=chosenExercise?'<div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3>'+esc(chosenExercise)+'</h3><button type="button" class="secondary" data-close-progress-exercise>Fechar</button></div><p class="muted">Histórico detalhado deste exercício, do registo mais recente ao mais antigo.</p><div class="tablewrap"><table><thead><tr><th>Data</th><th>Carga</th><th>Repetições</th><th>Notas</th></tr></thead><tbody>'+chosenRows.map(p=>'<tr><td>'+esc(p.recorded_at?new Date(p.recorded_at).toLocaleDateString('pt-PT'):'—')+'</td><td>'+(p.weight==null?'—':esc(p.weight)+' kg')+'</td><td>'+esc(p.reps_completed??'—')+'</td><td>'+esc(String(p.notes||'').split(' — ').slice(1).join(' — ')||'—')+'</td></tr>').join('')+'</tbody></table></div></div>':'';
+ $('progressExerciseDetail').innerHTML=exerciseDetail;
+ $('progressExerciseDetail').classList.toggle('hidden',!chosenExercise);
  const selectedAssessments=selectedProgressStudent?bioAssessments.filter(a=>String(a.student_id)===String(selectedProgressStudent)):[];
  const selectedSessions=selectedProgressStudent?sessions.filter(a=>String(a.student_id)===String(selectedProgressStudent)).sort((a,b)=>(b.session_date||'').localeCompare(a.session_date||'')):[];
  const fmtMetric=(v,suffix)=>v==null?'—':esc(v)+suffix;
  const progressHtml=shownProgress.length?'<div class="panel"><h3>Desempenho nos exercícios</h3><div class="tablewrap"><table><thead><tr><th>Data</th><th>Exercício / notas</th><th>Carga</th><th>Repetições</th></tr></thead><tbody>'+shownProgress.map(p=>'<tr><td>'+esc(p.recorded_at?new Date(p.recorded_at).toLocaleDateString('pt-PT'):'—')+'</td><td>'+esc(p.notes||'—')+'</td><td>'+(p.weight==null?'—':esc(p.weight)+' kg')+'</td><td>'+esc(p.reps_completed??'—')+'</td></tr>').join('')+'</tbody></table></div></div>':'<div class="panel"><h3>Desempenho nos exercícios</h3><p class="muted">Ainda não existem registos de cargas e repetições.</p></div>';
  const assessmentHtml=selectedAssessments.length?'<div class="panel"><h3>Avaliações corporais</h3><div class="tablewrap"><table><thead><tr><th>Data</th><th>Peso</th><th>Gordura</th><th>Massa gorda</th><th>Massa muscular</th><th>Músculo esquelético</th><th>Água</th><th>Gordura visceral</th><th>Massa óssea</th><th>IMC</th><th>Metabolismo basal</th><th>Notas</th></tr></thead><tbody>'+selectedAssessments.map(a=>'<tr><td>'+esc(a.assessment_date)+'</td><td>'+fmtMetric(a.weight_kg,' kg')+'</td><td>'+fmtMetric(a.body_fat_percentage,'%')+'</td><td>'+fmtMetric(a.fat_mass_kg,' kg')+'</td><td>'+fmtMetric(a.muscle_mass_kg,' kg')+'</td><td>'+fmtMetric(a.skeletal_muscle_mass_kg,' kg')+'</td><td>'+fmtMetric(a.body_water_percentage,'%')+'</td><td>'+fmtMetric(a.visceral_fat_level,'')+'</td><td>'+fmtMetric(a.bone_mass_kg,' kg')+'</td><td>'+fmtMetric(a.bmi,'')+'</td><td>'+fmtMetric(a.basal_metabolic_rate_kcal,' kcal')+'</td><td>'+esc(a.notes||'—')+'</td></tr>').join('')+'</tbody></table></div></div>':'<div class="panel"><h3>Avaliações corporais</h3><p class="muted">Ainda não existem avaliações corporais para este aluno.</p></div>';
  const sessionsHtml=selectedSessions.length?'<div class="panel"><h3>Histórico de sessões</h3><div class="tablewrap"><table><thead><tr><th>Data</th><th>Hora</th><th>Duração</th><th>Local</th><th>Presença</th></tr></thead><tbody>'+selectedSessions.map(a=>'<tr><td>'+esc(a.session_date)+'</td><td>'+esc(a.session_time)+'</td><td>'+esc(a.duration_minutes)+' min</td><td>'+esc(a.location||'—')+'</td><td>'+esc(a.attendance||'Por confirmar')+'</td></tr>').join('')+'</tbody></table></div></div>':'<div class="panel"><h3>Histórico de sessões</h3><p class="muted">Ainda não existem sessões registadas.</p></div>';
- $('progressList').innerHTML=!selectedProgressStudent&&isAdmin?'<p class="muted">Seleciona um aluno para consultar a sua evolução detalhada.</p>':assessmentHtml+progressHtml+sessionsHtml;
+ $('progressList').innerHTML=!selectedProgressStudent&&isAdmin?'<p class="muted">Seleciona um aluno para consultar a sua evolução detalhada.</p>':'<div class="panel"><h3>Evolução por exercício</h3><p class="muted">Seleciona um exercício para abrir o histórico detalhado de cargas e repetições.</p>'+(exerciseCards||'<p class="muted">Ainda não existem registos de exercícios.</p>')+'</div>'+assessmentHtml+progressHtml+sessionsHtml;
  const bioRows=bioAssessments.map(a=>`<tr><td>${esc(a.assessment_date)}</td><td>${esc(studentName(a.student_id))}</td><td>${a.weight_kg==null?'—':esc(a.weight_kg)+' kg'}</td><td>${a.body_fat_percentage==null?'—':esc(a.body_fat_percentage)+'%'}</td><td>${a.fat_mass_kg==null?'—':esc(a.fat_mass_kg)+' kg'}</td><td>${a.muscle_mass_kg==null?'—':esc(a.muscle_mass_kg)+' kg'}</td><td>${a.skeletal_muscle_mass_kg==null?'—':esc(a.skeletal_muscle_mass_kg)+' kg'}</td><td>${a.body_water_percentage==null?'—':esc(a.body_water_percentage)+'%'}</td><td>${a.visceral_fat_level==null?'—':esc(a.visceral_fat_level)}</td><td>${a.bone_mass_kg==null?'—':esc(a.bone_mass_kg)+' kg'}</td><td>${a.bmi==null?'—':esc(a.bmi)}</td><td>${a.basal_metabolic_rate_kcal==null?'—':esc(a.basal_metabolic_rate_kcal)+' kcal'}</td><td>${esc(a.notes||'')}</td></tr>`).join('');
  $('bioHistory').innerHTML=bioRows?`<table><thead><tr><th>Data</th><th>Aluno</th><th>Peso</th><th>Gordura</th><th>Massa gorda</th><th>Massa muscular</th><th>Massa muscular esquelética</th><th>Água corporal</th><th>Visceral</th><th>Massa óssea</th><th>IMC</th><th>Metabolismo basal</th><th>Observações</th></tr></thead><tbody>${bioRows}</tbody></table>`:'Ainda não existem avaliações registadas.';
 }
@@ -718,7 +734,14 @@ $('feeForm').addEventListener('submit',async e=>{e.preventDefault();const id=$('
 $('paymentForm').addEventListener('submit',async e=>{e.preventDefault();const {error}=await db.from('payments').insert({student_id:$('paymentStudent').value,amount:Number($('paymentAmount').value),payment_date:$('paymentDate').value,description:$('paymentDescription').value});if(error)alert(error.message);else{e.target.reset();await loadAll()}});
 $('workoutForm').addEventListener('submit',async e=>{e.preventDefault();const {error}=await db.from('workout_plans').insert({student_id:$('workoutStudent').value,name:$('workoutName').value,notes:$('workoutDetails').value});if(error)alert(error.message);else{e.target.reset();await loadAll()}});
 $('exerciseForm').addEventListener('submit',async e=>{e.preventDefault();const {error}=await db.from('exercises').insert({name:$('exerciseName').value,muscle_group:$('exerciseMuscle').value,equipment:$('exerciseEquipment').value,instructions:$('exerciseInstructions').value,image_url:$('exerciseMedia').value||null,video_url:$('exerciseVideo').value.trim()||null});if(error)alert(error.message);else{e.target.reset();await loadAll()}});
-$('progressStudentFilter').addEventListener('change',()=>render());
+$('progressStudentFilter').addEventListener('change',()=>{window.jrSelectedProgressExercise='';render()});
+$('progressList').addEventListener('click',e=>{
+ const btn=e.target.closest('[data-progress-exercise]');
+ if(btn){window.jrSelectedProgressExercise=btn.dataset.progressExercise;render();return;}
+});
+$('progressExerciseDetail').addEventListener('click',e=>{
+ if(e.target.closest('[data-close-progress-exercise]')){window.jrSelectedProgressExercise='';render();}
+});
 $('progressForm').addEventListener('submit',async e=>{
  e.preventDefault();
  const studentId=isAdmin?$('progressStudentEntry').value:students[0]?.id;
