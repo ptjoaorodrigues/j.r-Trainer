@@ -755,11 +755,110 @@ body{display:block!important;width:100%!important;min-width:0!important;max-widt
  body>#login{margin-top:8px!important}
  body>#app:not(.hidden) main{padding-top:10px!important}
 }
+
+/* Correção estrutural e layout final do acesso — Safari e app instalada */
+html,body{
+ width:100%!important;min-width:0!important;max-width:100%!important;
+ margin:0!important;padding:0!important;overflow-x:hidden!important;
+}
+body{
+ display:block!important;min-height:100vh!important;
+ background:#f1f3ef!important;
+}
+body>header{
+ display:flex!important;position:relative!important;top:auto!important;inset:auto!important;
+ box-sizing:border-box!important;float:none!important;clear:both!important;
+ width:100%!important;min-width:100%!important;max-width:100%!important;
+ height:94px!important;min-height:94px!important;
+ margin:0!important;padding:8px 28px!important;
+ align-items:center!important;justify-content:space-between!important;
+ flex-wrap:nowrap!important;gap:12px!important;
+ background:#123d2e!important;box-shadow:none!important;
+}
+body>header .brand-lockup{
+ display:flex!important;flex:0 0 auto!important;
+ align-items:center!important;justify-content:flex-start!important;
+ visibility:visible!important;
+}
+body>header .brand-lockup img{
+ display:block!important;width:118px!important;height:72px!important;
+ object-fit:contain!important;object-position:left center!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+}
+body>header #userArea{
+ display:flex!important;flex:0 0 auto!important;
+ align-items:center!important;margin-left:auto!important;
+}
+body>header #globalSearchWrap:not(.hidden){display:flex!important;flex:0 0 auto!important;order:3!important}
+body>header #globalSearchOpen{display:flex!important;align-items:center!important;justify-content:center!important;width:40px!important;height:40px!important;padding:8px!important}
+body>header #globalSearchOpen svg{display:block!important;width:21px!important;height:21px!important}
+body>header #globalSearchOpen span,body>header #globalSearchOpen kbd{display:none!important}
+body>#login{
+ display:block!important;position:relative!important;float:none!important;clear:both!important;
+ box-sizing:border-box!important;width:calc(100% - 32px)!important;
+ max-width:760px!important;min-width:0!important;height:auto!important;max-height:none!important;
+ margin:28px auto 32px!important;padding:24px!important;overflow:visible!important;
+ border:1px solid #e4e9e2!important;border-radius:26px!important;
+ background:#fff!important;box-shadow:0 7px 26px #173d2e0c!important;
+}
+#login,#login *{box-sizing:border-box!important;min-width:0}
+#login .login-brand{display:flex!important;flex-direction:column!important;align-items:center!important;width:100%!important;margin:0 0 16px!important;text-align:center!important}
+#login .login-brand img{display:block!important;width:138px!important;height:138px!important;object-fit:contain!important;margin:0 auto 12px!important;border-radius:26px!important}
+#login .login-brand h2{margin:0!important;color:#183f31!important;font-size:26px!important;line-height:1.2!important;text-align:center!important}
+#login>p.muted{display:block!important;width:100%!important;margin:16px 0 20px!important;color:#858585!important;font-size:18px!important;line-height:1.45!important;text-align:left!important}
+#login form{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;max-width:none!important;margin:0!important}
+#login form label{display:block!important;width:100%!important;margin:10px 0 7px!important;color:#626262!important;font-size:16px!important}
+#login form input{display:block!important;width:100%!important;max-width:none!important;height:54px!important;margin:0!important;padding:11px 15px!important;border:1.5px solid #dfe5dd!important;border-radius:13px!important;background:#fff!important;font-size:17px!important}
+#login form #loginBtn{display:inline-flex!important;align-items:center!important;justify-content:center!important;align-self:flex-start!important;width:auto!important;min-width:80px!important;height:48px!important;margin:16px 0 0!important;padding:0 22px!important;border:0!important;border-radius:13px!important;background:#c1844d!important;color:#fff!important;font-size:16px!important;font-weight:700!important}
+#login>div:has(#showSignupBtn){display:block!important;width:100%!important;margin:16px 0 10px!important;text-align:center!important}
+#login #showSignupBtn{display:flex!important;align-items:center!important;justify-content:center!important;width:88%!important;max-width:500px!important;min-height:54px!important;margin:0 auto!important;padding:12px 16px!important;border:0!important;border-radius:13px!important;background:#123d2e!important;color:#fff!important;font-size:17px!important;line-height:1.3!important;font-weight:700!important;white-space:normal!important}
+#login .login-password-note{display:block!important;width:100%!important;margin:12px 0 15px!important;color:#858585!important;font-size:15px!important;line-height:1.45!important}
+#login>div:has(#forgotBtn){display:block!important;width:100%!important;margin:12px 0!important}
+#login #forgotBtn{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:54px!important;margin:0!important;padding:11px 14px!important;border:0!important;border-radius:13px!important;background:#7d9283!important;color:#fff!important;font-size:15px!important;line-height:1.35!important;font-weight:700!important;white-space:normal!important}
+#login #signupBox.hidden,#login #recoveryBox.hidden{display:none!important}
+#login #loginMsg{display:block!important;width:100%!important;margin:10px 0!important;font-size:14px!important;line-height:1.4!important}
+#login .login-share-card{display:flex!important;flex-direction:column!important;align-items:center!important;width:100%!important;max-width:none!important;margin:16px 0 0!important;padding:16px!important;border:1px solid #e4e9e2!important;border-radius:18px!important;background:#fff!important;box-shadow:none!important;text-align:center!important}
+#login .login-share-heading{display:flex!important;align-items:center!important;justify-content:center!important}
+#login .login-share-card img{display:block!important;width:76px!important;height:76px!important;object-fit:contain!important;margin:8px auto!important}
+#login .login-share-card p{margin:5px 0 9px!important;font-size:13px!important;line-height:1.4!important}
+#login .login-share-card a{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:42px!important;padding:9px!important}
+#login .login-share-card>#sharePlatformLinkBtn{display:block!important;width:100%!important;min-height:38px!important;margin-top:7px!important}
+body>footer{padding:24px 16px 30px!important;text-align:center!important}
+@media(max-width:800px){
+ body>header{height:82px!important;min-height:82px!important;padding:7px 20px!important}
+ body>header .brand-lockup img{width:106px!important;height:66px!important}
+ body>#login{width:calc(100% - 32px)!important;max-width:none!important;margin:14px 16px 24px!important;padding:20px!important;border-radius:24px!important}
+ #login .login-brand{margin-bottom:12px!important}
+ #login .login-brand img{width:118px!important;height:118px!important;margin-bottom:8px!important}
+ #login .login-brand h2{font-size:24px!important}
+ #login>p.muted{margin:12px 0 16px!important;font-size:17px!important;line-height:1.4!important}
+ #login form label{margin:8px 0 5px!important;font-size:15px!important}
+ #login form input{height:48px!important;font-size:16px!important}
+ #login form #loginBtn{height:42px!important;margin-top:12px!important}
+ #login>div:has(#showSignupBtn){margin:12px 0 8px!important}
+ #login #showSignupBtn{width:100%!important;min-height:46px!important;font-size:15px!important}
+ #login .login-password-note{margin:9px 0 11px!important;font-size:13px!important}
+ #login>div:has(#forgotBtn){margin:9px 0!important}
+ #login #forgotBtn{min-height:46px!important;font-size:13px!important}
+ #login .login-share-card{margin-top:12px!important;padding:12px!important}
+ #login .login-share-card img{width:64px!important;height:64px!important}
+}
+@media(max-width:380px){
+ body>header{height:76px!important;min-height:76px!important;padding:6px 16px!important}
+ body>header .brand-lockup img{width:94px!important;height:60px!important}
+ body>#login{width:calc(100% - 24px)!important;margin:12px 12px 20px!important;padding:17px!important}
+ #login .login-brand img{width:108px!important;height:108px!important}
+}
+@media(display-mode:standalone) and (max-width:800px){
+ body>header{padding-top:calc(7px + env(safe-area-inset-top))!important}
+}
 </style>
 </head>
 <body>
 <header><div class="brand-lockup"><img src="./icon.svg?v=11" alt="j.r Trainer"></div><div id="userArea"></div><div class="global-search-wrap hidden" id="globalSearchWrap"><button type="button" id="globalSearchOpen" class="global-search-trigger" aria-label="Pesquisar na plataforma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span>Pesquisar</span><kbd>⌘ K</kbd></button><div id="globalSearchPanel" class="global-search-panel hidden"><div class="global-search-input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="globalSearchInput" type="search" placeholder="Pesquisar alunos, sessões, pagamentos…" autocomplete="off"><button type="button" id="globalSearchClose" aria-label="Fechar pesquisa">×</button></div><div id="globalSearchResults" class="global-search-results"><p class="muted">Escreve para pesquisar em toda a plataforma.</p></div></div></div>
 
+</header>
 <section id="login">
 <div class="login-brand"><img src="./jr-trainer-icon-180-clean.png?v=26" alt="Logótipo j.r Trainer"><h2>Acesso j.r Trainer</h2></div>
 <p class="muted">Entra com o email e a palavra-passe que te foram atribuídos.</p>
