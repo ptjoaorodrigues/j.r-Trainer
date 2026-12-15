@@ -33,7 +33,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;bor
 .notice{padding:12px;background:#f6eee5;border-left:4px solid var(--orange);border-radius:7px;margin:12px 0}
 footer{text-align:center;padding:20px;color:#888;font-size:12px}
 @media(max-width:720px){.layout{display:block}nav{width:100%;display:flex;overflow-x:auto;gap:4px}nav button{white-space:nowrap;width:auto}main{padding:15px}}
-.button-link{display:inline-block;background:var(--green);color:white;text-decoration:none;padding:10px 13px;border-radius:8px;font-weight:600;font-size:14px}</style>
+.button-link{display:inline-block;background:var(--green);color:white;text-decoration:none;padding:10px 13px;border-radius:8px;font-weight:600;font-size:14px}.location-suggestions{position:absolute;z-index:30;top:100%;left:0;right:0;margin-top:-10px;background:white;border:1px solid #d8d2c8;border-radius:9px;box-shadow:0 8px 22px #00000018;max-height:210px;overflow-y:auto}.location-suggestions button{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:white;color:#303630;border-radius:0;padding:11px 12px;border-bottom:1px solid #f0eee9}.location-suggestions button:last-child{border-bottom:0}.location-suggestions button:hover{background:#f5f3ef}.location-dot{width:11px;height:11px;border-radius:50%;flex:none}</style>
 </head>
 <body>
 <header><div><h1>J.R TRAINER</h1><small>PERSONAL TRAINING MANAGEMENT</small></div><div id="userArea"></div></header>
@@ -73,7 +73,7 @@ footer{text-align:center;padding:20px;color:#888;font-size:12px}
 <form id="studentForm"><div class="grid"><div><label>Nome completo</label><input id="studentName" required></div><div><label>Email</label><input id="studentEmail" type="email"></div><div><label>Telefone</label><input id="studentPhone"></div><div><label>Objetivo</label><select id="studentGoal"><option>Hipertrofia</option><option>Perda de gordura</option><option>Recomposição corporal</option><option>Condição física</option><option>Saúde e bem-estar</option></select></div><div><label>Mensalidade (€)</label><input id="studentMonthlyFee" type="number" min="0" step=".01" placeholder="Ex.: 150"></div><div><label>Utilizador Supabase (UUID)</label><input id="studentAuthId" placeholder="Associar depois de criar o acesso"></div></div><button class="primary">Guardar aluno</button></form>
 <p class="muted">Cria primeiro a conta do aluno em Supabase → Authentication → Users. Depois associa aqui o respetivo User UID.</p></div><div class="panel"><h3>Lista de alunos</h3><div class="tablewrap"><table><thead><tr><th>Nome</th><th>Email</th><th>Telefone</th><th>Objetivo</th></tr></thead><tbody id="studentList"></tbody></table></div></div></section>
 
-<section id="calendar" class="page admin-only"><h2>Calendário de sessões</h2><div class="panel"><h3>Adicionar sessão</h3><form id="sessionForm"><label>Aluno</label><select id="sessionStudent" required></select><div class="grid"><div><label>Data</label><input id="sessionDate" type="date" required></div><div><label>Hora</label><input id="sessionTime" type="time" required></div><div><label>Duração</label><select id="sessionDuration"><option>30 minutos</option><option>45 minutos</option><option selected>60 minutos</option></select></div><div><label>Local de treino</label><input id="sessionLocation" list="trainingLocations" placeholder="Ex.: Outdoor, VivaGym Parque das Nações"><datalist id="trainingLocations"></datalist></div><div><label>Cor deste local</label><input id="sessionLocationColor" type="color" value="#899783" style="height:44px;padding:4px"></div></div><p class="muted">A cor fica associada ao local e será sugerida automaticamente nos próximos treinos nesse mesmo local.</p><button class="primary">Agendar sessão</button></form></div><div class="panel"><h3>Sessões registadas</h3><div class="tablewrap"><table><thead><tr><th>Data</th><th>Hora</th><th>Aluno</th><th>Duração</th><th>Local</th><th>Presença</th></tr></thead><tbody id="sessionList"></tbody></table></div></div><div class="panel"><h3>Enviar horários aos alunos</h3><p class="muted">Escolhe o primeiro dia do período de 7 dias. Preparamos uma mensagem individual por aluno. O envio é feito por ti através do WhatsApp ou email, sem custos de SMS.</p><label>Início do período</label><input id="messageWeekStart" type="date"><div id="weeklyMessageList" class="muted">A carregar horários…</div></div></section>
+<section id="calendar" class="page admin-only"><h2>Calendário de sessões</h2><div class="panel"><h3>Adicionar sessão</h3><form id="sessionForm"><label>Aluno</label><select id="sessionStudent" required></select><div class="grid"><div><label>Data</label><input id="sessionDate" type="date" required></div><div><label>Hora</label><input id="sessionTime" type="time" required></div><div><label>Duração</label><select id="sessionDuration"><option>30 minutos</option><option>45 minutos</option><option selected>60 minutos</option></select></div><div style="position:relative"><label>Local de treino</label><input id="sessionLocation" autocomplete="off" placeholder="Começa a escrever o local…"><div id="locationSuggestions" class="location-suggestions hidden"></div><small class="muted">Escreve para procurar um local já utilizado ou introduz um novo.</small></div><div><label>Cor deste local</label><input id="sessionLocationColor" type="color" value="#899783" style="height:44px;padding:4px"></div></div><p class="muted">A cor fica associada ao local e será sugerida automaticamente nos próximos treinos nesse mesmo local.</p><button class="primary">Agendar sessão</button></form></div><div class="panel"><h3>Sessões registadas</h3><div class="tablewrap"><table><thead><tr><th>Data</th><th>Hora</th><th>Aluno</th><th>Duração</th><th>Local</th><th>Presença</th></tr></thead><tbody id="sessionList"></tbody></table></div></div><div class="panel"><h3>Enviar horários aos alunos</h3><p class="muted">Escolhe o primeiro dia do período de 7 dias. Preparamos uma mensagem individual por aluno. O envio é feito por ti através do WhatsApp ou email, sem custos de SMS.</p><label>Início do período</label><input id="messageWeekStart" type="date"><div id="weeklyMessageList" class="muted">A carregar horários…</div></div></section>
 
 <section id="payments" class="page admin-only"><h2>Gestão de pagamentos</h2><div class="panel"><h3>Registar pagamento</h3><form id="paymentForm"><label>Aluno</label><select id="paymentStudent" required></select><div class="grid"><div><label>Valor (€)</label><input id="paymentAmount" type="number" min="0" step=".01" required></div><div><label>Data</label><input id="paymentDate" type="date" required></div><div><label>Descrição</label><input id="paymentDescription" placeholder="Mensalidade, sessões…"></div></div><button class="primary">Registar pagamento</button></form></div><div class="panel"><h3>Lembretes de pagamento por WhatsApp</h3><p class="muted">Seleciona o mês para identificar mensalidades em falta. A mensagem fica preparada para cada aluno e só é enviada quando confirmares no WhatsApp.</p><label>Mês a consultar</label><input id="paymentReminderMonth" type="month"><div id="paymentReminderList" class="muted">A carregar lembretes…</div></div><div class="panel"><h3>Histórico</h3><div class="tablewrap"><table><thead><tr><th>Aluno</th><th>Data</th><th>Descrição</th><th>Valor</th></tr></thead><tbody id="paymentList"></tbody></table></div></div></section>
 
@@ -229,8 +229,7 @@ function render(){
  const progressOptions=$('progressExerciseOptions');
  progressOptions.innerHTML=exercises.map(x=>`<option value="${esc(x.name)}"></option>`).join('');
  ['sessionStudent','paymentStudent','workoutStudent','bioStudent'].forEach(fillSelect);
- const locs=[...new Set(sessions.map(s=>(s.location||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-PT'));
- $('trainingLocations').innerHTML=locs.map(x=>`<option value="${esc(x)}"></option>`).join('');
+ renderLocationSuggestions(false);
  $('studentList').innerHTML=students.map(s=>`<tr><td>${esc(s.full_name||s.name)}</td><td>${esc(s.email)}</td><td>${esc(s.phone)}</td><td>${esc(s.objective||s.goal)}</td></tr>`).join('');
  $('sessionList').innerHTML=[...sessions].sort((a,b)=>(a.session_date+a.session_time).localeCompare(b.session_date+b.session_time)).map(s=>`<tr><td>${esc(s.session_date)}</td><td>${esc(s.session_time)}</td><td>${esc(studentName(s.student_id))}</td><td>${esc(s.duration_minutes)} min</td><td><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${/^#[0-9a-f]{6}$/i.test(s.location_color||'')?s.location_color:'#899783'};margin-right:6px"></span>${esc(s.location||'—')}</td><td>${esc(s.attendance)}</td></tr>`).join('');
  renderWeeklyMessages();
@@ -505,7 +504,37 @@ renderWeeklyMessages();
 $('exerciseSearch').addEventListener('input',()=>{if(exercises.length)render()});
 $('exerciseGroupFilter').addEventListener('change',()=>{if(exercises.length)render()});
 $('studentForm').addEventListener('submit',async e=>{e.preventDefault();const row={full_name:$('studentName').value,email:$('studentEmail').value,phone:$('studentPhone').value,objective:$('studentGoal').value,monthly_fee:Number($('studentMonthlyFee').value)||null,auth_user_id:$('studentAuthId').value||null};const {error}=await db.from('students').insert(row);if(error)alert(error.message);else{e.target.reset();await loadAll()}});
-$('sessionLocation').addEventListener('input',()=>{const name=$('sessionLocation').value.trim().toLocaleLowerCase('pt-PT');const previous=[...sessions].reverse().find(s=>(s.location||'').trim().toLocaleLowerCase('pt-PT')===name&&s.location_color);if(previous)$('sessionLocationColor').value=previous.location_color;});
+function locationRecords(){
+ const map=new Map();
+ [...sessions].forEach(s=>{const label=(s.location||'').trim();if(!label)return;const key=label.toLocaleLowerCase('pt-PT');map.set(key,{label,color:s.location_color||'#899783',date:s.session_date||''});});
+ return [...map.values()].sort((a,b)=>b.date.localeCompare(a.date)||a.label.localeCompare(b.label,'pt-PT'));
+}
+function applyLocation(label,color){
+ $('sessionLocation').value=label;
+ if(color&&/^#[0-9a-f]{6}$/i.test(color))$('sessionLocationColor').value=color;
+ $('locationSuggestions').classList.add('hidden');
+}
+function renderLocationSuggestions(showAll=true){
+ const box=$('locationSuggestions');if(!box)return;
+ const q=$('sessionLocation').value.trim().toLocaleLowerCase('pt-PT');
+ const list=locationRecords().filter(x=>!q||x.label.toLocaleLowerCase('pt-PT').includes(q)).slice(0,8);
+ if(!showAll&&!q){box.classList.add('hidden');return;}
+ box.innerHTML=list.length?list.map(x=>'<button type="button" data-location="'+esc(x.label)+'" data-color="'+esc(x.color)+'"><span class="location-dot" style="background:'+(/^#[0-9a-f]{6}$/i.test(x.color)?x.color:'#899783')+'"></span><span>'+esc(x.label)+'</span></button>').join(''):(q?'<div style="padding:11px 12px;color:#777;font-size:13px">Novo local — será guardado quando agendares o treino.</div>':'');
+ box.classList.toggle('hidden',!list.length&&!q);
+}
+$('sessionLocation').addEventListener('focus',()=>renderLocationSuggestions(true));
+$('sessionLocation').addEventListener('input',()=>{
+ const name=$('sessionLocation').value.trim().toLocaleLowerCase('pt-PT');
+ const previous=locationRecords().find(x=>x.label.toLocaleLowerCase('pt-PT')===name);
+ if(previous&&previous.color)$('sessionLocationColor').value=previous.color;
+ renderLocationSuggestions(true);
+});
+$('locationSuggestions').addEventListener('mousedown',e=>{
+ const button=e.target.closest('button[data-location]');if(!button)return;
+ e.preventDefault();applyLocation(button.dataset.location,button.dataset.color);
+});
+$('sessionLocation').addEventListener('keydown',e=>{if(e.key==='Escape')$('locationSuggestions').classList.add('hidden');});
+document.addEventListener('click',e=>{if(!e.target.closest('#sessionLocation')&&!e.target.closest('#locationSuggestions'))$('locationSuggestions').classList.add('hidden');});
 $('sessionForm').addEventListener('submit',async e=>{e.preventDefault();const {error}=await db.from('sessions').insert({student_id:$('sessionStudent').value,session_date:$('sessionDate').value,session_time:$('sessionTime').value,duration_minutes:parseInt($('sessionDuration').value),location:$('sessionLocation').value.trim()||null,location_color:$('sessionLocationColor').value||'#899783',attendance:'Por confirmar'});if(error)alert(error.message);else{e.target.reset();await loadAll()}});
 $('paymentReminderMonth').value=new Date().toISOString().slice(0,7);
 $('paymentReminderMonth').addEventListener('change',renderPaymentReminders);
