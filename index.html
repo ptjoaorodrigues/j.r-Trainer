@@ -758,6 +758,38 @@ body>footer{padding:18px 12px 26px!important;text-align:center!important}
 @media(display-mode:standalone) and (max-width:800px){
  body>header{padding-top:calc(7px + env(safe-area-inset-top))!important}
 }
+
+/* Estado de autenticação: nunca mostrar o dashboard ou navegação no ecrã de login */
+body>#login.hidden{
+ display:none!important;
+ visibility:hidden!important;
+ pointer-events:none!important;
+}
+body>#login:not(.hidden){
+ display:block!important;
+ visibility:visible!important;
+}
+body>#app.hidden{
+ display:none!important;
+ visibility:hidden!important;
+}
+.mobile-app-nav,.mobile-more-sheet{
+ display:none!important;
+}
+body.authenticated .mobile-app-nav{
+ display:flex!important;
+}
+body.authenticated .mobile-more-sheet.open{
+ display:flex!important;
+}
+@media(max-width:800px){
+ body:not(.authenticated) .mobile-app-nav,
+ body:not(.authenticated) .mobile-more-sheet{
+  display:none!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+ }
+}
 </style>
 </head>
 <body>
@@ -1116,6 +1148,7 @@ async function enterApp(user){
  if(!window.jrAccountMenuOutsideClick){window.jrAccountMenuOutsideClick=true;document.addEventListener('click',e=>{if(!e.target.closest('.account-menu-wrap')){document.querySelectorAll('.account-menu').forEach(x=>x.classList.add('hidden'));document.querySelectorAll('.account-menu-trigger').forEach(x=>x.setAttribute('aria-expanded','false'));}});}
  document.querySelectorAll('.admin-only').forEach(el=>el.classList.toggle('hidden',!isAdmin));
  $('myBookingsNav').classList.toggle('hidden',isAdmin);
+ document.body.classList.add('authenticated');
  buildMobileAppNav();
  $('welcome').textContent=isAdmin?'Bem-vindo ao j.r Trainer':'Bem-vindo à tua área de treino';
  $('login').classList.add('hidden');$('app').classList.remove('hidden');$('globalSearchWrap')?.classList.remove('hidden');
@@ -1167,8 +1200,11 @@ $('loginForm').addEventListener('submit',async e=>{
   msg('');
  }catch(error){
   console.error('Falha no início de sessão:',error);
+  document.body.classList.remove('authenticated');
   $('login').classList.remove('hidden');
   $('app').classList.add('hidden');
+  document.getElementById('mobileAppNav')?.remove();
+  document.getElementById('mobileMoreSheet')?.remove();
   const detail=error?.message||'erro inesperado';
   msg('A autenticação foi iniciada, mas não foi possível abrir a área: '+detail+'. Tenta novamente; se persistir, envia esta mensagem ao suporte.');
  }finally{
