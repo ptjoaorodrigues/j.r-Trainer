@@ -112,12 +112,24 @@ footer{text-align:center;padding:20px;color:#888;font-size:12px}
 <p id="loginMsg" class="muted"></p>
 <div class="panel" id="publicSharePanel" style="text-align:center;margin-top:22px">
  <h3 style="color:var(--green);margin-top:0">Partilha a j.r Trainer</h3>
- <p class="muted" style="font-size:13px">Mostra este QR code aos teus alunos ou envia-o para que possam abrir a plataforma rapidamente.</p>
- <img id="platformQr" src="https://api.qrserver.com/v1/create-qr-code/?size=600x600%26format=png%26data=https%3A%2F%2Fptjoaorodrigues.github.io%2Fj.r-Trainer%2F" alt="QR code para aceder à j.r Trainer" style="display:block;width:min(230px,80%);height:auto;margin:12px auto;border:10px solid white;border-radius:12px">
+ <p class="muted" style="font-size:13px">Os teus alunos podem ler o QR Code com a câmara ou tocar no botão para abrir diretamente a plataforma.</p>
+ <div style="max-width:390px;margin:14px auto;padding:16px;background:#F5F3EF;border:1px solid #D8CBB7;border-radius:18px">
+  <div style="background:#35483D;color:#F2EBD8;border-radius:13px;padding:15px;margin-bottom:12px">
+   <div style="font-size:23px;font-weight:800;letter-spacing:1px">j.r TRAINER</div>
+   <div style="font-size:11px;color:#D8CBB7;margin-top:6px">APONTA A CÂMARA E ACede À PLATAFORMA</div>
+  </div>
+  <img id="platformQr" src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&format=png&data=https%3A%2F%2Fptjoaorodrigues.github.io%2Fj.r-Trainer%2F" alt="QR code para aceder à j.r Trainer" style="display:block;width:min(230px,90%);height:auto;margin:12px auto;border:8px solid white;border-radius:12px">
+  <div style="height:5px;width:55%;margin:12px auto;background:#D98245;border-radius:5px"></div>
+  <div style="color:#35483D;font-weight:800;font-size:16px;margin:8px 0">ACESSO À PLATAFORMA</div>
+  <div style="color:#667064;font-size:12px;margin-bottom:13px">Partilha este cartão com os teus alunos</div>
+  <a id="openPlatformDirect" href="https://ptjoaorodrigues.github.io/j.r-Trainer/" target="_blank" rel="noopener" class="primary" style="display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;padding:14px;border-radius:12px;font-weight:800">
+   <span aria-hidden="true">↗</span> ACEDER À PLATAFORMA
+  </a>
+ </div>
  <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
-  <button type="button" class="primary" id="sharePlatformBtn">Partilhar QR code</button>
+  <button type="button" class="primary" id="sharePlatformBtn">Partilhar cartão</button>
   <button type="button" class="secondary" id="sharePlatformLinkBtn">Partilhar link</button>
-  <button type="button" class="secondary" id="downloadPlatformQrBtn">Guardar QR code</button>
+  <button type="button" class="secondary" id="downloadPlatformQrBtn">Guardar QR Code</button>
  </div>
  <p id="sharePlatformStatus" class="muted" style="font-size:12px;margin-bottom:0" aria-live="polite"></p>
 </div>
