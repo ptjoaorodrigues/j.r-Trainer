@@ -247,9 +247,10 @@ body #mobileLogoutBtn{display:block!important;position:fixed!important;right:18p
    <span>Condições de adesão ao PT</span><span aria-hidden="true" style="font-size:15px">＋</span>
   </summary>
   <div style="border-top:1px solid #edf0eb;padding:9px 2px 11px;color:#626d64;font-size:11px;line-height:1.6">
-   <p style="margin:0 0 7px"><strong style="color:#315640">Compromisso mínimo:</strong> a adesão ao acompanhamento de Personal Training tem a duração mínima de 3 meses.</p>
-   <p style="margin:0 0 7px"><strong style="color:#315640">Pagamento:</strong> são devidos os valores correspondentes aos 3 meses iniciais, mesmo que o aluno decida interromper os treinos antes do fim desse período.</p>
-   <p style="margin:0"><strong style="color:#315640">Cancelamento:</strong> solicita-se que a intenção de terminar o acompanhamento seja comunicada, sempre que possível, com 30 dias de antecedência, por consideração pelo trabalho do Personal Trainer e para organização da agenda.</p>
+   <p style="margin:0 0 7px"><strong style="color:#315640">Compromisso inicial:</strong> o acompanhamento tem um período mínimo inicial de 3 meses.</p>
+   <p style="margin:0 0 7px"><strong style="color:#315640">Pagamento:</strong> a mensalidade deve ser paga até ao dia 1 de cada mês. Se o dia 1 coincidir com sábado ou domingo, o pagamento deverá ser efetuado até ao último dia útil do mês anterior.</p>
+   <p style="margin:0 0 7px"><strong style="color:#315640">Cancelamento do acompanhamento:</strong> após o período mínimo inicial, pede-se que a intenção de terminar seja comunicada por escrito, sempre que possível com 30 dias de antecedência, para permitir a organização da agenda. Não existe cobrança automática das mensalidades dos meses restantes apenas por terminar o acompanhamento.</p>
+   <p style="margin:0"><strong style="color:#315640">Alteração ou cancelamento de sessões:</strong> solicita-se aviso com pelo menos 12 horas de antecedência. A reposição será combinada de acordo com a disponibilidade de ambas as partes.</p>
   </div>
  </details>
  <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
@@ -585,7 +586,7 @@ async function loadAll(){
  }catch(e){alert('Erro ao carregar dados. Confirma as colunas e políticas RLS no Supabase: '+e.message)}
 }
 
-const PT_CONTRACT_VERSION='2026-12-15-v6';
+const PT_CONTRACT_VERSION='2026-12-15-v7';
 function ptContractDates(months){
  const start=new Date();start.setHours(0,0,0,0);
  const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
