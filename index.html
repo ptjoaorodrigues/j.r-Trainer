@@ -59,6 +59,7 @@ footer{text-align:center;padding:20px;color:#888;font-size:12px}
 <button data-page="students" class="admin-only">♙ Alunos</button>
 <button data-page="calendar" class="admin-only">▦ Calendário</button>
 <button data-page="payments" class="admin-only">€ Pagamentos</button>
+<button data-page="bioimpedance">◉ Avaliação corporal</button>
 <button data-page="workouts">♧ Planos de treino</button>
 <button data-page="exercises">＋ Exercícios</button>
 <button data-page="progress">↗ Minha evolução</button>
@@ -76,6 +77,20 @@ footer{text-align:center;padding:20px;color:#888;font-size:12px}
 
 <section id="payments" class="page admin-only"><h2>Gestão de pagamentos</h2><div class="panel"><h3>Registar pagamento</h3><form id="paymentForm"><label>Aluno</label><select id="paymentStudent" required></select><div class="grid"><div><label>Valor (€)</label><input id="paymentAmount" type="number" min="0" step=".01" required></div><div><label>Data</label><input id="paymentDate" type="date" required></div><div><label>Descrição</label><input id="paymentDescription" placeholder="Mensalidade, sessões…"></div></div><button class="primary">Registar pagamento</button></form></div><div class="panel"><h3>Histórico</h3><div class="tablewrap"><table><thead><tr><th>Aluno</th><th>Data</th><th>Descrição</th><th>Valor</th></tr></thead><tbody id="paymentList"></tbody></table></div></div></section>
 
+<section id="bioimpedance" class="page"><h2>Avaliação corporal</h2>
+<div class="panel admin-only"><h3>Registar avaliação de bioimpedância</h3>
+<form id="bioForm"><label>Aluno</label><select id="bioStudent" required></select>
+<div class="grid">
+<div><label>Data da avaliação</label><input id="bioDate" type="date" required></div>
+<div><label>Peso corporal (kg)</label><input id="bioWeight" type="number" min="0" step="0.1"></div>
+<div><label>Gordura corporal (%)</label><input id="bioFatPct" type="number" min="0" max="100" step="0.1"></div>
+<div><label>Massa gorda (kg)</label><input id="bioFatMass" type="number" min="0" step="0.1"></div>
+<div><label>Massa muscular (kg)</label><input id="bioMuscle" type="number" min="0" step="0.1"></div>
+<div><label>Gordura visceral (índice)</label><input id="bioVisceral" type="number" min="0" step="0.1"></div>
+</div><label>Observações (opcional)</label><textarea id="bioNotes" rows="2"></textarea>
+<button class="primary">Guardar avaliação</button></form></div>
+<div class="panel"><h3>Histórico de avaliações</h3><div id="bioHistory" class="tablewrap">Ainda não existem avaliações.</div></div>
+</section>
 <section id="workouts" class="page"><h2>Planos de treino</h2><div class="panel admin-only"><h3>Criar plano</h3><form id="workoutForm"><label>Aluno</label><select id="workoutStudent" required></select><label>Nome do plano</label><input id="workoutName" required placeholder="Plano A — Membros superiores"><label>Exercícios e prescrição</label><textarea id="workoutDetails" rows="6" required placeholder="Supino — 3 séries x 12 repetições"></textarea><button class="primary">Guardar plano</button></form></div><div id="workoutList"></div></section>
 
 <section id="exercises" class="page"><h2>Biblioteca de exercícios</h2><div class="panel admin-only"><h3>Biblioteca inicial</h3><p class="muted">Carrega um conjunto inicial de exercícios por grupo muscular. Os exercícios já existentes não serão duplicados.</p><button type="button" class="primary" id="seedExercisesBtn">Carregar exercícios iniciais</button><p id="seedExercisesMsg" class="muted"></p></div><div class="panel admin-only"><h3>Adicionar exercício</h3><form id="exerciseForm"><label>Nome</label><input id="exerciseName" required><div class="grid"><div><label>Grupo muscular</label><select id="exerciseMuscle"><option>Peito</option><option>Costas</option><option>Ombros</option><option>Bíceps</option><option>Tríceps</option><option>Pernas</option><option>Glúteos</option><option>Abdómen</option><option>Corpo inteiro</option></select></div><div><label>Equipamento</label><input id="exerciseEquipment" placeholder="Halteres, máquina, elástico…"></div><div><label>Objetivo</label><select id="exerciseGoal"><option>Hipertrofia</option><option>Força</option><option>Emagrecimento</option><option>Mobilidade</option><option>Resistência</option></select></div><div><label>Dificuldade</label><select id="exerciseLevel"><option>Iniciante</option><option>Intermédio</option><option>Avançado</option></select></div></div><label>Instruções</label><textarea id="exerciseInstructions" rows="3"></textarea><label>Link de fotografia (opcional)</label><input id="exerciseMedia" type="url" placeholder="https://…"><label>Link do vídeo de demonstração (YouTube)</label><input id="exerciseVideo" type="url" placeholder="https://www.youtube.com/watch?v=…"><button class="primary">Adicionar exercício</button></form></div><div class="panel"><div class="grid"><div><label for="exerciseSearch">Pesquisar exercício</label><input id="exerciseSearch" placeholder="Pesquisar pelo nome…" /></div><div><label for="exerciseGroupFilter">Filtrar por grupo muscular</label><select id="exerciseGroupFilter"><option value="">Todos os grupos musculares</option></select></div></div><div id="exerciseCount" class="muted"></div><div id="exerciseList"></div></div></section>
@@ -90,7 +105,7 @@ footer{text-align:center;padding:20px;color:#888;font-size:12px}
 const SUPABASE_URL = 'https://vohpgedzntdstjnvmmli.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZvaHBnZWR6bnRkc3RqbnZtbWxpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNzk1OTcsImV4cCI6MjExMjg1NTU5N30.tviOg70lcajLu7ZAswlNj8TQr28uFgSok1QA9AUl6G0';
 let db = null, currentUser = null, currentProfile = null, isAdmin = false;
-let students=[], sessions=[], payments=[], workouts=[], exercises=[], progress=[];
+let students=[], sessions=[], payments=[], workouts=[], exercises=[], progress=[], bioAssessments=[];
 
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -158,6 +173,7 @@ async function loadAll(){
   workouts=await rows('workout_plans',db.from('workout_plans').select('*').order('created_at',{ascending:false}));
   exercises=await rows('exercises',db.from('exercises').select('*').order('name'));
   progress=await rows('training_progress',db.from('training_progress').select('*').order('recorded_at',{ascending:false}));
+  bioAssessments=await rows('bioimpedance_assessments',db.from('bioimpedance_assessments').select('*').order('assessment_date',{ascending:false}));
   render();
  }catch(e){alert('Erro ao carregar dados. Confirma as colunas e políticas RLS no Supabase: '+e.message)}
 }
@@ -186,7 +202,7 @@ function render(){
  $('totalExercises').textContent=exercises.length;
  const progressOptions=$('progressExerciseOptions');
  progressOptions.innerHTML=exercises.map(x=>`<option value="${esc(x.name)}"></option>`).join('');
- ['sessionStudent','paymentStudent','workoutStudent'].forEach(fillSelect);
+ ['sessionStudent','paymentStudent','workoutStudent','bioStudent'].forEach(fillSelect);
  $('studentList').innerHTML=students.map(s=>`<tr><td>${esc(s.full_name||s.name)}</td><td>${esc(s.email)}</td><td>${esc(s.phone)}</td><td>${esc(s.objective||s.goal)}</td></tr>`).join('');
  $('sessionList').innerHTML=sessions.map(s=>`<tr><td>${esc(s.session_date)}</td><td>${esc(s.session_time)}</td><td>${esc(studentName(s.student_id))}</td><td>${esc(s.duration_minutes)} min</td><td>${esc(s.attendance)}</td></tr>`).join('');
  renderWeeklyMessages();
@@ -204,6 +220,8 @@ function render(){
  $('exerciseList').innerHTML=filteredExercises.map(x=>{const embed=x.video_url?youtubeEmbed(x.video_url):null;const searchUrl='https://www.youtube.com/results?search_query='+encodeURIComponent((x.name||'')+' execução exercício técnica');return `<div class="exercise"><strong>${esc(x.name)}</strong><p>${esc(x.muscle_group)} · ${esc(x.equipment)}</p><p>${esc(x.instructions)}</p>${x.image_url?`<img src="${esc(x.image_url)}" alt="${esc(x.name)}" style="max-width:220px;border-radius:8px">`:''}${embed?`<div style="position:relative;width:100%;max-width:560px;aspect-ratio:16/9;margin-top:12px"><iframe src="${embed}" title="Demonstração de ${esc(x.name)}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:10px" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`:x.video_url?`<p><a class="button-link" href="${esc(x.video_url)}" target="_blank" rel="noopener">Abrir vídeo</a></p>`:`<p><a class="button-link" href="${searchUrl}" target="_blank" rel="noopener">Procurar vídeo de demonstração</a></p>`}</div>`}).join('')||'<p class="muted">Ainda não existem exercícios.</p>';
  $('upcoming').innerHTML=sessions.slice(0,6).map(s=>`<p>${esc(s.session_date)} · ${esc(s.session_time)} · ${esc(studentName(s.student_id))}</p>`).join('')||'Sem sessões registadas.';
  $('progressList').innerHTML=progress.map(p=>`<div class="exercise">${esc(p.weight)} kg · ${esc(p.reps_completed)} repetições <small>${esc(p.notes)}</small></div>`).join('');
+ const bioRows=bioAssessments.map(a=>`<tr><td>${esc(a.assessment_date)}</td><td>${esc(studentName(a.student_id))}</td><td>${a.weight_kg==null?'—':esc(a.weight_kg)+' kg'}</td><td>${a.body_fat_percentage==null?'—':esc(a.body_fat_percentage)+'%'}</td><td>${a.fat_mass_kg==null?'—':esc(a.fat_mass_kg)+' kg'}</td><td>${a.muscle_mass_kg==null?'—':esc(a.muscle_mass_kg)+' kg'}</td><td>${a.visceral_fat_level==null?'—':esc(a.visceral_fat_level)}</td><td>${esc(a.notes||'')}</td></tr>`).join('');
+ $('bioHistory').innerHTML=bioRows?`<table><thead><tr><th>Data</th><th>Aluno</th><th>Peso</th><th>Gordura</th><th>Massa gorda</th><th>Massa muscular</th><th>Visceral</th><th>Observações</th></tr></thead><tbody>${bioRows}</tbody></table>`:'Ainda não existem avaliações registadas.';
 }
 $('seedExercisesBtn').addEventListener('click',async()=>{
  const seed=[
@@ -463,6 +481,17 @@ $('paymentForm').addEventListener('submit',async e=>{e.preventDefault();const {e
 $('workoutForm').addEventListener('submit',async e=>{e.preventDefault();const {error}=await db.from('workout_plans').insert({student_id:$('workoutStudent').value,name:$('workoutName').value,notes:$('workoutDetails').value});if(error)alert(error.message);else{e.target.reset();await loadAll()}});
 $('exerciseForm').addEventListener('submit',async e=>{e.preventDefault();const {error}=await db.from('exercises').insert({name:$('exerciseName').value,muscle_group:$('exerciseMuscle').value,equipment:$('exerciseEquipment').value,instructions:$('exerciseInstructions').value,image_url:$('exerciseMedia').value||null,video_url:$('exerciseVideo').value.trim()||null});if(error)alert(error.message);else{e.target.reset();await loadAll()}});
 $('progressForm').addEventListener('submit',async e=>{e.preventDefault();const {error}=await db.from('training_progress').insert({student_id:students[0]?.id,plan_exercise_id:null,weight:Number($('progressWeight').value)||null,reps_completed:Number($('progressReps').value)||null,notes:$('progressExercise').value.trim()+' — '+$('progressNotes').value});if(error)alert(error.message);else{e.target.reset();await loadAll()}});
+$('bioDate').value=new Date().toISOString().slice(0,10);
+$('bioForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const value=id=>$(id).value.trim()===''?null:Number($(id).value);
+ const row={student_id:$('bioStudent').value,assessment_date:$('bioDate').value,weight_kg:value('bioWeight'),body_fat_percentage:value('bioFatPct'),fat_mass_kg:value('bioFatMass'),muscle_mass_kg:value('bioMuscle'),visceral_fat_level:value('bioVisceral'),notes:$('bioNotes').value.trim()||null};
+ if(!row.student_id){alert('Seleciona um aluno.');return}
+ if(Object.values(row).every(v=>v===null||v==='')){alert('Preenche pelo menos um indicador.');return}
+ const {error}=await db.from('bioimpedance_assessments').insert(row);
+ if(error){alert('Não foi possível guardar a avaliação: '+error.message);return}
+ e.target.reset();$('bioDate').value=new Date().toISOString().slice(0,10);await loadAll();
+});
 init();
 </script>
 <script>
