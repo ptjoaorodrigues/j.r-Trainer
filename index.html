@@ -110,6 +110,17 @@ footer{text-align:center;padding:20px;color:#888;font-size:12px}
  <button type="button" class="primary" id="savePasswordBtn">Guardar nova palavra-passe</button>
 </div>
 <p id="loginMsg" class="muted"></p>
+<div class="panel" id="publicSharePanel" style="text-align:center;margin-top:22px">
+ <h3 style="color:var(--green);margin-top:0">Partilha a j.r Trainer</h3>
+ <p class="muted" style="font-size:13px">Mostra este QR code aos teus alunos ou envia-o para que possam abrir a plataforma rapidamente.</p>
+ <img id="platformQr" src="./jr-trainer-qr.png" alt="QR code para aceder à j.r Trainer" style="display:block;width:min(230px,80%);height:auto;margin:12px auto;border:10px solid white;border-radius:12px">
+ <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
+  <button type="button" class="primary" id="sharePlatformBtn">Partilhar QR code</button>
+  <button type="button" class="secondary" id="sharePlatformLinkBtn">Partilhar link</button>
+  <button type="button" class="secondary" id="downloadPlatformQrBtn">Guardar QR code</button>
+ </div>
+ <p id="sharePlatformStatus" class="muted" style="font-size:12px;margin-bottom:0" aria-live="polite"></p>
+</div>
 </section>
 
 <div id="app" class="layout hidden">
@@ -955,6 +966,26 @@ $('chatSendAudio').addEventListener('click',async()=>{
 });
 $('chatCancelAudio').addEventListener('click',()=>{resetChatAudio();$('chatAudioStatus').textContent='Gravação cancelada.';});
 $('chatForm').addEventListener('submit',async e=>{e.preventDefault();const body=$('chatInput').value.trim();if(!body||!selectedChatStudentId)return;const send=e.target.querySelector('button[type="submit"]');send.disabled=true;const {error}=await db.from('chat_messages').insert({student_id:selectedChatStudentId,sender_id:currentUser.id,body});send.disabled=false;if(error){alert('Não foi possível enviar a mensagem: '+error.message);return;}$('chatInput').value='';await loadAll();});
+
+const PLATFORM_URL='https://ptjoaorodrigues.github.io/j.r-Trainer/';
+const PLATFORM_QR_URL='https://ptjoaorodrigues.github.io/j.r-Trainer/jr-trainer-qr.png';
+$('sharePlatformBtn').addEventListener('click',async()=>{
+ const status=$('sharePlatformStatus');const title='j.r Trainer';const text='Acede à plataforma j.r Trainer através deste QR code ou link: '+PLATFORM_URL;
+ try{
+  const response=await fetch(PLATFORM_QR_URL,{cache:'no-store'});if(!response.ok)throw new Error('QR indisponível');
+  const blob=await response.blob();const file=new File([blob],'j.r-Trainer-QR.png',{type:'image/png'});
+  if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){await navigator.share({title,text,files:[file]});status.textContent='QR code partilhado.';}
+  else if(navigator.share){await navigator.share({title,text,url:PLATFORM_URL});status.textContent='Link da plataforma partilhado.';}
+  else{window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');status.textContent='Escolhe o contacto no WhatsApp para enviar o link.';}
+ }catch(err){if(err.name!=='AbortError'){window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');status.textContent='Podes enviar o link pelo WhatsApp ou guardar o QR code.';}}
+});
+$('sharePlatformLinkBtn').addEventListener('click',async()=>{
+ const text='Acede à j.r Trainer: '+PLATFORM_URL;
+ if(navigator.share){try{await navigator.share({title:'j.r Trainer',text,url:PLATFORM_URL});}catch(e){}}
+ else{window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');}
+});
+$('downloadPlatformQrBtn').addEventListener('click',()=>{const a=document.createElement('a');a.href=PLATFORM_QR_URL;a.download='j.r-Trainer-QR.png';document.body.appendChild(a);a.click();a.remove();$('sharePlatformStatus').textContent='QR code pronto para guardar e enviar.';});
+
 init();
 </script>
 <script>

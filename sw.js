@@ -1,5 +1,5 @@
-const CACHE_NAME = 'jr-trainer-shell-v31';
-const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './app-icon-2026.png', './apple-touch-icon.png'];
+const CACHE_NAME = 'jr-trainer-shell-v32';
+const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './app-icon-2026.png', './jr-trainer-qr.png', './apple-touch-icon.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
 });
