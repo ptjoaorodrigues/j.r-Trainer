@@ -81,6 +81,13 @@ footer{text-align:center;padding:20px;color:#888;font-size:12px}
 .workout-empty h3{color:var(--green);margin:0 0 8px}.workout-empty p{color:#777;font-size:14px;line-height:1.5;margin:0 auto;max-width:330px}
 @media(min-width:850px){#workoutList{grid-template-columns:repeat(auto-fit,minmax(340px,1fr));align-items:start}}
 @media(max-width:420px){.workout-card-heading{padding:16px}.workout-heading-text h3{font-size:18px}.workout-plan-summary{font-size:11px}.workout-exercise-list{padding:7px 12px 12px}}
+
+.workout-done-button{margin:0 16px 16px;width:calc(100% - 32px);border-radius:12px;padding:14px;background:var(--orange);font-size:14px}
+.workout-last-done{margin:0 16px 14px;padding:10px 12px;border-radius:10px;background:#edf2eb;color:#405b43;font-size:12px;font-weight:700}
+.workout-completion-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #eee}
+.workout-completion-row:last-child{border-bottom:0}
+.workout-completion-row p{margin:5px 0 0;color:#777;font-size:12px}
+.workout-completion-check{white-space:nowrap;color:#456548;background:#edf2eb;border-radius:20px;padding:7px 10px;font-size:11px;font-weight:800}
 </style>
 </head>
 <body>
@@ -152,7 +159,7 @@ footer{text-align:center;padding:20px;color:#888;font-size:12px}
 <button class="primary">Guardar avaliação</button></form></div>
 <div class="panel"><h3>Histórico de avaliações</h3><div id="bioHistory" class="tablewrap">Ainda não existem avaliações.</div></div>
 </section>
-<section id="workouts" class="page"><h2>Planos de treino</h2><div class="panel admin-only"><h3>Criar plano</h3><form id="workoutForm"><label>Aluno</label><select id="workoutStudent" required></select><label>Nome do plano</label><input id="workoutName" required placeholder="Plano A — Membros superiores"><label>Exercícios e prescrição</label><textarea id="workoutDetails" rows="6" required placeholder="Supino — 3 séries x 12 repetições"></textarea><button class="primary">Guardar plano</button></form></div><div id="workoutList"></div></section>
+<section id="workouts" class="page"><h2>Planos de treino</h2><div class="panel admin-only"><h3>Criar plano</h3><form id="workoutForm"><label>Aluno</label><select id="workoutStudent" required></select><label>Nome do plano</label><input id="workoutName" required placeholder="Plano A — Membros superiores"><label>Exercícios e prescrição</label><textarea id="workoutDetails" rows="6" required placeholder="Supino — 3 séries x 12 repetições"></textarea><button class="primary">Guardar plano</button></form></div><div id="workoutList"></div><div class="panel admin-only"><h3>Registos de treinos realizados</h3><p class="muted">Aqui recebes a informação sempre que um aluno registar que realizou um dos seus planos.</p><div id="workoutCompletionAdmin"></div></div><div class="panel"><h3>Os meus treinos realizados</h3><div id="workoutCompletionStudent"></div></div></section>
 
 <section id="exercises" class="page"><h2>Biblioteca de exercícios</h2><div class="panel admin-only"><h3>Biblioteca inicial</h3><p class="muted">Carrega um conjunto inicial de exercícios por grupo muscular. Os exercícios já existentes não serão duplicados.</p><button type="button" class="primary" id="seedExercisesBtn">Carregar exercícios iniciais</button><p id="seedExercisesMsg" class="muted"></p></div><div class="panel admin-only"><h3>Adicionar exercício</h3><form id="exerciseForm"><label>Nome</label><input id="exerciseName" required><div class="grid"><div><label>Grupo muscular</label><select id="exerciseMuscle"><option>Peito</option><option>Costas</option><option>Ombros</option><option>Bíceps</option><option>Tríceps</option><option>Pernas</option><option>Glúteos</option><option>Abdómen</option><option>Corpo inteiro</option></select></div><div><label>Equipamento</label><input id="exerciseEquipment" placeholder="Halteres, máquina, elástico…"></div><div><label>Objetivo</label><select id="exerciseGoal"><option>Hipertrofia</option><option>Força</option><option>Emagrecimento</option><option>Mobilidade</option><option>Resistência</option></select></div><div><label>Dificuldade</label><select id="exerciseLevel"><option>Iniciante</option><option>Intermédio</option><option>Avançado</option></select></div></div><label>Instruções</label><textarea id="exerciseInstructions" rows="3"></textarea><label>Link de fotografia (opcional)</label><input id="exerciseMedia" type="url" placeholder="https://…"><label>Link do vídeo de demonstração (YouTube)</label><input id="exerciseVideo" type="url" placeholder="https://www.youtube.com/watch?v=…"><button class="primary">Adicionar exercício</button></form></div><div class="panel"><div class="grid"><div><label for="exerciseSearch">Pesquisar exercício</label><input id="exerciseSearch" placeholder="Pesquisar pelo nome…" /></div><div><label for="exerciseGroupFilter">Filtrar por grupo muscular</label><select id="exerciseGroupFilter"><option value="">Todos os grupos musculares</option></select></div></div><div id="exerciseCount" class="muted"></div><div id="exerciseList"></div></div></section>
 
@@ -166,7 +173,7 @@ footer{text-align:center;padding:20px;color:#888;font-size:12px}
 const SUPABASE_URL = 'https://vohpgedzntdstjnvmmli.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZvaHBnZWR6bnRkc3RqbnZtbWxpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNzk1OTcsImV4cCI6MjExMjg1NTU5N30.tviOg70lcajLu7ZAswlNj8TQr28uFgSok1QA9AUl6G0';
 let db = null, currentUser = null, currentProfile = null, isAdmin = false, editingSessionId = null;
-let students=[], sessions=[], payments=[], workouts=[], exercises=[], progress=[], bioAssessments=[];
+let students=[], sessions=[], payments=[], workouts=[], exercises=[], progress=[], bioAssessments=[], workoutCompletions=[];
 
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -236,6 +243,7 @@ async function loadAll(){
   exercises=await rows('exercises',db.from('exercises').select('*').order('name'));
   progress=await rows('training_progress',db.from('training_progress').select('*').order('recorded_at',{ascending:false}));
   bioAssessments=await rows('bioimpedance_assessments',db.from('bioimpedance_assessments').select('*').order('assessment_date',{ascending:false}));
+  workoutCompletions=await rows('workout_completions',db.from('workout_completions').select('*').order('completed_at',{ascending:false}));
   render();
  }catch(e){alert('Erro ao carregar dados. Confirma as colunas e políticas RLS no Supabase: '+e.message)}
 }
@@ -399,8 +407,12 @@ function render(){
    const pills=[sets?sets[1]+' séries':'',reps?reps[1]+' repetições':'',rest?rest[1]+' s descanso':''].filter(Boolean);
    return `<article class="workout-exercise"><div class="workout-exercise-number">${String(index+1).padStart(2,'0')}</div><div class="workout-exercise-body"><h4>${esc(title)}</h4>${pills.length?`<div class="workout-prescription-pills">${pills.map(p=>`<span>${esc(p)}</span>`).join('')}</div>`:''}<p>${esc(line)}</p></div></article>`;
   }).join('');
-  return `<article class="workout-card"><div class="workout-card-heading"><div class="workout-heading-icon">♧</div><div class="workout-heading-text"><span class="workout-eyebrow">O TEU TREINO</span><h3>${esc(w.name||'Plano de treino')}</h3>${isAdmin?`<p>Aluno: <strong>${esc(studentName(w.student_id))}</strong></p>`:''}</div></div><div class="workout-plan-summary"><span>▤ ${lines.length} ${lines.length===1?'exercício / bloco':'exercícios / blocos'}</span><span>Prescrição do teu Personal Trainer</span></div><div class="workout-exercise-list">${items||'<p class="muted">O teu personal trainer ainda não adicionou os exercícios a este plano.</p>'}</div></article>`;
+  const done=workoutCompletions.filter(c=>c.plan_id===w.id).sort((a,b)=>new Date(b.completed_at)-new Date(a.completed_at));const lastDone=done[0];const doneInfo=lastDone?`<div class="workout-last-done">✓ Último treino realizado: ${new Date(lastDone.completed_at).toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'})}</div>`:'';const completeAction=!isAdmin?`<button type="button" class="primary workout-done-button" data-workout-done="${esc(w.id)}">Registar treino realizado</button>`:'';
+  return `<article class="workout-card"><div class="workout-card-heading"><div class="workout-heading-icon">♧</div><div class="workout-heading-text"><span class="workout-eyebrow">O TEU TREINO</span><h3>${esc(w.name||'Plano de treino')}</h3>${isAdmin?`<p>Aluno: <strong>${esc(studentName(w.student_id))}</strong></p>`:''}</div></div><div class="workout-plan-summary"><span>▤ ${lines.length} ${lines.length===1?'exercício / bloco':'exercícios / blocos'}</span><span>Prescrição do teu Personal Trainer</span></div><div class="workout-exercise-list">${items||'<p class="muted">O teu personal trainer ainda não adicionou os exercícios a este plano.</p>'}</div>${doneInfo}${completeAction}</article>`;
  }).join('')||'<div class="workout-empty"><div class="workout-empty-icon">♧</div><h3>Ainda não tens planos disponíveis</h3><p>Quando o teu personal trainer preparar o teu treino, vais encontrá-lo aqui.</p></div>';
+ const completionRows=workoutCompletions.map(c=>{const plan=workouts.find(w=>w.id===c.plan_id);return {c,plan}}).filter(x=>x.plan).slice(0,30);
+ if($('workoutCompletionAdmin'))$('workoutCompletionAdmin').innerHTML=completionRows.length?completionRows.map(({c,plan})=>`<div class="workout-completion-row"><div><strong>${esc(studentName(c.student_id))}</strong><p>${esc(plan.name)} · ${new Date(c.completed_at).toLocaleString('pt-PT',{dateStyle:'medium',timeStyle:'short'})}</p></div><span class="workout-completion-check">✓ Realizado</span></div>`).join(''):'<p class="muted">Ainda não existem registos de treinos realizados.</p>';
+ if($('workoutCompletionStudent'))$('workoutCompletionStudent').innerHTML=completionRows.length?completionRows.filter(x=>!isAdmin?x.c.student_id===students[0]?.id:true).map(({c,plan})=>`<div class="workout-completion-row"><div><strong>${esc(plan.name)}</strong><p>${new Date(c.completed_at).toLocaleString('pt-PT',{dateStyle:'medium',timeStyle:'short'})}</p></div><span class="workout-completion-check">✓ Realizado</span></div>`).join(''):'<p class="muted">Ainda não registaste nenhum treino concluído.</p>';
  const q=($('exerciseSearch').value||'').toLowerCase();
  const group=$('exerciseGroupFilter').value||'';
  const groups=[...new Set(exercises.map(x=>x.muscle_group).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-PT'));
@@ -795,6 +807,18 @@ $('feeList').addEventListener('change',async e=>{
 $('feeForm').addEventListener('submit',async e=>{e.preventDefault();const id=$('feeStudent').value;const amount=Number($('feeAmount').value);if(!id||!Number.isFinite(amount)||amount<0)return;const {error}=await db.from('students').update({monthly_fee:amount}).eq('id',id);if(error){$('feeMessage').textContent='Não foi possível guardar: '+error.message;return;}$('feeMessage').textContent='Mensalidade guardada. Os resumos financeiros serão atualizados automaticamente.';await loadAll();$('feeStudent').value=id;$('feeAmount').value=amount;});
 $('paymentForm').addEventListener('submit',async e=>{e.preventDefault();const {error}=await db.from('payments').insert({student_id:$('paymentStudent').value,amount:Number($('paymentAmount').value),payment_date:$('paymentDate').value,description:$('paymentDescription').value});if(error)alert(error.message);else{e.target.reset();await loadAll()}});
 $('workoutForm').addEventListener('submit',async e=>{e.preventDefault();const {error}=await db.from('workout_plans').insert({student_id:$('workoutStudent').value,name:$('workoutName').value,notes:$('workoutDetails').value});if(error)alert(error.message);else{e.target.reset();await loadAll()}});
+$('workoutList').addEventListener('click',async e=>{
+ const btn=e.target.closest('[data-workout-done]');if(!btn)return;
+ const plan=workouts.find(w=>String(w.id)===String(btn.dataset.workoutDone));if(!plan)return;
+ const student=students.find(x=>x.auth_user_id===currentUser?.id)||students[0];
+ if(!student){alert('Não foi possível identificar a tua ficha de aluno. Contacta o teu Personal Trainer.');return;}
+ if(!confirm('Confirmas que realizaste o plano "'+plan.name+'"? O teu Personal Trainer receberá esta informação.'))return;
+ btn.disabled=true;btn.textContent='A registar…';
+ const {error}=await db.from('workout_completions').insert({plan_id:plan.id,student_id:student.id});
+ if(error){btn.disabled=false;btn.textContent='Registar treino realizado';alert('Não foi possível registar: '+error.message);return;}
+ await loadAll();
+ alert('Treino registado! O teu Personal Trainer já pode consultar esta informação.');
+});
 $('exerciseForm').addEventListener('submit',async e=>{e.preventDefault();const {error}=await db.from('exercises').insert({name:$('exerciseName').value,muscle_group:$('exerciseMuscle').value,equipment:$('exerciseEquipment').value,instructions:$('exerciseInstructions').value,image_url:$('exerciseMedia').value||null,video_url:$('exerciseVideo').value.trim()||null});if(error)alert(error.message);else{e.target.reset();await loadAll()}});
 $('progressStudentFilter').addEventListener('change',()=>{window.jrSelectedProgressExercise='';render()});
 $('progressList').addEventListener('click',e=>{
