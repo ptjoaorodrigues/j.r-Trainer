@@ -310,7 +310,7 @@ main{font-size:calc(15px * var(--app-font-scale,1))}
 </style>
 </head>
 <body>
-<header><div class="brand-lockup"><img src="./icon.svg?v=11" alt="j.r Trainer"></div><div id="userArea"></div><div class="global-search-wrap"><button type="button" id="globalSearchOpen" class="global-search-trigger" aria-label="Pesquisar na plataforma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span>Pesquisar</span><kbd>⌘ K</kbd></button><div id="globalSearchPanel" class="global-search-panel hidden"><div class="global-search-input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="globalSearchInput" type="search" placeholder="Pesquisar alunos, sessões, pagamentos…" autocomplete="off"><button type="button" id="globalSearchClose" aria-label="Fechar pesquisa">×</button></div><div id="globalSearchResults" class="global-search-results"><p class="muted">Escreve para pesquisar em toda a plataforma.</p></div></div></div>
+<header><div class="brand-lockup"><img src="./icon.svg?v=11" alt="j.r Trainer"></div><div id="userArea"></div><div class="global-search-wrap hidden" id="globalSearchWrap"><button type="button" id="globalSearchOpen" class="global-search-trigger" aria-label="Pesquisar na plataforma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span>Pesquisar</span><kbd>⌘ K</kbd></button><div id="globalSearchPanel" class="global-search-panel hidden"><div class="global-search-input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="globalSearchInput" type="search" placeholder="Pesquisar alunos, sessões, pagamentos…" autocomplete="off"><button type="button" id="globalSearchClose" aria-label="Fechar pesquisa">×</button></div><div id="globalSearchResults" class="global-search-results"><p class="muted">Escreve para pesquisar em toda a plataforma.</p></div></div></div>
 
 <section id="login">
 <div class="login-brand"><img src="./jr-trainer-icon-180-clean.png?v=13" alt="Logótipo j.r Trainer"><h2>Acesso j.r Trainer</h2></div>
@@ -516,6 +516,7 @@ function setupGlobalSearch(){
   const add=(title,detail,pageId,terms='',action=null)=>out.push({title:String(title||''),detail:String(detail||''),pageId,hay:(String(title||'')+' '+String(detail||'')+' '+terms).toLocaleLowerCase('pt-PT'),action});
   const pages=[['Dashboard','Resumo e atalhos','dashboard'],['Alunos','Gestão de alunos, adicionar aluno, disponibilidade semanal','students'],['Agenda','Agenda semanal, proposta automática, horários','agenda'],['Marcações','Agendar sessões, calendário','calendar'],['Pagamentos','Pagamentos recebidos, histórico','payments'],['Mensalidades','Mensalidades e valores','fees'],['Chat','Mensagens, fotografias, vídeos','chat'],['Planos de treino','Treinos e exercícios prescritos','workouts'],['Exercícios','Biblioteca de exercícios','exercises'],['Avaliação corporal','Bioimpedância e avaliações','bioimpedance'],['Minha evolução','Progresso e resultados','progress'],['Ferramentas e definições','Tamanho do texto, lembretes, preferências','tools']];
   pages.forEach(p=>add(p[0],p[1],p[2]));
+  document.querySelectorAll('.page').forEach(section=>{const pageId=section.id;section.querySelectorAll('h2,h3,h4,label,button').forEach(el=>{const label=(el.innerText||el.textContent||'').trim();if(label&&label.length>2)add(label,'Secção ou ferramenta',pageId);});});
   if(typeof students!=='undefined')students.forEach(st=>add(st.full_name||st.name,'Aluno · '+(st.email||'')+' '+(st.phone||''),'students','aluno '+(st.goal||'')));
   if(typeof sessions!=='undefined')sessions.forEach(x=>add(studentName(x.student_id),'Sessão · '+(x.session_date||'')+' às '+(x.session_time||'')+' · '+(x.location||''),'agenda','marcação treino'));
   if(typeof payments!=='undefined')payments.forEach(x=>add(studentName(x.student_id),'Pagamento · '+(x.payment_date||'')+' · '+(x.amount||0)+' €','payments','mensalidade recebido'));
@@ -541,7 +542,7 @@ function setupSessionReminders(){
  const key='jr-trainer-session-reminders',leadKey='jr-trainer-session-reminder-lead';
  enabled.checked=localStorage.getItem(key)==='true';lead.value=localStorage.getItem(leadKey)||'30';
  const renderStatus=()=>{status.textContent=enabled.checked?'Lembretes ativos · '+lead.options[lead.selectedIndex].text+'. A plataforma precisa de estar aberta para disparar os avisos.':'Desativado. Podes ativar quando quiseres.';};
- enabled.addEventListener('change',()=>{localStorage.setItem(key,String(enabled.checked));renderStatus();schedule();});
+ enabled.addEventListener('change',async()=>{if(enabled.checked&&typeof Notification!=='undefined'&&Notification.permission==='default'){const permission=await Notification.requestPermission();if(permission!=='granted'){enabled.checked=false;localStorage.setItem(key,'false');status.textContent='Permissão de notificações não concedida. Podes ativá-la nas definições do dispositivo.';return;}}localStorage.setItem(key,String(enabled.checked));renderStatus();schedule();});
  lead.addEventListener('change',()=>{localStorage.setItem(leadKey,lead.value);renderStatus();schedule();});
  let timers=[];
  function schedule(){
@@ -555,7 +556,7 @@ function setupSessionReminders(){
     const title='Sessão a começar em '+lead.value+' minutos';
     const body=studentName(sess.student_id)+(sess.location?' · '+sess.location:'');
     try{
-     if('serviceWorker' in navigator&&Notification.permission==='granted'){
+     if('serviceWorker' in navigator&&typeof Notification!=='undefined'&&Notification.permission==='granted'){
       const reg=await navigator.serviceWorker.ready;await reg.showNotification(title,{body,icon:'./jr-trainer-icon-180-clean.png?v=24',tag:'session-'+sess.id,data:{url:'https://ptjoaorodrigues.github.io/j.r-Trainer/'}});
      }else{
       const toast=document.createElement('div');toast.className='session-reminder-toast';toast.textContent=title+' — '+body;document.body.appendChild(toast);setTimeout(()=>toast.remove(),12000);
@@ -678,7 +679,7 @@ async function enterApp(user){
  document.querySelectorAll('.admin-only').forEach(el=>el.classList.toggle('hidden',!isAdmin));
  $('myBookingsNav').classList.toggle('hidden',isAdmin);
  $('welcome').textContent=isAdmin?'Bem-vindo ao j.r Trainer':'Bem-vindo à tua área de treino';
- $('login').classList.add('hidden');$('app').classList.remove('hidden');
+ $('login').classList.add('hidden');$('app').classList.remove('hidden');$('globalSearchWrap')?.classList.remove('hidden');
  showStatus('Sessão iniciada. A carregar os dados da plataforma…');
  refreshPushStatus();
  try{
