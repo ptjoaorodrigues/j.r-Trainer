@@ -370,6 +370,30 @@ main{font-size:calc(15px * var(--app-font-scale,1))}
  input,select,textarea{font-size:16px}
 }
 @media(max-width:380px){.mobile-app-nav button{font-size:9px}.mobile-app-nav button .mobile-tab-icon{font-size:17px}.mobile-more-list{grid-template-columns:1fr}}
+
+/* Login mais limpo: apenas acesso e partilha, sem conteúdo interno da plataforma */
+#login{max-width:430px;width:calc(100% - 28px);margin:clamp(20px,5vh,48px) auto;padding:24px 20px}
+.login-share-card{max-width:280px;margin:18px auto 0!important;padding:14px!important;text-align:center;border-radius:16px!important;background:#fff}
+.login-share-heading{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 0 8px;color:var(--green);text-align:left}
+.login-share-mark{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:var(--green);color:#fff;font-size:13px;font-weight:800;letter-spacing:-.6px}
+.login-share-heading>span:last-child{display:flex;flex-direction:column;gap:1px}
+.login-share-heading strong{font-size:13px}.login-share-heading small{font-size:10px;color:#899187}
+.login-share-card img{display:block;width:76px;height:76px;object-fit:contain;margin:8px auto 5px;padding:4px;border:1px solid #eee9df;border-radius:9px;background:#fff}
+.login-share-card p{font-size:10px;color:#81877e;margin:4px 0 9px}
+.login-share-card a{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:10px;border-radius:10px;text-decoration:none;font-size:12px;font-weight:750}
+.login-share-card>#sharePlatformLinkBtn{width:100%;margin-top:7px;padding:8px;background:#f0f2ed;color:var(--green);font-size:11px}
+.login-share-card #sharePlatformStatus{margin:5px 0 0;font-size:10px}
+@media(max-width:800px){
+ #login{margin:18px auto 28px;padding:21px 17px;border-radius:20px}
+ .login-brand img{width:92px;height:92px}
+ .login-share-card{max-width:245px;padding:12px!important;margin-top:14px!important}
+ .login-share-card img{width:68px;height:68px}
+ .mobile-app-nav{padding-left:10px;padding-right:10px;background:rgba(255,255,255,.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+ .mobile-app-nav button{font-size:10px;letter-spacing:-.1px}
+ .mobile-app-nav button.active{background:#edf1eb}
+ main{padding:14px 13px calc(28px + env(safe-area-inset-bottom))}
+ .panel,.card{border-radius:15px}
+}
 </style>
 </head>
 <body>
@@ -406,41 +430,14 @@ main{font-size:calc(15px * var(--app-font-scale,1))}
  <button type="button" class="primary" id="savePasswordBtn">Guardar nova palavra-passe</button>
 </div>
 <p id="loginMsg" class="muted"></p>
-<div class="panel" id="publicSharePanel" style="text-align:center;margin-top:22px">
- <h3 style="color:var(--green);margin-top:0">Partilha a j.r Trainer</h3>
- <p class="muted" style="font-size:13px">Os teus alunos podem ler o QR Code com a câmara ou tocar no botão para abrir diretamente a plataforma.</p>
- <div style="max-width:260px;margin:10px auto;padding:9px;background:linear-gradient(145deg,#F7F5F0,#ECE8DF);border:1px solid #D8CBB7;border-radius:15px;box-shadow:0 5px 15px rgba(39,55,45,.07)">
-  <div style="background:#35483D;color:#F2EBD8;border-radius:12px;padding:8px;margin-bottom:6px;text-align:center">
-   <div style="font-size:17px;font-weight:800;letter-spacing:1px">j.r TRAINER</div>
-   <div style="font-size:9px;letter-spacing:.7px;color:#D8CBB7;margin-top:4px">ACESSO À PLATAFORMA</div>
-  </div>
-  <div style="display:flex;justify-content:center;align-items:center;padding:5px 0 2px">
-   <img id="platformQr" src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&format=png&data=https%3A%2F%2Fptjoaorodrigues.github.io%2Fj.r-Trainer%2F" alt="QR code para aceder à j.r Trainer" style="display:block;width:min(112px,62%);height:auto;margin:0 auto;border:5px solid #fff;border-radius:9px;box-shadow:0 2px 9px rgba(39,55,45,.09)">
-  </div>
-  <div style="height:3px;width:42%;margin:9px auto;background:#D98245;border-radius:5px"></div>
-  <div style="color:#35483D;font-weight:800;font-size:13px;letter-spacing:.4px;margin:6px 0 3px;text-align:center">ENTRA NA J.R TRAINER</div>
-  <div style="color:#667064;font-size:11px;margin-bottom:10px;text-align:center">Lê o QR Code com a câmara do telemóvel</div>
-  <a id="openPlatformDirect" href="https://ptjoaorodrigues.github.io/j.r-Trainer/" target="_blank" rel="noopener" class="primary" style="display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;padding:11px;border-radius:10px;font-weight:800;font-size:12px">
-   <span aria-hidden="true">↗</span> ACEDER À PLATAFORMA
-  </a>
- </div>
- <details style="max-width:340px;margin:10px auto 0;text-align:left;border:1px solid #e6e9e2;border-radius:11px;background:#fff;padding:0 11px">
-  <summary style="cursor:pointer;list-style:none;padding:10px 2px;color:#315640;font-size:12px;font-weight:800;display:flex;justify-content:space-between;align-items:center">
-   <span>Condições de adesão ao PT</span><span aria-hidden="true" style="font-size:15px">＋</span>
-  </summary>
-  <div style="border-top:1px solid #edf0eb;padding:9px 2px 11px;color:#626d64;font-size:11px;line-height:1.6">
-   <p style="margin:0 0 7px"><strong style="color:#315640">Compromisso inicial:</strong> o acompanhamento tem um período mínimo inicial de 3 meses.</p>
-   <p style="margin:0 0 7px"><strong style="color:#315640">Pagamento:</strong> a mensalidade deve ser paga até ao dia 1 de cada mês. Se o dia 1 coincidir com sábado ou domingo, o pagamento deverá ser efetuado até ao último dia útil do mês anterior.</p>
-   <p style="margin:0 0 7px"><strong style="color:#315640">Cancelamento do acompanhamento:</strong> após o período mínimo inicial, pede-se que a intenção de terminar seja comunicada por escrito, sempre que possível com 30 dias de antecedência, para permitir a organização da agenda. Não existe cobrança automática das mensalidades dos meses restantes apenas por terminar o acompanhamento.</p>
-   <p style="margin:0"><strong style="color:#315640">Alteração ou cancelamento de sessões:</strong> solicita-se aviso com pelo menos 12 horas de antecedência. A reposição será combinada de acordo com a disponibilidade de ambas as partes.</p>
-  </div>
- </details>
- <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
-  <button type="button" class="primary" id="sharePlatformBtn">Partilhar cartão</button>
-  <button type="button" class="secondary" id="sharePlatformLinkBtn">Partilhar link</button>
-  <button type="button" class="secondary" id="downloadPlatformQrBtn">Guardar QR Code</button>
- </div>
- <p id="sharePlatformStatus" class="muted" style="font-size:12px;margin-bottom:0" aria-live="polite"></p>
+<div class="panel login-share-card" id="publicSharePanel">
+ <div class="login-share-heading"><span class="login-share-mark">j.r</span><span><strong>j.r Trainer</strong><small>A tua área de treino</small></span></div>
+ <img id="platformQr" src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&format=png&data=https%3A%2F%2Fptjoaorodrigues.github.io%2Fj.r-Trainer%2F" alt="QR code para aceder à j.r Trainer">
+ <p>Lê o código com a câmara para abrir a plataforma.</p>
+ <a id="openPlatformDirect" href="https://ptjoaorodrigues.github.io/j.r-Trainer/" target="_blank" rel="noopener" class="primary">Abrir plataforma <span aria-hidden="true">↗</span></a>
+ <button type="button" class="secondary" id="sharePlatformLinkBtn">Partilhar link</button>
+ <div class="hidden"><button type="button" id="sharePlatformBtn"></button><button type="button" id="downloadPlatformQrBtn"></button></div>
+ <p id="sharePlatformStatus" class="muted" aria-live="polite"></p>
 </div>
 </section>
 
