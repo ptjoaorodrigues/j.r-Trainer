@@ -996,6 +996,7 @@ header #userArea .account-menu{z-index:510!important}
 .trainer-profile-photo-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;margin:4px 0 24px}
 .trainer-profile-photo{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#e9dcc4,#d6e1d7);color:#254735;font-size:30px;font-weight:800;border:4px solid #fff;box-shadow:0 4px 18px #173d2e20;background-size:cover;background-position:center}
 .trainer-profile-photo-button{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:20px;background:#edf2ec;color:#315640;font-size:12px;font-weight:750;cursor:pointer}
+.trainer-photo-adjust{width:min(280px,100%);display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12px;text-align:left}.trainer-photo-adjust label{font-size:12px;font-weight:700;color:var(--text)!important;margin:0}.trainer-photo-adjust input{grid-column:1/-1;width:100%;accent-color:var(--green)}.trainer-photo-adjust span{font-size:12px;font-weight:750;color:var(--green)}.trainer-photo-adjust small{grid-column:1/-1;font-size:10px;color:var(--muted)}.trainer-profile-photo img{width:100%;height:100%;object-fit:cover;object-position:center;transform-origin:center;display:block}
 .trainer-profile-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
 .trainer-profile-storage-note{font-size:11px;color:#8a928b}
 #dashboard .dashboard-finance-month{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;padding:9px 10px!important}
@@ -1110,7 +1111,7 @@ header #userArea .account-menu{z-index:510!important}
 <section id="trainerProfile" class="page admin-only">
  <div class="trainer-profile-heading"><span class="section-eyebrow">IDENTIDADE PROFISSIONAL</span><h2>O meu perfil de treinador</h2><p class="muted">Apresenta-te aos teus alunos e mantém a tua informação profissional organizada.</p></div>
  <div class="panel trainer-profile-card">
-  <div class="trainer-profile-photo-wrap"><div id="trainerProfilePhotoPreview" class="trainer-profile-photo">JR</div><label class="trainer-profile-photo-button" for="trainerProfilePhoto"> <span aria-hidden="true">＋</span> Adicionar fotografia</label><input id="trainerProfilePhoto" type="file" accept="image/jpeg,image/png,image/webp" class="hidden"></div>
+  <div class="trainer-profile-photo-wrap"><div id="trainerProfilePhotoPreview" class="trainer-profile-photo">JR</div><label class="trainer-profile-photo-button" for="trainerProfilePhoto"> <span aria-hidden="true">＋</span> Adicionar fotografia</label><input id="trainerProfilePhoto" type="file" accept="image/jpeg,image/png,image/webp" class="hidden"><div class="trainer-photo-adjust"><label for="trainerProfilePhotoZoom">Ajustar tamanho da fotografia</label><input id="trainerProfilePhotoZoom" type="range" min="100" max="220" step="5" value="100"><span id="trainerProfilePhotoZoomValue">100%</span><small>Arrasta para ampliar ou reduzir o enquadramento dentro do círculo.</small></div></div>
   <form id="trainerProfileForm">
    <div class="grid">
     <div><label for="trainerProfileName">Nome profissional</label><input id="trainerProfileName" placeholder="O teu nome"></div>
@@ -1329,7 +1330,7 @@ function loadTrainerProfile(){
  let data={};try{data=JSON.parse(localStorage.getItem(TRAINER_PROFILE_KEY)||'{}')||{};}catch{}
  const fields={trainerProfileName:'name',trainerProfileTitle:'title',trainerProfileExperience:'experience',trainerProfilePhone:'phone',trainerProfileInstagram:'instagram',trainerProfileLocation:'location',trainerProfileSpecialties:'specialties',trainerProfileQualifications:'qualifications',trainerProfileBio:'bio'};
  Object.entries(fields).forEach(([id,key])=>{const el=$(id);if(el)el.value=data[key]||'';});
- const preview=$('trainerProfilePhotoPreview');if(preview){preview.style.backgroundImage=data.photo?'url("'+data.photo+'")':'';preview.textContent=data.photo?'':(String(data.name||currentProfile?.full_name||'JR').split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase());}
+ const preview=$('trainerProfilePhotoPreview');const zoom=Math.min(220,Math.max(100,Number(data.photoZoom)||100));const zoomInput=$('trainerProfilePhotoZoom');if(zoomInput)zoomInput.value=String(zoom);const zoomValue=$('trainerProfilePhotoZoomValue');if(zoomValue)zoomValue.textContent=zoom+'%';if(preview){preview.replaceChildren();if(data.photo){const img=document.createElement('img');img.src=data.photo;img.alt='Fotografia de perfil';img.style.transform='scale('+(zoom/100)+')';preview.appendChild(img);}else{preview.textContent=(String(data.name||currentProfile?.full_name||'JR').split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase());}}
  $('trainerProfileStatus').textContent='';
 }
 $('trainerProfileForm')?.addEventListener('submit',e=>{
@@ -1343,6 +1344,7 @@ $('trainerProfileForm')?.addEventListener('submit',e=>{
  }catch(err){$('trainerProfileStatus').textContent='Não foi possível guardar. Verifica o espaço disponível no dispositivo.';}
  finally{btn.disabled=false;}
 });
+$('trainerProfilePhotoZoom')?.addEventListener('input',e=>{const zoom=Math.min(220,Math.max(100,Number(e.target.value)||100));$('trainerProfilePhotoZoomValue').textContent=zoom+'%';const img=$('trainerProfilePhotoPreview')?.querySelector('img');if(img)img.style.transform='scale('+(zoom/100)+')';try{const data=JSON.parse(localStorage.getItem(TRAINER_PROFILE_KEY)||'{}')||{};data.photoZoom=zoom;localStorage.setItem(TRAINER_PROFILE_KEY,JSON.stringify(data));}catch{$('trainerProfileStatus').textContent='Não foi possível guardar o ajuste neste dispositivo.';}});
 $('trainerProfilePhoto')?.addEventListener('change',e=>{
  const file=e.target.files?.[0];if(!file)return;
  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>1500000){$('trainerProfileStatus').textContent='Escolhe uma imagem JPG, PNG ou WEBP até 1,5 MB.';e.target.value='';return;}
