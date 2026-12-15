@@ -227,13 +227,13 @@ body #mobileLogoutBtn{display:block!important;position:fixed!important;right:18p
 <div class="panel" id="publicSharePanel" style="text-align:center;margin-top:22px">
  <h3 style="color:var(--green);margin-top:0">Partilha a j.r Trainer</h3>
  <p class="muted" style="font-size:13px">Os teus alunos podem ler o QR Code com a câmara ou tocar no botão para abrir diretamente a plataforma.</p>
- <div style="max-width:320px;margin:12px auto;padding:12px;background:linear-gradient(145deg,#F7F5F0,#ECE8DF);border:1px solid #D8CBB7;border-radius:18px;box-shadow:0 8px 22px rgba(39,55,45,.08)">
-  <div style="background:#35483D;color:#F2EBD8;border-radius:12px;padding:11px;margin-bottom:9px;text-align:center">
-   <div style="font-size:20px;font-weight:800;letter-spacing:1.2px">j.r TRAINER</div>
+ <div style="max-width:260px;margin:10px auto;padding:9px;background:linear-gradient(145deg,#F7F5F0,#ECE8DF);border:1px solid #D8CBB7;border-radius:15px;box-shadow:0 5px 15px rgba(39,55,45,.07)">
+  <div style="background:#35483D;color:#F2EBD8;border-radius:12px;padding:8px;margin-bottom:6px;text-align:center">
+   <div style="font-size:17px;font-weight:800;letter-spacing:1px">j.r TRAINER</div>
    <div style="font-size:9px;letter-spacing:.7px;color:#D8CBB7;margin-top:4px">ACESSO À PLATAFORMA</div>
   </div>
-  <div style="display:flex;justify-content:center;align-items:center;padding:8px 0 4px">
-   <img id="platformQr" src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&format=png&data=https%3A%2F%2Fptjoaorodrigues.github.io%2Fj.r-Trainer%2F" alt="QR code para aceder à j.r Trainer" style="display:block;width:min(168px,76%);height:auto;margin:0 auto;border:6px solid #fff;border-radius:10px;box-shadow:0 3px 12px rgba(39,55,45,.10)">
+  <div style="display:flex;justify-content:center;align-items:center;padding:5px 0 2px">
+   <img id="platformQr" src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&format=png&data=https%3A%2F%2Fptjoaorodrigues.github.io%2Fj.r-Trainer%2F" alt="QR code para aceder à j.r Trainer" style="display:block;width:min(112px,62%);height:auto;margin:0 auto;border:5px solid #fff;border-radius:9px;box-shadow:0 2px 9px rgba(39,55,45,.09)">
   </div>
   <div style="height:3px;width:42%;margin:9px auto;background:#D98245;border-radius:5px"></div>
   <div style="color:#35483D;font-weight:800;font-size:13px;letter-spacing:.4px;margin:6px 0 3px;text-align:center">ENTRA NA J.R TRAINER</div>
@@ -242,6 +242,16 @@ body #mobileLogoutBtn{display:block!important;position:fixed!important;right:18p
    <span aria-hidden="true">↗</span> ACEDER À PLATAFORMA
   </a>
  </div>
+ <details style="max-width:340px;margin:10px auto 0;text-align:left;border:1px solid #e6e9e2;border-radius:11px;background:#fff;padding:0 11px">
+  <summary style="cursor:pointer;list-style:none;padding:10px 2px;color:#315640;font-size:12px;font-weight:800;display:flex;justify-content:space-between;align-items:center">
+   <span>Condições de adesão ao PT</span><span aria-hidden="true" style="font-size:15px">＋</span>
+  </summary>
+  <div style="border-top:1px solid #edf0eb;padding:9px 2px 11px;color:#626d64;font-size:11px;line-height:1.6">
+   <p style="margin:0 0 7px"><strong style="color:#315640">Compromisso mínimo:</strong> a adesão ao acompanhamento de Personal Training tem a duração mínima de 3 meses.</p>
+   <p style="margin:0 0 7px"><strong style="color:#315640">Pagamento:</strong> são devidos os valores correspondentes aos 3 meses iniciais, mesmo que o aluno decida interromper os treinos antes do fim desse período.</p>
+   <p style="margin:0"><strong style="color:#315640">Cancelamento:</strong> após o período inicial, qualquer pedido de cancelamento deve ser comunicado com pelo menos 1 mês de antecedência.</p>
+  </div>
+ </details>
  <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
   <button type="button" class="primary" id="sharePlatformBtn">Partilhar cartão</button>
   <button type="button" class="secondary" id="sharePlatformLinkBtn">Partilhar link</button>
