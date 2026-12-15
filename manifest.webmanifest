@@ -4,7 +4,7 @@
   "short_name": "j.r Trainer",
   "description": "Gestão de treino pessoal, alunos e evolução.",
   "lang": "pt-PT",
-  "start_url": "https://ptjoaorodrigues.github.io/j.r-Trainer/?source=homescreen&v=9",
+  "start_url": "https://ptjoaorodrigues.github.io/j.r-Trainer/",
   "scope": "https://ptjoaorodrigues.github.io/j.r-Trainer/",
   "display": "standalone",
   "orientation": "portrait",
@@ -12,7 +12,7 @@
   "theme_color": "#35483D",
   "icons": [
     {
-      "src": "./jr-trainer-icon-180-clean.png?v=9",
+      "src": "./jr-trainer-icon-180-clean.png?v=10",
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
