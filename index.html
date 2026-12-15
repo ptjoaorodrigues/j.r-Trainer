@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#35483D">
 <meta name="description" content="j.r Trainer — gestão de treino pessoal, alunos e evolução.">
 <link rel="manifest" href="./manifest.webmanifest?v=12">
-<link rel="icon" type="image/png" sizes="180x180" href="./jr-trainer-icon-180-clean.png?v=12">
-<link rel="apple-touch-icon" sizes="180x180" href="./jr-trainer-icon-180-clean.png?v=12">
+<link rel="icon" type="image/png" sizes="180x180" href="./jr-trainer-icon-180-clean.png?v=13">
+<link rel="apple-touch-icon" sizes="180x180" href="./jr-trainer-icon-180-clean.png?v=13">
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -194,7 +194,7 @@ body #mobileLogoutBtn{display:block!important;position:fixed!important;right:18p
 <header><div class="brand-lockup"><img src="./icon.svg?v=11" alt="j.r Trainer"></div><div id="userArea"></div></header>
 
 <section id="login">
-<div class="login-brand"><img src="./jr-trainer-icon-180-clean.png?v=12" alt="Logótipo j.r Trainer"><h2>Acesso j.r Trainer</h2></div>
+<div class="login-brand"><img src="./jr-trainer-icon-180-clean.png?v=13" alt="Logótipo j.r Trainer"><h2>Acesso j.r Trainer</h2></div>
 <p class="muted">Entra com o email e a palavra-passe que te foram atribuídos.</p>
 <form id="loginForm" autocomplete="on">
 <label>Email</label><input id="email" name="username" type="email" autocomplete="username" required>
@@ -280,7 +280,7 @@ body #mobileLogoutBtn{display:block!important;position:fixed!important;right:18p
 <button data-page="progress">↗ Minha evolução</button>
 </nav>
 <main>
-<section id="dashboard" class="page active"><h2 id="welcome">Bem-vindo a JR Trainer</h2>
+<section id="dashboard" class="page active"><h2 id="welcome">Bem-vindo ao j.r Trainer</h2>
 <div class="push-compact" id="pushSettingsPanel"><div class="push-compact-icon" aria-hidden="true">♧</div><div class="push-compact-copy"><strong>Notificações</strong><span>Recebe avisos de novas mensagens e atualizações.</span><small id="pushStatus" class="muted" aria-live="polite"></small></div><button type="button" class="push-compact-button" id="enablePushBtn">Ativar</button></div>
 <div class="cards"><div class="card admin-only"><small>Total de alunos</small><strong id="totalStudents">0</strong></div><div class="card admin-only"><small>Sessões</small><strong id="totalSessions">0</strong></div><div class="card admin-only"><small>Pagamentos registados</small><strong id="totalPaid">0 €</strong></div><div class="card"><small>Exercícios disponíveis</small><strong id="totalExercises">0</strong></div></div><div class="quick-access">
 <div class="quick-access-heading"><div><span class="section-eyebrow">ATALHOS</span><h3>Acesso rápido</h3></div><span class="quick-access-hint">O que precisas fazer hoje</span></div>
@@ -523,7 +523,7 @@ async function enterApp(user){
  document.body.appendChild(mobileLogout);
  document.querySelectorAll('.admin-only').forEach(el=>el.classList.toggle('hidden',!isAdmin));
  $('myBookingsNav').classList.toggle('hidden',isAdmin);
- $('welcome').textContent=isAdmin?'Bem-vindo a JR Trainer':'Bem-vindo à tua área de treino';
+ $('welcome').textContent=isAdmin?'Bem-vindo ao j.r Trainer':'Bem-vindo à tua área de treino';
  $('login').classList.add('hidden');$('app').classList.remove('hidden');
  showStatus('Sessão iniciada. A carregar os dados da plataforma…');
  refreshPushStatus();
