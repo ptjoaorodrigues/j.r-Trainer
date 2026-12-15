@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#35483D">
 <meta name="description" content="j.r Trainer — gestão de treino pessoal, alunos e evolução.">
-<link rel="manifest" href="./manifest.webmanifest?v=19">
-<link rel="icon" type="image/png" sizes="180x180" href="./jr-trainer-icon-180-clean.png?v=19">
+<link rel="manifest" href="./manifest.webmanifest?v=20">
+<link rel="icon" type="image/png" sizes="180x180" href="./jr-trainer-icon-180-clean.png?v=20">
 <link rel="apple-touch-icon" sizes="180x180" href="./jr-trainer-icon-180-clean.png?v=13">
 
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -188,6 +188,35 @@ body #mobileLogoutBtn{display:block!important;position:fixed!important;right:18p
 }
 @media(max-width:380px){.quick-access-grid{grid-template-columns:1fr}.quick-access-card{padding:11px 13px}}
 
+
+/* Iconografia refinada j.r Trainer */
+.nav-icon{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#edf2ec,#e3ebe2);color:#315d47;box-shadow:inset 0 1px 0 #fff,0 2px 6px #173d2e0c;transition:background .2s ease,color .2s ease,transform .2s ease}
+.nav-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#nav button{display:flex;align-items:center;gap:11px;text-align:left;min-height:54px;padding:8px 11px;font-size:13px;font-weight:650;letter-spacing:.05px}
+#nav button>span:last-child{flex:1;min-width:0}
+#nav button.active{background:linear-gradient(110deg,#173d2e,#24533d);box-shadow:0 6px 15px #173d2e22;color:#fff}
+#nav button.active .nav-icon{background:linear-gradient(145deg,#e7d5bd,#d7c09f);color:#244632;box-shadow:0 2px 8px #00000014}
+#nav button:hover:not(.active) .nav-icon{background:#dfe9df;transform:scale(1.05)}
+.quick-access-icon{background:linear-gradient(145deg,#f1e7d9,#e3ecdf);color:#315640;box-shadow:inset 0 1px 0 #fff,0 4px 10px #173d2e12;border:1px solid #e6e9df;border-radius:15px;width:46px;height:46px;flex-basis:46px;font-size:22px}
+.quick-access-card:nth-child(2) .quick-access-icon{background:linear-gradient(145deg,#e2ece4,#cbdccf)}
+.quick-access-card:nth-child(3) .quick-access-icon{background:linear-gradient(145deg,#f3e7d9,#e9d2b8)}
+.quick-access-card:nth-child(4) .quick-access-icon{background:linear-gradient(145deg,#e6e8f0,#d8dced)}
+.quick-access-card:nth-child(5) .quick-access-icon{background:linear-gradient(145deg,#e2edf0,#c9dfe1)}
+.quick-access-card:nth-child(6) .quick-access-icon{background:linear-gradient(145deg,#f2e7dc,#e8d8c5)}
+.chat-student{display:flex;align-items:center;gap:11px;padding:11px 12px;border:1px solid #edf0ea;border-radius:14px;background:linear-gradient(145deg,#fff,#f8f9f6);box-shadow:0 3px 10px #173d2e08;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.chat-student:hover{transform:translateY(-1px);border-color:#d6e0d5;box-shadow:0 7px 16px #173d2e10}
+.chat-student.selected{background:linear-gradient(120deg,#edf3ed,#e4eee5);outline:none;border-color:#a9bea9;box-shadow:0 0 0 2px #71877722}
+.chat-student-avatar{width:42px;height:42px;flex:0 0 42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#315d47,#173d2e);color:#f5ead9;font-size:13px;font-weight:800;letter-spacing:.4px;box-shadow:0 4px 10px #173d2e20}
+.chat-student-copy{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.chat-student-copy strong{font-size:13px;color:#234735;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chat-student-copy small{margin:0;font-size:11px;color:#839087;white-space:nowrap}
+.chat-student-arrow{font-size:23px;color:#a0afa2;font-weight:400}
+.chat-heading{display:flex;align-items:center;gap:10px;font-size:15px;padding:3px 0 14px}
+.chat-heading:before{content:"";width:34px;height:34px;flex:0 0 34px;border-radius:12px;background:#e7efe7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23315d47' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z'/%3E%3Cpath d='M8 11h8M8 14h5'/%3E%3C/svg%3E") center/20px no-repeat}
+.chat-actions button{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;min-height:40px;padding:9px 12px;font-size:12px;box-shadow:0 3px 8px #173d2e10}
+.chat-compose textarea{border-radius:14px;background:#fbfcfa}
+@media(max-width:800px){#nav{gap:5px;padding:10px 9px}#nav button{display:flex;flex-direction:column;gap:4px;justify-content:center;min-width:72px;min-height:66px;padding:7px 8px;font-size:10px;border-radius:13px;text-align:center;white-space:normal}#nav button>span:last-child{flex:0 0 auto;line-height:1.15}.nav-icon{width:32px;height:32px;flex-basis:32px;border-radius:11px}.nav-icon svg{width:18px;height:18px}.quick-access-icon{width:40px;height:40px;flex-basis:40px}}
+
 </style>
 </head>
 <body>
@@ -264,20 +293,20 @@ body #mobileLogoutBtn{display:block!important;position:fixed!important;right:18p
 
 <div id="app" class="layout hidden">
 <nav id="nav">
-<button class="active" data-page="dashboard">⌂ Dashboard</button>
-<button data-page="chat">💬 Chat</button>
-<button data-page="myBookings" id="myBookingsNav">📅 As minhas marcações</button>
-<button data-page="myProfile" id="myProfileNav" class="hidden">👤 O meu perfil</button>
-<button data-page="contracts" id="contractsNav">📝 Contrato PT</button>
-<button data-page="students" class="admin-only">♙ Alunos</button>
-<button data-page="calendar" class="admin-only">▦ Marcações</button>
-<button data-page="agenda" class="admin-only">▤ Agenda</button>
-<button data-page="payments" class="admin-only">€ Pagamentos</button>
-<button data-page="fees" class="admin-only">€ Mensalidades</button>
-<button data-page="bioimpedance">◉ Avaliação corporal</button>
-<button data-page="workouts">♧ Planos de treino</button>
-<button data-page="exercises">＋ Exercícios</button>
-<button data-page="progress">↗ Minha evolução</button>
+<button class="active" data-page="dashboard"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Dashboard</span></button>
+<button data-page="chat"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg></span><span>Chat</span></button>
+<button data-page="myBookings" id="myBookingsNav"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 14h3m-3 3h7"/></svg></span><span>As minhas marcações</span></button>
+<button data-page="myProfile" id="myProfileNav" class="hidden"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/></svg></span><span>O meu perfil</span></button>
+<button data-page="contracts" id="contractsNav"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7m-7 4h7"/></svg></span><span>Contrato PT</span></button>
+<button data-page="students" class="admin-only"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0m2-9a3 3 0 1 0 0-6m1 9a5 5 0 0 1 3 6"/></svg></span><span>Alunos</span></button>
+<button data-page="calendar" class="admin-only"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4m8-4v4M3 9h18m-13 4h3m-3 4h6"/></svg></span><span>Marcações</span></button>
+<button data-page="agenda" class="admin-only"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M7 2v4m10-4v4M3 9h18m-13 4h8m-8 4h5"/></svg></span><span>Agenda</span></button>
+<button data-page="payments" class="admin-only"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18m-13 5h4"/></svg></span><span>Pagamentos</span></button>
+<button data-page="fees" class="admin-only"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 8.5c-.7-.7-1.6-1-3-1-1.7 0-2.8.8-2.8 2s1 1.8 2.8 2.2 2.8 1 2.8 2.2-1.1 2.1-2.8 2.1c-1.3 0-2.4-.4-3.2-1.2M12 5.5v13"/></svg></span><span>Mensalidades</span></button>
+<button data-page="bioimpedance"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4m0 10v4M3 12h4m10 0h4"/><circle cx="12" cy="12" r="7"/><path d="m9 13 2 2 4-5"/></svg></span><span>Avaliação corporal</span></button>
+<button data-page="workouts"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8v8m4-11v14m8-14v14m4-11v8M2 12h20"/></svg></span><span>Planos de treino</span></button>
+<button data-page="exercises"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8v8m4-11v14m8-14v14m4-11v8M2 12h20"/></svg></span><span>Exercícios</span></button>
+<button data-page="progress"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h17"/><path d="m7 15 4-4 3 2 6-7"/><path d="M16 6h4v4"/></svg></span><span>Minha evolução</span></button>
 </nav>
 <main>
 <section id="dashboard" class="page active"><h2 id="welcome">Bem-vindo ao j.r Trainer</h2>
@@ -734,7 +763,7 @@ async function renderChat(){
  }
  const selected=students.find(x=>x.id===selectedChatStudentId);
  if($('chatHeading'))$('chatHeading').textContent=selected?(isAdmin?'Conversa com '+(selected.full_name||selected.name):'Conversa com o teu Personal Trainer'):'Seleciona um aluno';
- if($('chatStudentList'))$('chatStudentList').innerHTML=students.map(st=>{const last=chatMessages.filter(m=>m.student_id===st.id).slice(-1)[0];const preview=last?(last.audio_path?(/\.(mp4|mov|webm)$/i.test(last.audio_path)?'🎥 Vídeo':/\.(jpg|jpeg|png|webp|heic|heif)$/i.test(last.audio_path)?'📷 Fotografia':'🎙️ Mensagem de áudio'):last.body):'Sem mensagens';return `<button type="button" class="chat-student ${st.id===selectedChatStudentId?'selected':''}" data-chat-student="${esc(st.id)}"><strong>${esc(st.full_name||st.name)}</strong><small>${esc(preview.slice(0,55))}</small></button>`}).join('')||'<p class="muted">Ainda não existem alunos.</p>';
+ if($('chatStudentList'))$('chatStudentList').innerHTML=students.map(st=>{const last=chatMessages.filter(m=>m.student_id===st.id).slice(-1)[0];const preview=last?(last.audio_path?(/\.(mp4|mov|webm)$/i.test(last.audio_path)?'🎥 Vídeo':/\.(jpg|jpeg|png|webp|heic|heif)$/i.test(last.audio_path)?'📷 Fotografia':'🎙️ Mensagem de áudio'):last.body):'Sem mensagens';return `<button type="button" class="chat-student ${st.id===selectedChatStudentId?'selected':''}" data-chat-student="${esc(st.id)}"><span class="chat-student-avatar">${esc((st.full_name||st.name||'A').trim().split(/\\s+/).slice(0,2).map(v=>v[0]||'').join('').toUpperCase())}</span><span class="chat-student-copy"><strong>${esc(st.full_name||st.name)}</strong><small>${esc(preview.slice(0,55))}</small></span><span class="chat-student-arrow">›</span></button>`}).join('')||'<p class="muted">Ainda não existem alunos.</p>';
  const own=chatMessages.filter(m=>m.student_id===selectedChatStudentId);
  if($('chatMessages')){
   if(!own.length)$('chatMessages').innerHTML='<p class="muted chat-empty">Ainda não existem mensagens. Podes começar a conversa aqui.</p>';
