@@ -157,15 +157,15 @@ function studentName(id){return students.find(s=>s.id===id)?.full_name||students
 function fillSelect(id){$(id).innerHTML=students.map(s=>`<option value="${esc(s.id)}">${esc(s.full_name||s.name)}</option>`).join('')||'<option value="">Sem alunos</option>'}
 function renderWeeklyMessages(){
  const box=$('weeklyMessageList'); if(!box)return;
- const start=$('messageWeekStart').value;
- if(!start){box.innerHTML='<p>Escolhe a data de início.</p>';return;}
+ const start=$('messageWeekStart').value || new Date().toISOString().slice(0,10);
+ if(!$('messageWeekStart').value) $('messageWeekStart').value=start;
  const from=new Date(start+'T00:00:00'); const to=new Date(from);to.setDate(to.getDate()+7);
  const fmt=d=>d.toLocaleDateString('pt-PT',{weekday:'long',day:'2-digit',month:'2-digit'});
  const html=students.map(st=>{
   const own=sessions.filter(s=>s.student_id===st.id && s.session_date>=start && s.session_date<to.toISOString().slice(0,10)).sort((a,b)=>(a.session_date+a.session_time).localeCompare(b.session_date+b.session_time));
   if(!own.length)return '';
   const body='Olá '+(st.full_name||st.name||'')+'! Aqui está o teu horário de treinos:\n'+own.map(s=>'• '+fmt(new Date(s.session_date+'T00:00:00'))+' às '+s.session_time+' ('+(s.duration_minutes||60)+' min)').join('\n')+'\nBons treinos! 💪\nJ.R Trainer';
-  const phone=String(st.phone||'').replace(/\D/g,''); const email=String(st.email||'').trim();
+  let phone=String(st.phone||'').replace(/\D/g,''); if(phone.length===9 && phone.startsWith('9')) phone='351'+phone; const email=String(st.email||'').trim();
   const wa=phone?'<a class="button-link" target="_blank" rel="noopener" href="https://wa.me/'+phone+'?text='+encodeURIComponent(body)+'">Abrir WhatsApp</a>':'';
   const em=email?'<a class="button-link" href="mailto:'+encodeURIComponent(email)+'?subject='+encodeURIComponent('O teu horário de treinos')+'&body='+encodeURIComponent(body)+'">Preparar email</a>':'';
   return '<div class="exercise"><strong>'+esc(st.full_name||st.name)+'</strong><p>'+own.length+' sessão(ões) neste período</p>'+own.map(s=>'<p>'+esc(fmt(new Date(s.session_date+'T00:00:00')))+' · '+esc(s.session_time)+'</p>').join('')+'<div style="display:flex;gap:8px;flex-wrap:wrap">'+wa+em+(!wa&&!em?'<small>Adiciona telefone ou email ao perfil.</small>':'')+'</div></div>';
@@ -435,6 +435,7 @@ $('seedExercisesBtn').addEventListener('click',async()=>{
 });
 $('messageWeekStart').value=new Date().toISOString().slice(0,10);
 $('messageWeekStart').addEventListener('change',renderWeeklyMessages);
+renderWeeklyMessages();
 $('exerciseSearch').addEventListener('input',()=>{if(exercises.length)render()});
 $('studentForm').addEventListener('submit',async e=>{e.preventDefault();const row={full_name:$('studentName').value,email:$('studentEmail').value,phone:$('studentPhone').value,objective:$('studentGoal').value,auth_user_id:$('studentAuthId').value||null};const {error}=await db.from('students').insert(row);if(error)alert(error.message);else{e.target.reset();await loadAll()}});
 $('sessionForm').addEventListener('submit',async e=>{e.preventDefault();const {error}=await db.from('sessions').insert({student_id:$('sessionStudent').value,session_date:$('sessionDate').value,session_time:$('sessionTime').value,duration_minutes:parseInt($('sessionDuration').value),attendance:'Por confirmar'});if(error)alert(error.message);else{e.target.reset();await loadAll()}});
