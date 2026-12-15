@@ -397,7 +397,7 @@ main{font-size:calc(15px * var(--app-font-scale,1))}
 /* Login restaurado: fluxo normal, vertical e compatível com iPhone e Android */
 #login{display:block;width:calc(100% - 28px);max-width:430px;margin:22px auto 30px;padding:24px 20px;background:#fff;border:1px solid #e8e9e3;border-radius:20px;box-shadow:0 8px 28px #26392d0c}
 #login .login-brand{text-align:center;margin:0 0 12px}
-#login .login-brand img{display:block;width:84px;height:84px;object-fit:contain;margin:0 auto 8px}
+#login .login-logo{display:flex;width:84px;height:84px;margin:0 auto 8px;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:24px;background:var(--green);color:#F2EBD8;font-family:Georgia,"Times New Roman",serif}#login .login-logo span{font-size:32px;font-weight:700;line-height:1;letter-spacing:-1.5px}#login .login-logo small{font-size:8px;font-weight:700;line-height:1.2;letter-spacing:2px}
 #login .login-brand h2{font-size:22px;line-height:1.2;margin:0;color:var(--green)}
 #login>p.muted{font-size:13px;line-height:1.45;text-align:center;margin:8px 0 17px}
 #login form{display:flex;flex-direction:column;align-items:stretch;width:100%}
@@ -1059,7 +1059,7 @@ body.jr-dark{background:#171d19!important;color:#e7ece7!important}body.jr-dark m
 
 </header>
 <section id="login">
-<div class="login-brand"><img src="./jr-trainer-icon-180-clean.png?v=26" alt="Logótipo j.r Trainer"><h2>Acesso j.r Trainer</h2></div>
+<div class="login-brand"><div class="login-logo" role="img" aria-label="j.r Trainer"><span>j.r</span><small>TRAINER</small></div><h2>Acesso j.r Trainer</h2></div>
 <p class="muted">Entra com o email e a palavra-passe que te foram atribuídos.</p>
 <form id="loginForm" autocomplete="on">
 <label>Email</label><input id="email" name="username" type="email" autocomplete="username" required>
