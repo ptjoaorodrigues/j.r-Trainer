@@ -678,6 +678,83 @@ body{display:block!important;width:100%!important;min-width:0!important;max-widt
   #login .login-brand{margin-bottom:8px!important}
  }
 }
+
+/* Cabeçalho e espaçamento consistentes no Safari e na app instalada */
+@media(max-width:800px){
+ body>header{
+  display:flex!important;
+  height:72px!important;
+  min-height:72px!important;
+  padding:7px 16px!important;
+  gap:10px!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  background:#123d2e!important;
+ }
+ body>header .brand-lockup{
+  display:flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  visibility:visible!important;
+ }
+ body>header .brand-lockup img{
+  display:block!important;
+  width:82px!important;
+  height:54px!important;
+  object-fit:contain!important;
+  object-position:left center!important;
+ }
+ body>header #userArea{
+  display:flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  margin-left:auto!important;
+ }
+ body>header #globalSearchWrap:not(.hidden){
+  display:flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  order:3!important;
+  margin-left:4px!important;
+ }
+ body>header #globalSearchOpen{
+  display:flex!important;
+  width:38px!important;
+  height:38px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:8px!important;
+  border-radius:50%!important;
+ }
+ body>header #globalSearchOpen svg{
+  display:block!important;
+  width:21px!important;
+  height:21px!important;
+ }
+ body>header #globalSearchOpen span,
+ body>header #globalSearchOpen kbd{display:none!important}
+ body>#login{
+  margin:8px auto 18px!important;
+ }
+ body>#app:not(.hidden){
+  margin-top:0!important;
+  padding-top:0!important;
+ }
+ body>#app:not(.hidden) main{
+  margin-top:0!important;
+  padding-top:10px!important;
+ }
+}
+@media(display-mode:standalone) and (max-width:800px){
+ body>header{height:72px!important;min-height:72px!important}
+ body>#login{margin-top:8px!important}
+ body>#app:not(.hidden) main{padding-top:10px!important}
+}
+@media(display-mode:browser) and (max-width:800px){
+ body>header{height:72px!important;min-height:72px!important}
+ body>#login{margin-top:8px!important}
+ body>#app:not(.hidden) main{padding-top:10px!important}
+}
 </style>
 </head>
 <body>
