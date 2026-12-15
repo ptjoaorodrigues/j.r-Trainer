@@ -56,6 +56,31 @@ footer{text-align:center;padding:20px;color:#888;font-size:12px}
 .workout-empty h3{color:var(--green);margin:0 0 8px}
 .workout-empty p{color:#777;font-size:14px;line-height:1.5;margin:0 auto;max-width:330px}
 @media(min-width:760px){#workoutList{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;align-items:start}.workout-card{margin:0}}
+
+/* Conteúdo dos planos: leitura direta, exercício a exercício */
+#workoutList{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}
+.workout-card{background:#fff;border:1px solid #e6e3dc;border-radius:20px;overflow:hidden;box-shadow:0 8px 26px #35483d10;margin:0}
+.workout-card-heading{display:flex;align-items:center;gap:14px;padding:20px;background:linear-gradient(120deg,#35483D,#536657);color:#fff}
+.workout-heading-icon{width:54px;height:54px;flex:none;border-radius:17px;background:#ffffff20;border:1px solid #ffffff38;display:grid;place-items:center;font-size:30px}
+.workout-eyebrow{display:block;color:#e4d7c3;font-size:10px;font-weight:800;letter-spacing:1.6px;margin-bottom:5px}
+.workout-heading-text h3{margin:0;color:#fff;font-size:21px;line-height:1.25}
+.workout-heading-text p{margin:6px 0 0;color:#f0eee8;font-size:12px}
+.workout-heading-text p strong{color:#fff}
+.workout-plan-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 17px;background:#f4f3ee;border-bottom:1px solid #e9e6de;color:#647263;font-size:12px;font-weight:700}
+.workout-exercise-list{padding:10px 14px 14px}
+.workout-exercise{display:flex;gap:13px;align-items:flex-start;padding:15px 3px;border-bottom:1px solid #efede7}
+.workout-exercise:last-child{border-bottom:0}
+.workout-exercise-number{width:37px;height:37px;flex:none;border-radius:12px;background:#e9eee8;color:#35483D;display:grid;place-items:center;font-weight:800;font-size:13px}
+.workout-exercise-body{min-width:0;flex:1}
+.workout-exercise-body h4{margin:1px 0 8px;color:#35483D;font-size:16px;line-height:1.3}
+.workout-exercise-body p{margin:8px 0 0;color:#74766f;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.workout-prescription-pills{display:flex;flex-wrap:wrap;gap:7px}
+.workout-prescription-pills span{display:inline-flex;align-items:center;background:#f5eee6;color:#80532f;border:1px solid #ead8c6;border-radius:9px;padding:7px 10px;font-size:12px;font-weight:800}
+.workout-empty{text-align:center;background:#fff;border:1px dashed #c9cfc5;border-radius:18px;padding:30px 20px;margin:16px 0}
+.workout-empty-icon{width:58px;height:58px;border-radius:18px;background:#e9eee8;color:var(--green);display:grid;place-items:center;font-size:30px;margin:0 auto 12px}
+.workout-empty h3{color:var(--green);margin:0 0 8px}.workout-empty p{color:#777;font-size:14px;line-height:1.5;margin:0 auto;max-width:330px}
+@media(min-width:850px){#workoutList{grid-template-columns:repeat(auto-fit,minmax(340px,1fr));align-items:start}}
+@media(max-width:420px){.workout-card-heading{padding:16px}.workout-heading-text h3{font-size:18px}.workout-plan-summary{font-size:11px}.workout-exercise-list{padding:7px 12px 12px}}
 </style>
 </head>
 <body>
@@ -361,7 +386,21 @@ function render(){
  $('paymentList').innerHTML=payments.map(p=>`<tr><td>${esc(studentName(p.student_id))}</td><td>${esc(p.payment_date)}</td><td>${esc(p.description)}</td><td>${Number(p.amount||0).toFixed(2)} €</td></tr>`).join('');
  renderMonthlyFinance();
  renderPaymentReminders();
- $('workoutList').innerHTML=workouts.map(w=>{const detail=(w.notes||w.details||'').trim();const lines=detail.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);const count=lines.length;return `<article class="workout-card"><div class="workout-card-top"><div class="workout-icon">♧</div><span class="workout-tag">PLANO DE TREINO</span></div><h3>${esc(w.name||'Plano de treino')}</h3>${isAdmin?`<p class="workout-student">Aluno: <strong>${esc(studentName(w.student_id))}</strong></p>`:''}<div class="workout-meta"><span>▤ ${count} ${count===1?'bloco de informação':'blocos de informação'}</span><span>Personalizado</span></div><details class="workout-details"><summary><span>Consultar treino</span><span class="workout-arrow">＋</span></summary><div class="workout-prescription">${esc(detail||'O teu personal trainer ainda não adicionou os detalhes deste plano.').replace(/\\n/g,'<br>')}</div></details></article>`}).join('')||'<div class="workout-empty"><div class="workout-empty-icon">♧</div><h3>Ainda não tens planos disponíveis</h3><p>Quando o teu personal trainer preparar o teu treino, vais encontrá-lo aqui.</p></div>';
+  $('workoutList').innerHTML=workouts.map(w=>{
+  const detail=(w.notes||w.details||'').trim();
+  const lines=detail.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
+  const items=lines.map((line,index)=>{
+   const parts=line.split(/\\s+[—–-]\\s+|:\\s+/);
+   const title=(parts.shift()||line).trim();
+   const prescription=[parts.join(' — '),line].filter(Boolean).join(' ');
+   const sets=prescription.match(/(\\d+)\\s*(?:séries|series|sets)\\b/i);
+   const reps=prescription.match(/(?:x|×)\\s*(\\d+)\\s*(?:repetições|reps)?/i);
+   const rest=prescription.match(/(\\d+)\\s*(?:s|seg|segundos)\\b/i);
+   const pills=[sets?sets[1]+' séries':'',reps?reps[1]+' repetições':'',rest?rest[1]+' s descanso':''].filter(Boolean);
+   return `<article class="workout-exercise"><div class="workout-exercise-number">${String(index+1).padStart(2,'0')}</div><div class="workout-exercise-body"><h4>${esc(title)}</h4>${pills.length?`<div class="workout-prescription-pills">${pills.map(p=>`<span>${esc(p)}</span>`).join('')}</div>`:''}<p>${esc(line)}</p></div></article>`;
+  }).join('');
+  return `<article class="workout-card"><div class="workout-card-heading"><div class="workout-heading-icon">♧</div><div class="workout-heading-text"><span class="workout-eyebrow">O TEU TREINO</span><h3>${esc(w.name||'Plano de treino')}</h3>${isAdmin?`<p>Aluno: <strong>${esc(studentName(w.student_id))}</strong></p>`:''}</div></div><div class="workout-plan-summary"><span>▤ ${lines.length} ${lines.length===1?'exercício / bloco':'exercícios / blocos'}</span><span>Prescrição do teu Personal Trainer</span></div><div class="workout-exercise-list">${items||'<p class="muted">O teu personal trainer ainda não adicionou os exercícios a este plano.</p>'}</div></article>`;
+ }).join('')||'<div class="workout-empty"><div class="workout-empty-icon">♧</div><h3>Ainda não tens planos disponíveis</h3><p>Quando o teu personal trainer preparar o teu treino, vais encontrá-lo aqui.</p></div>';
  const q=($('exerciseSearch').value||'').toLowerCase();
  const group=$('exerciseGroupFilter').value||'';
  const groups=[...new Set(exercises.map(x=>x.muscle_group).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-PT'));
