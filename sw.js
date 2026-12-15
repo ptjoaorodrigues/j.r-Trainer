@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jr-trainer-shell-v48';
+const CACHE_NAME = 'jr-trainer-shell-v49';
 self.addEventListener('push', event => {
   let data = {};
   try { data = event.data ? event.data.json() : {}; }
@@ -7,15 +7,18 @@ self.addEventListener('push', event => {
     body: data.body || 'Tens uma nova mensagem.',
     icon: './home-icon.svg',
     badge: './home-icon.svg',
-    data: { url: data.url || './' }
+    data: { url: new URL(data.url || self.registration.scope, self.registration.scope).href }
   }));
 });
 self.addEventListener('notificationclick', event => {
   event.notification.close();
-  const target = new URL(event.notification.data?.url || './', self.location.origin).href;
+  const scope = self.registration.scope;
+  const rawTarget = event.notification.data?.url || scope;
+  const candidate = new URL(rawTarget, scope);
+  const target = candidate.origin === self.location.origin && candidate.pathname.startsWith(new URL(scope).pathname) ? candidate.href : scope;
   event.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
     for (const client of list) {
-      if (client.url.startsWith(self.location.origin) && 'focus' in client) {
+      if (client.url.startsWith(scope) && 'focus' in client) {
         client.navigate(target);
         return client.focus();
       }
