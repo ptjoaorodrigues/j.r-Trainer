@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#35483D">
-<meta name="description" content="J.R Trainer — gestão de treino pessoal, alunos e evolução.">
+<meta name="description" content="j.r Trainer — gestão de treino pessoal, alunos e evolução.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="J.R Trainer">
-<title>J.R Trainer</title>
+<meta name="apple-mobile-web-app-title" content="j.r Trainer">
+<title>j.r Trainer</title>
 <style>
 :root{--green:#35483D;--sage:#899783;--beige:#D8CBB7;--taupe:#A99B8C;--orange:#D98245;--bg:#F5F3EF;--white:#fff}
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#303630}
@@ -91,17 +91,17 @@ footer{text-align:center;padding:20px;color:#888;font-size:12px}
 .chat-layout{display:grid;grid-template-columns:minmax(210px,280px) minmax(0,1fr);gap:14px;align-items:start}.chat-main{min-width:0}.chat-heading{font-weight:700;color:var(--green);padding-bottom:12px;border-bottom:1px solid #eee}.chat-messages{height: min(58vh,560px);min-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:15px 2px}.chat-bubble{max-width:82%;padding:11px 13px;border-radius:14px;overflow-wrap:anywhere;white-space:pre-wrap}.chat-bubble.mine{align-self:flex-end;background:#e8eee7;color:#2f4537;border-bottom-right-radius:4px}.chat-bubble.theirs{align-self:flex-start;background:#f3eee7;color:#39352f;border-bottom-left-radius:4px}.chat-bubble small{display:block;margin-top:7px;font-size:10px;opacity:.7}.chat-compose{border-top:1px solid #eee;padding-top:12px}.chat-compose textarea{margin-bottom:8px}.chat-student{display:block;width:100%;text-align:left;background:#f7f6f3;color:#35483D;margin:6px 0;padding:12px}.chat-student.selected{background:#e8eee7;outline:1px solid var(--sage)}.chat-student small{display:block;color:#777;font-weight:400;margin-top:5px;overflow:hidden;text-overflow:ellipsis}.chat-empty{margin:auto;text-align:center}@media(max-width:760px){.chat-layout{grid-template-columns:1fr}.chat-layout>.admin-only{max-height:210px;overflow-y:auto}.chat-messages{height:48vh;min-height:220px}.chat-bubble{max-width:92%}}.booking-card{display:flex;justify-content:space-between;align-items:center;gap:14px;background:white;border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 2px 9px #0000000a}.booking-card p{margin:6px 0;color:#777;font-size:13px}.booking-actions{display:flex;gap:8px;flex-wrap:wrap}.booking-pending,.booking-confirmed,.booking-rejected{display:inline-block;border-radius:20px;padding:6px 10px;font-size:11px;font-weight:700}.booking-pending{background:#fff0df;color:#96551f}.booking-confirmed{background:#e8eee7;color:#38553d}.booking-rejected{background:#f5e7e4;color:#8c5144}@media(max-width:600px){.booking-card{align-items:flex-start;flex-direction:column}.booking-actions{width:100%}.booking-actions button{flex:1}}</style>
 </head>
 <body>
-<header><div><h1>J.R TRAINER</h1><small>PERSONAL TRAINING MANAGEMENT</small></div><div id="userArea"></div></header>
+<header><div><h1>j.r Trainer</h1><small>PERSONAL TRAINING MANAGEMENT</small></div><div id="userArea"></div></header>
 
 <section id="login">
-<h2>Acesso J.R Trainer</h2>
+<h2>Acesso j.r Trainer</h2>
 <p class="muted">Entra com o email e a palavra-passe que te foram atribuídos.</p>
 <form id="loginForm" autocomplete="on">
 <label>Email</label><input id="email" name="username" type="email" autocomplete="username" required>
 <label>Palavra-passe</label><input id="password" name="password" type="password" autocomplete="current-password" required>
 <button class="primary" id="loginBtn" type="submit">Entrar</button>
 </form>
-<p class="muted" style="font-size:12px">Podes guardar os dados de acesso no gestor de palavras-passe seguro do iPhone, Android ou navegador. A J.R Trainer não guarda a tua palavra-passe.</p>
+<p class="muted" style="font-size:12px">Podes guardar os dados de acesso no gestor de palavras-passe seguro do iPhone, Android ou navegador. A j.r Trainer não guarda a tua palavra-passe.</p>
 <div style="display:block!important;margin:14px 0"><button type="button" class="secondary" id="forgotBtn" style="display:inline-block!important;visibility:visible!important;opacity:1!important">RECUPERAR ACESSO / ESQUECI-ME DA PALAVRA-PASSE</button></div>
 <div id="recoveryBox" class="hidden panel">
  <h3>Definir nova palavra-passe</h3>
@@ -166,10 +166,10 @@ footer{text-align:center;padding:20px;color:#888;font-size:12px}
 
 <section id="exercises" class="page"><h2>Biblioteca de exercícios</h2><div class="panel admin-only"><h3>Biblioteca inicial</h3><p class="muted">Carrega um conjunto inicial de exercícios por grupo muscular. Os exercícios já existentes não serão duplicados.</p><button type="button" class="primary" id="seedExercisesBtn">Carregar exercícios iniciais</button><p id="seedExercisesMsg" class="muted"></p></div><div class="panel admin-only"><h3>Adicionar exercício</h3><form id="exerciseForm"><label>Nome</label><input id="exerciseName" required><div class="grid"><div><label>Grupo muscular</label><select id="exerciseMuscle"><option>Peito</option><option>Costas</option><option>Ombros</option><option>Bíceps</option><option>Tríceps</option><option>Pernas</option><option>Glúteos</option><option>Abdómen</option><option>Corpo inteiro</option></select></div><div><label>Equipamento</label><input id="exerciseEquipment" placeholder="Halteres, máquina, elástico…"></div><div><label>Objetivo</label><select id="exerciseGoal"><option>Hipertrofia</option><option>Força</option><option>Emagrecimento</option><option>Mobilidade</option><option>Resistência</option></select></div><div><label>Dificuldade</label><select id="exerciseLevel"><option>Iniciante</option><option>Intermédio</option><option>Avançado</option></select></div></div><label>Instruções</label><textarea id="exerciseInstructions" rows="3"></textarea><label>Link de fotografia (opcional)</label><input id="exerciseMedia" type="url" placeholder="https://…"><label>Link do vídeo de demonstração (YouTube)</label><input id="exerciseVideo" type="url" placeholder="https://www.youtube.com/watch?v=…"><button class="primary">Adicionar exercício</button></form></div><div class="panel"><div class="grid"><div><label for="exerciseSearch">Pesquisar exercício</label><input id="exerciseSearch" placeholder="Pesquisar pelo nome…" /></div><div><label for="exerciseGroupFilter">Filtrar por grupo muscular</label><select id="exerciseGroupFilter"><option value="">Todos os grupos musculares</option></select></div></div><div id="exerciseCount" class="muted"></div><div id="exerciseList"></div></div></section>
 
-<section id="chat" class="page"><h2>Chat J.R Trainer</h2><p class="muted">Conversa privada entre ti e o teu Personal Trainer.</p><div class="chat-layout"><aside class="panel admin-only"><h3>Conversas dos alunos</h3><div id="chatStudentList"></div></aside><div class="panel chat-main"><div id="chatHeading" class="chat-heading">Conversa</div><div id="chatMessages" class="chat-messages"><p class="muted">A carregar mensagens…</p></div><form id="chatForm" class="chat-compose"><textarea id="chatInput" rows="2" maxlength="5000" placeholder="Escreve a tua mensagem…" required></textarea><button class="primary" type="submit">Enviar mensagem</button></form></div></div></section>
+<section id="chat" class="page"><h2>Chat j.r Trainer</h2><p class="muted">Conversa privada entre ti e o teu Personal Trainer.</p><div class="chat-layout"><aside class="panel admin-only"><h3>Conversas dos alunos</h3><div id="chatStudentList"></div></aside><div class="panel chat-main"><div id="chatHeading" class="chat-heading">Conversa</div><div id="chatMessages" class="chat-messages"><p class="muted">A carregar mensagens…</p></div><form id="chatForm" class="chat-compose"><textarea id="chatInput" rows="2" maxlength="5000" placeholder="Escreve a tua mensagem…" required></textarea><button class="primary" type="submit">Enviar mensagem</button></form></div></div></section>
 <section id="progress" class="page"><h2 id="progressHeading">Minha evolução</h2><div class="panel admin-only"><label for="progressStudentFilter">Consultar evolução do aluno</label><select id="progressStudentFilter"><option value="">Seleciona um aluno</option></select><p class="muted">Seleciona o aluno para consultar os registos de carga, repetições e evolução.</p></div><div class="panel"><p class="muted" id="progressIntro">Regista a carga e as repetições realizadas nos teus exercícios. Estes registos ficam associados à tua conta.</p><form id="progressForm"><div class="admin-only"><label for="progressStudentEntry">Aluno</label><select id="progressStudentEntry"></select></div><label>Exercício</label><input id="progressExercise" list="progressExerciseOptions" autocomplete="off" placeholder="Escreve para pesquisar, por exemplo agachamento ou chest…" required><datalist id="progressExerciseOptions"></datalist><div class="grid"><div><label>Carga (kg)</label><input id="progressWeight" type="number" min="0" step=".5"></div><div><label>Repetições realizadas</label><input id="progressReps" type="number" min="0"></div></div><label>Notas</label><textarea id="progressNotes" rows="2"></textarea><button class="primary">Guardar evolução</button></form></div><div id="progressExerciseDetail" class="panel hidden"></div><div id="progressList"></div></section>
 </main></div>
-<footer>J.R Trainer · Personal Training Management</footer>
+<footer>j.r Trainer · Personal Training Management</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -214,7 +214,7 @@ async function enterApp(user){
  $('logoutBtn').onclick=async()=>{await db.auth.signOut();location.reload()};
  document.querySelectorAll('.admin-only').forEach(el=>el.classList.toggle('hidden',!isAdmin));
  $('myBookingsNav').classList.toggle('hidden',isAdmin);
- $('welcome').textContent=isAdmin?'Bem-vindo à J.R Trainer':'Bem-vindo à tua área de treino';
+ $('welcome').textContent=isAdmin?'Bem-vindo à j.r Trainer':'Bem-vindo à tua área de treino';
  await loadAll();
  if(chatChannel)db.removeChannel(chatChannel);
  chatChannel=db.channel('jr-trainer-live').on('postgres_changes',{event:'*',schema:'public',table:'chat_messages'},()=>{loadAll()}).on('postgres_changes',{event:'*',schema:'public',table:'sessions'},()=>{loadAll()}).subscribe();
@@ -286,7 +286,7 @@ function renderWeeklyMessages(){
  const html=students.map(st=>{
   const own=sessions.filter(s=>s.student_id===st.id && s.session_date>=start && s.session_date<to.toISOString().slice(0,10)).sort((a,b)=>(a.session_date+a.session_time).localeCompare(b.session_date+b.session_time));
   if(!own.length)return '';
-  const body='Olá '+(st.full_name||st.name||'')+'! Aqui está o teu horário de treinos:\n'+own.map(s=>'• '+fmt(new Date(s.session_date+'T00:00:00'))+' às '+s.session_time+' ('+(s.duration_minutes||60)+' min)'+(s.location?' — '+s.location:'')).join('\n')+'\nBons treinos! 💪\nJ.R Trainer';
+  const body='Olá '+(st.full_name||st.name||'')+'! Aqui está o teu horário de treinos:\n'+own.map(s=>'• '+fmt(new Date(s.session_date+'T00:00:00'))+' às '+s.session_time+' ('+(s.duration_minutes||60)+' min)'+(s.location?' — '+s.location:'')).join('\n')+'\nBons treinos! 💪\nj.r Trainer';
   let phone=String(st.phone||'').replace(/\D/g,''); if(phone.length===9 && phone.startsWith('9')) phone='351'+phone; const email=String(st.email||'').trim();
   const wa=phone?'<a class="button-link" target="_blank" rel="noopener" href="https://wa.me/'+phone+'?text='+encodeURIComponent(body)+'">Abrir WhatsApp</a>':'';
   const sms=phone?'<a class="button-link" href="sms:'+phone+'?&body='+encodeURIComponent(body)+'">Preparar SMS</a>':'';
@@ -371,7 +371,7 @@ function renderPaymentReminders(){
   let phone=String(st.phone||'').replace(/\\D/g,'');
   if(phone.length===9&&phone.startsWith('9'))phone='351'+phone;
   const monthLabel=new Date(month+'-01T00:00:00').toLocaleDateString('pt-PT',{month:'long',year:'numeric'});
-  const body='Olá '+(st.full_name||st.name||'')+'! 😊\\n\\nPasso para te lembrar que a mensalidade dos treinos J.R Trainer referente a '+monthLabel+' ainda tem um valor pendente de '+remaining.toFixed(2).replace('.',',')+' €.\\n\\nQuando tiveres oportunidade, agradeço que regularizes o pagamento. Obrigado!\\nJ.R Trainer';
+  const body='Olá '+(st.full_name||st.name||'')+'! 😊\\n\\nPasso para te lembrar que a mensalidade dos treinos j.r Trainer referente a '+monthLabel+' ainda tem um valor pendente de '+remaining.toFixed(2).replace('.',',')+' €.\\n\\nQuando tiveres oportunidade, agradeço que regularizes o pagamento. Obrigado!\\nj.r Trainer';
   const link=phone?'https://wa.me/'+phone+'?text='+encodeURIComponent(body):'';
   return '<div class="exercise"><strong>'+esc(st.full_name||st.name||'Aluno')+'</strong><p>Mensalidade: '+fee.toFixed(2)+' € · Pago: '+paid.toFixed(2)+' € · <strong style="color:#D98245">Em falta: '+remaining.toFixed(2)+' €</strong></p>'+(link?'<a class="button-link" href="'+link+'" target="_blank" rel="noopener">Preparar WhatsApp</a>':'<small>Falta o número de telemóvel no perfil deste aluno.</small>')+'</div>';
  }).join('');
