@@ -562,6 +562,40 @@ body>#login,body>#login *{box-sizing:border-box}
 @media(max-width:380px){
  body>#login{width:calc(100vw - 24px)!important;max-width:calc(100vw - 24px)!important;padding:20px 16px 22px!important}
 }
+
+/* Ecrã de acesso: uma única página vertical, sem grelha nem colunas */
+body{display:block!important;width:100%!important;max-width:100%!important}
+body>header{width:100%!important}
+body>#login,#login{
+ display:block!important;
+ position:relative!important;
+ float:none!important;
+ clear:both!important;
+ left:auto!important;right:auto!important;
+ transform:none!important;
+ width:calc(100vw - 32px)!important;
+ max-width:none!important;
+ min-width:0!important;
+ margin:22px 16px 30px!important;
+ padding:clamp(20px,4vw,32px)!important;
+}
+#login .login-brand,#login>p.muted,#login form,
+#login>div:has(#showSignupBtn),#login .login-password-note,
+#login>div:has(#forgotBtn),#login #loginMsg,#login .login-share-card{
+ display:block!important;width:100%!important;max-width:none!important;
+}
+#login form{display:flex!important;flex-direction:column!important;align-items:stretch!important}
+#login form label,#login form input{display:block!important;width:100%!important;max-width:none!important}
+#login #showSignupBtn,#login #forgotBtn{display:flex!important;width:100%!important;max-width:none!important}
+#login .login-share-card{display:flex!important;flex-direction:column!important;align-items:stretch!important}
+#login .login-qr-card{display:flex!important;flex-direction:column!important;align-items:center!important;width:min(100%,360px)!important;max-width:360px!important;margin:0 auto!important}
+#login .login-share-actions{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;justify-content:center!important;width:100%!important}
+@media(max-width:800px){
+ body>#login,#login{width:calc(100vw - 28px)!important;margin:18px 14px 28px!important;padding:22px 20px 24px!important}
+}
+@media(max-width:380px){
+ body>#login,#login{width:calc(100vw - 24px)!important;margin:16px 12px 24px!important;padding:20px 16px 22px!important}
+}
 </style>
 </head>
 <body>
