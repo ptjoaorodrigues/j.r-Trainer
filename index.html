@@ -158,6 +158,35 @@ header .brand-lockup img{display:block;width:118px;height:64px;object-fit:contai
 body #mobileLogoutBtn{display:block!important;position:fixed!important;right:18px!important;bottom:calc(22px + env(safe-area-inset-bottom))!important;top:auto!important;left:auto!important;z-index:2147483000!important;min-width:92px!important;min-height:52px!important;padding:14px 22px!important;border-radius:999px!important;background:#173d2e!important;color:#fff!important;border:2px solid #e9dcc4!important;box-shadow:0 5px 24px #0005!important;font-size:16px!important;font-weight:800!important;opacity:1!important;pointer-events:auto!important}
 }
 .chat-read-status{display:inline-block;margin-left:5px;font-weight:800;color:#718777;letter-spacing:.1px}.chat-bubble.mine .chat-read-status{color:#315d42}
+
+/* j.r Trainer — refreshed navigation and quick actions */
+.quick-access{margin:22px 0 26px}
+.quick-access-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 2px 12px}
+.quick-access-heading h3{margin:3px 0 0;font-size:19px;color:#173d2e;letter-spacing:-.3px}
+.section-eyebrow{font-size:10px;font-weight:800;letter-spacing:1.6px;color:#829486}
+.quick-access-hint{font-size:11px;color:#89948b}
+.quick-access-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.quick-access-card{display:flex;align-items:center;gap:12px;min-width:0;text-align:left;padding:15px 14px;border:1px solid #e5eae3;border-radius:16px;background:linear-gradient(145deg,#fff,#f8f9f6);color:#284638;box-shadow:0 5px 18px #173d2e08;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.quick-access-card:hover{transform:translateY(-2px);border-color:#c8d4c8;box-shadow:0 10px 24px #173d2e12}
+.quick-access-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:13px;background:#eaf0e9;color:#315640;font-size:21px;font-weight:800}
+.quick-access-card>span:nth-child(2){display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.quick-access-card strong{font-size:13px;color:#234735}
+.quick-access-card small{font-size:10px;line-height:1.35;color:#7e8980;font-weight:500}
+.quick-access-card>b{font-size:21px;color:#a1afa2;font-weight:500}
+#nav{position:sticky;top:0;align-self:flex-start;max-height:calc(100vh - 74px);overflow-y:auto;scrollbar-width:thin}
+#nav button{min-height:44px}
+@media(max-width:800px){
+ #nav{position:sticky;top:0;z-index:30;max-height:none;box-shadow:0 5px 14px #173d2e0a}
+ .quick-access{margin:18px 0 22px}
+ .quick-access-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .quick-access-card{padding:12px 10px;gap:9px;border-radius:14px}
+ .quick-access-icon{width:36px;height:36px;flex-basis:36px;border-radius:11px;font-size:18px}
+ .quick-access-card strong{font-size:12px}
+ .quick-access-card small{font-size:9px}
+ .quick-access-hint{display:none}
+}
+@media(max-width:380px){.quick-access-grid{grid-template-columns:1fr}.quick-access-card{padding:11px 13px}}
+
 </style>
 </head>
 <body>
@@ -238,7 +267,16 @@ body #mobileLogoutBtn{display:block!important;position:fixed!important;right:18p
 <main>
 <section id="dashboard" class="page active"><h2 id="welcome">Bem-vindo a JR Trainer</h2>
 <div class="push-compact" id="pushSettingsPanel"><div class="push-compact-icon" aria-hidden="true">♧</div><div class="push-compact-copy"><strong>Notificações</strong><span>Recebe avisos de novas mensagens e atualizações.</span><small id="pushStatus" class="muted" aria-live="polite"></small></div><button type="button" class="push-compact-button" id="enablePushBtn">Ativar</button></div>
-<div class="cards"><div class="card admin-only"><small>Total de alunos</small><strong id="totalStudents">0</strong></div><div class="card admin-only"><small>Sessões</small><strong id="totalSessions">0</strong></div><div class="card admin-only"><small>Pagamentos registados</small><strong id="totalPaid">0 €</strong></div><div class="card"><small>Exercícios disponíveis</small><strong id="totalExercises">0</strong></div></div>
+<div class="cards"><div class="card admin-only"><small>Total de alunos</small><strong id="totalStudents">0</strong></div><div class="card admin-only"><small>Sessões</small><strong id="totalSessions">0</strong></div><div class="card admin-only"><small>Pagamentos registados</small><strong id="totalPaid">0 €</strong></div><div class="card"><small>Exercícios disponíveis</small><strong id="totalExercises">0</strong></div></div><div class="quick-access">
+<div class="quick-access-heading"><div><span class="section-eyebrow">ATALHOS</span><h3>Acesso rápido</h3></div><span class="quick-access-hint">O que precisas fazer hoje</span></div>
+<div class="quick-access-grid">
+<button type="button" class="quick-access-card admin-only" data-quick-page="agenda"><span class="quick-access-icon">▤</span><span><strong>Agenda</strong><small>Consultar treinos e horários</small></span><b>›</b></button>
+<button type="button" class="quick-access-card admin-only" data-quick-page="students"><span class="quick-access-icon">♙</span><span><strong>Alunos</strong><small>Gerir alunos e perfis</small></span><b>›</b></button>
+<button type="button" class="quick-access-card admin-only" data-quick-page="payments"><span class="quick-access-icon">€</span><span><strong>Pagamentos</strong><small>Ver recebimentos</small></span><b>›</b></button>
+<button type="button" class="quick-access-card" data-quick-page="workouts"><span class="quick-access-icon">♧</span><span><strong>Planos de treino</strong><small>Consultar os planos</small></span><b>›</b></button>
+<button type="button" class="quick-access-card" data-quick-page="chat"><span class="quick-access-icon">✉</span><span><strong>Mensagens</strong><small>Falar com o treinador</small></span><b>›</b></button>
+<button type="button" class="quick-access-card" data-quick-page="myBookings"><span class="quick-access-icon">▦</span><span><strong>Marcações</strong><small>Consultar sessões marcadas</small></span><b>›</b></button>
+</div></div>
 <div class="panel admin-only"><h3>Resumo financeiro do mês</h3><div class="grid"><div><label for="dashboardFinanceMonth">Mês</label><input id="dashboardFinanceMonth" type="month"></div><div><small class="muted">Total recebido</small><strong id="dashboardMonthIncome" style="display:block;color:var(--green);font-size:23px">0,00 €</strong></div><div><small class="muted">Renda do ginásio</small><strong style="display:block;color:#B94A3B;font-size:23px">-500,00 €</strong></div><div><small class="muted">Recebido após renda</small><strong id="dashboardMonthBalance" style="display:block;color:var(--green);font-size:23px">-500,00 €</strong></div></div></div>
 <div class="panel admin-only"><h3>🎂 Aniversários próximos</h3><p class="muted">Lembretes dos aniversários de hoje e dos próximos 7 dias.</p><div id="birthdayReminders"></div></div><div class="panel"><h3>Próximas sessões</h3><div id="upcoming" class="muted">A carregar…</div></div></section>
 
@@ -298,6 +336,7 @@ function birthdayInfo(birthDate,now=new Date()){if(!birthDate)return null;const 
 function birthdayReminderHtml(){const upcoming=students.filter(st=>st.is_active!==false).map(st=>({student:st,info:birthdayInfo(st.birth_date)})).filter(x=>x.info&&x.info.days<=7).sort((a,b)=>a.info.days-b.info.days);if(!upcoming.length)return '<p class="muted">Não há aniversários nos próximos 7 dias.</p>';return '<div>'+upcoming.map(x=>'<div class="notice"><strong>'+esc(x.student.full_name||x.student.name)+'</strong> — '+(x.info.days===0?'🎂 Faz anos hoje!':'faz anos dentro de '+x.info.days+' dia(s)')+' · '+x.info.age+' anos <span class="muted">('+esc(x.info.next.toLocaleDateString('pt-PT'))+')</span></div>').join('')+'</div>'}
 function page(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(id)?.classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id))}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
+document.querySelectorAll('[data-quick-page]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.quickPage)));
 
 async function init(){
  if(SUPABASE_URL.startsWith('COLOCA_') || SUPABASE_PUBLISHABLE_KEY.startsWith('COLOCA_')){
