@@ -12,7 +12,7 @@
   "theme_color": "#35483D",
   "icons": [
     {
-      "src": "./apple-touch-icon-v2.png",
+      "src": "./jr-icon-upload.png",
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
