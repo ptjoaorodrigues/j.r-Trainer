@@ -142,6 +142,21 @@ header .brand-lockup img{display:block;width:118px;height:64px;object-fit:contai
 <label>Palavra-passe</label><input id="password" name="password" type="password" autocomplete="current-password" required>
 <button class="primary" id="loginBtn" type="submit">Entrar</button>
 </form>
+<div style="margin:14px 0 6px;text-align:center">
+ <button type="button" class="button-link" id="showSignupBtn">Ainda não tens acesso? Criar conta</button>
+</div>
+<div id="signupBox" class="panel hidden" style="margin-top:14px">
+ <h3>Criar conta de aluno</h3>
+ <p class="muted" style="font-size:13px">Usa o mesmo email que forneceste ao teu Personal Trainer. Só alunos previamente registados podem criar acesso.</p>
+ <form id="signupForm" autocomplete="on">
+  <label>Email</label><input id="signupEmail" type="email" autocomplete="email" required>
+  <label>Criar palavra-passe (mínimo 8 caracteres)</label><input id="signupPassword" type="password" minlength="8" autocomplete="new-password" required>
+  <label>Confirmar palavra-passe</label><input id="signupPasswordConfirm" type="password" minlength="8" autocomplete="new-password" required>
+  <button class="primary" id="signupBtn" type="submit">Criar a minha conta</button>
+  <button class="secondary" id="hideSignupBtn" type="button" style="margin-left:6px">Cancelar</button>
+ </form>
+ <p id="signupMsg" class="muted" aria-live="polite"></p>
+</div>
 <p class="muted" style="font-size:12px">Podes guardar os dados de acesso no gestor de palavras-passe seguro do iPhone, Android ou navegador. A j.r Trainer não guarda a tua palavra-passe.</p>
 <div style="display:block!important;margin:14px 0"><button type="button" class="secondary" id="forgotBtn" style="display:inline-block!important;visibility:visible!important;opacity:1!important">RECUPERAR ACESSO / ESQUECI-ME DA PALAVRA-PASSE</button></div>
 <div id="recoveryBox" class="hidden panel">
@@ -359,6 +374,32 @@ $('loginForm').addEventListener('submit',async e=>{
  const {data,error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});
  if(error){msg('Não foi possível entrar: '+error.message);return}
  try{await enterApp(data.user)}catch(e){msg('Erro ao carregar perfil: '+e.message)}
+});
+$('showSignupBtn').onclick=()=>{$('signupBox').classList.remove('hidden');$('signupEmail').value=$('email').value.trim();$('signupMsg').textContent='';};
+$('hideSignupBtn').onclick=()=>{$('signupBox').classList.add('hidden');};
+$('signupForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const email=$('signupEmail').value.trim().toLowerCase();
+ const password=$('signupPassword').value;
+ const confirm=$('signupPasswordConfirm').value;
+ const status=$('signupMsg'),button=$('signupBtn');
+ if(password.length<8){status.textContent='A palavra-passe deve ter pelo menos 8 caracteres.';return;}
+ if(password!==confirm){status.textContent='As palavras-passe não coincidem.';return;}
+ if(!db){await init();if(!db)return;}
+ button.disabled=true;status.textContent='A criar a tua conta…';
+ try{
+  const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:'https://ptjoaorodrigues.github.io/j.r-Trainer/'}});
+  if(error)throw error;
+  if(data.session){
+   status.textContent='Conta criada! A entrar na plataforma…';
+   try{await enterApp(data.user);}catch(err){status.textContent='Conta criada, mas não foi possível abrir a área de aluno: '+err.message;}
+  }else{
+   status.textContent='Conta criada. Verifica o teu email e carrega no link de confirmação. Depois regressa à j.r Trainer e inicia sessão.';
+   $('signupForm').reset();
+  }
+ }catch(err){
+  status.textContent=err.message||'Não foi possível criar a conta. Confirma se o email está registado pelo teu Personal Trainer.';
+ }finally{button.disabled=false;}
 });
 async function rows(table,query){const {data,error}=await query;if(error)throw error;return data||[]}
 async function loadAll(){
