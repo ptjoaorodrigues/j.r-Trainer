@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#35483D">
 <meta name="description" content="j.r Trainer — gestão de treino pessoal, alunos e evolução.">
-<link rel="manifest" href="./manifest.webmanifest?v=21">
-<link rel="icon" type="image/png" sizes="180x180" href="./jr-trainer-icon-180-clean.png?v=25">
-<link rel="apple-touch-icon" sizes="180x180" href="./jr-trainer-icon-180-clean.png?v=25">
+<link rel="manifest" href="./manifest.webmanifest?v=22">
+<link rel="icon" type="image/png" sizes="180x180" href="./jr-trainer-icon-180-clean.png?v=26">
+<link rel="apple-touch-icon" sizes="180x180" href="./jr-trainer-icon-180-clean.png?v=26">
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -324,13 +324,59 @@ main{font-size:calc(15px * var(--app-font-scale,1))}
 #userArea .account-menu>button.account-logout span{color:#b85f48}
 @media(max-width:800px){#mobileLogoutBtn{display:none!important}#userArea .account-menu-name{display:none}#userArea .account-menu-trigger{padding:4px}#userArea .account-menu{right:0;top:calc(100% + 8px)}}
 
+
+/* iPhone app layout — mantém a identidade original, com navegação nativa e compacta */
+.mobile-app-nav,.mobile-more-sheet{display:none}
+@media(max-width:800px){
+ body{background:#f5f3ef;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overscroll-behavior-y:contain}
+ header{position:sticky;top:0;z-index:80;min-height:62px;padding:8px 14px;gap:8px;flex-wrap:nowrap;background:var(--green);box-shadow:0 3px 14px #253c301c}
+ header .brand-lockup img{width:88px;height:46px;object-position:left center}
+ #userArea{margin-left:auto;min-width:0}
+ #userArea .account-menu-trigger{padding:5px 7px;border:0;background:transparent;gap:7px;max-width:145px}
+ #userArea .account-menu-name{max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+ #userArea .account-avatar{width:34px;height:34px;flex-basis:34px}
+ #globalSearchWrap{order:2;flex:0 0 auto}
+ #globalSearchOpen{width:38px;height:38px;padding:8px;border-radius:50%;justify-content:center}
+ #globalSearchOpen span,#globalSearchOpen kbd{display:none}
+ #globalSearchPanel{position:fixed;top:66px;left:10px;right:10px;width:auto;max-width:none;z-index:120}
+ .layout{display:block;min-height:calc(100dvh - 62px);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ #nav{display:none!important}
+ main{width:100%;max-width:none;margin:0;padding:16px 14px 28px}
+ h2{font-size:23px;margin:4px 2px 15px;letter-spacing:-.35px}
+ .panel,.card{border-radius:16px;padding:15px;margin:11px 0;box-shadow:0 4px 16px #35483d0b}
+ .cards{gap:9px}
+ .card strong{font-size:22px}
+ .quick-access{margin:16px 0 20px}
+ .quick-access-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .quick-access-card{min-height:72px;padding:11px 10px;border-radius:14px}
+ .quick-access-icon{width:36px;height:36px;flex-basis:36px;border-radius:11px;background:#e9eee7;color:var(--green)}
+ .quick-access-card strong{font-size:12px}
+ .agenda-grid{grid-template-columns:repeat(7,minmax(165px,1fr))}
+ .mobile-app-nav{position:fixed;display:flex;left:0;right:0;bottom:0;z-index:100;justify-content:space-around;align-items:stretch;gap:2px;padding:7px 7px calc(7px + env(safe-area-inset-bottom));min-height:66px;background:#fff;border-top:1px solid #e8e4dc;box-shadow:0 -5px 22px #26392d12}
+ .mobile-app-nav button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:5px 2px;background:transparent;color:#788278;border-radius:12px;font-size:10px;font-weight:650;white-space:nowrap}
+ .mobile-app-nav button .mobile-tab-icon{display:grid;place-items:center;width:27px;height:25px;font-size:19px;line-height:1;color:inherit}
+ .mobile-app-nav button.active{color:var(--green);background:#f0f3ee}
+ .mobile-app-nav button.active .mobile-tab-icon{color:var(--orange)}
+ .mobile-more-sheet{display:block;position:fixed;inset:0;z-index:110;background:#17271f55;opacity:0;pointer-events:none;transition:opacity .2s ease}
+ .mobile-more-sheet.open{opacity:1;pointer-events:auto}
+ .mobile-more-panel{position:absolute;left:0;right:0;bottom:0;max-height:78dvh;overflow:auto;padding:12px 16px calc(20px + env(safe-area-inset-bottom));background:#fff;border-radius:22px 22px 0 0;transform:translateY(18px);transition:transform .2s ease;box-shadow:0 -12px 34px #14271d22}
+ .mobile-more-sheet.open .mobile-more-panel{transform:translateY(0)}
+ .mobile-more-grip{width:38px;height:4px;border-radius:8px;background:#d9ddd7;margin:0 auto 15px}
+ .mobile-more-title{font-size:17px;font-weight:800;color:var(--green);margin:0 0 12px}
+ .mobile-more-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .mobile-more-list button{display:flex;align-items:center;gap:9px;min-height:52px;padding:10px;border:1px solid #eceee9;border-radius:13px;background:#fafbf9;color:#35483d;text-align:left;font-size:12px}
+ .mobile-more-list button span:first-child{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:#e9eee7;color:var(--green);font-size:16px}
+ #login{margin:22px 14px;padding:22px 18px;border-radius:20px}
+ input,select,textarea{font-size:16px}
+}
+@media(max-width:380px){.mobile-app-nav button{font-size:9px}.mobile-app-nav button .mobile-tab-icon{font-size:17px}.mobile-more-list{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header><div class="brand-lockup"><img src="./icon.svg?v=11" alt="j.r Trainer"></div><div id="userArea"></div><div class="global-search-wrap hidden" id="globalSearchWrap"><button type="button" id="globalSearchOpen" class="global-search-trigger" aria-label="Pesquisar na plataforma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span>Pesquisar</span><kbd>⌘ K</kbd></button><div id="globalSearchPanel" class="global-search-panel hidden"><div class="global-search-input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="globalSearchInput" type="search" placeholder="Pesquisar alunos, sessões, pagamentos…" autocomplete="off"><button type="button" id="globalSearchClose" aria-label="Fechar pesquisa">×</button></div><div id="globalSearchResults" class="global-search-results"><p class="muted">Escreve para pesquisar em toda a plataforma.</p></div></div></div>
 
 <section id="login">
-<div class="login-brand"><img src="./jr-trainer-icon-180-clean.png?v=13" alt="Logótipo j.r Trainer"><h2>Acesso j.r Trainer</h2></div>
+<div class="login-brand"><img src="./jr-trainer-icon-180-clean.png?v=26" alt="Logótipo j.r Trainer"><h2>Acesso j.r Trainer</h2></div>
 <p class="muted">Entra com o email e a palavra-passe que te foram atribuídos.</p>
 <form id="loginForm" autocomplete="on">
 <label>Email</label><input id="email" name="username" type="email" autocomplete="username" required>
@@ -574,7 +620,7 @@ function setupSessionReminders(){
     const body=studentName(sess.student_id)+(sess.location?' · '+sess.location:'');
     try{
      if('serviceWorker' in navigator&&typeof Notification!=='undefined'&&Notification.permission==='granted'){
-      const reg=await navigator.serviceWorker.ready;await reg.showNotification(title,{body,icon:'./jr-trainer-icon-180-clean.png?v=25',tag:'session-'+sess.id,data:{url:'https://ptjoaorodrigues.github.io/j.r-Trainer/'}});
+      const reg=await navigator.serviceWorker.ready;await reg.showNotification(title,{body,icon:'./jr-trainer-icon-180-clean.png?v=26',tag:'session-'+sess.id,data:{url:'https://ptjoaorodrigues.github.io/j.r-Trainer/'}});
      }else{
       const toast=document.createElement('div');toast.className='session-reminder-toast';toast.textContent=title+' — '+body;document.body.appendChild(toast);setTimeout(()=>toast.remove(),12000);
      }
@@ -586,7 +632,20 @@ function setupSessionReminders(){
  renderStatus();schedule();
 }
 setupSessionReminders();
-function page(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(id)?.classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id))}
+function buildMobileAppNav(){
+ let bar=document.getElementById('mobileAppNav');if(!bar){bar=document.createElement('div');bar.id='mobileAppNav';bar.className='mobile-app-nav';document.body.appendChild(bar)}
+ let sheet=document.getElementById('mobileMoreSheet');if(!sheet){sheet=document.createElement('div');sheet.id='mobileMoreSheet';sheet.className='mobile-more-sheet';sheet.innerHTML='<div class="mobile-more-panel"><div class="mobile-more-grip"></div><h3 class="mobile-more-title">Mais opções</h3><div class="mobile-more-list" id="mobileMoreList"></div></div>';document.body.appendChild(sheet);sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.classList.remove('open')})}
+ const visible=[...document.querySelectorAll('#nav button')].filter(b=>!b.classList.contains('hidden')&&!b.classList.contains('admin-only')||(!b.classList.contains('hidden')&&b.classList.contains('admin-only'))).filter(b=>!b.closest('.hidden'));
+ const ids=isAdmin?['dashboard','agenda','students','chat']:['dashboard','myBookings','chat','myProfile'];
+ const main=ids.map(id=>visible.find(b=>b.dataset.page===id)).filter(Boolean);const extras=visible.filter(b=>!main.includes(b));
+ const iconFor=id=>({dashboard:'⌂',agenda:'▦',students:'♧',chat:'◌',myBookings:'▣',myProfile:'♙'}[id]||'◇');
+ bar.innerHTML=main.map(b=>'<button type="button" data-mobile-page="'+b.dataset.page+'" class="'+(document.getElementById(b.dataset.page)?.classList.contains('active')?'active':'')+'"><span class="mobile-tab-icon">'+iconFor(b.dataset.page)+'</span><span>'+b.querySelector('span:last-child').textContent.trim().replace(/^As minhas marcações$/,'Marcações')+'</span></button>').join('')+'<button type="button" id="mobileMoreBtn"><span class="mobile-tab-icon">•••</span><span>Mais</span></button>';
+ document.getElementById('mobileMoreList').innerHTML=extras.map(b=>'<button type="button" data-mobile-page="'+b.dataset.page+'"><span>'+iconFor(b.dataset.page)+'</span><strong>'+b.querySelector('span:last-child').textContent.trim()+'</strong></button>').join('');
+ bar.querySelectorAll('[data-mobile-page]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.mobilePage)));
+ document.getElementById('mobileMoreBtn').onclick=()=>sheet.classList.add('open');
+ sheet.querySelectorAll('[data-mobile-page]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.mobilePage)));
+}
+function page(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(id)?.classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.querySelectorAll('#mobileAppNav [data-mobile-page]').forEach(x=>x.classList.toggle('active',x.dataset.mobilePage===id));document.getElementById('mobileMoreSheet')?.classList.remove('open')}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
 document.querySelectorAll('[data-quick-page]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.quickPage)));
 
@@ -694,6 +753,7 @@ async function enterApp(user){
  if(!window.jrAccountMenuOutsideClick){window.jrAccountMenuOutsideClick=true;document.addEventListener('click',e=>{if(!e.target.closest('.account-menu-wrap')){document.querySelectorAll('.account-menu').forEach(x=>x.classList.add('hidden'));document.querySelectorAll('.account-menu-trigger').forEach(x=>x.setAttribute('aria-expanded','false'));}});}
  document.querySelectorAll('.admin-only').forEach(el=>el.classList.toggle('hidden',!isAdmin));
  $('myBookingsNav').classList.toggle('hidden',isAdmin);
+ buildMobileAppNav();
  $('welcome').textContent=isAdmin?'Bem-vindo ao j.r Trainer':'Bem-vindo à tua área de treino';
  $('login').classList.add('hidden');$('app').classList.remove('hidden');$('globalSearchWrap')?.classList.remove('hidden');
  showStatus('Sessão iniciada. A carregar os dados da plataforma…');
