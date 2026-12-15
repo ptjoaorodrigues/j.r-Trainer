@@ -691,7 +691,7 @@ async function enterApp(user){
  const menu=$('accountMenu'),trigger=$('accountMenuTrigger');
  trigger.onclick=()=>{const show=menu.classList.contains('hidden');menu.classList.toggle('hidden',!show);trigger.setAttribute('aria-expanded',String(show));};
  menu.querySelectorAll('[data-account-action]').forEach(btn=>btn.addEventListener('click',async()=>{const action=btn.dataset.accountAction;if(action==='tools'){menu.classList.add('hidden');page('tools');}else{btn.disabled=true;btn.textContent='A terminar sessão…';await db.auth.signOut();location.reload();}}));
- document.addEventListener('click',e=>{if(!e.target.closest('.account-menu-wrap')){menu.classList.add('hidden');trigger.setAttribute('aria-expanded','false');}},{once:false});
+ if(!window.jrAccountMenuOutsideClick){window.jrAccountMenuOutsideClick=true;document.addEventListener('click',e=>{if(!e.target.closest('.account-menu-wrap')){document.querySelectorAll('.account-menu').forEach(x=>x.classList.add('hidden'));document.querySelectorAll('.account-menu-trigger').forEach(x=>x.setAttribute('aria-expanded','false'));}});}
  document.querySelectorAll('.admin-only').forEach(el=>el.classList.toggle('hidden',!isAdmin));
  $('myBookingsNav').classList.toggle('hidden',isAdmin);
  $('welcome').textContent=isAdmin?'Bem-vindo ao j.r Trainer':'Bem-vindo à tua área de treino';
