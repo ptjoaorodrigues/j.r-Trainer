@@ -323,7 +323,7 @@ function render(){
   const received=monthPayments.reduce((sum,p)=>sum+Number(p.amount||0),0);
   const remaining=Math.max(0,Math.round((fee-received)*100)/100);
   const lastDate=monthPayments.map(p=>p.payment_date).filter(Boolean).sort().pop();
-  const status=fee<=0?'<span class="muted">Definir mensalidade</span>':remaining<=0?'<strong style="color:#35483D">✓ Recebido</strong><br><small>'+esc(lastDate?new Date(lastDate+'T00:00:00').toLocaleDateString('pt-PT'):'Registado')+'</small>':(received>0?'<span style="color:#D98245">Parcial</span>':'<span style="color:#D98245">Por receber</span>')+'<br><button type="button" class="primary" data-fee-receive="'+esc(st.id)+'" style="margin-top:6px;padding:7px 9px">Registar '+(received>0?'restante':'recebimento')+'</button>';
+  const status=fee<=0?'<span class="muted">Define primeiro o valor</span>':'<label style="display:flex;align-items:center;gap:8px;white-space:nowrap"><input type="checkbox" data-fee-paid="'+esc(st.id)+'" '+(remaining<=0?'checked disabled':'')+' style="width:18px;height:18px;margin:0;accent-color:#35483D"><span>'+(remaining<=0?'✓ Recebido':'Marcar como recebido')+'</span></label>'+(remaining<=0?'<small style="display:block;margin-top:5px;color:#777">'+esc(lastDate?new Date(lastDate+'T00:00:00').toLocaleDateString('pt-PT'):'Pagamento registado')+'</small>':received>0?'<small style="display:block;color:#D98245;margin-top:5px">Pagamento parcial</small>':'');
   return '<tr><td>'+esc(st.full_name||st.name)+'</td><td>'+ (fee>0?money(fee):'Por definir')+'</td><td>'+money(received)+'</td><td>'+money(remaining)+'</td><td>'+status+'</td></tr>';
  }).join('')||'<tr><td colspan="5">Ainda não existem alunos.</td></tr>'; 
  renderLocationSuggestions(false);
@@ -360,7 +360,13 @@ function render(){
  }
  const selectedProgressStudent=isAdmin?progressStudent.value:students[0]?.id;
  const shownProgress=selectedProgressStudent?progress.filter(p=>String(p.student_id)===String(selectedProgressStudent)):[];
- $('progressList').innerHTML=!selectedProgressStudent&&isAdmin?'<p class="muted">Seleciona um aluno para ver a evolução.</p>':shownProgress.length?'<div class="panel"><h3>'+esc(isAdmin?studentName(selectedProgressStudent):'Histórico de evolução')+'</h3><div class="tablewrap"><table><thead><tr><th>Data</th><th>Exercício / notas</th><th>Carga</th><th>Repetições</th></tr></thead><tbody>'+shownProgress.map(p=>'<tr><td>'+esc(p.recorded_at?new Date(p.recorded_at).toLocaleDateString('pt-PT'):'—')+'</td><td>'+esc(p.notes||'—')+'</td><td>'+(p.weight==null?'—':esc(p.weight)+' kg')+'</td><td>'+esc(p.reps_completed??'—')+'</td></tr>').join('')+'</tbody></table></div></div>':'<p class="muted">Ainda não existem registos de evolução para este aluno.</p>';
+ const selectedAssessments=selectedProgressStudent?bioAssessments.filter(a=>String(a.student_id)===String(selectedProgressStudent)):[];
+ const selectedSessions=selectedProgressStudent?sessions.filter(a=>String(a.student_id)===String(selectedProgressStudent)).sort((a,b)=>(b.session_date||'').localeCompare(a.session_date||'')):[];
+ const fmtMetric=(v,suffix)=>v==null?'—':esc(v)+suffix;
+ const progressHtml=shownProgress.length?'<div class="panel"><h3>Desempenho nos exercícios</h3><div class="tablewrap"><table><thead><tr><th>Data</th><th>Exercício / notas</th><th>Carga</th><th>Repetições</th></tr></thead><tbody>'+shownProgress.map(p=>'<tr><td>'+esc(p.recorded_at?new Date(p.recorded_at).toLocaleDateString('pt-PT'):'—')+'</td><td>'+esc(p.notes||'—')+'</td><td>'+(p.weight==null?'—':esc(p.weight)+' kg')+'</td><td>'+esc(p.reps_completed??'—')+'</td></tr>').join('')+'</tbody></table></div></div>':'<div class="panel"><h3>Desempenho nos exercícios</h3><p class="muted">Ainda não existem registos de cargas e repetições.</p></div>';
+ const assessmentHtml=selectedAssessments.length?'<div class="panel"><h3>Avaliações corporais</h3><div class="tablewrap"><table><thead><tr><th>Data</th><th>Peso</th><th>Gordura</th><th>Massa gorda</th><th>Massa muscular</th><th>Músculo esquelético</th><th>Água</th><th>Gordura visceral</th><th>Massa óssea</th><th>IMC</th><th>Metabolismo basal</th><th>Notas</th></tr></thead><tbody>'+selectedAssessments.map(a=>'<tr><td>'+esc(a.assessment_date)+'</td><td>'+fmtMetric(a.weight_kg,' kg')+'</td><td>'+fmtMetric(a.body_fat_percentage,'%')+'</td><td>'+fmtMetric(a.fat_mass_kg,' kg')+'</td><td>'+fmtMetric(a.muscle_mass_kg,' kg')+'</td><td>'+fmtMetric(a.skeletal_muscle_mass_kg,' kg')+'</td><td>'+fmtMetric(a.body_water_percentage,'%')+'</td><td>'+fmtMetric(a.visceral_fat_level,'')+'</td><td>'+fmtMetric(a.bone_mass_kg,' kg')+'</td><td>'+fmtMetric(a.bmi,'')+'</td><td>'+fmtMetric(a.basal_metabolic_rate_kcal,' kcal')+'</td><td>'+esc(a.notes||'—')+'</td></tr>').join('')+'</tbody></table></div></div>':'<div class="panel"><h3>Avaliações corporais</h3><p class="muted">Ainda não existem avaliações corporais para este aluno.</p></div>';
+ const sessionsHtml=selectedSessions.length?'<div class="panel"><h3>Histórico de sessões</h3><div class="tablewrap"><table><thead><tr><th>Data</th><th>Hora</th><th>Duração</th><th>Local</th><th>Presença</th></tr></thead><tbody>'+selectedSessions.map(a=>'<tr><td>'+esc(a.session_date)+'</td><td>'+esc(a.session_time)+'</td><td>'+esc(a.duration_minutes)+' min</td><td>'+esc(a.location||'—')+'</td><td>'+esc(a.attendance||'Por confirmar')+'</td></tr>').join('')+'</tbody></table></div></div>':'<div class="panel"><h3>Histórico de sessões</h3><p class="muted">Ainda não existem sessões registadas.</p></div>';
+ $('progressList').innerHTML=!selectedProgressStudent&&isAdmin?'<p class="muted">Seleciona um aluno para consultar a sua evolução detalhada.</p>':assessmentHtml+progressHtml+sessionsHtml;
  const bioRows=bioAssessments.map(a=>`<tr><td>${esc(a.assessment_date)}</td><td>${esc(studentName(a.student_id))}</td><td>${a.weight_kg==null?'—':esc(a.weight_kg)+' kg'}</td><td>${a.body_fat_percentage==null?'—':esc(a.body_fat_percentage)+'%'}</td><td>${a.fat_mass_kg==null?'—':esc(a.fat_mass_kg)+' kg'}</td><td>${a.muscle_mass_kg==null?'—':esc(a.muscle_mass_kg)+' kg'}</td><td>${a.skeletal_muscle_mass_kg==null?'—':esc(a.skeletal_muscle_mass_kg)+' kg'}</td><td>${a.body_water_percentage==null?'—':esc(a.body_water_percentage)+'%'}</td><td>${a.visceral_fat_level==null?'—':esc(a.visceral_fat_level)}</td><td>${a.bone_mass_kg==null?'—':esc(a.bone_mass_kg)+' kg'}</td><td>${a.bmi==null?'—':esc(a.bmi)}</td><td>${a.basal_metabolic_rate_kcal==null?'—':esc(a.basal_metabolic_rate_kcal)+' kcal'}</td><td>${esc(a.notes||'')}</td></tr>`).join('');
  $('bioHistory').innerHTML=bioRows?`<table><thead><tr><th>Data</th><th>Aluno</th><th>Peso</th><th>Gordura</th><th>Massa gorda</th><th>Massa muscular</th><th>Massa muscular esquelética</th><th>Água corporal</th><th>Visceral</th><th>Massa óssea</th><th>IMC</th><th>Metabolismo basal</th><th>Observações</th></tr></thead><tbody>${bioRows}</tbody></table>`:'Ainda não existem avaliações registadas.';
 }
@@ -691,21 +697,23 @@ $('paymentReminderMonth').value=new Date().toISOString().slice(0,7);
 $('paymentReminderMonth').addEventListener('change',renderPaymentReminders);
 $('feeControlMonth').value=new Date().toISOString().slice(0,7);
 $('feeControlMonth').addEventListener('change',()=>{if(students.length)render()});
-$('feeList').addEventListener('click',async e=>{
- const btn=e.target.closest('[data-fee-receive]');if(!btn)return;
- const st=students.find(x=>String(x.id)===String(btn.dataset.feeReceive));if(!st)return;
+$('feeList').addEventListener('change',async e=>{
+ const check=e.target.closest('[data-fee-paid]');if(!check||!check.checked)return;
+ const st=students.find(x=>String(x.id)===String(check.dataset.feePaid));if(!st)return;
  const month=$('feeControlMonth').value||new Date().toISOString().slice(0,7);
  const fee=Number(st.monthly_fee||0);
  const already=payments.filter(p=>p.student_id===st.id&&(p.payment_date||'').slice(0,7)===month).reduce((sum,p)=>sum+Number(p.amount||0),0);
  const remaining=Math.max(0,Math.round((fee-already)*100)/100);
- if(remaining<=0){alert('Esta mensalidade já está totalmente recebida.');return;}
+ if(remaining<=0)return;
  const date=new Date().toISOString().slice(0,10);
  const monthLabel=new Date(month+'-01T00:00:00').toLocaleDateString('pt-PT',{month:'long',year:'numeric'});
- if(!confirm('Confirmas que recebeste '+remaining.toLocaleString('pt-PT',{style:'currency',currency:'EUR'})+' de '+(st.full_name||st.name)+' referente a '+monthLabel+'?'))return;
+ if(!confirm('Confirmas que recebeste '+remaining.toLocaleString('pt-PT',{style:'currency',currency:'EUR'})+' de '+(st.full_name||st.name)+' referente a '+monthLabel+'?')){check.checked=false;return;}
+ check.disabled=true;
  const {error}=await db.from('payments').insert({student_id:st.id,amount:remaining,payment_date:date,description:'Mensalidade — '+monthLabel});
- if(error){alert('Não foi possível registar o recebimento: '+error.message);return;}
+ if(error){check.checked=false;check.disabled=false;alert('Não foi possível registar o recebimento: '+error.message);return;}
  await loadAll();
 });
+
 $('feeForm').addEventListener('submit',async e=>{e.preventDefault();const id=$('feeStudent').value;const amount=Number($('feeAmount').value);if(!id||!Number.isFinite(amount)||amount<0)return;const {error}=await db.from('students').update({monthly_fee:amount}).eq('id',id);if(error){$('feeMessage').textContent='Não foi possível guardar: '+error.message;return;}$('feeMessage').textContent='Mensalidade guardada. Os resumos financeiros serão atualizados automaticamente.';await loadAll();$('feeStudent').value=id;$('feeAmount').value=amount;});
 $('paymentForm').addEventListener('submit',async e=>{e.preventDefault();const {error}=await db.from('payments').insert({student_id:$('paymentStudent').value,amount:Number($('paymentAmount').value),payment_date:$('paymentDate').value,description:$('paymentDescription').value});if(error)alert(error.message);else{e.target.reset();await loadAll()}});
 $('workoutForm').addEventListener('submit',async e=>{e.preventDefault();const {error}=await db.from('workout_plans').insert({student_id:$('workoutStudent').value,name:$('workoutName').value,notes:$('workoutDetails').value});if(error)alert(error.message);else{e.target.reset();await loadAll()}});
