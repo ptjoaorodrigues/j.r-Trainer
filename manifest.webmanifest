@@ -11,6 +11,11 @@
   "background_color": "#F5F3EF",
   "theme_color": "#35483D",
   "icons": [
-    { "src": "./app-icon-2026.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+    {
+      "src": "./home-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
   ]
 }
