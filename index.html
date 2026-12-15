@@ -153,11 +153,7 @@ header .brand-lockup img{display:block;width:118px;height:64px;object-fit:contai
 #pushSettingsPanel .push-compact-button:disabled{opacity:.75;background:#edf1ec;color:#637468}
 @media(max-width:480px){#pushSettingsPanel.push-compact{gap:10px;padding:11px 12px;margin:2px 0 16px}.push-compact-icon{width:34px;height:34px;flex-basis:34px;font-size:18px}.push-compact-copy>span{font-size:10px}#pushSettingsPanel .push-compact-button{padding:8px 11px;font-size:10px}}
 
-#mobileLogoutBtn{display:none}
-@media(max-width:800px){
-#userArea #logoutBtn{display:none!important}
-body #mobileLogoutBtn{display:block!important;position:fixed!important;right:18px!important;bottom:calc(22px + env(safe-area-inset-bottom))!important;top:auto!important;left:auto!important;z-index:2147483000!important;min-width:92px!important;min-height:52px!important;padding:14px 22px!important;border-radius:999px!important;background:#173d2e!important;color:#fff!important;border:2px solid #e9dcc4!important;box-shadow:0 5px 24px #0005!important;font-size:16px!important;font-weight:800!important;opacity:1!important;pointer-events:auto!important}
-}
+
 .chat-read-status{display:inline-block;margin-left:5px;font-weight:800;color:#718777;letter-spacing:.1px}.chat-bubble.mine .chat-read-status{color:#315d42}
 
 /* j.r Trainer — refreshed navigation and quick actions */
@@ -306,6 +302,27 @@ main{font-size:calc(15px * var(--app-font-scale,1))}
 .upcoming-session-dot{width:9px;height:9px;border-radius:50%;flex:0 0 9px}
 .upcoming-session-time{font-size:11px;font-weight:800;color:var(--green)}
 .session-reminder-toast{position:fixed;left:16px;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:9999;background:#35483d;color:white;padding:13px 16px;border-radius:12px;box-shadow:0 8px 28px #0003;font-size:13px}
+
+
+/* Menu de conta compacto e elegante */
+#userArea{margin-left:8px;display:flex;align-items:center}
+.account-menu-wrap{position:relative;z-index:110}
+#userArea .account-menu-trigger{display:flex;align-items:center;gap:9px;padding:5px 9px 5px 5px;border:1px solid #e8dccb66;border-radius:999px;background:#ffffff12;color:#f6eddf;max-width:min(240px,45vw)}
+.account-avatar{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#e7b28a,#c87943);color:#fff;font-size:11px;font-weight:800;letter-spacing:.3px;box-shadow:inset 0 1px 2px #ffffff55}
+.account-menu-name{font-size:11px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:145px}
+.account-menu-trigger svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;flex:0 0 14px}
+.account-menu{position:absolute;right:0;top:calc(100% + 10px);width:245px;padding:9px;background:#fff;border:1px solid #e8e0d5;border-radius:15px;box-shadow:0 18px 45px #182b2026;color:#35483d}
+.account-menu-heading{display:flex;align-items:center;gap:10px;padding:9px 8px 12px;border-bottom:1px solid #eee9e1;margin-bottom:6px}
+.account-avatar.large{width:40px;height:40px;flex-basis:40px;font-size:12px}
+.account-menu-heading>span:last-child{display:flex;flex-direction:column;min-width:0;gap:3px}
+.account-menu-heading strong{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.account-menu-heading small{font-size:10px;color:#8b887f}
+#userArea .account-menu>button{width:100%;display:flex;align-items:center;gap:10px;padding:11px 10px;text-align:left;background:transparent;color:#405447;border:0;border-radius:9px;font-size:12px}
+#userArea .account-menu>button:hover{background:#f6f1e9}
+#userArea .account-menu>button span{color:#c87943;font-size:17px}
+#userArea .account-menu>button.account-logout{color:#9a4939}
+#userArea .account-menu>button.account-logout span{color:#b85f48}
+@media(max-width:800px){#mobileLogoutBtn{display:none!important}#userArea .account-menu-name{display:none}#userArea .account-menu-trigger{padding:4px}#userArea .account-menu{right:0;top:calc(100% + 8px)}}
 
 </style>
 </head>
@@ -668,14 +685,13 @@ async function enterApp(user){
  if(!profile){const e=new Error('Não existe um perfil associado a esta conta. Contacta o suporte antes de criar outra conta.');showStatus(e.message);throw e;}
  currentProfile=profile;isAdmin=profile.role==='admin';
  $('myProfileNav').classList.toggle('hidden',isAdmin);
- $('userArea').innerHTML=`${esc(profile.full_name||user.email)} <button class="secondary" id="logoutBtn">Sair</button>`;
- $('logoutBtn').onclick=async()=>{await db.auth.signOut();location.reload()};
- document.getElementById('mobileLogoutBtn')?.remove();
- const mobileLogout=document.createElement('button');
- mobileLogout.id='mobileLogoutBtn';mobileLogout.type='button';mobileLogout.className='secondary';
- mobileLogout.textContent='Sair';mobileLogout.setAttribute('aria-label','Terminar sessão');
- mobileLogout.onclick=async()=>{mobileLogout.disabled=true;await db.auth.signOut();location.reload()};
- document.body.appendChild(mobileLogout);
+ const accountName=profile.full_name||user.email||'Conta';
+ const initials=accountName.split(/[\\s@._-]+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'JR';
+ $('userArea').innerHTML=`<div class="account-menu-wrap"><button type="button" class="account-menu-trigger" id="accountMenuTrigger" aria-expanded="false" aria-label="Abrir menu da conta"><span class="account-avatar">${esc(initials)}</span><span class="account-menu-name">${esc(accountName)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button><div class="account-menu hidden" id="accountMenu"><div class="account-menu-heading"><span class="account-avatar large">${esc(initials)}</span><span><strong>${esc(accountName)}</strong><small>${isAdmin?'Área de treinador':'Área de aluno'}</small></span></div>${isAdmin?'<button type="button" data-account-action="tools"><span>⚙</span> Ferramentas e definições</button>':''}<button type="button" class="account-logout" data-account-action="logout"><span>↪</span> Terminar sessão</button></div></div>`;
+ const menu=$('accountMenu'),trigger=$('accountMenuTrigger');
+ trigger.onclick=()=>{const show=menu.classList.contains('hidden');menu.classList.toggle('hidden',!show);trigger.setAttribute('aria-expanded',String(show));};
+ menu.querySelectorAll('[data-account-action]').forEach(btn=>btn.addEventListener('click',async()=>{const action=btn.dataset.accountAction;if(action==='tools'){menu.classList.add('hidden');page('tools');}else{btn.disabled=true;btn.textContent='A terminar sessão…';await db.auth.signOut();location.reload();}}));
+ document.addEventListener('click',e=>{if(!e.target.closest('.account-menu-wrap')){menu.classList.add('hidden');trigger.setAttribute('aria-expanded','false');}},{once:false});
  document.querySelectorAll('.admin-only').forEach(el=>el.classList.toggle('hidden',!isAdmin));
  $('myBookingsNav').classList.toggle('hidden',isAdmin);
  $('welcome').textContent=isAdmin?'Bem-vindo ao j.r Trainer':'Bem-vindo à tua área de treino';
