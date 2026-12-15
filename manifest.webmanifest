@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "J.R Trainer",
+  "short_name": "J.R Trainer",
+  "description": "Gestão de treino pessoal, alunos e evolução.",
+  "lang": "pt-PT",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5F3EF",
+  "theme_color": "#35483D",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
