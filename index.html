@@ -596,9 +596,110 @@ body>#login,#login{
 @media(max-width:380px){
  body>#login,#login{width:calc(100vw - 24px)!important;margin:16px 12px 24px!important;padding:20px 16px 22px!important}
 }
+
+/* Estrutura física da página pública: cabeçalho e acesso empilhados */
+html,body{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;padding:0!important;overflow-x:hidden!important}
+#loginPageShell{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+ justify-content:flex-start!important;
+ position:relative!important;
+ float:none!important;
+ clear:both!important;
+ width:100vw!important;
+ min-width:100vw!important;
+ max-width:100vw!important;
+ min-height:100vh!important;
+ margin:0!important;
+ padding:0!important;
+ transform:none!important;
+ overflow:visible!important;
+}
+#loginPageShell>header{
+ display:flex!important;
+ position:relative!important;
+ inset:auto!important;
+ flex:0 0 100px!important;
+ width:100%!important;
+ min-width:100%!important;
+ max-width:100%!important;
+ height:100px!important;
+ min-height:100px!important;
+ margin:0!important;
+ padding:8px 24px!important;
+ float:none!important;
+ transform:none!important;
+ background:#123d2e!important;
+}
+#loginPageShell>#login{
+ display:block!important;
+ position:relative!important;
+ inset:auto!important;
+ flex:0 0 auto!important;
+ float:none!important;
+ clear:both!important;
+ transform:none!important;
+ width:calc(100% - 32px)!important;
+ min-width:0!important;
+ max-width:none!important;
+ height:auto!important;
+ max-height:none!important;
+ margin:22px 16px 30px!important;
+ padding:clamp(20px,4vw,32px)!important;
+ overflow:visible!important;
+ background:#fff!important;
+}
+#loginPageShell>#login .login-brand,
+#loginPageShell>#login>p,
+#loginPageShell>#login>form,
+#loginPageShell>#login>div,
+#loginPageShell>#login .login-share-card{
+ box-sizing:border-box!important;
+ width:100%!important;
+ max-width:none!important;
+}
+#loginPageShell>#login>form{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+}
+#loginPageShell>#login>form label,
+#loginPageShell>#login>form input{
+ display:block!important;
+ width:100%!important;
+ max-width:none!important;
+}
+#loginPageShell>#login #showSignupBtn,
+#loginPageShell>#login #forgotBtn{
+ display:flex!important;
+ width:100%!important;
+ max-width:none!important;
+}
+#loginPageShell>#login .login-share-card{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+}
+#loginPageShell>#login .login-qr-card{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ width:min(100%,360px)!important;
+ max-width:360px!important;
+ margin:0 auto!important;
+}
+@media(max-width:800px){
+ #loginPageShell>header{flex-basis:100px!important;padding:8px 24px!important}
+ #loginPageShell>#login{width:calc(100% - 28px)!important;margin:18px 14px 28px!important;padding:22px 20px 24px!important}
+}
+@media(max-width:380px){
+ #loginPageShell>#login{width:calc(100% - 24px)!important;margin:16px 12px 24px!important;padding:20px 16px 22px!important}
+}
 </style>
 </head>
 <body>
+<div id="loginPageShell">
 <header><div class="brand-lockup"><img src="./icon.svg?v=11" alt="j.r Trainer"></div><div id="userArea"></div><div class="global-search-wrap hidden" id="globalSearchWrap"><button type="button" id="globalSearchOpen" class="global-search-trigger" aria-label="Pesquisar na plataforma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span>Pesquisar</span><kbd>⌘ K</kbd></button><div id="globalSearchPanel" class="global-search-panel hidden"><div class="global-search-input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="globalSearchInput" type="search" placeholder="Pesquisar alunos, sessões, pagamentos…" autocomplete="off"><button type="button" id="globalSearchClose" aria-label="Fechar pesquisa">×</button></div><div id="globalSearchResults" class="global-search-results"><p class="muted">Escreve para pesquisar em toda a plataforma.</p></div></div></div>
 
 <section id="login">
@@ -649,7 +750,8 @@ body>#login,#login{
  </div>
  <p id="sharePlatformStatus" class="muted" aria-live="polite"></p>
 </div>
-</section>
+</section></div>
+
 
 <div id="app" class="layout hidden">
 <nav id="nav">
