@@ -88,7 +88,7 @@ footer{text-align:center;padding:20px;color:#888;font-size:12px}
 .workout-completion-row:last-child{border-bottom:0}
 .workout-completion-row p{margin:5px 0 0;color:#777;font-size:12px}
 .workout-completion-check{white-space:nowrap;color:#456548;background:#edf2eb;border-radius:20px;padding:7px 10px;font-size:11px;font-weight:800}
-</style>
+.chat-layout{display:grid;grid-template-columns:minmax(210px,280px) minmax(0,1fr);gap:14px;align-items:start}.chat-main{min-width:0}.chat-heading{font-weight:700;color:var(--green);padding-bottom:12px;border-bottom:1px solid #eee}.chat-messages{height: min(58vh,560px);min-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:15px 2px}.chat-bubble{max-width:82%;padding:11px 13px;border-radius:14px;overflow-wrap:anywhere;white-space:pre-wrap}.chat-bubble.mine{align-self:flex-end;background:#e8eee7;color:#2f4537;border-bottom-right-radius:4px}.chat-bubble.theirs{align-self:flex-start;background:#f3eee7;color:#39352f;border-bottom-left-radius:4px}.chat-bubble small{display:block;margin-top:7px;font-size:10px;opacity:.7}.chat-compose{border-top:1px solid #eee;padding-top:12px}.chat-compose textarea{margin-bottom:8px}.chat-student{display:block;width:100%;text-align:left;background:#f7f6f3;color:#35483D;margin:6px 0;padding:12px}.chat-student.selected{background:#e8eee7;outline:1px solid var(--sage)}.chat-student small{display:block;color:#777;font-weight:400;margin-top:5px;overflow:hidden;text-overflow:ellipsis}.chat-empty{margin:auto;text-align:center}@media(max-width:760px){.chat-layout{grid-template-columns:1fr}.chat-layout>.admin-only{max-height:210px;overflow-y:auto}.chat-messages{height:48vh;min-height:220px}.chat-bubble{max-width:92%}}</style>
 </head>
 <body>
 <header><div><h1>J.R TRAINER</h1><small>PERSONAL TRAINING MANAGEMENT</small></div><div id="userArea"></div></header>
@@ -123,6 +123,7 @@ footer{text-align:center;padding:20px;color:#888;font-size:12px}
 <button data-page="workouts">♧ Planos de treino</button>
 <button data-page="exercises">＋ Exercícios</button>
 <button data-page="progress">↗ Minha evolução</button>
+<button data-page="chat">💬 Chat</button>
 </nav>
 <main>
 <section id="dashboard" class="page active"><h2 id="welcome">Bem-vindo</h2><p>O teu espaço de gestão profissional.</p>
@@ -163,6 +164,7 @@ footer{text-align:center;padding:20px;color:#888;font-size:12px}
 
 <section id="exercises" class="page"><h2>Biblioteca de exercícios</h2><div class="panel admin-only"><h3>Biblioteca inicial</h3><p class="muted">Carrega um conjunto inicial de exercícios por grupo muscular. Os exercícios já existentes não serão duplicados.</p><button type="button" class="primary" id="seedExercisesBtn">Carregar exercícios iniciais</button><p id="seedExercisesMsg" class="muted"></p></div><div class="panel admin-only"><h3>Adicionar exercício</h3><form id="exerciseForm"><label>Nome</label><input id="exerciseName" required><div class="grid"><div><label>Grupo muscular</label><select id="exerciseMuscle"><option>Peito</option><option>Costas</option><option>Ombros</option><option>Bíceps</option><option>Tríceps</option><option>Pernas</option><option>Glúteos</option><option>Abdómen</option><option>Corpo inteiro</option></select></div><div><label>Equipamento</label><input id="exerciseEquipment" placeholder="Halteres, máquina, elástico…"></div><div><label>Objetivo</label><select id="exerciseGoal"><option>Hipertrofia</option><option>Força</option><option>Emagrecimento</option><option>Mobilidade</option><option>Resistência</option></select></div><div><label>Dificuldade</label><select id="exerciseLevel"><option>Iniciante</option><option>Intermédio</option><option>Avançado</option></select></div></div><label>Instruções</label><textarea id="exerciseInstructions" rows="3"></textarea><label>Link de fotografia (opcional)</label><input id="exerciseMedia" type="url" placeholder="https://…"><label>Link do vídeo de demonstração (YouTube)</label><input id="exerciseVideo" type="url" placeholder="https://www.youtube.com/watch?v=…"><button class="primary">Adicionar exercício</button></form></div><div class="panel"><div class="grid"><div><label for="exerciseSearch">Pesquisar exercício</label><input id="exerciseSearch" placeholder="Pesquisar pelo nome…" /></div><div><label for="exerciseGroupFilter">Filtrar por grupo muscular</label><select id="exerciseGroupFilter"><option value="">Todos os grupos musculares</option></select></div></div><div id="exerciseCount" class="muted"></div><div id="exerciseList"></div></div></section>
 
+<section id="chat" class="page"><h2>Chat J.R Trainer</h2><p class="muted">Conversa privada entre ti e o teu Personal Trainer.</p><div class="chat-layout"><aside class="panel admin-only"><h3>Conversas dos alunos</h3><div id="chatStudentList"></div></aside><div class="panel chat-main"><div id="chatHeading" class="chat-heading">Conversa</div><div id="chatMessages" class="chat-messages"><p class="muted">A carregar mensagens…</p></div><form id="chatForm" class="chat-compose"><textarea id="chatInput" rows="2" maxlength="5000" placeholder="Escreve a tua mensagem…" required></textarea><button class="primary" type="submit">Enviar mensagem</button></form></div></div></section>
 <section id="progress" class="page"><h2 id="progressHeading">Minha evolução</h2><div class="panel admin-only"><label for="progressStudentFilter">Consultar evolução do aluno</label><select id="progressStudentFilter"><option value="">Seleciona um aluno</option></select><p class="muted">Seleciona o aluno para consultar os registos de carga, repetições e evolução.</p></div><div class="panel"><p class="muted" id="progressIntro">Regista a carga e as repetições realizadas nos teus exercícios. Estes registos ficam associados à tua conta.</p><form id="progressForm"><div class="admin-only"><label for="progressStudentEntry">Aluno</label><select id="progressStudentEntry"></select></div><label>Exercício</label><input id="progressExercise" list="progressExerciseOptions" autocomplete="off" placeholder="Escreve para pesquisar, por exemplo agachamento ou chest…" required><datalist id="progressExerciseOptions"></datalist><div class="grid"><div><label>Carga (kg)</label><input id="progressWeight" type="number" min="0" step=".5"></div><div><label>Repetições realizadas</label><input id="progressReps" type="number" min="0"></div></div><label>Notas</label><textarea id="progressNotes" rows="2"></textarea><button class="primary">Guardar evolução</button></form></div><div id="progressExerciseDetail" class="panel hidden"></div><div id="progressList"></div></section>
 </main></div>
 <footer>J.R Trainer · Personal Training Management</footer>
@@ -173,7 +175,7 @@ footer{text-align:center;padding:20px;color:#888;font-size:12px}
 const SUPABASE_URL = 'https://vohpgedzntdstjnvmmli.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZvaHBnZWR6bnRkc3RqbnZtbWxpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNzk1OTcsImV4cCI6MjExMjg1NTU5N30.tviOg70lcajLu7ZAswlNj8TQr28uFgSok1QA9AUl6G0';
 let db = null, currentUser = null, currentProfile = null, isAdmin = false, editingSessionId = null;
-let students=[], sessions=[], payments=[], workouts=[], exercises=[], progress=[], bioAssessments=[], workoutCompletions=[];
+let students=[], sessions=[], payments=[], workouts=[], exercises=[], progress=[], bioAssessments=[], workoutCompletions=[], chatMessages=[], selectedChatStudentId=null, chatChannel=null;
 
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -244,8 +246,20 @@ async function loadAll(){
   progress=await rows('training_progress',db.from('training_progress').select('*').order('recorded_at',{ascending:false}));
   bioAssessments=await rows('bioimpedance_assessments',db.from('bioimpedance_assessments').select('*').order('assessment_date',{ascending:false}));
   workoutCompletions=await rows('workout_completions',db.from('workout_completions').select('*').order('completed_at',{ascending:false}));
+  chatMessages=await rows('chat_messages',db.from('chat_messages').select('*').order('created_at',{ascending:true}));
+  if(isAdmin&&!selectedChatStudentId&&students.length)selectedChatStudentId=students[0].id;
+  if(!isAdmin)selectedChatStudentId=students.find(x=>x.auth_user_id===currentUser?.id)?.id||null;
   render();
  }catch(e){alert('Erro ao carregar dados. Confirma as colunas e políticas RLS no Supabase: '+e.message)}
+}
+function renderChat(){
+ const selected=students.find(x=>x.id===selectedChatStudentId);
+ if($('chatHeading'))$('chatHeading').textContent=selected?(isAdmin?'Conversa com '+(selected.full_name||selected.name):'Conversa com o teu Personal Trainer'):'Seleciona um aluno';
+ if($('chatStudentList'))$('chatStudentList').innerHTML=students.map(st=>{const last=chatMessages.filter(m=>m.student_id===st.id).slice(-1)[0];return `<button type="button" class="chat-student ${st.id===selectedChatStudentId?'selected':''}" data-chat-student="${esc(st.id)}"><strong>${esc(st.full_name||st.name)}</strong><small>${last?esc(last.body.slice(0,55)):'Sem mensagens'}</small></button>`}).join('')||'<p class="muted">Ainda não existem alunos.</p>';
+ const own=chatMessages.filter(m=>m.student_id===selectedChatStudentId);
+ if($('chatMessages'))$('chatMessages').innerHTML=own.length?own.map(m=>{const mine=m.sender_id===currentUser?.id;return `<div class="chat-bubble ${mine?'mine':'theirs'}"><div>${esc(m.body)}</div><small>${mine?'Tu':(isAdmin?'Aluno':'Personal Trainer')} · ${new Date(m.created_at).toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'})}</small></div>`}).join(''):'<p class="muted chat-empty">Ainda não existem mensagens. Podes começar a conversa aqui.</p>';
+ if($('chatInput'))$('chatInput').disabled=!selected;
+ const send=$('chatForm')?.querySelector('button');if(send)send.disabled=!selected;
 }
 function studentName(id){return students.find(s=>s.id===id)?.full_name||students.find(s=>s.id===id)?.name||'Aluno'}
 function youtubeEmbed(url){try{const u=new URL(url);let id='';if(u.hostname==='youtu.be')id=u.pathname.slice(1).split('/')[0];else if(['youtube.com','www.youtube.com','m.youtube.com'].includes(u.hostname)){if(u.pathname==='/watch')id=u.searchParams.get('v')||'';else if(/^\/(embed|shorts)\//.test(u.pathname))id=u.pathname.split('/')[2]||'';}return /^[a-zA-Z0-9_-]{11}$/.test(id)?'https://www.youtube-nocookie.com/embed/'+id:null;}catch{return null}}
@@ -413,6 +427,7 @@ function render(){
  const completionRows=workoutCompletions.map(c=>{const plan=workouts.find(w=>w.id===c.plan_id);return {c,plan}}).filter(x=>x.plan).slice(0,30);
  if($('workoutCompletionAdmin'))$('workoutCompletionAdmin').innerHTML=completionRows.length?completionRows.map(({c,plan})=>`<div class="workout-completion-row"><div><strong>${esc(studentName(c.student_id))}</strong><p>${esc(plan.name)} · ${new Date(c.completed_at).toLocaleString('pt-PT',{dateStyle:'medium',timeStyle:'short'})}</p></div><span class="workout-completion-check">✓ Realizado</span></div>`).join(''):'<p class="muted">Ainda não existem registos de treinos realizados.</p>';
  if($('workoutCompletionStudent'))$('workoutCompletionStudent').innerHTML=completionRows.length?completionRows.filter(x=>!isAdmin?x.c.student_id===students[0]?.id:true).map(({c,plan})=>`<div class="workout-completion-row"><div><strong>${esc(plan.name)}</strong><p>${new Date(c.completed_at).toLocaleString('pt-PT',{dateStyle:'medium',timeStyle:'short'})}</p></div><span class="workout-completion-check">✓ Realizado</span></div>`).join(''):'<p class="muted">Ainda não registaste nenhum treino concluído.</p>';
+ renderChat();
  const q=($('exerciseSearch').value||'').toLowerCase();
  const group=$('exerciseGroupFilter').value||'';
  const groups=[...new Set(exercises.map(x=>x.muscle_group).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-PT'));
@@ -846,6 +861,8 @@ $('bioForm').addEventListener('submit',async e=>{
  if(error){alert('Não foi possível guardar a avaliação: '+error.message);return}
  e.target.reset();$('bioDate').value=new Date().toISOString().slice(0,10);await loadAll();
 });
+$('chatStudentList').addEventListener('click',e=>{const b=e.target.closest('[data-chat-student]');if(!b)return;selectedChatStudentId=b.dataset.chatStudent;renderChat();});
+$('chatForm').addEventListener('submit',async e=>{e.preventDefault();const body=$('chatInput').value.trim();if(!body||!selectedChatStudentId)return;const send=e.target.querySelector('button');send.disabled=true;const {error}=await db.from('chat_messages').insert({student_id:selectedChatStudentId,sender_id:currentUser.id,body});send.disabled=false;if(error){alert('Não foi possível enviar a mensagem: '+error.message);return;}$('chatInput').value='';await loadAll();});
 init();
 </script>
 <script>
