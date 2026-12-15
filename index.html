@@ -140,6 +140,18 @@ header .brand-lockup img{display:block;width:118px;height:64px;object-fit:contai
     box-shadow:0 6px 22px #102f2440;font-weight:700;
   }
 }
+
+/* Dashboard: notificações compactas e discretas */
+#pushSettingsPanel.push-compact{display:flex;align-items:center;gap:13px;padding:13px 16px;margin:4px 0 20px;border:1px solid #e5e9e2;border-radius:15px;background:linear-gradient(110deg,#fff 0%,#f7f8f4 100%);box-shadow:0 4px 16px #173d2e08}
+.push-compact-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:12px;background:#eaf0e9;color:#315640;font-size:20px}
+.push-compact-copy{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.push-compact-copy strong{font-size:13px;color:#234735}
+.push-compact-copy>span{font-size:11px;line-height:1.35;color:#7a857c}
+.push-compact-copy small{font-size:10px;line-height:1.3}
+#pushSettingsPanel .push-compact-button{flex:0 0 auto;padding:9px 13px;border-radius:999px;background:#e8eee7;color:#315640;font-size:11px;font-weight:800;white-space:nowrap}
+#pushSettingsPanel .push-compact-button:disabled{opacity:.75;background:#edf1ec;color:#637468}
+@media(max-width:480px){#pushSettingsPanel.push-compact{gap:10px;padding:11px 12px;margin:2px 0 16px}.push-compact-icon{width:34px;height:34px;flex-basis:34px;font-size:18px}.push-compact-copy>span{font-size:10px}#pushSettingsPanel .push-compact-button{padding:8px 11px;font-size:10px}}
+
 #mobileLogoutBtn{display:none}
 @media(max-width:800px){
 #userArea #logoutBtn{display:none!important}
@@ -225,7 +237,7 @@ body #mobileLogoutBtn{display:block!important;position:fixed!important;right:18p
 </nav>
 <main>
 <section id="dashboard" class="page active"><h2 id="welcome">Bem-vindo a JR Trainer</h2>
-<div class="panel" id="pushSettingsPanel"><h3>🔔 Notificações</h3><p class="muted">Ativa as notificações para receber avisos de novas mensagens e novidades da j.r Trainer, mesmo quando não tens a plataforma aberta.</p><button type="button" class="primary" id="enablePushBtn">Ativar notificações</button><span id="pushStatus" class="muted" style="display:block;margin-top:8px;font-size:12px"></span></div>
+<div class="push-compact" id="pushSettingsPanel"><div class="push-compact-icon" aria-hidden="true">♧</div><div class="push-compact-copy"><strong>Notificações</strong><span>Recebe avisos de novas mensagens e atualizações.</span><small id="pushStatus" class="muted" aria-live="polite"></small></div><button type="button" class="push-compact-button" id="enablePushBtn">Ativar</button></div>
 <div class="cards"><div class="card admin-only"><small>Total de alunos</small><strong id="totalStudents">0</strong></div><div class="card admin-only"><small>Sessões</small><strong id="totalSessions">0</strong></div><div class="card admin-only"><small>Pagamentos registados</small><strong id="totalPaid">0 €</strong></div><div class="card"><small>Exercícios disponíveis</small><strong id="totalExercises">0</strong></div></div>
 <div class="panel admin-only"><h3>Resumo financeiro do mês</h3><div class="grid"><div><label for="dashboardFinanceMonth">Mês</label><input id="dashboardFinanceMonth" type="month"></div><div><small class="muted">Total recebido</small><strong id="dashboardMonthIncome" style="display:block;color:var(--green);font-size:23px">0,00 €</strong></div><div><small class="muted">Renda do ginásio</small><strong style="display:block;color:#B94A3B;font-size:23px">-500,00 €</strong></div><div><small class="muted">Recebido após renda</small><strong id="dashboardMonthBalance" style="display:block;color:var(--green);font-size:23px">-500,00 €</strong></div></div></div>
 <div class="panel admin-only"><h3>🎂 Aniversários próximos</h3><p class="muted">Lembretes dos aniversários de hoje e dos próximos 7 dias.</p><div id="birthdayReminders"></div></div><div class="panel"><h3>Próximas sessões</h3><div id="upcoming" class="muted">A carregar…</div></div></section>
