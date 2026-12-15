@@ -113,7 +113,7 @@ footer{text-align:center;padding:20px;color:#888;font-size:12px}
 <div class="panel" id="publicSharePanel" style="text-align:center;margin-top:22px">
  <h3 style="color:var(--green);margin-top:0">Partilha a j.r Trainer</h3>
  <p class="muted" style="font-size:13px">Mostra este QR code aos teus alunos ou envia-o para que possam abrir a plataforma rapidamente.</p>
- <img id="platformQr" src="./jr-trainer-qr.png" alt="QR code para aceder à j.r Trainer" style="display:block;width:min(230px,80%);height:auto;margin:12px auto;border:10px solid white;border-radius:12px">
+ <img id="platformQr" src="https://api.qrserver.com/v1/create-qr-code/?size=600x600%26format=png%26data=https%3A%2F%2Fptjoaorodrigues.github.io%2Fj.r-Trainer%2F" alt="QR code para aceder à j.r Trainer" style="display:block;width:min(230px,80%);height:auto;margin:12px auto;border:10px solid white;border-radius:12px">
  <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
   <button type="button" class="primary" id="sharePlatformBtn">Partilhar QR code</button>
   <button type="button" class="secondary" id="sharePlatformLinkBtn">Partilhar link</button>
@@ -990,7 +990,7 @@ $('chatCancelAudio').addEventListener('click',()=>{resetChatAudio();$('chatAudio
 $('chatForm').addEventListener('submit',async e=>{e.preventDefault();const body=$('chatInput').value.trim();if(!body||!selectedChatStudentId)return;const send=e.target.querySelector('button[type="submit"]');send.disabled=true;const {error}=await db.from('chat_messages').insert({student_id:selectedChatStudentId,sender_id:currentUser.id,body});send.disabled=false;if(error){alert('Não foi possível enviar a mensagem: '+error.message);return;}$('chatInput').value='';if(isAdmin){const {error:pushError}=await db.functions.invoke('web-push',{body:{action:'send',student_id:selectedChatStudentId,message:body}});if(pushError)console.warn('Push não enviado:',pushError.message);}await loadAll();});
 
 const PLATFORM_URL='https://ptjoaorodrigues.github.io/j.r-Trainer/';
-const PLATFORM_QR_URL='https://ptjoaorodrigues.github.io/j.r-Trainer/jr-trainer-qr.png';
+const PLATFORM_QR_URL='https://api.qrserver.com/v1/create-qr-code/?size=600x600&format=png&data='+encodeURIComponent(PLATFORM_URL);
 $('sharePlatformBtn').addEventListener('click',async()=>{
  const status=$('sharePlatformStatus');const title='j.r Trainer';const text='Acede à plataforma j.r Trainer através deste QR code ou link: '+PLATFORM_URL;
  try{
