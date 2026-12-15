@@ -1626,16 +1626,30 @@ async function saveNutritionPlan(publish){
  await loadAll();
 }
 $('nutritionAIGenerateBtn').addEventListener('click',async()=>{
- const status=$('nutritionPlanStatus'),studentId=$('nutritionPlanStudent').value;
+ const button=$('nutritionAIGenerateBtn'),status=$('nutritionPlanStatus'),studentId=$('nutritionPlanStudent').value;
+ if(button.disabled)return;
  if(!studentId){status.textContent='Seleciona um aluno antes de pedir ajuda à IA.';return;}
  const command=$('nutritionAICommand').value.trim();
  if(!command){status.textContent='Escreve a instrução para a IA.';return;}
- status.textContent='A IA está a preparar uma proposta…';
- const {data,error}=await db.functions.invoke('nutrition-ai',{body:{action:'generate',student_id:studentId,nutrition_request_id:$('nutritionPlanRequest').value||null,instruction:command,diet_style:$('nutritionDietStyle').value,draft_content:$('nutritionPlanContent').value}});
- if(error||!data?.content){status.textContent='Não foi possível gerar: '+(data?.error||error?.message||'erro desconhecido');return;}
- $('nutritionPlanContent').value=data.content;
- if(data.title)$('nutritionPlanTitle').value=data.title;
- status.textContent='Proposta criada como rascunho. Revê tudo antes de guardar ou publicar.';
+ button.disabled=true;button.textContent='A gerar plano…';status.textContent='A IA está a preparar uma proposta. Isto pode demorar até 90 segundos…';
+ try{
+  const result=await db.functions.invoke('nutrition-ai',{body:{action:'generate',student_id:studentId,nutrition_request_id:$('nutritionPlanRequest').value||null,instruction:command,diet_style:$('nutritionDietStyle').value,draft_content:$('nutritionPlanContent').value}});
+  const {data,error}=result;
+  if(error||!data?.content){
+   let detail=data?.error||error?.message||'erro desconhecido';
+   if(error?.context&&typeof error.context.json==='function'){
+    try{const payload=await error.context.clone().json();if(payload?.error)detail=payload.error;}catch{}
+   }
+   status.textContent='Não foi possível gerar o plano: '+detail;return;
+  }
+  $('nutritionPlanContent').value=data.content;
+  if(data.title)$('nutritionPlanTitle').value=data.title;
+  status.textContent='Proposta criada como rascunho. Revê tudo antes de guardar ou publicar.';
+ }catch(error){
+  status.textContent='Falha de comunicação com o serviço de IA: '+(error?.message||'tenta novamente.');
+ }finally{
+  button.disabled=false;button.textContent='✨ Gerar / ajustar com IA';
+ }
 });
 $('nutritionAddGuidelineBtn').addEventListener('click',async()=>{
  const instruction=$('nutritionGuidelineInput').value.trim();if(!instruction)return;
