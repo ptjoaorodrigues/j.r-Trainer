@@ -976,14 +976,31 @@ async function renderMyStudentProfile(){
 async function renderStudentProfilesAdmin(){
  const box=$('studentProfileAdminList');if(!box)return;
  const cards=await Promise.all(students.map(async st=>{
-  const p=studentProfiles.find(x=>x.student_id===st.id)||{};let avatar='';
-  if(p.avatar_path){const {data}=await db.storage.from('student-avatars').createSignedUrl(p.avatar_path,3600);if(data?.signedUrl)avatar='<img src="'+esc(data.signedUrl)+'" alt="" style="width:54px;height:54px;object-fit:cover;border-radius:50%">';}
-  const rows=[['Telemóvel',p.contact_phone||st.phone],['Morada',p.address],['NIF',p.nif],['Género',p.gender],['Profissão',p.profession],['Experiência',p.training_experience],['Peso atual',p.current_weight_kg?String(p.current_weight_kg)+' kg':null],['Observações',p.personal_notes]];
-  const details=rows.map(([k,v])=>v?'<div><strong>'+esc(k)+':</strong> '+esc(v)+'</div>':'').join('')||'<span class="muted">Ainda não preencheu dados adicionais.</span>';
-  return '<article class="panel" style="margin:0;min-width:0"><div style="display:flex;align-items:center;gap:12px">'+avatar+'<strong>'+esc(st.full_name||st.name)+'</strong></div><div style="font-size:13px;line-height:1.6;margin-top:10px">'+details+'</div></article>';
+  const p=studentProfiles.find(x=>x.student_id===st.id)||{};let avatar='<div class="profile-admin-avatar" style="width:64px;height:64px;border-radius:50%;background:#e8eee7;display:grid;place-items:center;font-size:25px;overflow:hidden">👤</div>';
+  if(p.avatar_path){const {data}=await db.storage.from('student-avatars').createSignedUrl(p.avatar_path,3600);if(data?.signedUrl)avatar='<img src="'+esc(data.signedUrl)+'" alt="Foto de '+esc(st.full_name)+'" style="width:64px;height:64px;object-fit:cover;border-radius:50%">';}
+  return '<article class="panel" style="margin:0;min-width:0"><form class="admin-student-profile-form" data-student-id="'+esc(st.id)+'"><div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">'+avatar+'<div><strong>'+esc(st.full_name||st.name)+'</strong><div class="muted" style="font-size:12px">'+(st.auth_user_id?'Conta de aluno ligada':'Ainda sem conta de aluno ligada')+'</div></div></div><label>Fotografia do aluno</label><input type="file" name="avatar" accept="image/jpeg,image/png,image/webp"><div class="grid"><div><label>Telemóvel</label><input name="contact_phone" type="tel" value="'+esc(p.contact_phone||st.phone||'')+'"></div><div><label>Morada (opcional)</label><input name="address" value="'+esc(p.address||'')+'" autocomplete="street-address"></div><div><label>NIF (opcional)</label><input name="nif" inputmode="numeric" maxlength="9" value="'+esc(p.nif||'')+'" placeholder="9 algarismos"></div><div><label>Género</label><select name="gender"><option value="">Não indicado</option>'+['Feminino','Masculino','Outro'].map(v=>'<option '+(p.gender===v?'selected':'')+'>'+v+'</option>').join('')+'</select></div><div><label>Profissão</label><input name="profession" value="'+esc(p.profession||'')+'"></div><div><label>Experiência de treino</label><select name="training_experience"><option value="">Selecionar</option>'+['Iniciante','Intermédia','Avançada'].map(v=>'<option '+(p.training_experience===v?'selected':'')+'>'+v+'</option>').join('')+'</select></div><div><label>Peso atual (kg)</label><input name="current_weight_kg" type="number" min="20" max="400" step="0.1" value="'+esc(p.current_weight_kg??'')+'"></div></div><label>Observações</label><textarea name="personal_notes" rows="2">'+esc(p.personal_notes||'')+'</textarea><button class="primary" type="submit">Guardar perfil do aluno</button><span class="muted admin-profile-status" aria-live="polite"></span></form></article>';
  }));
  box.innerHTML=cards.join('')||'<p class="muted">Ainda não existem alunos.</p>';
+ box.querySelectorAll('.admin-student-profile-form').forEach(form=>form.addEventListener('submit',async e=>{
+  e.preventDefault();const st=students.find(x=>x.id===form.dataset.studentId);if(!st)return;
+  const val=name=>form.elements.namedItem(name)?.value?.trim()||null;
+  const nif=val('nif');const status=form.querySelector('.admin-profile-status');
+  if(nif&&!/^\\d{9}$/.test(nif)){status.textContent=' O NIF deve ter 9 algarismos.';return;}
+  const file=form.elements.namedItem('avatar').files?.[0];
+  if(file&&(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5242880)){status.textContent=' Imagem inválida (JPG, PNG ou WEBP até 5 MB).';return;}
+  const btn=form.querySelector('button[type="submit"]');btn.disabled=true;status.textContent=' A guardar…';
+  try{
+   const previous=studentProfiles.find(x=>x.student_id===st.id)||{};let avatarPath=previous.avatar_path||null;
+   if(file){const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';const path=st.id+'/'+crypto.randomUUID()+'.'+ext;const {error}=await db.storage.from('student-avatars').upload(path,file,{contentType:file.type,upsert:false});if(error)throw error;avatarPath=path;}
+   const row={student_id:st.id,contact_phone:val('contact_phone'),address:val('address'),nif,gender:val('gender'),profession:val('profession'),training_experience:val('training_experience'),current_weight_kg:val('current_weight_kg')?Number(val('current_weight_kg')):null,personal_notes:val('personal_notes'),avatar_path:avatarPath,updated_at:new Date().toISOString()};
+   const {error}=await db.from('student_profiles').upsert(row,{onConflict:'student_id'});if(error)throw error;
+   if(file&&previous.avatar_path)await db.storage.from('student-avatars').remove([previous.avatar_path]);
+   status.textContent=' Perfil guardado.';await loadAll();
+  }catch(err){status.textContent=' Erro: '+(err.message||err);}
+  finally{btn.disabled=false;}
+ }));
 }
+
 $('studentProfileForm').addEventListener('submit',async e=>{
  e.preventDefault();const st=students.find(x=>x.auth_user_id===currentUser?.id);if(!st)return;
  const nif=$('profileNif').value.trim();if(nif&&!/^\d{9}$/.test(nif)){$('studentProfileStatus').textContent='O NIF deve conter exatamente 9 algarismos.';return;}
