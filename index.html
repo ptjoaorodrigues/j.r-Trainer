@@ -800,6 +800,36 @@ body.authenticated .mobile-more-sheet.open{
 #userArea .account-menu{z-index:261!important}
 #globalSearchPanel{z-index:90!important}
 #userArea .account-menu-trigger[aria-expanded="true"]~#accountMenu{z-index:261!important}
+/* Ajustes finais para utilização como app no iPhone */
+@media(max-width:800px){
+ #userArea{position:relative!important;z-index:270!important;flex:0 0 auto!important}
+ #userArea .account-menu-wrap{position:relative!important;z-index:271!important}
+ #userArea .account-menu-trigger{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;padding:5px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:0!important;touch-action:manipulation!important;-webkit-tap-highlight-color:transparent!important}
+ #userArea .account-avatar{width:38px!important;height:38px!important;flex:0 0 38px!important}
+ #userArea .account-menu-trigger>svg{position:absolute!important;right:-1px!important;bottom:0!important;width:13px!important;height:13px!important;background:#123629!important;border-radius:50%!important;padding:2px!important}
+ #userArea .account-menu{position:absolute!important;right:0!important;top:calc(100% + 8px)!important;width:min(270px,calc(100vw - 24px))!important;z-index:272!important;max-height:70dvh!important;overflow-y:auto!important;touch-action:pan-y!important}
+ main{padding:12px 12px 22px!important}
+ h2{font-size:21px!important;margin:3px 1px 12px!important}
+ h3{font-size:16px!important}
+ .panel,.card{padding:12px!important;margin:9px 0!important;border-radius:14px!important}
+ .quick-access{margin:12px 0 16px!important}
+ .quick-access-grid{gap:8px!important}
+ .quick-access-card{min-height:64px!important;padding:9px 8px!important;gap:8px!important}
+ .quick-access-icon{width:32px!important;height:32px!important;flex-basis:32px!important}
+ .quick-access-card strong{font-size:11px!important}
+ .quick-access-card small{font-size:9px!important}
+ .dashboard-finance-panel{padding:12px!important}
+ #dashboard .dashboard-finance-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ #dashboard .dashboard-finance-month{grid-column:1/-1!important;display:grid!important;grid-template-columns:54px minmax(0,1fr)!important;align-items:center!important;justify-items:stretch!important;gap:8px!important;padding:9px 10px!important;width:100%!important;min-width:0!important}
+ #dashboard .dashboard-finance-month label{width:auto!important;align-self:center!important;font-size:12px!important}
+ #dashboard .dashboard-finance-month input{width:100%!important;min-width:0!important;max-width:100%!important;height:40px!important;min-height:40px!important;flex:initial!important;justify-self:stretch!important;margin:0!important}
+ .dashboard-finance-metric{min-height:72px!important;padding:9px!important}
+ .dashboard-finance-metric strong{font-size:18px!important}
+ #globalSearchPanel{z-index:90!important}
+ .global-search-panel{max-height:65dvh!important}
+ .global-search-results{max-height:48dvh!important;overflow:auto!important}
+ .global-search-home{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;margin:0 0 8px!important;padding:10px 12px!important;border:1px solid #e4e9e1!important;border-radius:10px!important;background:#eef2ec!important;color:#254735!important;font-size:12px!important;font-weight:750!important}
+}
 #dashboard .dashboard-welcome-row{display:flex!important;align-items:center!important;justify-content:flex-start!important;min-height:0!important;margin:0 0 3px!important;padding:0!important}
 #dashboard .dashboard-welcome-row h2{margin:0 0 5px!important;line-height:1.2!important}
 #dashboard #pushSettingsPanel{margin:0 0 12px!important}
@@ -1092,7 +1122,8 @@ function setupGlobalSearch(){
   if(q.length<2){results.innerHTML='<p class="muted">Escreve pelo menos 2 letras para pesquisar.</p>';return;}
   const words=q.split(/\s+/);
   const matches=entries().filter(x=>words.every(w=>x.hay.includes(w))).slice(0,30);
-  results.innerHTML=matches.length?matches.map((x,i)=>'<button type="button" class="global-search-result" data-search-result="'+i+'"><strong>'+esc(x.title)+'</strong><small>'+esc(x.detail)+' · '+esc(x.pageId)+'</small></button>').join(''):'<p class="muted">Não encontrei resultados. Experimenta outro termo.</p>';
+  results.innerHTML='<button type="button" class="global-search-home" id="globalSearchHome">‹ Voltar ao início</button>'+(matches.length?matches.map((x,i)=>'<button type="button" class="global-search-result" data-search-result="'+i+'"><strong>'+esc(x.title)+'</strong><small>'+esc(x.detail)+' · '+esc(x.pageId)+'</small></button>').join(''):'<p class="muted">Não encontrei resultados. Experimenta outro termo.</p>');
+  results.querySelector('#globalSearchHome')?.addEventListener('click',()=>{page('dashboard');close();});
   results.querySelectorAll('[data-search-result]').forEach((el,i)=>el.addEventListener('click',()=>{page(matches[i].pageId);close();if(matches[i].pageId==='students'&&matches[i].detail.startsWith('Aluno')){const row=[...document.querySelectorAll('#studentList tr')].find(r=>r.textContent.toLocaleLowerCase('pt-PT').includes(matches[i].title.toLocaleLowerCase('pt-PT')));row?.scrollIntoView({behavior:'smooth',block:'center'});}}));
  }
  input?.addEventListener('input',render);
