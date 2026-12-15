@@ -1038,17 +1038,18 @@ body.jr-dark{background:#171d19!important;color:#e7ece7!important}body.jr-dark m
 #dashboard .dashboard-finance-month input[type="month"]::-webkit-datetime-edit-fields-wrapper{display:flex!important;justify-content:center!important;align-items:center!important;margin-inline:auto!important}
 
 
-/* Cabeçalho mobile: marca à esquerda e fotografia centrada */
+/* Cabeçalho mobile: marca no canto superior esquerdo e conta no canto superior direito */
 @media(max-width:800px){
- header{position:sticky!important;isolation:isolate!important;display:flex!important;justify-content:flex-start!important;align-items:center!important;min-height:66px!important;height:66px!important;padding:7px 14px!important}
- header .brand-lockup{position:relative!important;z-index:2!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;width:auto!important;max-width:42%!important}
- header .brand-lockup img{width:84px!important;height:50px!important;object-fit:contain!important;object-position:left center!important}
- header #userArea{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;z-index:4!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important;width:48px!important;height:48px!important}
- #userArea .account-menu-wrap{width:100%!important;height:100%!important;display:flex!important;align-items:center!important;justify-content:center!important}
- #userArea .account-menu-trigger{width:44px!important;height:44px!important;padding:3px!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important;border:2px solid #e4d4bd!important;border-radius:50%!important;background:#ffffff18!important;box-shadow:0 2px 9px #10271d38!important}
+ header{position:sticky!important;isolation:isolate!important;display:flex!important;justify-content:space-between!important;align-items:center!important;min-height:66px!important;height:66px!important;padding:7px 14px!important;gap:10px!important}
+ header .brand-lockup{position:relative!important;left:auto!important;top:auto!important;transform:none!important;z-index:2!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;width:auto!important;max-width:48%!important;margin:0 auto 0 0!important}
+ header .brand-lockup img{width:94px!important;height:52px!important;object-fit:contain!important;object-position:left center!important}
+ header #userArea{position:relative!important;left:auto!important;right:auto!important;top:auto!important;transform:none!important;z-index:4!important;margin:0 0 0 auto!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;width:auto!important;height:48px!important;flex:0 0 auto!important}
+ #userArea .account-menu-wrap{width:auto!important;height:100%!important;display:flex!important;align-items:center!important;justify-content:flex-end!important}
+ #userArea .account-menu-trigger{width:auto!important;min-width:44px!important;height:44px!important;padding:3px 8px 3px 3px!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;border:1.5px solid #e4d4bd!important;border-radius:24px!important;background:#ffffff18!important;box-shadow:0 2px 9px #10271d38!important}
  #userArea .account-menu-trigger .account-avatar{width:36px!important;height:36px!important;flex:0 0 36px!important}
- #userArea .account-menu-trigger .account-menu-name,#userArea .account-menu-trigger>svg{display:none!important}
- #userArea .account-menu{left:50%!important;right:auto!important;transform:translateX(-50%)!important;top:calc(100% + 9px)!important}
+ #userArea .account-menu-trigger .account-menu-name{display:none!important}
+ #userArea .account-menu-trigger>svg{display:block!important;width:16px!important;height:16px!important;flex:0 0 16px!important;stroke:#fff!important;fill:none!important;stroke-width:2!important}
+ #userArea .account-menu{left:auto!important;right:0!important;transform:none!important;top:calc(100% + 9px)!important}
 }
 
 </style>
