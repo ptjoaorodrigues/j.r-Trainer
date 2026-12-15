@@ -267,7 +267,7 @@ main{font-size:calc(15px * var(--app-font-scale))}
 .tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:13px}
 .tools-card{padding:16px;margin:8px 0;border:1px solid #e9e3d9}
 .tools-card h3{margin:8px 0 5px;font-size:15px}.tools-card>p{font-size:12px}
-.tools-card-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#f5e4d6;color:#a65e2e;font-weight:800}
+.tools-card-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#edf3ec,#f7e9dc);color:#315a43;font-weight:800;box-shadow:inset 0 0 0 1px #dce7dc}.tools-card-icon svg{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .font-settings-row{display:flex;align-items:center;gap:8px;margin-top:12px}
 .font-settings-row button{background:#f5eee6;color:#754a30;border:1px solid #ead8c7;padding:8px 13px}
 .font-settings-row #fontScaleLabel{font-size:12px;font-weight:700;color:var(--green);min-width:45px;text-align:center}
@@ -949,7 +949,7 @@ body.authenticated .mobile-more-sheet.open{
 
 
 </div>
-<section id="tools" class="page admin-only"><div class="tools-heading"><div><span class="section-eyebrow">PERSONALIZAÇÃO</span><h2>Ferramentas e definições</h2><p class="muted">Ajusta a plataforma ao teu gosto e gere os teus lembretes.</p></div></div><div class="tools-grid"><div class="panel tools-card"><div class="tools-card-icon">Aa</div><h3>Tipo e tamanho do texto</h3><p class="muted">Escolhe a dimensão mais confortável para ler a plataforma.</p><div class="font-settings-row"><button type="button" id="fontDecrease" aria-label="Diminuir texto">A−</button><span id="fontScaleLabel">100%</span><button type="button" id="fontIncrease" aria-label="Aumentar texto">A+</button><button type="button" id="fontReset">Repor</button></div></div><div class="panel tools-card"><div class="tools-card-icon">♧</div><h3>Lembretes das próximas sessões</h3><p class="muted">Recebe um aviso antes de cada sessão agendada.</p><label class="tools-toggle"><input type="checkbox" id="sessionReminderEnabled"><span>Ativar lembretes</span></label><label for="sessionReminderLead">Antecedência do aviso</label><select id="sessionReminderLead"><option value="15">15 minutos antes</option><option value="30" selected>30 minutos antes</option><option value="45">45 minutos antes</option><option value="60">1 hora antes</option><option value="120">2 horas antes</option></select><p class="tools-note" id="sessionReminderStatus" aria-live="polite">Desativado. Podes ativar quando quiseres.</p><p class="tools-note">Para receber notificações, permite-as neste dispositivo na opção «Notificações» do Dashboard. Os lembretes locais funcionam enquanto a plataforma estiver aberta.</p></div></div></section>
+<section id="tools" class="page admin-only"><div class="tools-heading"><div><span class="section-eyebrow">PERSONALIZAÇÃO</span><h2>Ferramentas e definições</h2><p class="muted">Ajusta a plataforma ao teu gosto e gere os teus lembretes.</p></div></div><div class="tools-grid"><div class="panel tools-card"><div class="tools-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M12 5v14m-5 0h10M8 9h8"/></svg></div><h3>Tipo e tamanho do texto</h3><p class="muted">Escolhe a dimensão mais confortável para ler a plataforma.</p><div class="font-settings-row"><button type="button" id="fontDecrease" aria-label="Diminuir texto">A−</button><span id="fontScaleLabel">100%</span><button type="button" id="fontIncrease" aria-label="Aumentar texto">A+</button><button type="button" id="fontReset">Repor</button></div></div><div class="panel tools-card"><div class="tools-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></div><h3>Lembretes das próximas sessões</h3><p class="muted">Recebe um aviso antes de cada sessão agendada.</p><label class="tools-toggle"><input type="checkbox" id="sessionReminderEnabled"><span>Ativar lembretes</span></label><label for="sessionReminderLead">Antecedência do aviso</label><select id="sessionReminderLead"><option value="15">15 minutos antes</option><option value="30" selected>30 minutos antes</option><option value="45">45 minutos antes</option><option value="60">1 hora antes</option><option value="120">2 horas antes</option></select><p class="tools-note" id="sessionReminderStatus" aria-live="polite">Desativado. Podes ativar quando quiseres.</p><p class="tools-note">Para receber notificações, permite-as neste dispositivo na opção «Notificações» do Dashboard. Os lembretes locais funcionam enquanto a plataforma estiver aberta.</p></div></div></section>
 <section id="dashboard" class="page active"><div class="dashboard-welcome-row"><h2 id="welcome">Bem-vindo ao j.r Trainer</h2></div>
 <div class="push-compact" id="pushSettingsPanel"><div class="push-compact-icon" aria-hidden="true">♧</div><div class="push-compact-copy"><strong>Notificações</strong><span>Recebe avisos de novas mensagens e atualizações.</span><small id="pushStatus" class="muted" aria-live="polite"></small></div><button type="button" class="push-compact-button" id="enablePushBtn">Ativar</button></div>
 <div class="cards"><div class="card admin-only"><small>Total de alunos</small><strong id="totalStudents">0</strong></div><div class="card admin-only"><small>Sessões</small><strong id="totalSessions">0</strong></div><div class="card admin-only"><small>Pagamentos registados</small><strong id="totalPaid">0 €</strong></div><div class="card"><small>Exercícios disponíveis</small><strong id="totalExercises">0</strong></div></div><div class="quick-access">
@@ -1129,7 +1129,7 @@ function buildMobileAppNav(){
  let sheet=document.getElementById('mobileMoreSheet');
  if(!sheet){
   sheet=document.createElement('div');sheet.id='mobileMoreSheet';sheet.className='mobile-more-sheet';
-  sheet.innerHTML='<div class="mobile-more-panel"><div class="mobile-more-grip"></div><div class="mobile-more-heading-row"><h3 class="mobile-more-title">Mais opções</h3><button type="button" class="mobile-more-close" aria-label="Fechar menu">×</button></div><div class="mobile-more-list" id="mobileMoreList"></div></div>';
+  sheet.innerHTML='<div class="mobile-more-panel"><div class="mobile-more-grip"></div><div class="mobile-more-heading-row"><span aria-hidden="true"></span><button type="button" class="mobile-more-close" aria-label="Fechar menu">×</button></div><div class="mobile-more-list" id="mobileMoreList"></div></div>';
   document.body.appendChild(sheet);
   sheet.addEventListener('click',e=>{if(e.target===sheet||e.target.closest('.mobile-more-close'))sheet.classList.remove('open')});
  }
@@ -1137,17 +1137,30 @@ function buildMobileAppNav(){
  const ids=isAdmin?['dashboard','agenda','students','chat']:['dashboard','myBookings','chat','myProfile'];
  const main=ids.map(id=>visible.find(b=>b.dataset.page===id)).filter(Boolean);
  const extras=visible.filter(b=>!main.includes(b));
- const iconFor=b=>b.querySelector('.nav-icon')?.innerHTML||'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg>';
+ const modernIcons={
+  contracts:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V5a1.5 1.5 0 0 1 1-1.5Z"/><path d="M14 3.5V8h4M9 12h6m-6 3.5h6m-6 3.5h3"/></svg>',
+  progress:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5m0 14.5h16"/><path d="m7 15 3.2-3.2 2.8 2.1 5-6.1"/><path d="M15.5 7.8H18v2.5"/></svg>',
+  workouts:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6m3-9v12m12-12v12m3-9v6M6 12h12"/><path d="M9 5.5h6m-6 13h6"/></svg>',
+  exercises:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h6l2 2h8v11H4z"/><path d="M8 12h8m-8 3.5h5"/></svg>',
+  tools:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4.5 4.5 0 0 0-5.8 5.8L4 17a2.1 2.1 0 0 0 3 3l4.7-4.7a4.5 4.5 0 0 0 5.8-5.8l-2.7 2.7-2.9-2.9z"/><path d="m16.5 4.5 3 3"/></svg>',
+  bioimpedance:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2m0 14v2M3 12h2m14 0h2"/><circle cx="12" cy="12" r="7.5"/><path d="m8.8 12.2 2.1 2.1 4.5-4.7"/></svg>',
+  payments:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 9.5h18M7 14.5h4"/><circle cx="16.5" cy="14.5" r="1"/></svg>',
+  fees:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5c-.8-.8-1.8-1.2-3.3-1.2-1.8 0-3 .8-3 2s1.1 1.8 3 2.2 3 1 3 2.3-1.2 2.2-3 2.2c-1.5 0-2.7-.5-3.5-1.4M12 5.5v13"/></svg>',
+  students:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0m2-10a3 3 0 1 0 0-6m1 9a5 5 0 0 1 3 6"/></svg>',
+  calendar:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M8 2.5v4m8-4v4M3 9.5h18m-13 4h3m-3 4h7"/></svg>',
+  agenda:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M8 2.5v4m8-4v4M3 9.5h18"/><path d="m8 14 2 2 4-4"/></svg>',
+  chat:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8 8 0 0 1-8 8H6l-3 2v-6a8 8 0 1 1 17.5-4Z"/><path d="M8 10.5h8m-8 3.5h5"/></svg>',
+  myBookings:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M8 2.5v4m8-4v4M3 9.5h18m-13 4h3m-3 4h7"/></svg>'
+ };
+ const iconFor=b=>modernIcons[b.dataset.page]||b.querySelector('.nav-icon')?.innerHTML||'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg>';
  const labelFor=b=>b.querySelector('span:last-child')?.textContent.trim().replace(/^As minhas marcações$/,'Marcações')||b.dataset.page;
  bar.innerHTML=main.map(b=>'<button type="button" data-mobile-page="'+b.dataset.page+'" class="'+(document.getElementById(b.dataset.page)?.classList.contains('active')?'active':'')+'"><span class="mobile-tab-icon">'+iconFor(b)+'</span><span>'+labelFor(b)+'</span></button>').join('')+'<button type="button" id="mobileMoreBtn"><span class="mobile-tab-icon mobile-more-dots">•••</span><span>Mais</span></button>';
  const optionRows=extras.map(b=>'<button type="button" data-mobile-page="'+b.dataset.page+'"><span class="mobile-more-icon">'+iconFor(b)+'</span><strong>'+labelFor(b)+'</strong><span class="mobile-more-chevron" aria-hidden="true">›</span></button>');
- const logoutRow='<button type="button" id="mobileMoreLogout" class="mobile-more-logout"><span class="mobile-more-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg></span><strong>Terminar sessão</strong><span class="mobile-more-chevron" aria-hidden="true">›</span></button>';
- const middle=Math.ceil(optionRows.length/2);
- document.getElementById('mobileMoreList').innerHTML=[...optionRows.slice(0,middle),logoutRow,...optionRows.slice(middle)].join('');
+ document.getElementById('mobileMoreList').innerHTML=optionRows.join('');
  bar.querySelectorAll('[data-mobile-page]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.mobilePage)));
  document.getElementById('mobileMoreBtn').onclick=()=>sheet.classList.add('open');
  sheet.querySelectorAll('[data-mobile-page]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.mobilePage)));
- document.getElementById('mobileMoreLogout')?.addEventListener('click',e=>logoutFromPlatform(e.currentTarget));
+
 }
 function page(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(id)?.classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.querySelectorAll('#mobileAppNav [data-mobile-page]').forEach(x=>x.classList.toggle('active',x.dataset.mobilePage===id));document.getElementById('mobileMoreSheet')?.classList.remove('open')}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
