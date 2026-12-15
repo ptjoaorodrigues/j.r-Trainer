@@ -313,12 +313,14 @@ body #mobileLogoutBtn{display:block!important;position:fixed!important;right:18p
    <div class="grid">
     <div><label for="contractAdminTerm">Duração</label><select id="contractAdminTerm" required><option value="3">3 meses</option><option value="6">6 meses</option><option value="9">9 meses</option><option value="12">12 meses</option><option value="open">Sem termo (mínimo inicial de 3 meses)</option></select></div>
     <div><label for="contractAdminFee">Mensalidade (€)</label><input id="contractAdminFee" type="number" min="0" step="0.01" required></div>
+    <div><label for="contractAdminWeekly">Treinos por semana</label><select id="contractAdminWeekly" required><option value="1">1 vez por semana</option><option value="2">2 vezes por semana</option><option value="3">3 vezes por semana</option><option value="4">4 vezes por semana</option><option value="5">5 vezes por semana</option><option value="6">6 vezes por semana</option><option value="7">7 vezes por semana</option></select></div>
+    <div><label for="contractAdminDuration">Duração de cada sessão</label><select id="contractAdminDuration" required><option value="30">30 minutos</option><option value="45">45 minutos</option><option value="60">60 minutos</option></select></div>
    </div>
    <div id="contractAdminPreview" class="notice"></div>
-   <button class="primary" type="submit" id="createPtContractBtn">Criar proposta para o aluno</button><p id="contractAdminStatus" class="muted" aria-live="polite"></p>
+   <button class="primary" type="submit" id="createPtContractBtn">Criar proposta para o aluno</button> <button class="secondary hidden" type="button" id="cancelPtContractEditBtn">Cancelar edição</button><p id="contractAdminStatus" class="muted" aria-live="polite"></p>
   </form>
   <h3 style="margin-top:24px">Contratos dos alunos</h3><p class="muted">Consulta o estado, duração, datas, valor mensal e registo de aceitação.</p>
-  <div class="tablewrap"><table><thead><tr><th>Aluno</th><th>Duração</th><th>Estado</th><th>Início</th><th>Fim</th><th>Mensalidade</th><th>Aceite em</th><th>Contrato</th></tr></thead><tbody id="contractAdminList"></tbody></table></div>
+  <div class="tablewrap"><table><thead><tr><th>Aluno</th><th>Duração</th><th>Estado</th><th>Início</th><th>Fim</th><th>Frequência</th><th>Sessão</th><th>Mensalidade</th><th>Aceite em</th><th>Ações</th><th>Contrato</th></tr></thead><tbody id="contractAdminList"></tbody></table></div>
  </div>
 </section>
 <section id="myBookings" class="page"><h2>As minhas marcações</h2><p class="muted">Consulta as sessões que o teu Personal Trainer te propôs e confirma se podes comparecer.</p><div id="studentBookingList"></div></section>
@@ -532,7 +534,7 @@ async function loadAll(){
  }catch(e){alert('Erro ao carregar dados. Confirma as colunas e políticas RLS no Supabase: '+e.message)}
 }
 
-const PT_CONTRACT_VERSION='2026-12-15-v3';
+const PT_CONTRACT_VERSION='2026-12-15-v4';
 function ptContractDates(months){
  const start=new Date();start.setHours(0,0,0,0);
  const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -541,10 +543,11 @@ function ptContractDates(months){
  const day=Math.min(start.getDate(),new Date(end.getFullYear(),end.getMonth()+1,0).getDate());end.setDate(day-1);
  return {start:iso(start),end:iso(end)};
 }
-function ptContractText(months,fee){
+function ptContractText(months,fee,weekly,duration){
  const money=Number(fee||0).toLocaleString('pt-PT',{style:'currency',currency:'EUR'});
- const duration=months===null?'Sem termo, com período mínimo inicial de 3 meses':'Duração escolhida: '+months+' meses (mínimo 3 meses)';
- return 'Contrato de adesão ao acompanhamento de Personal Training. '+duration+'. Mensalidade registada na proposta: '+money+'. Os pagamentos são devidos de acordo com o plano e calendário acordados. No regime sem termo, após o período mínimo inicial de 3 meses, qualquer das partes poderá comunicar por escrito a intenção de terminar o acompanhamento, sendo solicitado, sempre que possível, um aviso prévio de 30 dias para organização da agenda; este aviso não constitui, por si só, uma penalização ou obrigação automática de pagamento de mensalidades futuras. Nos contratos com duração fixa, o aluno compromete-se a comunicar por escrito a intenção de terminar o acompanhamento, sempre que possível, com pelo menos 30 dias de antecedência, sem penalização automática pelos meses restantes. Qualquer cancelamento ou pedido de alteração de uma sessão individual deverá ser comunicado com, pelo menos, 12 horas de antecedência. Quando respeitado este prazo, será procurada uma alternativa para realizar a sessão durante a mesma semana, de acordo com a disponibilidade de ambas as partes. A transferência para semanas posteriores não é garantida e só poderá ser considerada excecionalmente quando não exista disponibilidade para a reposição na mesma semana. Quando o aluno cancela uma sessão com menos de 12 horas de antecedência ou não comparece, a sessão será considerada como realizada, não havendo lugar a reposição ou compensação. Excecionalmente, poderá ser acordado um reagendamento entre o aluno e o Personal Trainer, apenas se este último considerar existir disponibilidade. As consequências financeiras de uma cessação antes do fim do período mínimo ou fixo serão determinadas pelas condições específicas acordadas entre as partes e pela legislação aplicável; esta aceitação não cria, por si só, uma penalização automática pelos meses restantes. O aluno confirma que leu e aceitou estas condições.';
+ const durationText=months===null?'Sem termo, com período mínimo inicial de 3 meses':'Duração escolhida: '+months+' meses (mínimo 3 meses)';
+ const frequency=weekly+' '+(Number(weekly)===1?'treino':'treinos')+' por semana, com sessões de '+duration+' minutos';
+ return 'Contrato de adesão ao acompanhamento de Personal Training. '+durationText+'. Frequência acordada: '+frequency+'. Mensalidade registada na proposta: '+money+'. Os pagamentos são devidos de acordo com o plano e calendário acordados. No regime sem termo, após o período mínimo inicial de 3 meses, qualquer das partes poderá comunicar por escrito a intenção de terminar o acompanhamento, sendo solicitado, sempre que possível, um aviso prévio de 30 dias para organização da agenda; este aviso não constitui, por si só, uma penalização ou obrigação automática de pagamento de mensalidades futuras. Nos contratos com duração fixa, o aluno compromete-se a comunicar por escrito a intenção de terminar o acompanhamento, sempre que possível, com pelo menos 30 dias de antecedência, sem penalização automática pelos meses restantes. Qualquer cancelamento ou pedido de alteração de uma sessão individual deverá ser comunicado com, pelo menos, 12 horas de antecedência. Quando respeitado este prazo, será procurada uma alternativa para realizar a sessão durante a mesma semana, de acordo com a disponibilidade de ambas as partes. A transferência para semanas posteriores não é garantida e só poderá ser considerada excecionalmente quando não exista disponibilidade para a reposição na mesma semana. Quando o aluno cancela uma sessão com menos de 12 horas de antecedência ou não comparece, a sessão será considerada como realizada, não havendo lugar a reposição ou compensação. Excecionalmente, poderá ser acordado um reagendamento entre o aluno e o Personal Trainer, apenas se este último considerar existir disponibilidade. As consequências financeiras de uma cessação antes do fim do período mínimo ou fixo serão determinadas pelas condições específicas acordadas entre as partes e pela legislação aplicável; esta aceitação não cria, por si só, uma penalização automática pelos meses restantes. O aluno confirma que leu e aceitou estas condições.';
 }
 function renderPtContracts(){
  const student=students.find(x=>x.auth_user_id===currentUser?.id);
@@ -564,9 +567,9 @@ function renderPtContracts(){
    const state=c.status==='accepted'?'Aceite':c.status==='cancelled'?'Cancelado':'Pendente';
    const accepted=c.accepted_at?new Date(c.accepted_at).toLocaleString('pt-PT'):'—';
    const end=c.end_date?new Date(c.end_date+'T00:00:00').toLocaleDateString('pt-PT'):'Sem término';
-   return '<tr><td>'+esc(c.student_name)+'</td><td>'+term+'</td><td>'+state+'</td><td>'+esc(new Date(c.start_date+'T00:00:00').toLocaleDateString('pt-PT'))+'</td><td>'+end+'</td><td>'+Number(c.monthly_fee||0).toLocaleString('pt-PT',{style:'currency',currency:'EUR'})+'</td><td>'+esc(accepted)+'</td><td><details><summary>Ver termos</summary><p style="white-space:pre-wrap;font-size:12px">'+esc(c.terms_text)+'</p><small>Versão: '+esc(c.terms_version)+'</small></details></td></tr>';
+   return '<tr><td>'+esc(c.student_name)+'</td><td>'+term+'</td><td>'+state+'</td><td>'+esc(new Date(c.start_date+'T00:00:00').toLocaleDateString('pt-PT'))+'</td><td>'+end+'</td><td>'+(c.weekly_sessions||'—')+'x/semana</td><td>'+(c.session_duration_minutes||'—')+' min</td><td>'+Number(c.monthly_fee||0).toLocaleString('pt-PT',{style:'currency',currency:'EUR'})+'</td><td>'+esc(accepted)+'</td><td><details><summary>Ver termos</summary><p style="white-space:pre-wrap;font-size:12px">'+esc(c.terms_text)+'</p><small>Versão: '+esc(c.terms_version)+'</small></details>'+(c.status==='pending'?'<div style="display:flex;gap:6px;margin-top:8px"><button type="button" class="secondary" data-edit-pt-contract="'+esc(c.id)+'">Editar</button><button type="button" class="danger" data-delete-pt-contract="'+esc(c.id)+'">Apagar</button></div>':'<small class="muted">Contrato aceite — edição bloqueada</small>')+'</td></tr>';
   }).join('');
-  $('contractAdminList').innerHTML=rows||'<tr><td colspan="8">Ainda não existem propostas ou contratos.</td></tr>';
+  $('contractAdminList').innerHTML=rows||'<tr><td colspan="10">Ainda não existem propostas ou contratos.</td></tr>';
   updateAdminContractPreview();return;
  }
  if(!student){$('contractCurrent').innerHTML='<p class="muted">A tua conta ainda não está associada a uma ficha de aluno. Contacta o teu Personal Trainer.</p>';return;}
@@ -586,23 +589,68 @@ function updateAdminContractPreview(){
  const id=$('contractAdminStudent')?.value,student=students.find(s=>String(s.id)===String(id));
  const raw=$('contractAdminTerm')?.value,months=raw==='open'?null:Number(raw);
  const fee=Number($('contractAdminFee')?.value||0),dates=ptContractDates(months);
- $('contractAdminPreview').textContent=student?'Aluno: '+(student.full_name||student.name)+' · Duração: '+(months===null?'Sem termo, mínimo inicial de 3 meses':months+' meses')+' · Início: '+new Date(dates.start+'T00:00:00').toLocaleDateString('pt-PT')+' · Fim: '+(dates.end?new Date(dates.end+'T00:00:00').toLocaleDateString('pt-PT'):'Sem término')+' · Mensalidade: '+fee.toLocaleString('pt-PT',{style:'currency',currency:'EUR'}):'Seleciona um aluno para preparar a proposta.';
+ const weekly=Number($('contractAdminWeekly')?.value||1),duration=Number($('contractAdminDuration')?.value||60);
+ $('contractAdminPreview').textContent=student?'Aluno: '+(student.full_name||student.name)+' · Duração: '+(months===null?'Sem termo, mínimo inicial de 3 meses':months+' meses')+' · Início: '+new Date(dates.start+'T00:00:00').toLocaleDateString('pt-PT')+' · Fim: '+(dates.end?new Date(dates.end+'T00:00:00').toLocaleDateString('pt-PT'):'Sem término')+' · Frequência: '+weekly+'x/semana · Sessão: '+duration+' min · Mensalidade: '+fee.toLocaleString('pt-PT',{style:'currency',currency:'EUR'}):'Seleciona um aluno para preparar a proposta.';
 }
+let editingPtContractId=null;
+function resetPtContractEditor(){
+ editingPtContractId=null;$('adminPtContractForm').reset();$('contractAdminFee').dataset.edited='';
+ $('createPtContractBtn').textContent='Criar proposta para o aluno';$('cancelPtContractEditBtn').classList.add('hidden');
+ $('contractAdminStatus').textContent='';updateAdminContractPreview();
+}
+$('cancelPtContractEditBtn')?.addEventListener('click',resetPtContractEditor);
+$('contractAdminList')?.addEventListener('click',async e=>{
+ const edit=e.target.closest('[data-edit-pt-contract]');
+ if(edit){
+  const c=ptContracts.find(x=>String(x.id)===edit.dataset.editPtContract);
+  if(!c||c.status!=='pending')return;
+  editingPtContractId=c.id;
+  $('contractAdminStudent').value=c.student_id;$('contractAdminTerm').value=c.term_months==null?'open':String(c.term_months);
+  $('contractAdminFee').value=Number(c.monthly_fee||0).toFixed(2);$('contractAdminFee').dataset.edited='1';
+  $('contractAdminWeekly').value=String(c.weekly_sessions||1);$('contractAdminDuration').value=String(c.session_duration_minutes||60);
+  $('createPtContractBtn').textContent='Guardar alterações';$('cancelPtContractEditBtn').classList.remove('hidden');
+  $('contractAdminStatus').textContent='A editar a proposta pendente de '+c.student_name+'.';
+  updateAdminContractPreview();$('adminPtContractForm').scrollIntoView({behavior:'smooth',block:'start'});return;
+ }
+ const del=e.target.closest('[data-delete-pt-contract]');
+ if(del){
+  const c=ptContracts.find(x=>String(x.id)===del.dataset.deletePtContract);
+  if(!c||c.status!=='pending')return;
+  if(!confirm('Apagar a proposta pendente de '+c.student_name+'? Esta ação não pode ser desfeita.'))return;
+  del.disabled=true;
+  const {error}=await db.from('pt_contracts').delete().eq('id',c.id).eq('status','pending');
+  if(error){del.disabled=false;alert('Não foi possível apagar a proposta: '+error.message);return;}
+  if(editingPtContractId===c.id)resetPtContractEditor();
+  await loadAll();$('contractAdminStatus').textContent='Proposta apagada.';
+ }
+});
 $('contractAdminStudent')?.addEventListener('change',()=>{$('contractAdminFee').dataset.edited='';const s=students.find(x=>String(x.id)===$('contractAdminStudent').value);$('contractAdminFee').value=Number(s?.monthly_fee||0).toFixed(2);updateAdminContractPreview();});
 $('contractAdminTerm')?.addEventListener('change',updateAdminContractPreview);
+$('contractAdminWeekly')?.addEventListener('change',updateAdminContractPreview);
+$('contractAdminDuration')?.addEventListener('change',updateAdminContractPreview);
 $('contractAdminFee')?.addEventListener('input',()=>{$('contractAdminFee').dataset.edited='1';updateAdminContractPreview();});
 $('adminPtContractForm')?.addEventListener('submit',async e=>{
  e.preventDefault();const student=students.find(s=>String(s.id)===$('contractAdminStudent').value);
  const raw=$('contractAdminTerm').value,months=raw==='open'?null:Number(raw),fee=Number($('contractAdminFee').value);
  const status=$('contractAdminStatus'),button=$('createPtContractBtn');
  if(!student||!(months===null||[3,6,9,12].includes(months))||!Number.isFinite(fee)||fee<0){status.textContent='Confirma o aluno, a duração e a mensalidade.';return;}
+ const weekly=Number($('contractAdminWeekly').value),duration=Number($('contractAdminDuration').value);
+ if(!Number.isInteger(weekly)||weekly<1||weekly>7||![30,45,60].includes(duration)){status.textContent='Seleciona a frequência semanal e a duração de cada sessão.';return;}
  if(ptContracts.some(c=>c.student_id===student.id&&c.status==='pending')){status.textContent='Este aluno já tem uma proposta pendente. Aguarda a resposta antes de criar outra.';return;}
+ if(editingPtContractId){
+  const existing=ptContracts.find(c=>String(c.id)===String(editingPtContractId));if(!existing||existing.status!=='pending'){status.textContent='Esta proposta já não está pendente. Atualiza a lista.';return;}
+  if(!confirm('Guardar as alterações à proposta de '+(student.full_name||student.name)+'? O aluno verá as novas condições.'))return;
+  const dates={start:existing.start_date,end:ptContractDates(months).end},terms=ptContractText(months,fee,weekly,duration);
+  button.disabled=true;status.textContent='A guardar alterações…';
+  const {error}=await db.from('pt_contracts').update({student_id:student.id,student_name:student.full_name||student.name||student.email,student_email:student.email||null,term_months:months,end_date:dates.end,monthly_fee:fee,weekly_sessions:weekly,session_duration_minutes:duration,terms_version:PT_CONTRACT_VERSION,terms_text:terms}).eq('id',editingPtContractId).eq('status','pending');
+  button.disabled=false;if(error){status.textContent='Não foi possível editar a proposta: '+error.message;return;}
+  resetPtContractEditor();status.textContent='Proposta atualizada com sucesso.';await loadAll();return;
+ }
  if(!confirm('Criar proposta de contrato para '+(student.full_name||student.name)+'? O aluno terá de a aceitar na plataforma.'))return;
- const dates=ptContractDates(months),terms=ptContractText(months,fee);
+ const dates=ptContractDates(months),terms=ptContractText(months,fee,weekly,duration);
  button.disabled=true;status.textContent='A criar proposta…';
- const {error}=await db.from('pt_contracts').insert({student_id:student.id,accepted_by:null,accepted_at:null,created_by:currentUser.id,status:'pending',student_name:student.full_name||student.name||student.email,student_email:student.email||null,term_months:months,start_date:dates.start,end_date:dates.end,monthly_fee:fee,terms_version:PT_CONTRACT_VERSION,terms_text:terms});
- button.disabled=false;
- if(error){status.textContent='Não foi possível criar a proposta: '+error.message;return;}
+ const {error}=await db.from('pt_contracts').insert({student_id:student.id,accepted_by:null,accepted_at:null,created_by:currentUser.id,status:'pending',student_name:student.full_name||student.name||student.email,student_email:student.email||null,term_months:months,start_date:dates.start,end_date:dates.end,monthly_fee:fee,weekly_sessions:weekly,session_duration_minutes:duration,terms_version:PT_CONTRACT_VERSION,terms_text:terms});
+ button.disabled=false;if(error){status.textContent='Não foi possível criar a proposta: '+error.message;return;}
  status.textContent='Proposta criada. Ficará pendente até o aluno aceitar.';$('contractAdminFee').dataset.edited='';await loadAll();
 });
 $('contractCurrent')?.addEventListener('click',async e=>{
