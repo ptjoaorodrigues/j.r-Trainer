@@ -1233,7 +1233,7 @@ $('bioForm').addEventListener('submit',async e=>{
 });
 $('studentBookingList').addEventListener('click',async e=>{const b=e.target.closest('[data-booking-response]');if(!b)return;const response=b.dataset.bookingResponse;const {error}=await db.rpc('respond_to_session_booking',{p_session_id:b.dataset.bookingId,p_response:response});if(error){alert('Não foi possível guardar a resposta: '+error.message);return;}await loadAll();alert(response==='confirmed'?'Treino confirmado!':'Resposta registada. O teu Personal Trainer será informado.');});
 $('chatStudentList').addEventListener('click',e=>{const b=e.target.closest('[data-chat-student]');if(!b)return;selectedChatStudentId=b.dataset.chatStudent;renderChat();});
-function chatGifUrl(body){const match=String(body||'').match(/^\\[\\[GIF\\]\\](https:\\/\\/[^\\s]+)$/i);if(!match)return null;try{const u=new URL(match[1]);return ['media.giphy.com','i.giphy.com','media.tenor.com'].includes(u.hostname)&&/\\.gif$/i.test(u.pathname)?u.href:null;}catch{return null;}}
+function chatGifUrl(body){const value=String(body||'');if(!value.startsWith('[[GIF]]'))return null;try{const u=new URL(value.slice(7).trim());return u.protocol==='https:'&&['media.giphy.com','i.giphy.com','media.tenor.com'].includes(u.hostname)&&u.pathname.toLowerCase().endsWith('.gif')?u.href:null;}catch{return null;}}
 const chatEmojiList=['😀','😃','😄','😁','😆','😊','😉','😍','🥰','😘','😎','🤩','🥳','😂','🤣','🙂','🙌','👏','💪','🔥','❤️','💚','🙏','👍','👎','💯','✨','🎉','🏋️','🏃','🥇','😅','🤗'];
 $('chatEmojiPicker').innerHTML=chatEmojiList.map(x=>'<button type="button" data-chat-emoji="'+x+'" aria-label="Emoji '+x+'">'+x+'</button>').join('');
 $('chatEmojiBtn').addEventListener('click',()=>$('chatEmojiPicker').classList.toggle('hidden'));
