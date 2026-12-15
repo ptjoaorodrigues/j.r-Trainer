@@ -268,6 +268,7 @@ body #mobileLogoutBtn{display:block!important;position:fixed!important;right:18p
 <button data-page="myBookings" id="myBookingsNav">📅 As minhas marcações</button>
 <button data-page="myProfile" id="myProfileNav" class="hidden">👤 O meu perfil</button>
 <button data-page="contracts" id="contractsNav">📝 Contrato PT</button>
+<button data-page="nutrition">🥗 Plano alimentar</button>
 <button data-page="students" class="admin-only">♙ Alunos</button>
 <button data-page="calendar" class="admin-only">▦ Marcações</button>
 <button data-page="agenda" class="admin-only">▤ Agenda</button>
@@ -328,7 +329,39 @@ body #mobileLogoutBtn{display:block!important;position:fixed!important;right:18p
 
 <section id="payments" class="page admin-only"><h2>Gestão de pagamentos</h2><div class="panel"><h3>Resumo financeiro mensal</h3><p class="muted">Compara as mensalidades previstas dos alunos com os pagamentos que já registaste. A renda do ginásio é sempre descontada.</p><div class="grid"><div><label for="financeMonth">Mês</label><input id="financeMonth" type="month"></div><div><small class="muted">Total previsto a receber</small><strong id="monthExpected" style="display:block;color:var(--green);font-size:23px">0,00 €</strong></div><div><small class="muted">Total já recebido</small><strong id="monthIncome" style="display:block;color:var(--green);font-size:23px">0,00 €</strong></div><div><small class="muted">Falta receber</small><strong id="monthPending" style="display:block;color:var(--orange);font-size:23px">0,00 €</strong></div><div><small class="muted">Renda do ginásio</small><strong id="monthRent" style="display:block;color:#B94A3B;font-size:23px">-500,00 €</strong></div><div><small class="muted">Recebido após renda</small><strong id="monthBalance" style="display:block;color:var(--green);font-size:23px">-500,00 €</strong></div></div><p class="muted">O total previsto soma as mensalidades definidas na ficha de cada aluno. O total recebido soma os pagamentos registados no mês selecionado.</p></div><div class="panel"><h3>Registar pagamento</h3><form id="paymentForm"><label>Aluno</label><select id="paymentStudent" required></select><div class="grid"><div><label>Valor (€)</label><input id="paymentAmount" type="number" min="0" step=".01" required></div><div><label>Data</label><input id="paymentDate" type="date" required></div><div><label>Descrição</label><input id="paymentDescription" placeholder="Mensalidade, sessões…"></div></div><button class="primary">Registar pagamento</button></form></div><div class="panel"><h3>Lembretes de pagamento por WhatsApp</h3><p class="muted">Seleciona o mês para identificar mensalidades em falta. A mensagem fica preparada para cada aluno e só é enviada quando confirmares no WhatsApp.</p><label>Mês a consultar</label><input id="paymentReminderMonth" type="month"><div id="paymentReminderList" class="muted">A carregar lembretes…</div></div><div class="panel"><h3>Histórico</h3><div class="tablewrap"><table><thead><tr><th>Aluno</th><th>Data</th><th>Descrição</th><th>Valor</th><th>Ações</th></tr></thead><tbody id="paymentList"></tbody></table></div></div></section>
 
-<section id="fees" class="page admin-only"><h2>Mensalidades dos alunos</h2><div class="panel"><h3>Definir mensalidade</h3><p class="muted">O valor definido é apenas o valor previsto a pagar — não fica registado como recebido até confirmares o pagamento.</p><form id="feeForm"><label>Aluno</label><select id="feeStudent" required></select><label>Valor mensal (€)</label><input id="feeAmount" type="number" min="0" step=".01" placeholder="Ex.: 160" required><label><strong>Quantas vezes por semana este aluno treina comigo?</strong></label><select id="feeWeeklySessions"><option value="0">Por definir</option><option value="1">1 vez por semana</option><option value="2">2 vezes por semana</option><option value="3">3 vezes por semana</option><option value="4">4 vezes por semana</option><option value="5">5 vezes por semana</option><option value="6">6 vezes por semana</option><option value="7">7 vezes por semana</option></select><button class="primary">Guardar mensalidade</button></form><p id="feeMessage" class="muted"></p></div><div class="panel"><h3>Frequência semanal dos alunos</h3><p class="muted">Resumo dos treinos semanais previstos para os alunos ativos, com base na frequência que definiste.</p><div id="weeklyFrequencySummary" class="cards"></div><h4 style="color:var(--green);margin:18px 0 8px">Frequência individual de cada aluno</h4><div id="weeklyFrequencyStudents" class="grid"></div></div><div class="panel"><h3>Controlo de recebimentos</h3><p class="muted">Escolhe o mês e coloca o visto em “Já pagou?” quando receberes a mensalidade. A app regista automaticamente o valor e a data no histórico de pagamentos. Se já recebeste uma parte, só será registado o valor que falta.</p><label for="feeControlMonth">Mês a consultar</label><input id="feeControlMonth" type="month"><div class="tablewrap"><table><thead><tr><th>Aluno</th><th>Treinos/semana</th><th>Pagamento</th><th>Previsto</th><th>Recebido</th><th>Falta</th></tr></thead><tbody id="feeList"></tbody></table></div></div></section>\n\n<section id="bioimpedance" class="page"><h2>Avaliação corporal</h2>
+<section id="fees" class="page admin-only"><h2>Mensalidades dos alunos</h2><div class="panel"><h3>Definir mensalidade</h3><p class="muted">O valor definido é apenas o valor previsto a pagar — não fica registado como recebido até confirmares o pagamento.</p><form id="feeForm"><label>Aluno</label><select id="feeStudent" required></select><label>Valor mensal (€)</label><input id="feeAmount" type="number" min="0" step=".01" placeholder="Ex.: 160" required><label><strong>Quantas vezes por semana este aluno treina comigo?</strong></label><select id="feeWeeklySessions"><option value="0">Por definir</option><option value="1">1 vez por semana</option><option value="2">2 vezes por semana</option><option value="3">3 vezes por semana</option><option value="4">4 vezes por semana</option><option value="5">5 vezes por semana</option><option value="6">6 vezes por semana</option><option value="7">7 vezes por semana</option></select><button class="primary">Guardar mensalidade</button></form><p id="feeMessage" class="muted"></p></div><div class="panel"><h3>Frequência semanal dos alunos</h3><p class="muted">Resumo dos treinos semanais previstos para os alunos ativos, com base na frequência que definiste.</p><div id="weeklyFrequencySummary" class="cards"></div><h4 style="color:var(--green);margin:18px 0 8px">Frequência individual de cada aluno</h4><div id="weeklyFrequencyStudents" class="grid"></div></div><div class="panel"><h3>Controlo de recebimentos</h3><p class="muted">Escolhe o mês e coloca o visto em “Já pagou?” quando receberes a mensalidade. A app regista automaticamente o valor e a data no histórico de pagamentos. Se já recebeste uma parte, só será registado o valor que falta.</p><label for="feeControlMonth">Mês a consultar</label><input id="feeControlMonth" type="month"><div class="tablewrap"><table><thead><tr><th>Aluno</th><th>Treinos/semana</th><th>Pagamento</th><th>Previsto</th><th>Recebido</th><th>Falta</th></tr></thead><tbody id="feeList"></tbody></table></div></div></section>\n\n<section id="nutrition" class="page">
+<h2>Plano alimentar</h2>
+<div id="nutritionStudentArea">
+ <div class="panel"><span class="section-eyebrow">PEDIDO DE ACOMPANHAMENTO NUTRICIONAL</span><h3>Solicitar plano alimentar</h3>
+ <p class="muted">Preenche o formulário com informação atualizada. O teu Personal Trainer será notificado e irá analisar as tuas respostas antes de disponibilizar o plano.</p>
+ <form id="nutritionRequestForm">
+  <div class="grid">
+   <div><label for="nutritionAge">Idade</label><input id="nutritionAge" type="number" min="16" max="100" required></div>
+   <div><label for="nutritionWeight">Peso atual (kg)</label><input id="nutritionWeight" type="number" min="30" max="300" step="0.1" required></div>
+   <div><label for="nutritionHeight">Altura (cm)</label><input id="nutritionHeight" type="number" min="100" max="250" step="0.1" required></div>
+   <div><label for="nutritionGoal">Objetivo principal</label><select id="nutritionGoal" required><option value="">Seleciona</option><option>Perda de massa gorda</option><option>Aumento de massa muscular</option><option>Recomposição corporal</option><option>Manutenção</option><option>Melhorar hábitos alimentares</option></select></div>
+   <div><label for="nutritionActivity">Atividade diária</label><select id="nutritionActivity" required><option value="">Seleciona</option><option>Sedentária</option><option>Leve</option><option>Moderada</option><option>Elevada</option></select></div>
+   <div><label for="nutritionTraining">Treinos por semana</label><select id="nutritionTraining" required><option value="">Seleciona</option><option>1–2</option><option>3–4</option><option>5 ou mais</option></select></div>
+   <div><label for="nutritionMeals">Refeições por dia</label><select id="nutritionMeals" required><option value="">Seleciona</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+   <div><label for="nutritionSchedule">Horário habitual</label><input id="nutritionSchedule" placeholder="Ex.: 08h, 13h, 20h"></div>
+  </div>
+  <label for="nutritionLikes">Alimentos preferidos</label><textarea id="nutritionLikes" rows="2" placeholder="Alimentos que gostas e queres manter"></textarea>
+  <label for="nutritionDislikes">Alimentos que não gostas</label><textarea id="nutritionDislikes" rows="2"></textarea>
+  <label for="nutritionAllergies">Alergias e intolerâncias alimentares</label><textarea id="nutritionAllergies" rows="2" placeholder="Indica também se não tens nenhuma"></textarea>
+  <label for="nutritionRestrictions">Restrições ou padrão alimentar</label><textarea id="nutritionRestrictions" rows="2" placeholder="Ex.: vegetariano, sem lactose, halal…"></textarea>
+  <label for="nutritionHealth">Condições de saúde ou medicação relevante (opcional)</label><textarea id="nutritionHealth" rows="2" placeholder="Partilha apenas o que consideres necessário para a avaliação"></textarea>
+  <label for="nutritionSupplements">Suplementação atual</label><textarea id="nutritionSupplements" rows="2"></textarea>
+  <label for="nutritionNotes">Outras informações importantes</label><textarea id="nutritionNotes" rows="3"></textarea>
+  <div class="notice"><strong>Privacidade e utilização dos dados</strong><p style="margin:6px 0">As respostas, incluindo informação sobre saúde que decidas partilhar, serão utilizadas exclusivamente para analisar o teu pedido de plano alimentar e ficarão acessíveis ao teu Personal Trainer.</p><label style="display:flex;gap:9px;align-items:flex-start"><input id="nutritionConsent" type="checkbox" required style="width:auto;margin:2px 0 0"><span>Autorizo expressamente a utilização dos dados de saúde que forneci para a análise deste pedido. Sei que posso solicitar a retirada do consentimento.</span></label></div>
+  <button class="primary" id="nutritionSubmitBtn" type="submit">Enviar pedido</button><p id="nutritionFormStatus" class="muted" aria-live="polite"></p>
+ </form></div>
+ <div class="panel"><h3>Os meus pedidos</h3><div id="nutritionStudentRequests" class="muted">A carregar…</div></div>
+</div>
+<div id="nutritionAdminArea" class="hidden">
+ <div class="panel"><h3>Pedidos dos alunos</h3><p class="muted">Consulta as respostas, acompanha o estado e prepara o plano após a tua análise.</p><div id="nutritionAdminRequests">A carregar…</div></div>
+</div>
+</section>
+\n<section id="bioimpedance" class="page"><h2>Avaliação corporal</h2>
 <div class="panel admin-only"><h3>Registar avaliação de bioimpedância</h3>
 <form id="bioForm"><label>Aluno</label><select id="bioStudent" required></select>
 <div class="grid">
@@ -362,7 +395,7 @@ body #mobileLogoutBtn{display:block!important;position:fixed!important;right:18p
 const SUPABASE_URL = 'https://vohpgedzntdstjnvmmli.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZvaHBnZWR6bnRkc3RqbnZtbWxpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNzk1OTcsImV4cCI6MjExMjg1NTU5N30.tviOg70lcajLu7ZAswlNj8TQr28uFgSok1QA9AUl6G0';
 let db = null, currentUser = null, currentProfile = null, isAdmin = false, editingSessionId = null, editingStudentId = null;
-let students=[], sessions=[], payments=[], workouts=[], exercises=[], progress=[], bioAssessments=[], workoutCompletions=[], chatMessages=[], selectedChatStudentId=null, chatChannel=null, studentProfiles=[], ptContracts=[];
+let students=[], sessions=[], payments=[], workouts=[], exercises=[], progress=[], bioAssessments=[], workoutCompletions=[], chatMessages=[], selectedChatStudentId=null, chatChannel=null, studentProfiles=[], ptContracts=[], nutritionRequests=[];
 
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -527,7 +560,7 @@ async function loadAll(){
   workoutCompletions=await rows('workout_completions',db.from('workout_completions').select('*').order('completed_at',{ascending:false}));
   chatMessages=await rows('chat_messages',db.from('chat_messages').select('*').order('created_at',{ascending:true}));
   studentProfiles=await rows('student_profiles',db.from('student_profiles').select('*'));
-  ptContracts=await rows('pt_contracts',db.from('pt_contracts').select('*').order('created_at',{ascending:false}));
+  ptContracts=await rows('pt_contracts',db.from('pt_contracts').select('*').order('created_at',{ascending:false}));\n  nutritionRequests=await rows('nutrition_requests',db.from('nutrition_requests').select('*').order('created_at',{ascending:false}));
   if(isAdmin&&!selectedChatStudentId&&students.length)selectedChatStudentId=students[0].id;
   if(!isAdmin)selectedChatStudentId=students.find(x=>x.auth_user_id===currentUser?.id)?.id||null;
   render();
@@ -827,6 +860,16 @@ function renderMonthlyFinance(){
  if($('dashboardMonthIncome'))$('dashboardMonthIncome').textContent=fmt(income);
  if($('dashboardMonthBalance'))$('dashboardMonthBalance').textContent=fmt(balance);
 }
+function renderNutritionRequests(){
+ const studentArea=$('nutritionStudentArea'),adminArea=$('nutritionAdminArea');
+ if(studentArea)studentArea.classList.toggle('hidden',isAdmin);
+ if(adminArea)adminArea.classList.toggle('hidden',!isAdmin);
+ const own=nutritionRequests.filter(r=>r.student_id===students.find(st=>st.auth_user_id===currentUser?.id)?.id);
+ const statusLabel=s=>s==='requested'?'Recebido':s==='in_review'?'Em análise':'Concluído';
+ const dateLabel=v=>v?new Date(v).toLocaleString('pt-PT'):'—';
+ if($('nutritionStudentRequests'))$('nutritionStudentRequests').innerHTML=own.length?own.map(r=>'<div class="notice"><strong>'+statusLabel(r.status)+'</strong><p class="muted">'+dateLabel(r.created_at)+'</p></div>').join(''):'Ainda não enviaste nenhum pedido.';
+ if($('nutritionAdminRequests'))$('nutritionAdminRequests').innerHTML=nutritionRequests.length?'<div class="tablewrap"><table><thead><tr><th>Aluno</th><th>Data</th><th>Objetivo</th><th>Dados principais</th><th>Estado</th><th>Ação</th></tr></thead><tbody>'+nutritionRequests.map(r=>{const st=students.find(x=>x.id===r.student_id),d=r.form_data||{};return '<tr><td>'+esc(st?.full_name||'Aluno')+'</td><td>'+esc(dateLabel(r.created_at))+'</td><td>'+esc(d.goal||'—')+'</td><td>Idade: '+esc(d.age||'—')+'<br>Peso: '+esc(d.weight||'—')+' kg<br>Altura: '+esc(d.height||'—')+' cm<br>Treino: '+esc(d.training||'—')+'</td><td>'+statusLabel(r.status)+'</td><td><button type="button" class="secondary" data-nutrition-view="'+esc(r.id)+'">Ver respostas</button> '+(r.status==='requested'?'<button type="button" class="primary" data-nutrition-review="'+esc(r.id)+'">Iniciar análise</button>':'')+'</td></tr>'}).join('')+'</tbody></table></div>':'<p class="muted">Ainda não existem pedidos de planos alimentares.</p>';
+}
 function render(){
  if(isAdmin){$('totalStudents').textContent=students.filter(s=>s.is_active!==false).length;$('totalSessions').textContent=sessions.length;$('totalPaid').textContent=payments.reduce((a,p)=>a+Number(p.amount||0),0).toFixed(2)+' €'}
  $('totalExercises').textContent=exercises.length;
@@ -859,7 +902,7 @@ function render(){
  renderStudentBookings();
  renderWeeklyMessages();
  if(isAdmin)renderStudentProfilesAdmin();else renderMyStudentProfile();
- renderPtContracts();
+ renderPtContracts();\n renderNutritionRequests();
  $('paymentList').innerHTML=payments.map(p=>`<tr><td>${esc(studentName(p.student_id))}</td><td>${esc(p.payment_date)}</td><td>${esc(p.description)}</td><td>${Number(p.amount||0).toFixed(2)} €</td><td><button type="button" class="secondary" data-edit-payment="${esc(p.id)}">Editar</button> <button type="button" class="danger" data-delete-payment="${esc(p.id)}">Eliminar</button></td></tr>`).join('');
  renderMonthlyFinance();
  renderPaymentReminders();
@@ -1461,7 +1504,30 @@ $('chatSendAudio').addEventListener('click',async()=>{
 $('chatCancelAudio').addEventListener('click',()=>{resetChatAudio();$('chatAudioStatus').textContent='Gravação cancelada.';});
 $('chatForm').addEventListener('submit',async e=>{e.preventDefault();const body=$('chatInput').value.trim();if(!body||!selectedChatStudentId)return;const gif=body.startsWith('[[GIF]]');if(gif&&!chatGifUrl(body)){alert('O link do GIF não é válido.');return;}const send=e.target.querySelector('button[type="submit"]');send.disabled=true;const {error}=await db.from('chat_messages').insert({student_id:selectedChatStudentId,sender_id:currentUser.id,body});send.disabled=false;if(error){alert('Não foi possível enviar a mensagem: '+error.message);return;}$('chatInput').value='';$('chatGifStatus').textContent='Para enviar um GIF, cola um link direto de um GIF do Giphy ou Tenor.';const pushArgs=isAdmin?{action:'send',student_id:selectedChatStudentId,message:gif?'Recebeste um GIF novo.':body}:{action:'notifyTrainer',message:gif?'Recebeste um GIF novo.':body};const {error:pushError}=await db.functions.invoke('web-push',{body:pushArgs});if(pushError)console.warn('Push não enviado:',pushError.message);await loadAll();});
 
-const PLATFORM_URL='https://ptjoaorodrigues.github.io/j.r-Trainer/';
+$('nutritionRequestForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const status=$('nutritionFormStatus'),btn=$('nutritionSubmitBtn');
+ const student=students.find(st=>st.auth_user_id===currentUser?.id);
+ if(!student){status.textContent='Não foi possível identificar a tua ficha. Contacta o teu Personal Trainer.';return;}
+ const data={age:Number($('nutritionAge').value),weight:Number($('nutritionWeight').value),height:Number($('nutritionHeight').value),goal:$('nutritionGoal').value,activity:$('nutritionActivity').value,training:$('nutritionTraining').value,meals:$('nutritionMeals').value,schedule:$('nutritionSchedule').value.trim(),likes:$('nutritionLikes').value.trim(),dislikes:$('nutritionDislikes').value.trim(),allergies:$('nutritionAllergies').value.trim(),restrictions:$('nutritionRestrictions').value.trim(),health:$('nutritionHealth').value.trim(),supplements:$('nutritionSupplements').value.trim(),notes:$('nutritionNotes').value.trim()};
+ if(!$('nutritionConsent').checked){status.textContent='É necessário confirmar o consentimento para enviar o pedido.';return;}
+ btn.disabled=true;status.textContent='A enviar o pedido…';
+ const {error}=await db.from('nutrition_requests').insert({student_id:student.id,form_data:data,consent_health_data:true,consented_at:new Date().toISOString()});
+ if(error){status.textContent='Não foi possível enviar: '+error.message;btn.disabled=false;return;}
+ const {error:pushError}=await db.functions.invoke('web-push',{body:{action:'notifyTrainer',message:'O aluno '+(currentProfile.full_name||student.full_name)+' enviou um pedido de plano alimentar.'}});
+ if(pushError)console.warn('Notificação não enviada:',pushError.message);
+ e.target.reset();status.textContent=pushError?'Pedido enviado. A notificação push não foi entregue; o pedido já está na plataforma.':'Pedido enviado com sucesso! O teu Personal Trainer foi notificado.';
+ await loadAll();btn.disabled=false;
+});
+$('nutritionAdminRequests').addEventListener('click',async e=>{
+ const view=e.target.closest('[data-nutrition-view]'),review=e.target.closest('[data-nutrition-review]');
+ const id=(view||review)?.dataset.nutritionView||(review?.dataset.nutritionReview);if(!id)return;
+ const r=nutritionRequests.find(x=>String(x.id)===String(id));if(!r)return;
+ if(view){const st=students.find(x=>x.id===r.student_id),d=r.form_data||{};const lines=Object.entries(d).map(([k,v])=>k+': '+(v||'—')).join('\n');alert('Pedido de '+(st?.full_name||'aluno')+'\n\n'+lines);return;}
+ const {error}=await db.from('nutrition_requests').update({status:'in_review',reviewed_at:new Date().toISOString()}).eq('id',id);
+ if(error){alert('Não foi possível atualizar o pedido: '+error.message);return;}await loadAll();
+});
+\nconst PLATFORM_URL='https://ptjoaorodrigues.github.io/j.r-Trainer/';
 const PLATFORM_QR_URL='https://api.qrserver.com/v1/create-qr-code/?size=600x600&format=png&data='+encodeURIComponent(PLATFORM_URL);
 $('sharePlatformBtn').addEventListener('click',async()=>{
  const status=$('sharePlatformStatus');const title='j.r Trainer';const text='Acede à plataforma j.r Trainer através deste QR code ou link: '+PLATFORM_URL;
