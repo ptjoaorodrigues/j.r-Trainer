@@ -86,7 +86,12 @@ footer{text-align:center;padding:20px;color:#888;font-size:12px}
 <div><label>Gordura corporal (%)</label><input id="bioFatPct" type="number" min="0" max="100" step="0.1"></div>
 <div><label>Massa gorda (kg)</label><input id="bioFatMass" type="number" min="0" step="0.1"></div>
 <div><label>Massa muscular (kg)</label><input id="bioMuscle" type="number" min="0" step="0.1"></div>
+<div><label>Massa muscular esquelética (kg)</label><input id="bioSkeletal" type="number" min="0" step="0.1"></div>
+<div><label>Água corporal (%)</label><input id="bioWater" type="number" min="0" max="100" step="0.1"></div>
 <div><label>Gordura visceral (índice)</label><input id="bioVisceral" type="number" min="0" step="0.1"></div>
+<div><label>Massa óssea (kg)</label><input id="bioBone" type="number" min="0" step="0.1"></div>
+<div><label>IMC</label><input id="bioBmi" type="number" min="0" step="0.1"></div>
+<div><label>Metabolismo basal (kcal)</label><input id="bioBmr" type="number" min="0" step="1"></div>
 </div><label>Observações (opcional)</label><textarea id="bioNotes" rows="2"></textarea>
 <button class="primary">Guardar avaliação</button></form></div>
 <div class="panel"><h3>Histórico de avaliações</h3><div id="bioHistory" class="tablewrap">Ainda não existem avaliações.</div></div>
@@ -220,8 +225,8 @@ function render(){
  $('exerciseList').innerHTML=filteredExercises.map(x=>{const embed=x.video_url?youtubeEmbed(x.video_url):null;const searchUrl='https://www.youtube.com/results?search_query='+encodeURIComponent((x.name||'')+' execução exercício técnica');return `<div class="exercise"><strong>${esc(x.name)}</strong><p>${esc(x.muscle_group)} · ${esc(x.equipment)}</p><p>${esc(x.instructions)}</p>${x.image_url?`<img src="${esc(x.image_url)}" alt="${esc(x.name)}" style="max-width:220px;border-radius:8px">`:''}${embed?`<div style="position:relative;width:100%;max-width:560px;aspect-ratio:16/9;margin-top:12px"><iframe src="${embed}" title="Demonstração de ${esc(x.name)}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:10px" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`:x.video_url?`<p><a class="button-link" href="${esc(x.video_url)}" target="_blank" rel="noopener">Abrir vídeo</a></p>`:`<p><a class="button-link" href="${searchUrl}" target="_blank" rel="noopener">Procurar vídeo de demonstração</a></p>`}</div>`}).join('')||'<p class="muted">Ainda não existem exercícios.</p>';
  $('upcoming').innerHTML=sessions.slice(0,6).map(s=>`<p>${esc(s.session_date)} · ${esc(s.session_time)} · ${esc(studentName(s.student_id))}</p>`).join('')||'Sem sessões registadas.';
  $('progressList').innerHTML=progress.map(p=>`<div class="exercise">${esc(p.weight)} kg · ${esc(p.reps_completed)} repetições <small>${esc(p.notes)}</small></div>`).join('');
- const bioRows=bioAssessments.map(a=>`<tr><td>${esc(a.assessment_date)}</td><td>${esc(studentName(a.student_id))}</td><td>${a.weight_kg==null?'—':esc(a.weight_kg)+' kg'}</td><td>${a.body_fat_percentage==null?'—':esc(a.body_fat_percentage)+'%'}</td><td>${a.fat_mass_kg==null?'—':esc(a.fat_mass_kg)+' kg'}</td><td>${a.muscle_mass_kg==null?'—':esc(a.muscle_mass_kg)+' kg'}</td><td>${a.visceral_fat_level==null?'—':esc(a.visceral_fat_level)}</td><td>${esc(a.notes||'')}</td></tr>`).join('');
- $('bioHistory').innerHTML=bioRows?`<table><thead><tr><th>Data</th><th>Aluno</th><th>Peso</th><th>Gordura</th><th>Massa gorda</th><th>Massa muscular</th><th>Visceral</th><th>Observações</th></tr></thead><tbody>${bioRows}</tbody></table>`:'Ainda não existem avaliações registadas.';
+ const bioRows=bioAssessments.map(a=>`<tr><td>${esc(a.assessment_date)}</td><td>${esc(studentName(a.student_id))}</td><td>${a.weight_kg==null?'—':esc(a.weight_kg)+' kg'}</td><td>${a.body_fat_percentage==null?'—':esc(a.body_fat_percentage)+'%'}</td><td>${a.fat_mass_kg==null?'—':esc(a.fat_mass_kg)+' kg'}</td><td>${a.muscle_mass_kg==null?'—':esc(a.muscle_mass_kg)+' kg'}</td><td>${a.skeletal_muscle_mass_kg==null?'—':esc(a.skeletal_muscle_mass_kg)+' kg'}</td><td>${a.body_water_percentage==null?'—':esc(a.body_water_percentage)+'%'}</td><td>${a.visceral_fat_level==null?'—':esc(a.visceral_fat_level)}</td><td>${a.bone_mass_kg==null?'—':esc(a.bone_mass_kg)+' kg'}</td><td>${a.bmi==null?'—':esc(a.bmi)}</td><td>${a.basal_metabolic_rate_kcal==null?'—':esc(a.basal_metabolic_rate_kcal)+' kcal'}</td><td>${esc(a.notes||'')}</td></tr>`).join('');
+ $('bioHistory').innerHTML=bioRows?`<table><thead><tr><th>Data</th><th>Aluno</th><th>Peso</th><th>Gordura</th><th>Massa gorda</th><th>Massa muscular</th><th>Massa muscular esquelética</th><th>Água corporal</th><th>Visceral</th><th>Massa óssea</th><th>IMC</th><th>Metabolismo basal</th><th>Observações</th></tr></thead><tbody>${bioRows}</tbody></table>`:'Ainda não existem avaliações registadas.';
 }
 $('seedExercisesBtn').addEventListener('click',async()=>{
  const seed=[
@@ -485,9 +490,9 @@ $('bioDate').value=new Date().toISOString().slice(0,10);
 $('bioForm').addEventListener('submit',async e=>{
  e.preventDefault();
  const value=id=>$(id).value.trim()===''?null:Number($(id).value);
- const row={student_id:$('bioStudent').value,assessment_date:$('bioDate').value,weight_kg:value('bioWeight'),body_fat_percentage:value('bioFatPct'),fat_mass_kg:value('bioFatMass'),muscle_mass_kg:value('bioMuscle'),visceral_fat_level:value('bioVisceral'),notes:$('bioNotes').value.trim()||null};
+ const row={student_id:$('bioStudent').value,assessment_date:$('bioDate').value,weight_kg:value('bioWeight'),body_fat_percentage:value('bioFatPct'),fat_mass_kg:value('bioFatMass'),muscle_mass_kg:value('bioMuscle'),skeletal_muscle_mass_kg:value('bioSkeletal'),body_water_percentage:value('bioWater'),visceral_fat_level:value('bioVisceral'),bone_mass_kg:value('bioBone'),bmi:value('bioBmi'),basal_metabolic_rate_kcal:value('bioBmr'),notes:$('bioNotes').value.trim()||null};
  if(!row.student_id){alert('Seleciona um aluno.');return}
- if([row.weight_kg,row.body_fat_percentage,row.fat_mass_kg,row.muscle_mass_kg,row.visceral_fat_level].every(v=>v===null)){alert('Preenche pelo menos um indicador.');return}
+ if([row.weight_kg,row.body_fat_percentage,row.fat_mass_kg,row.muscle_mass_kg,row.skeletal_muscle_mass_kg,row.body_water_percentage,row.visceral_fat_level,row.bone_mass_kg,row.bmi,row.basal_metabolic_rate_kcal].every(v=>v===null)){alert('Preenche pelo menos um indicador.');return}
  const {error}=await db.from('bioimpedance_assessments').insert(row);
  if(error){alert('Não foi possível guardar a avaliação: '+error.message);return}
  e.target.reset();$('bioDate').value=new Date().toISOString().slice(0,10);await loadAll();
