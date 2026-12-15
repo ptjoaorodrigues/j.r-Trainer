@@ -4,7 +4,7 @@
   "short_name": "j.r Trainer",
   "description": "Gestão de treino pessoal, alunos e evolução.",
   "lang": "pt-PT",
-  "start_url": "./?source=pwa&icon=7",
+  "start_url": "./?source=pwa&icon=8",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
@@ -12,7 +12,7 @@
   "theme_color": "#35483D",
   "icons": [
     {
-      "src": "./jr-trainer-icon-180-clean.png?v=7",
+      "src": "./jr-trainer-icon-180-clean.png?v=8",
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
