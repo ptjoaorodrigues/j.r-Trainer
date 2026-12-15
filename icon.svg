@@ -1,12 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<defs>
- <path id="top" d="M 88,256 A 168,168 0 0,1 424,256"/>
- <path id="bottom" d="M 88,256 A 168,168 0 0,0 424,256"/>
-</defs>
-
-<circle cx="256" cy="256" r="190" fill="none" stroke="#F2EBD8" stroke-width="2.5"/>
-<text fill="#F2EBD8" font-family="Georgia,serif" font-size="21" letter-spacing="7"><textPath href="#top" startOffset="50%" text-anchor="middle">JOÃO RODRIGUES</textPath></text>
-<text fill="#F2EBD8" font-family="Georgia,serif" font-size="20" letter-spacing="10"><textPath href="#bottom" startOffset="50%" text-anchor="middle">TRAINER</textPath></text>
-<circle cx="110" cy="256" r="6" fill="#F2EBD8"/><circle cx="402" cy="256" r="6" fill="#F2EBD8"/>
-<text x="256" y="306" text-anchor="middle" fill="#F2EBD8" font-family="Georgia,serif" font-size="164" font-weight="400" letter-spacing="-13">j·r</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="j.r Trainer">
+<rect width="512" height="512" fill="#35483D"/>
+<rect x="22" y="22" width="468" height="468" rx="24" fill="none" stroke="#F2EBD8" stroke-width="3"/>
+<text x="256" y="105" text-anchor="middle" fill="#F2EBD8" font-family="Georgia,serif" font-size="31" letter-spacing="3.5">JOÃO RODRIGUES</text>
+<path d="M92 132 H420" stroke="#F2EBD8" stroke-width="1.5" opacity=".8"/>
+<text x="256" y="325" text-anchor="middle" fill="#F2EBD8" font-family="Georgia,serif" font-size="184" font-weight="400" letter-spacing="-14">j·r</text>
+<path d="M92 382 H420" stroke="#F2EBD8" stroke-width="1.5" opacity=".8"/>
+<text x="256" y="438" text-anchor="middle" fill="#F2EBD8" font-family="Georgia,serif" font-size="39" letter-spacing="12">TRAINER</text>
 </svg>
