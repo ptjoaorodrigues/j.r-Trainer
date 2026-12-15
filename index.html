@@ -259,10 +259,58 @@ main{font-size:calc(15px * var(--app-font-scale))}
 @media(min-width:900px){.availability-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:420px){.availability-grid{grid-template-columns:1fr 1fr;gap:7px}.availability-day{padding:8px}.availability-day-toggle{font-size:11px}.availability-times{gap:5px}.availability-times input{padding:4px;font-size:11px}}
 
+
+/* Ferramentas, pesquisa global e dashboard mais limpo */
+.global-search-wrap{position:relative;margin-left:auto;z-index:60}
+.global-search-trigger{display:flex;align-items:center;gap:9px;background:#f7f5f0;color:var(--green);border:1px solid #e6dfd4;border-radius:999px;padding:9px 13px;font-size:12px}
+.global-search-trigger svg,.global-search-input-wrap svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.global-search-trigger kbd{font-size:9px;color:#8b887f;background:#fff;border:1px solid #e8e3da;border-radius:5px;padding:2px 5px}
+.global-search-panel{position:absolute;right:0;top:calc(100% + 10px);width:min(440px,calc(100vw - 28px));background:#fff;border:1px solid #e8e2d8;border-radius:15px;box-shadow:0 18px 48px #1c30251f;padding:12px;z-index:100}
+.global-search-input-wrap{display:flex;align-items:center;gap:9px;padding:7px 9px;border:1px solid #e7e2d9;border-radius:10px;background:#faf9f6;color:var(--green)}
+.global-search-input-wrap input{border:0;background:transparent;margin:0;padding:5px 0;outline:none;box-shadow:none}
+.global-search-input-wrap button{padding:3px 8px;background:transparent;color:#777;font-size:21px}
+.global-search-results{max-height: min(55vh,420px);overflow:auto;padding-top:7px}
+.global-search-result{display:flex;width:100%;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:#fff;color:#35483d;padding:10px;border-radius:9px;border-bottom:1px solid #f0ede7}
+.global-search-result:hover{background:#f7f4ee}
+.global-search-result strong{font-size:12px}.global-search-result small{font-size:10px;color:#81877f}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:13px}
+.tools-card{padding:16px;margin:8px 0;border:1px solid #e9e3d9}
+.tools-card h3{margin:8px 0 5px;font-size:15px}.tools-card>p{font-size:12px}
+.tools-card-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#f5e4d6;color:#a65e2e;font-weight:800}
+.font-settings-row{display:flex;align-items:center;gap:8px;margin-top:12px}
+.font-settings-row button{background:#f5eee6;color:#754a30;border:1px solid #ead8c7;padding:8px 13px}
+.font-settings-row #fontScaleLabel{font-size:12px;font-weight:700;color:var(--green);min-width:45px;text-align:center}
+.tools-toggle{display:flex;align-items:center;gap:9px;margin:10px 0;font-weight:650}
+.tools-toggle input{width:17px;height:17px;margin:0;accent-color:var(--orange)}
+.tools-card select{max-width:230px;padding:8px;font-size:12px}
+.tools-note{font-size:10px;color:#85877f;line-height:1.5}
+.cards{gap:9px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.cards .card{padding:12px 14px;margin:8px 0;border:1px solid #eee9e1;border-radius:11px}
+.cards .card small{font-size:10px;line-height:1.3}.cards .card strong{font-size:21px;margin-top:4px}
+#students #studentForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px}
+#students #studentForm .grid{grid-column:1/-1;gap:7px 12px;grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}
+#students #studentForm input,#students #studentForm select{padding:8px 9px;margin:4px 0 7px;font-size:12px;border-radius:7px}
+#students #studentForm label{font-size:11px}
+#students #studentForm button{padding:9px 13px;font-size:12px;align-self:start}
+#students .panel:has(#studentForm){padding:14px 16px}
+.dashboard-compact-panel,.birthday-compact-panel{padding:11px 14px}
+#upcoming p{font-size:12px;padding:7px 9px;margin:5px 0;border-radius:8px;background:#faf9f6}
+@media(max-width:700px){header{gap:8px}.global-search-wrap{order:3;width:100%;margin:0}.global-search-trigger{width:100%;justify-content:space-between}.global-search-panel{left:0;right:auto;width:100%}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}#students #studentForm{grid-template-columns:1fr}}
+
+
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+main{font-size:calc(15px * var(--app-font-scale,1))}
+.upcoming-session-row{display:flex;align-items:center;gap:10px;padding:9px 10px;margin:5px 0;background:#faf9f6;border:1px solid #efebe4;border-radius:9px}
+.upcoming-session-row>span:nth-child(2){display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.upcoming-session-row strong{font-size:12px;color:var(--green)}.upcoming-session-row small{font-size:10px;color:#81877f}
+.upcoming-session-dot{width:9px;height:9px;border-radius:50%;flex:0 0 9px}
+.upcoming-session-time{font-size:11px;font-weight:800;color:var(--green)}
+.session-reminder-toast{position:fixed;left:16px;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:9999;background:#35483d;color:white;padding:13px 16px;border-radius:12px;box-shadow:0 8px 28px #0003;font-size:13px}
+
 </style>
 </head>
 <body>
-<header><div class="brand-lockup"><img src="./icon.svg?v=11" alt="j.r Trainer"></div><div id="userArea"></div></header>
+<header><div class="brand-lockup"><img src="./icon.svg?v=11" alt="j.r Trainer"></div><div id="userArea"></div><div class="global-search-wrap"><button type="button" id="globalSearchOpen" class="global-search-trigger" aria-label="Pesquisar na plataforma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span>Pesquisar</span><kbd>⌘ K</kbd></button><div id="globalSearchPanel" class="global-search-panel hidden"><div class="global-search-input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="globalSearchInput" type="search" placeholder="Pesquisar alunos, sessões, pagamentos…" autocomplete="off"><button type="button" id="globalSearchClose" aria-label="Fechar pesquisa">×</button></div><div id="globalSearchResults" class="global-search-results"><p class="muted">Escreve para pesquisar em toda a plataforma.</p></div></div></div>
 
 <section id="login">
 <div class="login-brand"><img src="./jr-trainer-icon-180-clean.png?v=13" alt="Logótipo j.r Trainer"><h2>Acesso j.r Trainer</h2></div>
@@ -349,9 +397,11 @@ main{font-size:calc(15px * var(--app-font-scale))}
 <button data-page="workouts"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8v8m4-11v14m8-14v14m4-11v8M2 12h20"/></svg></span><span>Planos de treino</span></button>
 <button data-page="exercises"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8v8m4-11v14m8-14v14m4-11v8M2 12h20"/></svg></span><span>Exercícios</span></button>
 <button data-page="progress"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h17"/><path d="m7 15 4-4 3 2 6-7"/><path d="M16 6h4v4"/></svg></span><span>Minha evolução</span></button>
-</nav>
+<button data-page="tools" class="admin-only"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z"/></svg></span><span>Ferramentas</span></button></nav>
 <main>
-<section id="dashboard" class="page active"><div class="dashboard-welcome-row"><h2 id="welcome">Bem-vindo ao j.r Trainer</h2><div class="font-size-control" role="group" aria-label="Tamanho do texto"><span>Texto</span><button type="button" id="fontDecrease" aria-label="Diminuir tamanho do texto">A−</button><button type="button" id="fontReset" aria-label="Repor tamanho do texto">A</button><button type="button" id="fontIncrease" aria-label="Aumentar tamanho do texto">A+</button></div></div>
+
+<section id="tools" class="page admin-only"><div class="tools-heading"><div><span class="section-eyebrow">PERSONALIZAÇÃO</span><h2>Ferramentas e definições</h2><p class="muted">Ajusta a plataforma ao teu gosto e gere os teus lembretes.</p></div></div><div class="tools-grid"><div class="panel tools-card"><div class="tools-card-icon">Aa</div><h3>Tipo e tamanho do texto</h3><p class="muted">Escolhe a dimensão mais confortável para ler a plataforma.</p><div class="font-settings-row"><button type="button" id="fontDecrease" aria-label="Diminuir texto">A−</button><span id="fontScaleLabel">100%</span><button type="button" id="fontIncrease" aria-label="Aumentar texto">A+</button><button type="button" id="fontReset">Repor</button></div></div><div class="panel tools-card"><div class="tools-card-icon">♧</div><h3>Lembretes das próximas sessões</h3><p class="muted">Recebe um aviso antes de cada sessão agendada.</p><label class="tools-toggle"><input type="checkbox" id="sessionReminderEnabled"><span>Ativar lembretes</span></label><label for="sessionReminderLead">Antecedência do aviso</label><select id="sessionReminderLead"><option value="15">15 minutos antes</option><option value="30" selected>30 minutos antes</option><option value="45">45 minutos antes</option><option value="60">1 hora antes</option><option value="120">2 horas antes</option></select><p class="tools-note" id="sessionReminderStatus" aria-live="polite">Desativado. Podes ativar quando quiseres.</p><p class="tools-note">Para receber notificações, permite-as neste dispositivo na opção «Notificações» do Dashboard. Os lembretes locais funcionam enquanto a plataforma estiver aberta.</p></div></div></section>
+<section id="dashboard" class="page active"><div class="dashboard-welcome-row"><h2 id="welcome">Bem-vindo ao j.r Trainer</h2></div></div>
 <div class="push-compact" id="pushSettingsPanel"><div class="push-compact-icon" aria-hidden="true">♧</div><div class="push-compact-copy"><strong>Notificações</strong><span>Recebe avisos de novas mensagens e atualizações.</span><small id="pushStatus" class="muted" aria-live="polite"></small></div><button type="button" class="push-compact-button" id="enablePushBtn">Ativar</button></div>
 <div class="cards"><div class="card admin-only"><small>Total de alunos</small><strong id="totalStudents">0</strong></div><div class="card admin-only"><small>Sessões</small><strong id="totalSessions">0</strong></div><div class="card admin-only"><small>Pagamentos registados</small><strong id="totalPaid">0 €</strong></div><div class="card"><small>Exercícios disponíveis</small><strong id="totalExercises">0</strong></div></div><div class="quick-access">
 <div class="quick-access-heading"><div><span class="section-eyebrow">ATALHOS</span><h3>Acesso rápido</h3></div><span class="quick-access-hint">O que precisas fazer hoje</span></div>
@@ -443,18 +493,81 @@ function calculateAge(birthDate,reference=new Date()){if(!birthDate)return null;
 function birthdayInfo(birthDate,now=new Date()){if(!birthDate)return null;const p=String(birthDate).split('-').map(Number);if(p.length!==3||!p[1]||!p[2])return null;const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());let next=new Date(today.getFullYear(),p[1]-1,p[2]);if(next<today)next=new Date(today.getFullYear()+1,p[1]-1,p[2]);const days=Math.round((Date.UTC(next.getFullYear(),next.getMonth(),next.getDate())-Date.UTC(today.getFullYear(),today.getMonth(),today.getDate()))/86400000);return {days,next,age:calculateAge(birthDate,new Date(next.getFullYear(),next.getMonth(),next.getDate()))}}
 function birthdayReminderHtml(){const upcoming=students.filter(st=>st.is_active!==false).map(st=>({student:st,info:birthdayInfo(st.birth_date)})).filter(x=>x.info&&x.info.days<=7).sort((a,b)=>a.info.days-b.info.days);if(!upcoming.length)return '<p class="muted">Não há aniversários nos próximos 7 dias.</p>';return '<div>'+upcoming.map(x=>'<div class="notice"><strong>'+esc(x.student.full_name||x.student.name)+'</strong> — '+(x.info.days===0?'🎂 Faz anos hoje!':'faz anos dentro de '+x.info.days+' dia(s)')+' · '+x.info.age+' anos <span class="muted">('+esc(x.info.next.toLocaleDateString('pt-PT'))+')</span></div>').join('')+'</div>'}
 
+
 function initFontSizeControls(){
- const key='jr-trainer-font-scale';
- const allowed=[0.9,1,1.1,1.2];
- let scale=Number(localStorage.getItem(key)||1);
- if(!allowed.includes(scale))scale=1;
- const apply=()=>{document.documentElement.style.setProperty('--app-font-scale',String(scale));};
+ const key='jr-trainer-font-scale',allowed=[0.9,1,1.1,1.2,1.3];
+ let scale=Number(localStorage.getItem(key)||1);if(!allowed.includes(scale))scale=1;
+ const apply=()=>{document.documentElement.style.setProperty('--app-font-scale',String(scale));if($('fontScaleLabel'))$('fontScaleLabel').textContent=Math.round(scale*100)+'%';};
  apply();
  $('fontDecrease')?.addEventListener('click',()=>{scale=allowed[Math.max(0,allowed.indexOf(scale)-1)];localStorage.setItem(key,String(scale));apply();});
  $('fontIncrease')?.addEventListener('click',()=>{scale=allowed[Math.min(allowed.length-1,allowed.indexOf(scale)+1)];localStorage.setItem(key,String(scale));apply();});
  $('fontReset')?.addEventListener('click',()=>{scale=1;localStorage.setItem(key,'1');apply();});
 }
 initFontSizeControls();
+function setupGlobalSearch(){
+ const panel=$('globalSearchPanel'),input=$('globalSearchInput'),results=$('globalSearchResults');
+ const open=()=>{panel.classList.remove('hidden');input.focus();};
+ const close=()=>{panel.classList.add('hidden');input.value='';results.innerHTML='<p class="muted">Escreve para pesquisar em toda a plataforma.</p>';};
+ $('globalSearchOpen')?.addEventListener('click',()=>panel.classList.contains('hidden')?open():close());
+ $('globalSearchClose')?.addEventListener('click',close);
+ document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open();}if(e.key==='Escape')close();});
+ function entries(){
+  const out=[];
+  const add=(title,detail,pageId,terms='',action=null)=>out.push({title:String(title||''),detail:String(detail||''),pageId,hay:(String(title||'')+' '+String(detail||'')+' '+terms).toLocaleLowerCase('pt-PT'),action});
+  const pages=[['Dashboard','Resumo e atalhos','dashboard'],['Alunos','Gestão de alunos, adicionar aluno, disponibilidade semanal','students'],['Agenda','Agenda semanal, proposta automática, horários','agenda'],['Marcações','Agendar sessões, calendário','calendar'],['Pagamentos','Pagamentos recebidos, histórico','payments'],['Mensalidades','Mensalidades e valores','fees'],['Chat','Mensagens, fotografias, vídeos','chat'],['Planos de treino','Treinos e exercícios prescritos','workouts'],['Exercícios','Biblioteca de exercícios','exercises'],['Avaliação corporal','Bioimpedância e avaliações','bioimpedance'],['Minha evolução','Progresso e resultados','progress'],['Ferramentas e definições','Tamanho do texto, lembretes, preferências','tools']];
+  pages.forEach(p=>add(p[0],p[1],p[2]));
+  if(typeof students!=='undefined')students.forEach(st=>add(st.full_name||st.name,'Aluno · '+(st.email||'')+' '+(st.phone||''),'students','aluno '+(st.goal||'')));
+  if(typeof sessions!=='undefined')sessions.forEach(x=>add(studentName(x.student_id),'Sessão · '+(x.session_date||'')+' às '+(x.session_time||'')+' · '+(x.location||''),'agenda','marcação treino'));
+  if(typeof payments!=='undefined')payments.forEach(x=>add(studentName(x.student_id),'Pagamento · '+(x.payment_date||'')+' · '+(x.amount||0)+' €','payments','mensalidade recebido'));
+  if(typeof exercises!=='undefined')exercises.forEach(x=>add(x.name,'Exercício · '+(x.muscle_group||'')+' · '+(x.equipment||''),'exercises'));
+  if(typeof workouts!=='undefined')workouts.forEach(x=>add(x.name,'Plano de treino · '+studentName(x.student_id),'workouts'));
+  if(typeof progress!=='undefined')progress.forEach(x=>add(String(x.notes||'Registo de evolução'),'Evolução · '+studentName(x.student_id),'progress','carga repetições'));
+  return out;
+ }
+ function render(){
+  const q=input.value.trim().toLocaleLowerCase('pt-PT');
+  if(q.length<2){results.innerHTML='<p class="muted">Escreve pelo menos 2 letras para pesquisar.</p>';return;}
+  const words=q.split(/\s+/);
+  const matches=entries().filter(x=>words.every(w=>x.hay.includes(w))).slice(0,30);
+  results.innerHTML=matches.length?matches.map((x,i)=>'<button type="button" class="global-search-result" data-search-result="'+i+'"><strong>'+esc(x.title)+'</strong><small>'+esc(x.detail)+' · '+esc(x.pageId)+'</small></button>').join(''):'<p class="muted">Não encontrei resultados. Experimenta outro termo.</p>';
+  results.querySelectorAll('[data-search-result]').forEach((el,i)=>el.addEventListener('click',()=>{page(matches[i].pageId);close();if(matches[i].pageId==='students'&&matches[i].detail.startsWith('Aluno')){const row=[...document.querySelectorAll('#studentList tr')].find(r=>r.textContent.toLocaleLowerCase('pt-PT').includes(matches[i].title.toLocaleLowerCase('pt-PT')));row?.scrollIntoView({behavior:'smooth',block:'center'});}}));
+ }
+ input?.addEventListener('input',render);
+}
+setupGlobalSearch();
+function setupSessionReminders(){
+ const enabled=$('sessionReminderEnabled'),lead=$('sessionReminderLead'),status=$('sessionReminderStatus');
+ if(!enabled)return;
+ const key='jr-trainer-session-reminders',leadKey='jr-trainer-session-reminder-lead';
+ enabled.checked=localStorage.getItem(key)==='true';lead.value=localStorage.getItem(leadKey)||'30';
+ const renderStatus=()=>{status.textContent=enabled.checked?'Lembretes ativos · '+lead.options[lead.selectedIndex].text+'. A plataforma precisa de estar aberta para disparar os avisos.':'Desativado. Podes ativar quando quiseres.';};
+ enabled.addEventListener('change',()=>{localStorage.setItem(key,String(enabled.checked));renderStatus();schedule();});
+ lead.addEventListener('change',()=>{localStorage.setItem(leadKey,lead.value);renderStatus();schedule();});
+ let timers=[];
+ function schedule(){
+  timers.forEach(clearTimeout);timers=[];
+  if(!enabled.checked||!isAdmin)return;
+  const now=Date.now(),offset=Number(lead.value)*60000;
+  sessions.forEach(sess=>{
+   const when=new Date((sess.session_date||'')+'T'+(sess.session_time||'00:00')+':00').getTime()-offset;
+   if(when<=now||when-now>7*86400000)return;
+   timers.push(setTimeout(async()=>{
+    const title='Sessão a começar em '+lead.value+' minutos';
+    const body=studentName(sess.student_id)+(sess.location?' · '+sess.location:'');
+    try{
+     if('serviceWorker' in navigator&&Notification.permission==='granted'){
+      const reg=await navigator.serviceWorker.ready;await reg.showNotification(title,{body,icon:'./jr-trainer-icon-180-clean.png?v=24',tag:'session-'+sess.id,data:{url:'https://ptjoaorodrigues.github.io/j.r-Trainer/'}});
+     }else{
+      const toast=document.createElement('div');toast.className='session-reminder-toast';toast.textContent=title+' — '+body;document.body.appendChild(toast);setTimeout(()=>toast.remove(),12000);
+     }
+    }catch(e){console.warn('Session reminder failed',e);}
+   },when-now));
+  });
+ }
+ window.jrScheduleSessionReminders=schedule;
+ renderStatus();schedule();
+}
+setupSessionReminders();
 function page(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(id)?.classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id))}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
 document.querySelectorAll('[data-quick-page]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.quickPage)));
@@ -1083,7 +1196,7 @@ function render(){
  const filteredExercises=exercises.filter(x=>(x.name||'').toLowerCase().includes(q)&&(!group||x.muscle_group===group));
  $('exerciseCount').textContent=filteredExercises.length+' exercício(s) encontrados';
  $('exerciseList').innerHTML=filteredExercises.map(x=>{const embed=x.video_url?youtubeEmbed(x.video_url):null;const searchUrl='https://www.youtube.com/results?search_query='+encodeURIComponent((x.name||'')+' execução exercício técnica');return `<div class="exercise"><strong>${esc(x.name)}</strong><p>${esc(x.muscle_group)} · ${esc(x.equipment)}</p><p>${esc(x.instructions)}</p>${embed?`<div style="position:relative;width:100%;max-width:560px;aspect-ratio:16/9;margin-top:12px"><iframe src="${embed}" title="Demonstração de ${esc(x.name)}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:10px" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`:x.video_url?`<p><a class="button-link" href="${esc(x.video_url)}" target="_blank" rel="noopener">Abrir vídeo</a></p>`:`<p><a class="button-link" href="${searchUrl}" target="_blank" rel="noopener">Procurar vídeo de demonstração</a></p>`}</div>`}).join('')||'<p class="muted">Ainda não existem exercícios.</p>';
- $('upcoming').innerHTML=[...sessions].sort((a,b)=>(a.session_date+a.session_time).localeCompare(b.session_date+b.session_time)).slice(0,6).map(s=>`<p><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${/^#[0-9a-f]{6}$/i.test(s.location_color||'')?s.location_color:'#899783'};margin-right:6px"></span>${esc(s.session_date)} · ${esc(s.session_time)} · ${esc(studentName(s.student_id))}${s.location?' · '+esc(s.location):''}</p>`).join('')||'Sem sessões registadas.';
+ $('upcoming').innerHTML=[...sessions].filter(x=>(x.session_date||'')>=(new Date().toISOString().slice(0,10))).sort((a,b)=>(a.session_date+a.session_time).localeCompare(b.session_date+b.session_time)).slice(0,6).map(s=>{const when=new Date(s.session_date+'T'+s.session_time+':00');return '<div class="upcoming-session-row"><span class="upcoming-session-dot" style="background:'+( /^#[0-9a-f]{6}$/i.test(s.location_color||'')?s.location_color:'#899783')+'"></span><span><strong>'+esc(studentName(s.student_id))+'</strong><small>'+esc(when.toLocaleDateString('pt-PT',{weekday:'short',day:'2-digit',month:'short'}))+' · '+esc(s.session_time)+(s.location?' · '+esc(s.location):'')+'</small></span><span class="upcoming-session-time">'+esc(s.session_time)+'</span></div>';}).join('')||'Sem próximas sessões.';if(window.jrScheduleSessionReminders)window.jrScheduleSessionReminders();
  const progressStudent=$('progressStudentFilter');
  if(isAdmin){
   const previous=progressStudent.value;
