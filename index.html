@@ -917,6 +917,40 @@ body.authenticated .mobile-more-sheet.open{
  .mobile-more-list button{gap:9px!important;padding:8px 10px!important}
  .mobile-more-list button .mobile-more-icon{width:35px!important;height:35px!important;flex-basis:35px!important}
 }
+
+/* Ajustes de sobreposição da pesquisa e seletor financeiro no iPhone */
+@media(max-width:800px){
+ #globalSearchPanel{
+  top:calc(env(safe-area-inset-top) + 72px)!important;
+  z-index:90!important;
+  background:rgba(255,255,255,.72)!important;
+  -webkit-backdrop-filter:blur(13px)!important;
+  backdrop-filter:blur(13px)!important;
+  border:1px solid rgba(220,228,219,.72)!important;
+  box-shadow:0 8px 26px rgba(20,48,35,.10)!important;
+ }
+ #globalSearchPanel .global-search-input-wrap,
+ #globalSearchPanel .global-search-results{
+  background:rgba(255,255,255,.58)!important;
+ }
+ #dashboard .dashboard-finance-month{
+  grid-template-columns:54px minmax(0,1fr)!important;
+  align-items:center!important;
+ }
+ #dashboard .dashboard-finance-month input{
+  background:#fff!important;
+  color:#26382e!important;
+  text-align:center!important;
+  justify-self:center!important;
+  border:1px solid #dfe5dd!important;
+  box-shadow:0 1px 3px rgba(20,48,35,.06)!important;
+ }
+ #dashboard .dashboard-finance-month input::-webkit-datetime-edit-year-field,
+ #dashboard .dashboard-finance-month input::-webkit-datetime-edit-text{
+  display:none!important;
+ }
+}
+
 </style>
 </head>
 <body>
