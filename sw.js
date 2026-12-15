@@ -1,30 +1,48 @@
-const CACHE_NAME = 'jr-trainer-shell-v54';
+const CACHE_NAME = 'jr-trainer-shell-v55';
 self.addEventListener('push', event => {
   let data = {};
   try { data = event.data ? event.data.json() : {}; }
   catch (_) { data = { body: event.data ? event.data.text() : 'Tens uma nova atualização.' }; }
+  const appUrl = new URL('./', self.registration.scope).href;
+  const requested = data.url ? new URL(data.url, appUrl) : new URL(appUrl);
+  const scopeUrl = new URL(self.registration.scope);
+  const targetUrl = requested.origin === self.location.origin && requested.pathname.startsWith(scopeUrl.pathname)
+    ? requested.href
+    : appUrl;
   event.waitUntil(self.registration.showNotification(data.title || 'j.r Trainer', {
     body: data.body || 'Tens uma nova mensagem.',
     icon: './home-icon.svg',
     badge: './home-icon.svg',
-    data: { url: new URL(data.url || self.registration.scope, self.registration.scope).href }
+    data: { url: targetUrl }
   }));
 });
 self.addEventListener('notificationclick', event => {
   event.notification.close();
-  const scope = self.registration.scope;
-  const rawTarget = event.notification.data?.url || scope;
-  const candidate = new URL(rawTarget, scope);
-  const target = candidate.origin === self.location.origin && candidate.pathname.startsWith(new URL(scope).pathname) ? candidate.href : scope;
-  event.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
-    for (const client of list) {
-      if (client.url.startsWith(scope) && 'focus' in client) {
-        client.navigate(target);
-        return client.focus();
+  const appUrl = new URL('./', self.registration.scope).href;
+  const requested = new URL(event.notification.data?.url || appUrl, appUrl);
+  const scopeUrl = new URL(self.registration.scope);
+  const target = requested.origin === self.location.origin && requested.pathname.startsWith(scopeUrl.pathname)
+    ? requested.href
+    : appUrl;
+  event.waitUntil((async () => {
+    const windows = await clients.matchAll({ type: 'window', includeUncontrolled: true });
+    const appClient = windows.find(client => {
+      try {
+        const url = new URL(client.url);
+        return url.origin === scopeUrl.origin && url.pathname.startsWith(scopeUrl.pathname);
+      } catch (_) { return false; }
+    });
+    if (appClient) {
+      try {
+        await appClient.navigate(target);
+        await appClient.focus();
+        return;
+      } catch (_) {
+        try { await appClient.focus(); return; } catch (_) {}
       }
     }
-    return clients.openWindow(target);
-  }));
+    await clients.openWindow(appUrl);
+  })());
 });
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './home-icon.svg', './app-icon-2026.png', './apple-touch-icon-v2.png'];
 self.addEventListener('install', event => {
