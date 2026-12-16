@@ -1916,6 +1916,9 @@ async function enterApp(user){
  if(error){showStatus('A sessão foi iniciada, mas ocorreu um erro ao consultar o perfil: '+error.message);throw error;}
  if(!profile){const e=new Error('Não existe um perfil associado a esta conta. Contacta o suporte antes de criar outra conta.');showStatus(e.message);throw e;}
  currentProfile=profile;isAdmin=profile.role==='admin';
+ // Mostrar a área assim que a autenticação e o perfil estão confirmados. Os elementos opcionais do painel não podem devolver o utilizador ao login.
+ document.body.classList.add('authenticated');
+ $('login').classList.add('hidden');$('app').classList.remove('hidden');$('globalSearchWrap')?.classList.remove('hidden');
  $('myProfileNav').classList.toggle('hidden',isAdmin);
  const accountName=profile.full_name||user.email||'Conta';
  const initials=accountName.split(/[\\s@._-]+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'JR';
@@ -1927,10 +1930,8 @@ async function enterApp(user){
  if(!window.jrAccountMenuOutsideClick){window.jrAccountMenuOutsideClick=true;document.addEventListener('click',e=>{if(!e.target.closest('.account-menu-wrap')){document.querySelectorAll('.account-menu').forEach(x=>x.classList.add('hidden'));document.querySelectorAll('.account-menu-trigger').forEach(x=>x.setAttribute('aria-expanded','false'));}});}
  document.querySelectorAll('.admin-only').forEach(el=>el.classList.toggle('hidden',!isAdmin));
  $('myBookingsNav').classList.toggle('hidden',isAdmin);
- document.body.classList.add('authenticated');
- buildMobileAppNav();
  $('welcome').textContent=isAdmin?'Bem-vindo ao j.r Trainer':'Bem-vindo à tua área de treino';
- $('login').classList.add('hidden');$('app').classList.remove('hidden');$('globalSearchWrap')?.classList.remove('hidden');
+ try{buildMobileAppNav();}catch(navError){console.warn('Navegação móvel não inicializada:',navError);}
  showStatus('Sessão iniciada. A carregar os dados da plataforma…');
  refreshPushStatus();
  try{
@@ -1979,13 +1980,26 @@ $('loginForm').addEventListener('submit',async e=>{
   msg('');
  }catch(error){
   console.error('Falha no início de sessão:',error);
-  document.body.classList.remove('authenticated');
-  $('login').classList.remove('hidden');
-  $('app').classList.add('hidden');
-  document.getElementById('mobileAppNav')?.remove();
-  document.getElementById('mobileMoreSheet')?.remove();
   const detail=error?.message||'erro inesperado';
-  msg('A autenticação foi iniciada, mas não foi possível abrir a área: '+detail+'. Tenta novamente; se persistir, envia esta mensagem ao suporte.');
+  // Se o Supabase já criou uma sessão válida, não esconder a aplicação nem limpar o formulário.
+  let activeSession=null;
+  try{activeSession=(await db?.auth.getSession())?.data?.session||null;}catch(sessionError){console.warn('Não foi possível confirmar a sessão:',sessionError);}
+  if(activeSession){
+   document.body.classList.add('authenticated');
+   $('login').classList.add('hidden');
+   $('app').classList.remove('hidden');
+   $('globalSearchWrap')?.classList.remove('hidden');
+   const status=$('loginMsg');
+   if(status){status.textContent='Sessão iniciada. A aplicação está aberta, mas uma parte do painel encontrou um erro: '+detail;status.style.display='block';}
+   try{if(!currentProfile)await enterApp(activeSession.user);}catch(retryError){console.error('Falha ao recuperar a área autenticada:',retryError);}
+  }else{
+   document.body.classList.remove('authenticated');
+   $('login').classList.remove('hidden');
+   $('app').classList.add('hidden');
+   document.getElementById('mobileAppNav')?.remove();
+   document.getElementById('mobileMoreSheet')?.remove();
+   msg('Não foi possível autenticar: '+detail+'. Confirma os dados e tenta novamente.');
+  }
  }finally{
   button.disabled=false;
   button.textContent='Entrar';
