@@ -1926,6 +1926,28 @@ header.app-header #userArea .account-menu{right:0!important;left:auto!important;
  header.app-header #userArea .account-avatar.account-avatar-header{width:40px!important;height:40px!important;min-width:40px!important;flex-basis:40px!important}
 }
 
+
+/* Ajustes pedidos: atalhos em cartões alinhados e logo centrado no cabeçalho */
+.quick-access-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+.quick-access-card{display:flex!important;position:relative!important;min-height:84px!important;align-items:center!important;gap:10px!important;padding:12px!important;border:1px solid #dfe7dd!important;border-radius:14px!important;background:#fff!important;box-shadow:0 3px 12px #173d2e0c!important;box-sizing:border-box!important}
+.quick-access-icon{display:grid!important;place-items:center!important;flex:0 0 40px!important;width:40px!important;height:40px!important;border-radius:10px!important;background:#eaf1e9!important;color:#28513b!important}
+.quick-access-icon svg{width:22px!important;height:22px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.quick-access-card>span:nth-child(2){min-width:0!important;flex:1 1 auto!important}
+.quick-access-card strong,.quick-access-card small{display:block!important;overflow-wrap:anywhere!important}
+header.app-header{position:relative!important}
+header.app-header>.header-top-row{position:relative!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;width:100%!important;min-height:70px!important}
+header.app-header .brand-lockup{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;display:flex!important;align-items:center!important;justify-content:center!important;width:auto!important;max-width:calc(100% - 90px)!important;margin:0!important}
+header.app-header .brand-lockup img{display:block!important;width:150px!important;height:70px!important;max-width:100%!important;object-fit:contain!important;object-position:center!important}
+header.app-header .header-top-actions{position:relative!important;z-index:2!important;margin-left:auto!important}
+@media(max-width:800px){
+ .quick-access-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .quick-access-card{min-height:82px!important;padding:10px!important;border:1px solid #dfe7dd!important;border-radius:12px!important;background:#fff!important}
+ header.app-header>.header-top-row{min-height:64px!important}
+ header.app-header .brand-lockup{max-width:calc(100% - 58px)!important}
+ header.app-header .brand-lockup img{width:136px!important;height:62px!important;object-fit:contain!important;object-position:center!important}
+}
+@media(max-width:380px){.quick-access-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.quick-access-card{gap:7px!important}.quick-access-icon{width:34px!important;height:34px!important;flex-basis:34px!important}}
+
 </style>
 </head>
 <body>
