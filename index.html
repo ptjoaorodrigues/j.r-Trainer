@@ -1472,6 +1472,97 @@ header.app-header{display:flex;flex-direction:row;align-items:center;justify-con
  .language-settings-row{align-items:flex-start;flex-direction:column;gap:6px}
  .language-settings-row select{width:100%;min-width:0}
 }
+
+/* Correção final do cabeçalho e da pesquisa — prevalece sobre regras antigas */
+header.app-header{
+ display:flex!important;position:relative!important;inset:auto!important;
+ width:100%!important;min-height:72px!important;height:auto!important;
+ margin:0!important;padding:8px 14px!important;
+ flex-flow:row nowrap!important;align-items:center!important;justify-content:space-between!important;
+ background:#123d2e!important;box-shadow:0 4px 18px #102f2420!important;
+}
+header.app-header>.header-top-row{
+ display:flex!important;position:relative!important;width:100%!important;min-width:0!important;
+ margin:0!important;padding:0!important;flex-flow:row nowrap!important;
+ align-items:center!important;justify-content:space-between!important;gap:12px!important;
+}
+header.app-header .brand-lockup{
+ display:flex!important;visibility:visible!important;position:relative!important;
+ flex:0 1 auto!important;width:auto!important;max-width:65%!important;min-width:0!important;
+ margin:0 auto 0 0!important;padding:0!important;align-items:center!important;justify-content:flex-start!important;
+}
+header.app-header .brand-lockup img{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ width:124px!important;height:56px!important;max-width:100%!important;
+ object-fit:contain!important;object-position:left center!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+}
+header.app-header .header-top-actions{
+ display:flex!important;flex:0 0 auto!important;align-items:center!important;
+ justify-content:flex-end!important;margin:0 0 0 auto!important;padding:0!important;
+}
+header.app-header #userArea{
+ display:flex!important;position:relative!important;flex:0 0 auto!important;
+ width:auto!important;min-width:0!important;height:48px!important;
+ margin:0!important;padding:0!important;align-items:center!important;justify-content:flex-end!important;
+}
+header.app-header #userArea .account-menu-wrap{position:relative!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;z-index:500!important}
+header.app-header #userArea .account-menu-trigger{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;
+ margin:0!important;padding:3px!important;border:0!important;border-radius:50%!important;
+ background:transparent!important;box-shadow:none!important;
+}
+header.app-header #userArea .account-avatar{
+ display:grid!important;place-items:center!important;width:42px!important;height:42px!important;
+ flex:0 0 42px!important;border-radius:50%!important;
+ background:linear-gradient(145deg,#e7b28a,#c87943)!important;color:#fff!important;
+ font-size:18px!important;font-weight:800!important;
+}
+header.app-header #userArea .account-menu-name{display:none!important}
+header.app-header #userArea .account-menu{position:absolute!important;right:0!important;left:auto!important;top:calc(100% + 8px)!important;z-index:600!important}
+.workspace-search-row{
+ display:flex!important;position:relative!important;align-items:center!important;
+ justify-content:flex-end!important;width:100%!important;min-width:0!important;
+ margin:0 0 16px!important;padding:0!important;z-index:100!important;
+}
+.workspace-search-row #globalSearchWrap{
+ display:flex!important;position:relative!important;order:0!important;
+ width:min(100%,520px)!important;max-width:520px!important;min-width:0!important;
+ flex:0 1 520px!important;justify-content:stretch!important;align-items:center!important;
+ margin:0!important;padding:0!important;z-index:101!important;
+}
+.workspace-search-row #globalSearchOpen{
+ display:flex!important;position:relative!important;width:100%!important;max-width:none!important;
+ min-width:0!important;min-height:46px!important;margin:0!important;padding:10px 14px!important;
+ justify-content:flex-start!important;gap:10px!important;border:1px solid #e3e9e1!important;
+ border-radius:13px!important;background:#fff!important;color:#123629!important;
+ box-shadow:0 2px 8px #173d2e0b!important;
+}
+.workspace-search-row #globalSearchOpen span{display:inline!important;color:#77847a!important;font-size:13px!important;font-weight:650!important}
+.workspace-search-row #globalSearchOpen kbd{display:inline-block!important;margin-left:auto!important}
+.workspace-search-row #globalSearchPanel{
+ display:block;position:absolute!important;top:calc(100% + 7px)!important;
+ left:auto!important;right:0!important;width:100%!important;max-width:520px!important;
+ max-height:72vh!important;overflow:auto!important;z-index:650!important;
+}
+.workspace-search-row #globalSearchPanel.hidden{display:none!important}
+@media(max-width:800px){
+ header.app-header{min-height:62px!important;padding:6px 12px!important}
+ header.app-header .brand-lockup{max-width:70%!important}
+ header.app-header .brand-lockup img{width:108px!important;height:48px!important}
+ header.app-header #userArea,header.app-header #userArea .account-menu-wrap{height:46px!important}
+ header.app-header #userArea .account-menu-trigger{width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important}
+ header.app-header #userArea .account-avatar{width:40px!important;height:40px!important;flex-basis:40px!important}
+ .workspace-search-row{justify-content:stretch!important;margin:0 0 12px!important}
+ .workspace-search-row #globalSearchWrap{width:100%!important;max-width:none!important;flex:1 1 100%!important}
+ .workspace-search-row #globalSearchOpen{width:100%!important;min-height:44px!important;padding:9px 12px!important}
+ .workspace-search-row #globalSearchOpen span{font-size:12px!important}
+ .workspace-search-row #globalSearchOpen kbd{display:none!important}
+ .workspace-search-row #globalSearchPanel{top:calc(100% + 6px)!important;left:0!important;right:0!important;width:100%!important;max-width:none!important;max-height:68dvh!important}
+}
+
 </style>
 </head>
 <body>
