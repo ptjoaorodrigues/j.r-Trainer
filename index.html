@@ -1608,6 +1608,7 @@ main .grid>div,main form>div{min-width:0}
 /* CONFIGURAÇÃO: substituir pelos dados Project URL e Publishable key do teu projeto Supabase. */
 const SUPABASE_URL = 'https://vohpgedzntdstjnvmmli.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZvaHBnZWR6bnRkc3RqbnZtbWxpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNzk1OTcsImV4cCI6MjExMjg1NTU5N30.tviOg70lcajLu7ZAswlNj8TQr28uFgSok1QA9AUl6G0';
+let authInitPromise = null;
 let db = null, currentUser = null, currentProfile = null, isAdmin = false, editingSessionId = null, editingStudentId = null, weeklyAvailability=[], weeklyScheduleTargets=[], scheduleDraft=[];
 let students=[], sessions=[], payments=[], workouts=[], workoutTemplates=[], exercises=[], progress=[], bioAssessments=[], workoutCompletions=[], chatMessages=[], selectedChatStudentId=null, chatChannel=null, studentProfiles=[], ptContracts=[];
 
@@ -1833,6 +1834,10 @@ function returnToNextPage(){
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
 document.querySelectorAll('[data-quick-page]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.quickPage)));
 
+function ensureAuthInitialized(){
+ if(!authInitPromise)authInitPromise=init();
+ return authInitPromise;
+}
 async function init(){
  if(SUPABASE_URL.startsWith('COLOCA_') || SUPABASE_PUBLISHABLE_KEY.startsWith('COLOCA_')){
    msg('Falta configurar o Project URL e a Publishable key no ficheiro.');return;
@@ -1965,9 +1970,9 @@ async function enterApp(user){
 }
 // Arrancar a verificação da sessão assim que a função de entrada estiver definida.
 // Não deixar que um erro num módulo opcional impeça a autenticação de iniciar.
-init();
+ensureAuthInitialized();
 $('forgotBtn').onclick=async()=>{
- if(!db){await init();if(!db)return}
+ if(!db){await ensureAuthInitialized();if(!db)return}
  const email=$('email').value.trim();
  if(!email){msg('Escreve primeiro o teu email e depois carrega em “Esqueci-me da palavra-passe”.');return}
  msg('A enviar email de recuperação…');
@@ -1991,7 +1996,8 @@ $('loginForm').addEventListener('submit',async e=>{
  msg('A iniciar sessão…');
  let authenticatedUser=null;
  try{
-  if(!db){await init();if(!db)throw new Error('Não foi possível estabelecer ligação ao serviço de autenticação. Atualiza a página e tenta novamente.');}
+  await ensureAuthInitialized();
+  if(!db)throw new Error('Não foi possível estabelecer ligação ao serviço de autenticação. Atualiza a página e tenta novamente.');
   // Não terminar a sessão local antes do login: isso podia provocar um ciclo de autenticação no iOS.
   const email=$('email').value.trim().toLowerCase();
   const password=$('password').value;
@@ -2044,7 +2050,7 @@ $('signupForm').addEventListener('submit',async e=>{
  const status=$('signupMsg'),button=$('signupBtn');
  if(password.length<8){status.textContent='A palavra-passe deve ter pelo menos 8 caracteres.';return;}
  if(password!==confirm){status.textContent='As palavras-passe não coincidem.';return;}
- if(!db){await init();if(!db)return;}
+ if(!db){await ensureAuthInitialized();if(!db)return;}
  button.disabled=true;status.textContent='A criar a tua conta…';
  try{
   const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:'https://ptjoaorodrigues.github.io/j.r-Trainer/'}});
