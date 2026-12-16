@@ -94,7 +94,7 @@
   function translate(value,map){return map[value]||String(value||'').replace(/_/g,' ');}
   function imageUrl(path){if(!path)return '';try{return new URL(path,IMAGE_BASE).href;}catch{return '';}}
   function getImages(ex){const flat=ex.images?.flat||{};return [flat.start||flat.main,flat.peak].filter(Boolean).map(imageUrl);}
-  function textFor(ex){return [ex.name_en,ex.name_es,ex._namePT,ex.equipment,ex.category,...(ex.primary_muscles||[]),...(ex.secondary_muscles||[])].join(' ').toLocaleLowerCase('pt-PT');}
+  function textFor(ex){const muscles=[...(ex.primary_muscles||[]),...(ex.secondary_muscles||[])];return [ex.name_en,ex.name_es,ex._namePT,ex.equipment,equipmentNamesEN[ex.equipment],translate(ex.equipment||'bodyweight',equipmentNames),ex.category,categoryNamesEN[ex.category],translate(ex.category,categoryNames),...muscles,...muscles.map(m=>muscleNamesEN[m]),...muscles.map(m=>translate(m,muscleNames))].join(' ').toLocaleLowerCase('pt-PT');}
   window.jrFindRepdbImages=function(name){
     const norm=value=>String(value||'').normalize('NFD').replace(new RegExp('[\\u0300-\\u036f]','g'),'').toLocaleLowerCase('pt-PT').replace(new RegExp('[^a-z0-9]+','g'),' ').trim();
     const wanted=norm(name);if(!wanted)return [];
