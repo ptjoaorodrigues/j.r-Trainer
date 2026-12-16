@@ -1228,7 +1228,7 @@ body.jr-compact main table th,body.jr-compact main table td{padding:8px!importan
 /* Alinhamento do campo de data na agenda: impede a largura intrínseca do date picker de sair do cartão */
 #agenda .agenda-toolbar>.agenda-date-field{box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;overflow:hidden!important}
 #agenda .agenda-toolbar>.agenda-date-field input[type="date"]{display:block!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;height:36px!important;min-height:36px!important;max-height:36px!important;line-height:20px!important;margin:0!important;padding:6px 7px!important;justify-self:stretch!important;align-self:end!important}
-@media(max-width:800px){#agenda .agenda-toolbar>.agenda-date-field{grid-column:span 3!important;justify-self:stretch!important}#agenda .agenda-toolbar>.agenda-date-field input[type="date"]{height:36px!important;min-height:36px!important;max-height:36px!important;font-size:11px!important;letter-spacing:-.25px!important}}
+@media(max-width:800px){#agenda .agenda-toolbar>div{box-sizing:border-box!important;width:auto!important;min-width:0!important;max-width:100%!important;justify-self:stretch!important}#agenda .agenda-toolbar>div:nth-of-type(1){grid-column:1 / span 3!important}#agenda .agenda-toolbar>.agenda-date-field{grid-column:4 / span 3!important;box-sizing:border-box!important;width:auto!important;min-width:0!important;max-width:100%!important;justify-self:stretch!important;overflow:hidden!important}#agenda .agenda-toolbar>div:nth-of-type(3){grid-column:1 / span 3!important}#agenda .agenda-toolbar>div:nth-of-type(4){grid-column:4 / span 3!important}#agenda .agenda-toolbar>.agenda-date-field input[type="date"]{display:block!important;box-sizing:border-box!important;-webkit-appearance:none!important;appearance:none!important;width:100%!important;min-width:0!important;max-width:100%!important;height:36px!important;min-height:36px!important;max-height:36px!important;font-size:11px!important;letter-spacing:-.25px!important;padding:6px 7px!important;margin:0!important}}
 
 /* Editor de planos — pesquisa e prescrição a partir da biblioteca */
 .workout-exercise-picker{position:relative;margin:7px 0 15px}
@@ -3132,6 +3132,6 @@ init();
 
 
 <script>
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=96',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('Atualização da aplicação:',err)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=97',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('Atualização da aplicação:',err)));}
 </script>
 <script src="./repdb-library.js?v=2" defer></script>\n</body></html>
