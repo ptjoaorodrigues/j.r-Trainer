@@ -1920,7 +1920,7 @@ async function enterApp(user){
  let profileResult;
  try{
   profileResult=await Promise.race([
-   db.from('profiles').select('id,role,full_name').eq('id',user.id).maybeSingle(),
+   db.from('profiles').select('id,role').eq('id',user.id).maybeSingle(),
    new Promise((_,reject)=>setTimeout(()=>reject(new Error('O Supabase demorou demasiado tempo a carregar o perfil. Verifica a ligação e tenta novamente.')),12000))
   ]);
  }catch(e){showStatus('A sessão foi iniciada, mas não foi possível carregar o perfil: '+(e.message||e));throw e;}
