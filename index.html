@@ -30,6 +30,15 @@ input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radiu
 label{font-size:13px;color:#555}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
 table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid #eee;font-size:14px}.tablewrap{overflow-x:auto}
 .exercise{border:1px solid #eee;border-radius:10px;padding:14px;margin:10px 0}.muted{color:#777}.hidden{display:none!important}
+.exercise-library-item{padding:0;overflow:hidden;margin:7px 0;border-radius:12px}
+.exercise-library-name{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:15px 16px;text-align:left;background:#fff;color:#234735;font-size:15px;font-weight:700}
+.exercise-library-name:focus-visible{outline:3px solid #829486;outline-offset:-3px}
+.exercise-library-chevron{color:#c58a57;font-size:21px;transition:transform .18s ease}
+.exercise-library-name[aria-expanded="true"] .exercise-library-chevron{transform:rotate(180deg)}
+.exercise-library-video{padding:0 15px 15px}
+.exercise-video-frame{position:relative;width:100%;max-width:560px;aspect-ratio:16/9;margin:0 auto}
+.exercise-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:10px}
+
 #login{max-width:430px;margin:8vh auto;padding:25px;background:white;border-radius:14px;box-shadow:0 2px 14px #0001}.login-brand{text-align:center;margin-bottom:16px}.login-brand img{width:124px;height:124px;object-fit:contain;border-radius:24px;margin-bottom:10px;background:var(--green);padding:8px}.login-brand h2{margin:0}
 .notice{padding:12px;background:#f6eee5;border-left:4px solid var(--orange);border-radius:7px;margin:12px 0}
 footer{text-align:center;padding:20px;color:#888;font-size:12px}
@@ -2190,7 +2199,7 @@ function render(){
   return (!q||hay.includes(q))&&(!group||x.muscle_group===group)&&(!equipment||x.equipment===equipment);
  });
  $('exerciseCount').textContent=filteredExercises.length+' exercício(s) encontrados';
- $('exerciseList').innerHTML=filteredExercises.map(x=>{const embed=x.video_url?youtubeEmbed(x.video_url):null;const searchUrl='https://www.youtube.com/results?search_query='+encodeURIComponent((x.name||'')+' execução exercício técnica');return `<div class="exercise"><strong>${esc(x.name)}</strong><p>${esc(x.muscle_group)} · ${esc(x.equipment)}</p><p>${esc(x.instructions)}</p>${embed?`<div style="position:relative;width:100%;max-width:560px;aspect-ratio:16/9;margin-top:12px"><iframe src="${embed}" title="Demonstração de ${esc(x.name)}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:10px" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`:x.video_url?`<p><a class="button-link" href="${esc(x.video_url)}" target="_blank" rel="noopener">Abrir vídeo</a></p>`:`<p><a class="button-link" href="${searchUrl}" target="_blank" rel="noopener">Procurar vídeo de demonstração</a></p>`}</div>`}).join('')||'<p class="muted">Ainda não existem exercícios.</p>';
+  $('exerciseList').innerHTML=filteredExercises.map(x=>{const embed=x.video_url?youtubeEmbed(x.video_url):null;const searchUrl='https://www.youtube.com/results?search_query='+encodeURIComponent((x.name||'')+' execução exercício técnica');const video=embed?`<div class="exercise-video-frame"><iframe src="${embed}" title="Demonstração de ${esc(x.name)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`:x.video_url?`<a class="button-link" href="${esc(x.video_url)}" target="_blank" rel="noopener">Abrir vídeo</a>`:`<a class="button-link" href="${searchUrl}" target="_blank" rel="noopener">Procurar vídeo de demonstração</a>`;return `<article class="exercise exercise-library-item"><button type="button" class="exercise-library-name" data-library-exercise="${esc(x.id)}" aria-expanded="false"><span>${esc(x.name)}</span><span class="exercise-library-chevron" aria-hidden="true">⌄</span></button><div class="exercise-library-video hidden">${video}</div></article>`}).join('')||'<p class="muted">Ainda não existem exercícios.</p>';
  $('upcoming').innerHTML=[...sessions].filter(x=>(x.session_date||'')>=(new Date().toISOString().slice(0,10))).sort((a,b)=>(a.session_date+a.session_time).localeCompare(b.session_date+b.session_time)).slice(0,6).map(s=>{const when=new Date(s.session_date+'T'+s.session_time+':00');return '<div class="upcoming-session-row"><span class="upcoming-session-dot" style="background:'+( /^#[0-9a-f]{6}$/i.test(s.location_color||'')?s.location_color:'#899783')+'"></span><span><strong>'+esc(studentName(s.student_id))+'</strong><small>'+esc(when.toLocaleDateString('pt-PT',{day:'2-digit',month:'short'}))+' — '+esc(s.session_time)+(s.location?' — '+esc(s.location):'')+'</small></span></div>';}).join('')||'Sem próximas sessões.';if(window.jrScheduleSessionReminders)window.jrScheduleSessionReminders();
  const progressStudent=$('progressStudentFilter');
  if(isAdmin){
@@ -2771,6 +2780,16 @@ $('workoutList').addEventListener('click',async e=>{
  alert('Treino registado! O teu Personal Trainer já pode consultar esta informação.');
 });
 $('exerciseForm').addEventListener('submit',async e=>{e.preventDefault();const {error}=await db.from('exercises').insert({name:$('exerciseName').value,muscle_group:$('exerciseMuscle').value,equipment:$('exerciseEquipment').value,instructions:$('exerciseInstructions').value,video_url:$('exerciseVideo').value.trim()||null});if(error)alert(error.message);else{e.target.reset();await loadAll()}});
+$('exerciseList').addEventListener('click',e=>{
+ const button=e.target.closest('[data-library-exercise]');
+ if(!button)return;
+ const item=button.closest('.exercise-library-item');
+ const video=item?.querySelector('.exercise-library-video');
+ if(!video)return;
+ const opening=video.classList.contains('hidden');
+ video.classList.toggle('hidden',!opening);
+ button.setAttribute('aria-expanded',String(opening));
+});
 $('progressStudentFilter').addEventListener('change',()=>{window.jrSelectedProgressExercise='';render()});
 $('progressList').addEventListener('click',e=>{
  const btn=e.target.closest('[data-progress-exercise]');
