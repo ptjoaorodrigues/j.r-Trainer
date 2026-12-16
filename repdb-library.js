@@ -87,6 +87,12 @@
   function imageUrl(path){if(!path)return '';try{return new URL(path,IMAGE_BASE).href;}catch{return '';}}
   function getImages(ex){const flat=ex.images?.flat||{};return [flat.start||flat.main,flat.peak].filter(Boolean).map(imageUrl);}
   function textFor(ex){return [ex._namePT,translate(ex.equipment||'bodyweight',equipmentNames),translate(ex.category,categoryNames),...(ex.primary_muscles||[]).map(m=>translate(m,muscleNames))].join(' ').toLocaleLowerCase('pt-PT');}
+  window.jrFindRepdbImages=function(name){
+    const norm=value=>String(value||'').normalize('NFD').replace(new RegExp('[\\u0300-\\u036f]','g'),'').toLocaleLowerCase('pt-PT').replace(new RegExp('[^a-z0-9]+','g'),' ').trim();
+    const wanted=norm(name);if(!wanted)return [];
+    const exact=all.find(ex=>[ex._namePT,ex.name_pt,ex.name_es,ex.name_en].some(value=>norm(value)===wanted));
+    return exact?getImages(exact):[];
+  };
   const muscleFilters=[
     ['chest','Peito'],['back','Costas'],['shoulders','Ombros'],['biceps','Bíceps'],['triceps','Tríceps'],
     ['abdominals','Abdominais'],['quadriceps','Quadríceps'],['hamstrings','Isquiotibiais'],['glutes','Glúteos'],
