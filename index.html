@@ -1511,18 +1511,16 @@ function page(id,track=true){
  document.getElementById('mobileMoreSheet')?.classList.remove('open');document.getElementById('globalSearchPanel')?.classList.add('hidden');document.getElementById('globalSearchInput')?.blur();
 }
 
-/* Gestos de navegação: voltar nos cantos esquerdos e avançar nos cantos direitos */
+/* Gestos de navegação: deslizar a partir de toda a margem lateral do ecrã */
 (()=>{
  let startX=0,startY=0,startAt=0,gestureDirection='';
- const edgeWidth=34,cornerHeight=105;
+ const edgeWidth=42;
  document.addEventListener('touchstart',e=>{
   startAt=0;gestureDirection='';
   if(e.touches.length!==1)return;
   const t=e.target;
   if(t.closest('input,textarea,select,button,a,[contenteditable="true"],#trainerProfilePhotoPreview,.account-menu'))return;
-  const touch=e.touches[0],height=window.innerHeight||document.documentElement.clientHeight,width=window.innerWidth||document.documentElement.clientWidth;
-  const inCornerBand=touch.clientY<=cornerHeight||touch.clientY>=height-cornerHeight;
-  if(!inCornerBand)return;
+  const touch=e.touches[0],width=window.innerWidth||document.documentElement.clientWidth;
   if(touch.clientX<=edgeWidth)gestureDirection='back';
   else if(touch.clientX>=width-edgeWidth)gestureDirection='forward';
   else return;
