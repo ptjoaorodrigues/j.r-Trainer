@@ -2200,11 +2200,30 @@ function render(){
  if(groups.includes(previousGroup))groupSelect.value=previousGroup;
  const equipmentSelect=$('exerciseEquipmentFilter');
  const previousEquipment=equipmentSelect?.value||'';
- const equipmentGroups=[...new Set(exercises.map(x=>x.equipment).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-PT'));
+ const equipmentCategory=value=>{
+  const v=String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('pt-PT');
+  if(!v)return 'Sem material específico';
+  if(/body ?weight|peso corporal|sem equipamento|no equipment|calistenia/.test(v))return 'Peso corporal';
+  if(/trx|suspens|treinador de suspensao/.test(v))return 'TRX / Suspensão';
+  if(/kettlebell|girya/.test(v))return 'Kettlebell';
+  if(/dumbbell|halter|mancuerna/.test(v))return 'Halteres';
+  if(/barbell|barra|ez.?bar|olimpica/.test(v))return 'Barra';
+  if(/resistance.?band|elastic|banda elastica|mini.?band|theraband/.test(v))return 'Elásticos';
+  if(/machine|maquina|smith|leg press|multipower|hack squat/.test(v))return 'Máquinas';
+  if(/cable|polia|pulley|crossover/.test(v))return 'Polias / Cabos';
+  if(/medicine.?ball|bola medicinal|stability.?ball|fitball|bosu|bola suica/.test(v))return 'Bolas';
+  if(/bench|banco/.test(v))return 'Banco';
+  if(/ring|argola/.test(v))return 'Argolas';
+  if(/rope|corda|battle.?rope/.test(v))return 'Corda';
+  if(/foam.?roller|rolo/.test(v))return 'Rolo de libertação';
+  if(/ab.?wheel|roda abdominal/.test(v))return 'Roda abdominal';
+  return 'Outros materiais';
+ };
+ const equipmentGroups=[...new Set(exercises.map(x=>equipmentCategory(x.equipment)))].sort((a,b)=>a.localeCompare(b,'pt-PT'));
  if(equipmentSelect){equipmentSelect.innerHTML='<option value="">Todos os materiais</option>'+equipmentGroups.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');if(equipmentGroups.includes(previousEquipment))equipmentSelect.value=previousEquipment;}
  const filteredExercises=exercises.filter(x=>{
   const hay=[x.name,x.muscle_group,x.equipment,x.instructions].join(' ').toLocaleLowerCase('pt-PT');
-  return (!q||hay.includes(q))&&(!group||x.muscle_group===group)&&(!equipment||x.equipment===equipment);
+  return (!q||hay.includes(q))&&(!group||x.muscle_group===group)&&(!equipment||equipmentCategory(x.equipment)===equipment);
  });
  $('exerciseCount').textContent=filteredExercises.length+' exercício(s) encontrados';
   $('exerciseList').innerHTML=filteredExercises.map(x=>{const embed=x.video_url?youtubeEmbed(x.video_url):null;const searchUrl='https://www.youtube.com/results?search_query='+encodeURIComponent((x.name||'')+' execução exercício técnica');const video=embed?`<div class="exercise-video-frame"><iframe src="${embed}" title="Demonstração de ${esc(x.name)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`:x.video_url?`<a class="button-link" href="${esc(x.video_url)}" target="_blank" rel="noopener">Abrir vídeo</a>`:`<p class="muted">Ainda não tens um vídeo associado a este exercício.</p>`;
