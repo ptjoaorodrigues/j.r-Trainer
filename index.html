@@ -1358,6 +1358,27 @@ main .grid>div,main form>div{min-width:0}
 #dashboard .dashboard-upcoming-panel .upcoming-session-row{margin:0;min-width:0;background:#fff;border-color:#e7ece5;padding:11px 12px}
 @media(max-width:720px){#dashboard>.dashboard-stats-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}#dashboard>.dashboard-stats-cards>.card{padding:10px 11px!important}#dashboard>.dashboard-stats-cards>.card small{font-size:10px!important;min-height:0}#dashboard>.dashboard-stats-cards>.card strong{font-size:21px!important}#dashboard>.dashboard-upcoming-panel{padding:14px!important}#dashboard .dashboard-upcoming-heading h3{font-size:16px}}
 @media(max-width:380px){#dashboard>.dashboard-stats-cards{gap:7px!important}#dashboard>.dashboard-stats-cards>.card{padding:9px!important}}
+
+/* Evolução: pesquisa de exercícios ligada à biblioteca oficial */
+.progress-exercise-picker{position:relative;margin:5px 0 14px}
+.progress-exercise-input-wrap{display:flex;align-items:center;gap:8px;min-width:0;padding:0 10px;border:1px solid #dfe6dd;border-radius:12px;background:#fff;box-shadow:0 2px 8px #173d2e08}
+.progress-exercise-input-wrap:focus-within{border-color:#8fa58e;box-shadow:0 0 0 3px #89978322}
+.progress-exercise-input-wrap>span{font-size:23px;line-height:1;color:#829184}
+.progress-exercise-input-wrap input{flex:1;min-width:0;width:100%;margin:0!important;padding:12px 2px!important;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important}
+.progress-exercise-clear{flex:0 0 30px;width:30px;height:30px;min-height:30px!important;padding:0!important;border-radius:50%!important;background:#f0f3ef!important;color:#607064!important;font-size:20px!important}
+.progress-exercise-results{display:none;position:relative;z-index:5;max-height:250px;overflow:auto;margin-top:7px;border:1px solid #e1e8df;border-radius:12px;background:#fff;box-shadow:0 9px 24px #173d2e14}
+.progress-exercise-results.has-results{display:block}
+.progress-exercise-results>p{margin:0;padding:12px;font-size:12px}
+.progress-exercise-option{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:45px;padding:10px 12px!important;border:0;border-bottom:1px solid #f0f2ed;border-radius:0!important;background:#fff!important;color:#294536!important;text-align:left!important}
+.progress-exercise-option:last-child{border-bottom:0}
+.progress-exercise-option strong{font-size:12px;font-weight:700}
+.progress-exercise-option small{display:block;margin-top:3px;color:#859087;font-size:10px;font-weight:400}
+.progress-exercise-option>span:last-child{color:#8a9b8a;font-size:18px}
+.progress-exercise-option:active,.progress-exercise-option:hover{background:#f5f8f3!important}
+.progress-exercise-selected{align-items:center;gap:8px;margin-top:7px;padding:9px 11px;border:1px solid #dce8dc;border-radius:10px;background:#f3f7f1;color:#365343;font-size:12px;font-weight:700}
+.progress-exercise-selected:not(.hidden){display:flex}
+.progress-exercise-selected>span:first-child{color:#4d8b5a;font-size:15px}
+@media(max-width:720px){.progress-exercise-results{max-height:220px}.progress-exercise-option{min-height:46px;padding:11px 10px!important}}
 </style>
 </head>
 <body>
@@ -1543,7 +1564,7 @@ main .grid>div,main form>div{min-width:0}
 <section id="exercises" class="page"><h2>Biblioteca de exercícios</h2><div class="panel exercises-primary-library"><div class="exercises-section-heading"><h3>Exercícios da j.r Trainer</h3><span class="exercises-section-count" id="exerciseCountHeading">Biblioteca principal · 290 exercícios</span></div><div class="panel"><div class="grid"><div><label for="exerciseGroupFilter">1. Escolher grupo muscular</label><select id="exerciseGroupFilter"><option value="">Todos os grupos musculares</option></select></div><div><label for="exerciseSearch">2. Pesquisar exercício</label><input id="exerciseSearch" placeholder="Escreve o nome do exercício…" /></div></div><div style="margin-top:10px"><label for="exerciseEquipmentFilter">Filtrar por material (opcional)</label><select id="exerciseEquipmentFilter"><option value="">Todos os materiais</option></select></div><div id="exerciseCount" class="muted" style="margin:10px 0 7px"></div><div id="exerciseList" aria-live="polite"></div></div></div><div class="panel" id="repdbLibrary"><div class="exercises-section-heading"><h3>Biblioteca RepDB</h3><span class="exercises-section-count">Biblioteca complementar</span></div><p class="muted">Pesquisa os exercícios, consulta imagens das posições inicial e final e lê as instruções em português de Portugal. Os exercícios já guardados nos teus planos mantêm-se.</p><div class="grid"><div><label for="repdbSearch">Pesquisar na RepDB</label><input id="repdbSearch" type="search" placeholder="Nome, músculo ou equipamento…"></div><div><label for="repdbCategory">Categoria</label><select id="repdbCategory"><option value="">A carregar…</option></select></div><div><label for="repdbEquipment">Equipamento</label><select id="repdbEquipment"><option value="">A carregar…</option></select></div><div><label for="repdbMuscle">Grupo muscular</label><select id="repdbMuscle"><option value="">A carregar…</option></select></div></div><p id="repdbStatus" class="muted" aria-live="polite">A preparar biblioteca…</p><p id="repdbCount" class="muted"></p><div id="repdbResults"></div><p class="muted" style="font-size:11px">Exercise data by <a href="https://repdb.co/" target="_blank" rel="noopener nofollow">RepDB</a>. Conteúdo gratuito utilizado ao abrigo da licença RepDB, com atribuição.</p></div><div class="panel admin-only exercises-add-panel"><div class="exercises-section-heading"><h3>Adicionar exercício</h3><span class="exercises-section-count">Gestão da biblioteca</span></div><div class="exercises-seed-compact"><h4>Biblioteca inicial</h4><p class="muted">Carrega um conjunto inicial de exercícios por grupo muscular. Os exercícios já existentes não serão duplicados.</p><button type="button" class="primary" id="seedExercisesBtn">Carregar exercícios iniciais</button><p id="seedExercisesMsg" class="muted"></p></div><div class="exercises-add-form"><form id="exerciseForm"><label>Nome</label><input id="exerciseName" required><div class="grid"><div><label>Grupo muscular</label><select id="exerciseMuscle"><option>Peito</option><option>Costas</option><option>Ombros</option><option>Bíceps</option><option>Tríceps</option><option>Pernas</option><option>Glúteos</option><option>Abdómen</option><option>Corpo inteiro</option></select></div><div><label>Equipamento</label><input id="exerciseEquipment" placeholder="Halteres, máquina, elástico…"></div><div><label>Objetivo</label><select id="exerciseGoal"><option>Hipertrofia</option><option>Força</option><option>Emagrecimento</option><option>Mobilidade</option><option>Resistência</option></select></div><div><label>Dificuldade</label><select id="exerciseLevel"><option>Iniciante</option><option>Intermédio</option><option>Avançado</option></select></div></div><label>Instruções</label><textarea id="exerciseInstructions" rows="3"></textarea><label>Link do vídeo de demonstração (YouTube)</label><input id="exerciseVideo" type="url" placeholder="https://www.youtube.com/watch?v=…"><button class="primary">Adicionar exercício</button></form></div></section>
 
 <section id="chat" class="page"><h2>Chat j.r Trainer</h2><p class="muted">Conversa privada entre ti e o teu Personal Trainer.</p><div class="chat-layout"><aside class="panel admin-only"><h3>Conversas dos alunos</h3><div id="chatStudentList"></div></aside><div class="panel chat-main"><div id="chatHeading" class="chat-heading">Conversa</div><div id="chatMessages" class="chat-messages"><p class="muted">A carregar mensagens…</p></div><form id="chatForm" class="chat-compose"><textarea id="chatInput" rows="2" maxlength="5000" placeholder="Escreve uma mensagem…"></textarea><input id="chatMediaInput" type="file" accept="image/*,video/*" hidden><div class="chat-actions"><button class="secondary" type="button" id="chatMediaBtn">📎 Foto / vídeo</button><button class="secondary" type="button" id="chatEmojiBtn">😊 Emojis</button><button class="secondary" type="button" id="chatGifBtn">GIF</button><button class="primary" type="submit">Enviar mensagem</button><button class="secondary" type="button" id="chatRecord">🎙️ Gravar áudio</button><button class="primary" type="button" id="chatSendAudio" disabled>Enviar áudio</button><button class="danger" type="button" id="chatCancelAudio" hidden>Cancelar</button></div><p id="chatMediaStatus" class="muted" aria-live="polite">Envia fotografias ou vídeos dos exercícios para esclarecer dúvidas (máximo 50 MB por ficheiro).</p><div id="chatEmojiPicker" class="chat-emoji-picker hidden" aria-label="Escolher emoji"></div><p id="chatGifStatus" class="muted" aria-live="polite">Para enviar um GIF, cola um link direto de um GIF do Giphy ou Tenor.</p><p id="chatAudioStatus" class="muted" aria-live="polite">Também podes enviar mensagens de voz.</p><audio id="chatAudioPreview" controls hidden style="width:100%;margin-top:8px"></audio></form></div></div></section>
-<section id="progress" class="page"><h2 id="progressHeading">Minha evolução</h2><div class="panel admin-only"><label for="progressStudentFilter">Consultar evolução do aluno</label><select id="progressStudentFilter"><option value="">Seleciona um aluno</option></select><p class="muted">Seleciona o aluno para consultar os registos de carga, repetições e evolução.</p></div><div class="panel"><p class="muted" id="progressIntro">Regista a carga e as repetições realizadas nos teus exercícios. Estes registos ficam associados à tua conta.</p><form id="progressForm"><div class="admin-only"><label for="progressStudentEntry">Aluno</label><select id="progressStudentEntry"></select></div><label>Exercício</label><input id="progressExercise" list="progressExerciseOptions" autocomplete="off" placeholder="Escreve para pesquisar, por exemplo agachamento ou chest…" required><datalist id="progressExerciseOptions"></datalist><div class="grid"><div><label>Carga (kg)</label><input id="progressWeight" type="number" min="0" step=".5"></div><div><label>Repetições realizadas</label><input id="progressReps" type="number" min="0"></div></div><label>Notas</label><textarea id="progressNotes" rows="2"></textarea><button class="primary">Guardar evolução</button></form></div><div id="progressExerciseDetail" class="panel hidden"></div><div id="progressList"></div></section>
+<section id="progress" class="page"><h2 id="progressHeading">Minha evolução</h2><div class="panel admin-only"><label for="progressStudentFilter">Consultar evolução do aluno</label><select id="progressStudentFilter"><option value="">Seleciona um aluno</option></select><p class="muted">Seleciona o aluno para consultar os registos de carga, repetições e evolução.</p></div><div class="panel"><p class="muted" id="progressIntro">Regista a carga e as repetições realizadas nos teus exercícios. Estes registos ficam associados à tua conta.</p><form id="progressForm"><div class="admin-only"><label for="progressStudentEntry">Aluno</label><select id="progressStudentEntry"></select></div><label for="progressExercise">Exercício da biblioteca</label><div class="progress-exercise-picker"><div class="progress-exercise-input-wrap"><span aria-hidden="true">⌕</span><input id="progressExercise" autocomplete="off" placeholder="Pesquisar exercício pelo nome…" aria-label="Pesquisar exercício na biblioteca" aria-controls="progressExerciseResults" aria-autocomplete="list" required><button type="button" id="progressExerciseClear" class="progress-exercise-clear hidden" aria-label="Limpar exercício">×</button></div><div id="progressExerciseResults" class="progress-exercise-results has-results" role="listbox"><p class="muted">Começa a escrever para procurar na biblioteca.</p></div><div id="progressExerciseSelected" class="progress-exercise-selected hidden" aria-live="polite"></div></div><div class="grid"><div><label>Carga (kg)</label><input id="progressWeight" type="number" min="0" step=".5"></div><div><label>Repetições realizadas</label><input id="progressReps" type="number" min="0"></div></div><label>Notas</label><textarea id="progressNotes" rows="2"></textarea><button class="primary">Guardar evolução</button></form></div><div id="progressExerciseDetail" class="panel hidden"></div><div id="progressList"></div></section>
 </main></div>
 <footer>j.r Trainer · Personal Training Management</footer>
 
@@ -2374,8 +2395,7 @@ function render(){
  $('totalExercises').textContent=exercises.length;
  if($('availabilityStudent')){const selected=$('availabilityStudent').value;$('availabilityStudent').innerHTML='<option value="">Escolher aluno…</option>'+students.map(st=>'<option value="'+esc(st.id)+'">'+esc(st.full_name||st.name)+'</option>').join('');if(students.some(st=>st.id===selected))$('availabilityStudent').value=selected;else if(students.length)$('availabilityStudent').value=students[0].id;if($('availabilityStudent').value)renderAdminAvailability($('availabilityStudent').value);}
  if($('scheduleTargetStudent')){const selected=$('scheduleTargetStudent').value;$('scheduleTargetStudent').innerHTML='<option value="">Selecionar aluno…</option>'+students.filter(st=>st.is_active!==false).map(st=>'<option value="'+esc(st.id)+'">'+esc(st.full_name||st.name)+'</option>').join('');if(students.some(st=>st.id===selected))$('scheduleTargetStudent').value=selected;else if(students.filter(st=>st.is_active!==false).length)$('scheduleTargetStudent').value=students.find(st=>st.is_active!==false).id;renderWeekTargetControl();}
- const progressOptions=$('progressExerciseOptions');
- progressOptions.innerHTML=exercises.map(x=>`<option value="${esc(x.name)}"></option>`).join('');
+  if($('progressExercise')&&!$('progressExercise').dataset.selectedExercise)renderProgressExerciseSearch();
  ['sessionStudent','paymentStudent','workoutStudent','bioStudent'].forEach(fillSelect);
  const selectedBioStudent=students.find(x=>String(x.id)===$('bioStudent').value);if(selectedBioStudent)$('bioHeight').value=selectedBioStudent.height_cm??'';
  fillSelect('feeStudent');
@@ -3109,6 +3129,34 @@ $('exercises').addEventListener('click',async e=>{
  video.classList.toggle('hidden',!opening);
  button.setAttribute('aria-expanded',opening?'true':'false');
 });
+
+function renderProgressExerciseSearch(){
+ const input=$('progressExercise'),host=$('progressExerciseResults');if(!input||!host)return;
+ const q=input.value.trim().toLocaleLowerCase('pt-PT');
+ if(q.length<1){host.classList.add('has-results');host.innerHTML='<p class="muted">Começa a escrever para procurar na biblioteca.</p>';return;}
+ const matches=exercises.filter(x=>[x.name,x.muscle_group,x.equipment].some(v=>String(v||'').toLocaleLowerCase('pt-PT').includes(q))).slice(0,18);
+ host.innerHTML=matches.length?matches.map(x=>'<button type="button" class="progress-exercise-option" role="option" data-progress-library-exercise="'+esc(x.id)+'"><span><strong>'+esc(x.name)+'</strong><small>'+esc([x.muscle_group,x.equipment].filter(Boolean).join(' · ')||'Biblioteca j.r Trainer')+'</small></span><span aria-hidden="true">›</span></button>').join(''):'<p class="muted">Não encontrámos esse exercício na biblioteca. Experimenta outra pesquisa.</p>';
+ host.classList.add('has-results');
+}
+function clearProgressExerciseSelection(){
+ const input=$('progressExercise'),selected=$('progressExerciseSelected'),clear=$('progressExerciseClear');
+ if(input)input.dataset.selectedExercise='';
+ if(selected){selected.classList.add('hidden');selected.textContent='';}
+ if(clear)clear.classList.add('hidden');
+}
+$('progressExercise').addEventListener('input',()=>{clearProgressExerciseSelection();renderProgressExerciseSearch();});
+$('progressExerciseResults').addEventListener('click',e=>{
+ const option=e.target.closest('[data-progress-library-exercise]');if(!option)return;
+ const exercise=exercises.find(x=>String(x.id)===option.dataset.progressLibraryExercise);if(!exercise)return;
+ const input=$('progressExercise');input.value=exercise.name;input.dataset.selectedExercise=String(exercise.id);
+ $('progressExerciseResults').classList.remove('has-results');$('progressExerciseResults').innerHTML='';
+ $('progressExerciseSelected').innerHTML='<span aria-hidden="true">✓</span><span>Selecionado: '+esc(exercise.name)+'</span>';$('progressExerciseSelected').classList.remove('hidden');
+ $('progressExerciseClear').classList.remove('hidden');
+});
+$('progressExerciseClear').addEventListener('click',()=>{
+ $('progressExercise').value='';clearProgressExerciseSelection();renderProgressExerciseSearch();$('progressExercise').focus();
+});
+
 $('progressStudentFilter').addEventListener('change',()=>{window.jrSelectedProgressExercise='';render()});
 $('progressList').addEventListener('click',e=>{
  const btn=e.target.closest('[data-progress-exercise]');
@@ -3121,8 +3169,11 @@ $('progressForm').addEventListener('submit',async e=>{
  e.preventDefault();
  const studentId=isAdmin?$('progressStudentEntry').value:students[0]?.id;
  if(!studentId){alert('Seleciona um aluno.');return;}
- const {error}=await db.from('training_progress').insert({student_id:studentId,plan_exercise_id:null,weight:Number($('progressWeight').value)||null,reps_completed:Number($('progressReps').value)||null,notes:$('progressExercise').value.trim()+' — '+$('progressNotes').value});
- if(error)alert(error.message);else{e.target.reset();await loadAll();if(isAdmin)$('progressStudentFilter').value=studentId;render();}
+ const selectedExerciseId=$('progressExercise').dataset.selectedExercise;
+ const selectedExercise=exercises.find(x=>String(x.id)===String(selectedExerciseId));
+ if(!selectedExercise){alert('Seleciona um exercício da biblioteca antes de guardar o registo.');$('progressExercise').focus();renderProgressExerciseSearch();return;}
+ const {error}=await db.from('training_progress').insert({student_id:studentId,plan_exercise_id:null,weight:Number($('progressWeight').value)||null,reps_completed:Number($('progressReps').value)||null,notes:selectedExercise.name+' — '+$('progressNotes').value});
+ if(error)alert(error.message);else{e.target.reset();clearProgressExerciseSelection();$('progressExerciseResults').classList.add('has-results');$('progressExerciseResults').innerHTML='<p class="muted">Começa a escrever para procurar na biblioteca.</p>';await loadAll();if(isAdmin)$('progressStudentFilter').value=studentId;render();}
 });
 $('bioDate').value=new Date().toISOString().slice(0,10);
 $('bioForm').addEventListener('submit',async e=>{
