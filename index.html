@@ -1258,6 +1258,16 @@ body.jr-compact main table th,body.jr-compact main table td{padding:8px!importan
 .workout-prescription-grid input,.workout-prescription-grid select{width:100%;min-width:0;box-sizing:border-box;padding:8px 9px;font-size:12px}
 .workout-prescription-wide{grid-column:1/-1}
 @media(min-width:700px){.workout-prescription-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Seletor visual do dia ao duplicar planos */
+.workout-duplicate-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(20,35,27,.48)}
+.workout-duplicate-modal{width:min(100%,390px);padding:20px;border-radius:16px;background:#fff;box-shadow:0 18px 55px #0003}
+.workout-duplicate-modal h3{margin:0 0 8px;color:#234735}
+.workout-duplicate-modal p{margin:0 0 15px;font-size:13px}
+.workout-duplicate-modal label{display:block;margin:0 0 6px;font-size:12px;font-weight:600}
+.workout-duplicate-modal select{width:100%;min-height:44px;padding:9px 11px;border:1px solid #dfe5dd;border-radius:10px;background:#fff;color:#243b30}
+.workout-duplicate-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.workout-duplicate-actions button{min-width:105px}
 </style>
 </head>
 <body>
@@ -2944,11 +2954,12 @@ $('workoutDraftList').addEventListener('click',e=>{const remove=e.target.closest
 function resetWorkoutForm(){const form=$('workoutForm');form.reset();workoutDraftExercises=[];renderWorkoutDraft();$('workoutExerciseSearch').value='';$('workoutExerciseResults').classList.remove('has-results');$('workoutEditingId').value='';$('workoutFormTitle').textContent='Criar plano';$('workoutSaveBtn').textContent='Guardar plano';$('workoutCancelEdit').classList.add('hidden');$('workoutFormHint').textContent='Podes editar, duplicar ou apagar cada plano depois de o criares.';}
 $('workoutCancelEdit').addEventListener('click',resetWorkoutForm);
 $('workoutForm').addEventListener('submit',async e=>{e.preventDefault();const id=$('workoutEditingId').value;syncWorkoutDraft();if(!workoutDraftExercises.length){alert('Adiciona pelo menos um exercício da biblioteca ao plano.');return;}const payload={student_id:$('workoutStudent').value,name:$('workoutName').value.trim(),training_day:$('workoutDay').value||null,notes:$('workoutDetails').value.trim()};const button=$('workoutSaveBtn');button.disabled=true;button.textContent='A guardar…';try{const result=id?await db.from('workout_plans').update(payload).eq('id',id):await db.from('workout_plans').insert(payload);if(result.error)throw result.error;resetWorkoutForm();await loadAll();}catch(err){alert('Não foi possível guardar o plano: '+err.message);}finally{button.disabled=false;button.textContent=$('workoutEditingId').value?'Guardar alterações':'Guardar plano';}});
+function openWorkoutDuplicateDialog(plan){document.getElementById('workoutDuplicateDialog')?.remove();const days=['Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado','Domingo'];const modal=document.createElement('div');modal.id='workoutDuplicateDialog';modal.className='workout-duplicate-overlay';modal.innerHTML='<div class="workout-duplicate-modal" role="dialog" aria-modal="true" aria-labelledby="workoutDuplicateTitle"><h3 id="workoutDuplicateTitle">Duplicar plano de treino</h3><p class="muted">Escolhe o dia da semana para a cópia de <strong>'+esc(plan.name||'Plano de treino')+'</strong>.</p><label for="workoutDuplicateDay">Dia de treino</label><select id="workoutDuplicateDay">'+days.map(day=>'<option value="'+day+'" '+(day===(plan.training_day||'')?'selected':'')+'>'+day+'</option>').join('')+'</select><div class="workout-duplicate-actions"><button type="button" class="secondary" data-duplicate-cancel>Cancelar</button><button type="button" class="primary" data-duplicate-confirm>Duplicar plano</button></div></div>';document.body.appendChild(modal);modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('[data-duplicate-cancel]')){modal.remove();return;}const confirmBtn=e.target.closest('[data-duplicate-confirm]');if(!confirmBtn)return;const day=modal.querySelector('#workoutDuplicateDay').value;confirmBtn.disabled=true;confirmBtn.textContent='A duplicar…';(async()=>{try{const {error}=await db.from('workout_plans').insert({student_id:plan.student_id,name:plan.name,training_day:day,notes:plan.notes||plan.details||''});if(error)throw error;modal.remove();await loadAll();}catch(err){confirmBtn.disabled=false;confirmBtn.textContent='Duplicar plano';alert('Não foi possível duplicar o plano: '+err.message);}})();});modal.querySelector('#workoutDuplicateDay').focus();}
 $('workoutList').addEventListener('click',async e=>{
  const editBtn=e.target.closest('[data-workout-edit]');
  if(editBtn&&isAdmin){const plan=workouts.find(w=>String(w.id)===editBtn.dataset.workoutEdit);if(!plan)return;$('workoutEditingId').value=plan.id;$('workoutStudent').value=plan.student_id;$('workoutName').value=plan.name||'';$('workoutDay').value=plan.training_day||'';loadWorkoutDraftFromText(plan.notes||plan.details||'');$('workoutFormTitle').textContent='Editar plano de treino';$('workoutSaveBtn').textContent='Guardar alterações';$('workoutCancelEdit').classList.remove('hidden');$('workoutFormHint').textContent='Altera os campos e guarda. O plano existente será atualizado.';$('workoutForm').scrollIntoView({behavior:'smooth',block:'start'});return;}
  const duplicateBtn=e.target.closest('[data-workout-duplicate]');
- if(duplicateBtn&&isAdmin){const plan=workouts.find(w=>String(w.id)===duplicateBtn.dataset.workoutDuplicate);if(!plan)return;const days=['Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado','Domingo'];const day=prompt('Para que dia queres duplicar este plano?\\n'+days.join(' · '),plan.training_day||'');if(day===null)return;const normalized=days.find(x=>x.toLocaleLowerCase('pt-PT')===day.trim().toLocaleLowerCase('pt-PT'));if(!normalized){alert('Indica um dos dias da semana apresentados.');return;}const {error}=await db.from('workout_plans').insert({student_id:plan.student_id,name:plan.name,training_day:normalized,notes:plan.notes||plan.details||''});if(error){alert('Não foi possível duplicar o plano: '+error.message);return;}await loadAll();return;}
+ if(duplicateBtn&&isAdmin){const plan=workouts.find(w=>String(w.id)===duplicateBtn.dataset.workoutDuplicate);if(!plan)return;openWorkoutDuplicateDialog(plan);return;}
  const deleteBtn=e.target.closest('[data-workout-delete]');
  if(deleteBtn&&isAdmin){const plan=workouts.find(w=>String(w.id)===deleteBtn.dataset.workoutDelete);if(!plan)return;if(!confirm('Apagar o plano “'+plan.name+'”? Os registos de treinos concluídos associados a este plano também serão eliminados. Esta ação não pode ser anulada.'))return;deleteBtn.disabled=true;const {error}=await db.from('workout_plans').delete().eq('id',plan.id);if(error){deleteBtn.disabled=false;alert('Não foi possível apagar o plano: '+error.message);return;}if($('workoutEditingId').value===String(plan.id))resetWorkoutForm();await loadAll();return;}
  const btn=e.target.closest('[data-workout-done]');if(!btn)return;
@@ -3132,6 +3143,6 @@ init();
 
 
 <script>
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=97',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('Atualização da aplicação:',err)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=98',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('Atualização da aplicação:',err)));}
 </script>
 <script src="./repdb-library.js?v=2" defer></script>\n</body></html>
