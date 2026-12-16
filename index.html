@@ -2388,7 +2388,7 @@ async function init(){
    }
    throw error;
   }
-  if(session && !location.hash.includes('type=recovery'))await enterApp(session.user);else if(!session)msg('Introduz as tuas credenciais.');
+  if(session && !location.hash.includes('type=recovery')){\n   // Restaurar sessão em segundo plano: nunca bloquear o formulário de login à espera\n   // do carregamento completo da área (especialmente no Safari/iOS).\n   enterApp(session.user).catch(e=>{console.warn('Falha ao restaurar sessão; mantém o login disponível:',e);document.body.classList.remove('authenticated');$('login').classList.remove('hidden');$('app').classList.add('hidden');msg('A sessão anterior não conseguiu abrir a área. Entra novamente com email e palavra-passe.');});\n  }else if(!session)msg('Introduz as tuas credenciais.');
  }catch(e){msg('Erro de ligação: '+(e.message||e))}
 }
 async function refreshPushStatus(){
