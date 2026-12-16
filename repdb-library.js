@@ -39,15 +39,15 @@
   }
 
   const translationCache=new Map();
-  function readTranslationCache(key){try{return localStorage.getItem('jr_pt_'+key)||'';}catch{return '';}}
-  function writeTranslationCache(key,value){try{localStorage.setItem('jr_pt_'+key,value);}catch{}}
+  function readTranslationCache(key){try{return localStorage.getItem('jr_ptpt_v2_'+key)||'';}catch{return '';}}
+  function writeTranslationCache(key,value){try{localStorage.setItem('jr_ptpt_v2_'+key,value);}catch{}}
   function cacheKey(source){return Array.from(new TextEncoder().encode(source)).map(n=>n.toString(16).padStart(2,'0')).join('').slice(0,180);}
   async function translateRemote(value){
     const source=String(value||'').trim();if(!source)return '';
     const key=cacheKey(source);
     if(translationCache.has(key))return translationCache.get(key);
     const cached=readTranslationCache(key);if(cached){translationCache.set(key,cached);return cached;}
-    const endpoint='https://translate.googleapis.com/translate_a/single?client=gtx&sl=es&tl=pt&dt=t&q='+encodeURIComponent(source);
+    const endpoint='https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=pt-PT&dt=t&q='+encodeURIComponent(source);
     const response=await fetch(endpoint,{cache:'force-cache'});if(!response.ok)throw new Error('Serviço de tradução indisponível.');
     const data=await response.json();
     const result=Array.isArray(data&&data[0])?data[0].map(part=>part&&part[0]||'').join('').trim():'';
@@ -56,7 +56,7 @@
   }
   async function translateExerciseNames(items){
     let index=0;
-    await Promise.all(Array.from({length:5},async()=>{while(index<items.length){const item=items[index++];try{item._namePT=await translateRemote(item.name_es||item.name_en||item.id);}catch(error){item._namePT=item.name_en||('Exercício '+item.id);item._translationFailed=true;}}}));
+    await Promise.all(Array.from({length:5},async()=>{while(index<items.length){const item=items[index++];try{item._namePT=await translateRemote(item.name_es||item.name_en||item.id);}catch(error){try{item._namePT=await translateRemote(item.name_en||item.name_es||item.id);}catch(secondError){item._namePT='Exercício '+item.id;item._translationFailed=true;}}}}));
   }
   function translate(value,map){return map[value]||String(value||'').replace(/_/g,' ');}
   function imageUrl(path){if(!path)return '';try{return new URL(path,IMAGE_BASE).href;}catch{return '';}}
@@ -78,7 +78,7 @@
     $('repdbResults').innerHTML=filtered.slice(0,708).map(ex=>{
       const id=esc(ex.id);
       const name=esc(translateName(ex));
-      const muscles=(ex.primary_muscles||[]).map(m=>translate(m,muscleNames)).join(', ');
+      const muscles=[...(ex.primary_muscles||[]),...(ex.secondary_muscles||[])].filter((m,i,a)=>a.indexOf(m)===i).map(m=>translate(m,muscleNames)).join(', ');
       const equipment=translate(ex.equipment||'Peso corporal',equipmentNames);
       const category=translate(ex.category,categoryNames);
       const images=getImages(ex);
@@ -108,7 +108,7 @@
       $('repdbCategory').innerHTML='<option value="">Todas as categorias</option>'+categories.map(x=>'<option value="'+esc(x)+'">'+esc(translate(x,categoryNames))+'</option>').join('');
       $('repdbEquipment').innerHTML='<option value="">Todos os equipamentos</option>'+equipment.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');
       const failed=all.filter(x=>x._translationFailed).length;
-      $('repdbStatus').textContent='Biblioteca carregada. Nomes em português de Portugal.'+(failed?' Alguns nomes não puderam ser traduzidos nesta ligação.':'')+' Os planos e exercícios já guardados foram preservados.';
+      $('repdbStatus').textContent='Biblioteca carregada. Nomes, grupos musculares, equipamento e conteúdos em português de Portugal.'+(failed?' Alguns nomes não puderam ser traduzidos nesta ligação.':'')+' Os planos e exercícios já guardados foram preservados.';
       render();
     }catch(error){
       $('repdbStatus').textContent='Não foi possível carregar a biblioteca RepDB. Verifica a ligação à internet e tenta novamente. '+error.message;
@@ -131,8 +131,8 @@
         item.dataset.translated='loading';
         const ex=all.find(x=>String(x.id)===button.dataset.repdbId);
         try{
-          const sourceInstructions=ex.instructions_es||ex.instructions_en||[];
-          const sourceTips=ex.tips_es||ex.tips_en||[];
+          const sourceInstructions=ex.instructions_es||ex.instructions_en||ex.instructions||[];
+          const sourceTips=ex.tips_es||ex.tips_en||ex.tips||[];
           ex._instructionsPT=await Promise.all(sourceInstructions.map(translateRemote));
           ex._tipsPT=await Promise.all(sourceTips.map(translateRemote));
           const detailBody=item.querySelector('.repdb-detail');
