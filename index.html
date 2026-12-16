@@ -103,6 +103,20 @@ footer{text-align:center;padding:20px;color:#888;font-size:12px}
 .workout-exercise-body p{margin:8px 0 0;color:#74766f;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
 .workout-prescription-pills{display:flex;flex-wrap:wrap;gap:7px}
 .workout-prescription-pills span{display:inline-flex;align-items:center;background:#f5eee6;color:#80532f;border:1px solid #ead8c6;border-radius:9px;padding:7px 10px;font-size:12px;font-weight:800}
+/* Visualização dos exercícios atribuídos: limpa, sem repetir a prescrição em texto */
+.workout-exercise{gap:11px!important;padding:13px 2px!important;align-items:flex-start!important}
+.workout-exercise-number{width:32px!important;height:32px!important;border-radius:10px!important;font-size:11px!important;background:#edf2eb!important;color:#49634e!important}
+.workout-exercise-body h4{margin:2px 0 9px!important;font-size:15px!important;font-weight:750!important;line-height:1.35!important}
+.workout-prescription-pills{gap:6px!important}
+.workout-prescription-pills span{padding:5px 8px!important;border-radius:7px!important;background:#f3f6f1!important;border:1px solid #e6ece3!important;color:#506553!important;font-size:10px!important;font-weight:700!important}
+.workout-exercise-notes{margin-top:8px;color:#718073;font-size:11px}
+.workout-exercise-notes summary{display:inline-flex;align-items:center;gap:5px;cursor:pointer;list-style:none;font-weight:650}
+.workout-exercise-notes summary::-webkit-details-marker{display:none}
+.workout-exercise-notes summary:after{content:'＋';font-size:13px;color:#bd8957}
+.workout-exercise-notes[open] summary:after{content:'−'}
+.workout-exercise-notes p{margin:6px 0 0!important;padding:8px 10px;background:#f8f8f5;border-radius:8px;color:#6d756c;font-size:11px!important;line-height:1.5!important}
+@media(max-width:600px){.workout-exercise{padding:11px 1px!important}.workout-exercise-body h4{font-size:14px!important}.workout-prescription-pills span{font-size:10px!important;padding:5px 7px!important}}
+
 .workout-empty{text-align:center;background:#fff;border:1px dashed #c9cfc5;border-radius:18px;padding:30px 20px;margin:16px 0}
 .workout-empty-icon{width:58px;height:58px;border-radius:18px;background:#e9eee8;color:var(--green);display:grid;place-items:center;font-size:30px;margin:0 auto 12px}
 .workout-empty h3{color:var(--green);margin:0 0 8px}.workout-empty p{color:#777;font-size:14px;line-height:1.5;margin:0 auto;max-width:330px}
@@ -2522,14 +2536,18 @@ function render(){
   const detail=(w.notes||w.details||'').trim();
   const lines=detail.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
   const items=lines.map((line,index)=>{
-   const parts=line.split(/\\s+[—–-]\\s+|:\\s+/);
-   const title=(parts.shift()||line).trim();
-   const prescription=[parts.join(' — '),line].filter(Boolean).join(' ');
+   const separator=line.match(/\\s+[—–-]\\s+|:\\s+/);
+   const title=(separator?line.slice(0,separator.index):line).trim();
+   const prescription=separator?line.slice(separator.index).replace(/^\\s+[—–-]\\s+|^:\\s+/,''): '';
    const sets=prescription.match(/(\\d+)\\s*(?:séries|series|sets)\\b/i);
    const reps=prescription.match(/(?:x|×)\\s*(\\d+)\\s*(?:repetições|reps)?/i);
-   const rest=prescription.match(/(\\d+)\\s*(?:s|seg|segundos)\\b/i);
-   const pills=[sets?sets[1]+' séries':'',reps?reps[1]+' repetições':'',rest?rest[1]+' s descanso':''].filter(Boolean);
-   return `<article class="workout-exercise"><div class="workout-exercise-number">${String(index+1).padStart(2,'0')}</div><div class="workout-exercise-body"><h4>${esc(title)}</h4>${pills.length?`<div class="workout-prescription-pills">${pills.map(p=>`<span>${esc(p)}</span>`).join('')}</div>`:''}<p>${esc(line)}</p></div></article>`;
+   const load=prescription.match(/Carga:\\s*([^·]+)/i);
+   const rest=prescription.match(/Descanso:\\s*(\\d+)\\s*(?:s|seg|segundos)?/i);
+   const tempo=prescription.match(/Cadência:\\s*([^·]+)/i);
+   const notes=prescription.match(/Notas:\\s*(.*?)(?=\\s*·|$)/i);
+   const pills=[sets?sets[1]+' séries':'',reps?reps[1]+' repetições':'',load?load[1].trim():'',rest?rest[1]+' s pausa':'',tempo?tempo[1].trim()+' cadência':''].filter(Boolean);
+   const extra=notes&&notes[1].trim()?'<details class="workout-exercise-notes"><summary>Ver instruções</summary><p>'+esc(notes[1].trim())+'</p></details>':'';
+   return `<article class="workout-exercise"><div class="workout-exercise-number">${String(index+1).padStart(2,'0')}</div><div class="workout-exercise-body"><h4>${esc(title)}</h4>${pills.length?`<div class="workout-prescription-pills">${pills.map(p=>`<span>${esc(p)}</span>`).join('')}</div>`:''}${extra}</div></article>`;
   }).join('');
   const done=workoutCompletions.filter(c=>c.plan_id===w.id).sort((a,b)=>new Date(b.completed_at)-new Date(a.completed_at));const lastDone=done[0];const doneInfo=lastDone?`<div class="workout-last-done">✓ Último treino realizado: ${new Date(lastDone.completed_at).toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'})}</div>`:'';const completeAction=!isAdmin?`<button type="button" class="primary workout-done-button" data-workout-done="${esc(w.id)}">Registar treino realizado</button>`:'';const adminActions=isAdmin?`<div class="workout-admin-actions"><button type="button" class="primary" data-workout-export-pdf="${esc(w.id)}">⇩ Exportar PDF</button><button type="button" class="secondary" data-workout-save-template="${esc(w.id)}">＋ Guardar modelo</button><button type="button" class="secondary" data-workout-edit="${esc(w.id)}">✎ Editar</button><button type="button" class="secondary" data-workout-duplicate="${esc(w.id)}">⧉ Duplicar</button><button type="button" class="danger" data-workout-delete="${esc(w.id)}">Apagar</button></div>`:'';
   return `<details class="workout-card workout-accordion"><summary class="workout-compact-summary"><span class="workout-compact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6m3-9v12m10-12v12m3-9v6M2 12h20"/><path d="M7 12h10"/></svg></span><span class="workout-compact-main"><strong>${esc(w.name||'Plano de treino')}</strong><small>${isAdmin?esc(studentName(w.student_id))+' · ':''}${esc(w.training_day||'Dia não definido')} · ${lines.length} ${lines.length===1?'exercício':'exercícios'}</small></span><span class="workout-compact-chevron">⌄</span></summary><div class="workout-expanded-content"><div class="workout-plan-summary"><span>▤ ${lines.length} ${lines.length===1?'exercício / bloco':'exercícios / blocos'}</span><span>Dia: ${esc(w.training_day||'Não definido')}</span><span>${esc(w.session_duration||'Duração não definida')}</span><span>${esc(w.training_goal||'Objetivo não definido')}</span></div><div class="workout-exercise-list">${items||'<p class="muted">O teu personal trainer ainda não adicionou os exercícios a este plano.</p>'}</div>${doneInfo}${completeAction}${adminActions}</div></details>`;
