@@ -2453,33 +2453,34 @@ function ensureAuthInitialized(){
 }
 async function init(){
  if(SUPABASE_URL.startsWith('COLOCA_') || SUPABASE_PUBLISHABLE_KEY.startsWith('COLOCA_')){
-  msg('Falta configurar o Project URL e a Publishable key no ficheiro.');return;
+   msg('Falta configurar o Project URL e a Publishable key no ficheiro.');return;
  }
  try{
-  // Inicialização rápida e sem getSession no arranque: evita que a recuperação
-  // de refresh tokens antigos do Safari bloqueie ou concorra com o login manual.
-  if(!db){
-   db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{
-    auth:{
-     storageKey:'jr-trainer-auth-v7',
-     persistSession:true,
-     autoRefreshToken:true,
-     detectSessionInUrl:true,
-     flowType:'pkce'
-    }
-   });
-   db.auth.onAuthStateChange((event,session)=>{
-    if(event==='PASSWORD_RECOVERY'){
-     $('recoveryBox').classList.remove('hidden');
-     msg('Define agora uma nova palavra-passe.');
-    }
-   });
+  db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{storageKey:'jr-trainer-auth-v7',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  db.auth.onAuthStateChange((event, session)=>{
+   if(event==='PASSWORD_RECOVERY'){
+    $('recoveryBox').classList.remove('hidden');
+    msg('Define agora uma nova palavra-passe.');
+   }
+   // A transição visual é controlada por enterApp após confirmar o perfil; evita esconder o login prematuramente no iOS.
+  });
+  const {data:{session},error}=await db.auth.getSession();
+  if(error){
+   const detail=String(error.message||error);
+   if(/refresh token|invalid.*token|session.*not found/i.test(detail)){
+    // Não terminar automaticamente a sessão: no iOS isto pode competir com o login seguinte.
+    // Mantém o formulário disponível para o utilizador autenticar novamente.
+    msg('A sessão guardada expirou. Introduz novamente o teu email e palavra-passe para entrar.');
+    return;
+   }
+   throw error;
   }
-  msg('Introduz as tuas credenciais.');
- }catch(e){
-  db=null;
-  msg('Erro ao preparar a autenticação: '+(e.message||e));
- }
+  if(session && !location.hash.includes('type=recovery')){
+   // Restaurar sessão em segundo plano: nunca bloquear o formulário de login à espera
+   // do carregamento completo da área (especialmente no Safari/iOS).
+   enterApp(session.user).catch(e=>{console.warn('Falha ao restaurar sessão; mantém o login disponível:',e);document.body.classList.remove('authenticated');$('login').classList.remove('hidden');$('app').classList.add('hidden');msg('A sessão anterior não conseguiu abrir a área. Entra novamente com email e palavra-passe.');});
+  }else if(!session)msg('Introduz as tuas credenciais.');
+ }catch(e){msg('Erro de ligação: '+(e.message||e))}
 }
 async function refreshPushStatus(){
  const status=$('pushStatus'),btn=$('enablePushBtn');
@@ -2639,11 +2640,7 @@ $('loginForm').addEventListener('submit',async e=>{
   // Não terminar a sessão local antes do login: isso podia provocar um ciclo de autenticação no iOS.
   const email=$('email').value.trim().toLowerCase();
   const password=$('password').value;
-  const loginResult=await Promise.race([
-   db.auth.signInWithPassword({email,password}),
-   new Promise((_,reject)=>setTimeout(()=>reject(new Error('O serviço de autenticação demorou demasiado tempo. Atualiza a página e tenta novamente.')),20000))
-  ]);
-  const {data,error}=loginResult;
+  const {data,error}=await db.auth.signInWithPassword({email,password});
   if(error)throw error;
   if(!data?.user)throw new Error('A autenticação não devolveu um utilizador. Tenta novamente.');
   authenticatedUser=data.user;
@@ -2656,10 +2653,7 @@ $('loginForm').addEventListener('submit',async e=>{
   const detail=error?.message||'erro inesperado';
   // Se o Supabase já criou uma sessão válida, não esconder a aplicação nem limpar o formulário.
   let activeSession=null;
-  try{
-   const sessionCheck=await Promise.race([db?.auth.getSession(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Verificação da sessão excedeu o tempo limite')),3000))]);
-   activeSession=sessionCheck?.data?.session||null;
-  }catch(sessionError){console.warn('Verificação de sessão falhou/expirou; libertar o formulário:',sessionError);}
+  try{activeSession=(await db?.auth.getSession())?.data?.session||null;}catch(sessionError){console.warn('Não foi possível confirmar a sessão:',sessionError);}
   if(authenticatedUser || activeSession){
    currentUser=authenticatedUser||activeSession.user;
    // A sessão pode ser válida mesmo que o perfil ainda não tenha sido confirmado.
