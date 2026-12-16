@@ -2464,16 +2464,19 @@ async function init(){
    }
    // A transição visual é controlada por enterApp após confirmar o perfil; evita esconder o login prematuramente no iOS.
   });
-  const {data:{session},error}=await db.auth.getSession();
-  if(error){
-   const detail=String(error.message||error);
-   if(/refresh token|invalid.*token|session.*not found/i.test(detail)){
-    // Não terminar automaticamente a sessão: no iOS isto pode competir com o login seguinte.
-    // Mantém o formulário disponível para o utilizador autenticar novamente.
-    msg('A sessão guardada expirou. Introduz novamente o teu email e palavra-passe para entrar.');
-    return;
-   }
-   throw error;
+  // Safari/iOS pode ficar preso a recuperar um refresh token antigo. Não deixar
+  // essa recuperação bloquear o formulário de autenticação.
+  let session=null;
+  try{
+   const sessionResult=await Promise.race([
+    db.auth.getSession(),
+    new Promise((_,reject)=>setTimeout(()=>reject(new Error('A recuperação da sessão anterior excedeu o tempo limite.')),7000))
+   ]);
+   if(sessionResult.error)throw sessionResult.error;
+   session=sessionResult.data?.session||null;
+  }catch(sessionError){
+   console.warn('Sessão guardada indisponível; mantém o login manual:',sessionError);
+   msg('A sessão anterior não foi recuperada. Podes entrar novamente com o teu email e palavra-passe.');
   }
   if(session && !location.hash.includes('type=recovery')){
    // Restaurar sessão em segundo plano: nunca bloquear o formulário de login à espera
@@ -4120,7 +4123,7 @@ $('downloadPlatformQrBtn').addEventListener('click',()=>{const a=document.create
 
 
 <script>
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=130',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('Atualização da aplicação:',err)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=131',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('Atualização da aplicação:',err)));}
 </script>
 <script src="./platform-language.js?v=1" defer></script>
 <script src="./exercise-language.js?v=2" defer></script>
