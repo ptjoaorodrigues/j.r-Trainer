@@ -1903,6 +1903,10 @@ $('enablePushBtn').addEventListener('click',enablePushNotifications);
 
 async function enterApp(user){
  currentUser=user;
+ document.body.classList.add('authenticated');
+ $('login').classList.add('hidden');
+ $('app').classList.remove('hidden');
+ $('globalSearchWrap')?.classList.remove('hidden');
  const loginStatus=$('loginMsg');
  const showStatus=(text)=>{
   if(loginStatus){loginStatus.textContent=text;loginStatus.style.display='block';loginStatus.style.color='#b45309';}
@@ -1913,7 +1917,7 @@ async function enterApp(user){
  let profileResult;
  try{
   profileResult=await Promise.race([
-   db.from('profiles').select('id,role').eq('id',user.id).maybeSingle(),
+   db.from('profiles').select('id,role,full_name').eq('id',user.id).maybeSingle(),
    new Promise((_,reject)=>setTimeout(()=>reject(new Error('O Supabase demorou demasiado tempo a carregar o perfil. Verifica a ligação e tenta novamente.')),12000))
   ]);
  }catch(e){showStatus('A sessão foi iniciada, mas não foi possível carregar o perfil: '+(e.message||e));throw e;}
@@ -1984,6 +1988,13 @@ $('loginForm').addEventListener('submit',async e=>{
   if(!data?.user)throw new Error('A autenticação não devolveu um utilizador. Tenta novamente.');
   authenticatedUser=data.user;
   currentUser=data.user;
+  // A autenticação já foi confirmada: mostrar imediatamente a área e não deixar o formulário desaparecer para um ecrã branco.
+  document.body.classList.add('authenticated');
+  $('login').classList.add('hidden');
+  $('app').classList.remove('hidden');
+  $('globalSearchWrap')?.classList.remove('hidden');
+  const openingStatus=$('authStatus');
+  if(openingStatus){openingStatus.textContent='Acesso confirmado. A preparar a tua área de treinador…';openingStatus.classList.remove('hidden');openingStatus.style.display='block';}
   msg('Credenciais aceites. A abrir a área de treinador…');
   await enterApp(data.user);
   msg('');
@@ -3428,6 +3439,6 @@ init();
 
 
 <script>
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=108',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('Atualização da aplicação:',err)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=109',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('Atualização da aplicação:',err)));}
 </script>
 <script src="./repdb-library.js?v=2" defer></script>\n</body></html>
