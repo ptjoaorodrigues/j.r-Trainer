@@ -2649,16 +2649,24 @@ $('loginForm').addEventListener('submit',async e=>{
   try{activeSession=(await db?.auth.getSession())?.data?.session||null;}catch(sessionError){console.warn('Não foi possível confirmar a sessão:',sessionError);}
   if(authenticatedUser || activeSession){
    currentUser=authenticatedUser||activeSession.user;
-   // A sessão pode ser válida mesmo que o perfil ainda não tenha sido confirmado.
-   // Não esconder o formulário: permitir nova tentativa e mostrar o erro real.
-   document.body.classList.remove('authenticated');
-   $('login').classList.remove('hidden');
-   $('app').classList.add('hidden');
-   document.getElementById('mobileAppNav')?.remove();
-   document.getElementById('mobileMoreSheet')?.remove();
-   const status=$('loginMsg');
-   if(status)status.textContent='A autenticação foi aceite, mas não foi possível abrir o perfil: '+detail+'. Tenta novamente.';
-   console.error('Sessão autenticada; falha ao confirmar o perfil:',detail);
+   // Se o perfil já foi confirmado, manter a área aberta mesmo que um módulo opcional falhe.
+   if(currentProfile){
+    document.body.classList.add('authenticated');
+    $('login').classList.add('hidden');
+    $('app').classList.remove('hidden');
+    const status=$('authStatus');
+    if(status){status.textContent='Sessão iniciada. Um componente secundário apresentou um erro: '+detail;status.classList.remove('hidden');}
+    console.error('Sessão iniciada; erro num componente secundário:',detail);
+   }else{
+    document.body.classList.remove('authenticated');
+    $('login').classList.remove('hidden');
+    $('app').classList.add('hidden');
+    document.getElementById('mobileAppNav')?.remove();
+    document.getElementById('mobileMoreSheet')?.remove();
+    const status=$('loginMsg');
+    if(status)status.textContent='A autenticação foi aceite, mas não foi possível abrir o perfil: '+detail+'. Tenta novamente.';
+    console.error('Sessão autenticada; falha ao confirmar o perfil:',detail);
+   }
   }else{
    document.body.classList.remove('authenticated');
    $('login').classList.remove('hidden');
