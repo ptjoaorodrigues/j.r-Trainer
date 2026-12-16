@@ -9,12 +9,17 @@
   const categoryNames={strength:'Força',stretching:'Alongamentos',cardio:'Cardio',olympic:'Levantamento olímpico',plyometrics:'Pliometria'};
   const equipmentNames={dumbbell:'Halteres',barbell:'Barra',bodyweight:'Peso corporal',cable:'Polia',machine:'Máquinas',kettlebell:'Kettlebell',resistance_band:'Elásticos',bench:'Banco',ez_bar:'Barra EZ',smith_machine:'Máquinas',stability_ball:'Bola suíça',medicine_ball:'Bola medicinal',foam_roller:'Rolo de espuma',pull_up_bar:'Barra fixa',ab_wheel:'Roda abdominal'};
   const equipmentGroups={
-    'Máquinas':['machine','smith_machine'],
     'Peso corporal':['bodyweight'],
-    'Pesos livres':['dumbbell','barbell','ez_bar','kettlebell'],
-    'Polias':['cable'],
+    'Barra':['barbell','ez_bar'],
+    'Halteres':['dumbbell'],
+    'Kettlebell':['kettlebell'],
+    'TRX / Suspensão':['trx','suspension_trainer','suspension'],
     'Elásticos':['resistance_band'],
-    'Acessórios':['bench','stability_ball','medicine_ball','foam_roller','pull_up_bar','ab_wheel']
+    'Máquinas':['machine','smith_machine'],
+    'Polias':['cable'],
+    'Bancos e barras fixas':['bench','pull_up_bar'],
+    'Bolas':['stability_ball','medicine_ball'],
+    'Acessórios':['foam_roller','ab_wheel']
   };
   function equipmentGroup(value){
     const key=value||'bodyweight';
