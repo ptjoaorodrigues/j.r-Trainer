@@ -1969,6 +1969,24 @@ header.app-header .brand-lockup img{width:148px!important;height:66px!important;
 .quick-access-card small{display:none!important}
 .quick-access-card>b{display:none!important}
 @media(max-width:380px){.quick-access-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.quick-access-card{height:104px!important;min-height:104px!important;padding:9px 5px!important}.quick-access-card strong{font-size:11px!important}}
+
+/* Finalização mobile: atalhos compactos em quadrados e sem barra inferior */
+@media(max-width:800px){
+ .quick-access-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .quick-access-card{height:104px!important;min-height:104px!important;aspect-ratio:1/1!important;padding:9px 6px!important;gap:7px!important}
+ .quick-access-icon{width:34px!important;height:34px!important;flex:0 0 34px!important}
+ .quick-access-card strong{font-size:11px!important;line-height:1.2!important}
+ .mobile-app-nav,.mobile-more-sheet{display:none!important;visibility:hidden!important;pointer-events:none!important}
+ .layout{padding-bottom:0!important}
+ body{padding-bottom:env(safe-area-inset-bottom)!important}
+ .workspace-search-row{display:flex!important;align-items:center!important;justify-content:space-between!important;width:100%!important;gap:10px!important}
+ .workspace-search-row .dashboard-mini-link{flex:0 0 28px!important;margin:0!important}
+ .workspace-search-row .global-search-wrap{flex:1 1 auto!important;min-width:0!important;margin-left:auto!important}
+ .workspace-search-row .global-search-trigger{display:flex!important;align-items:center!important;justify-content:flex-end!important;width:100%!important}
+ .workspace-search-row .global-search-trigger svg{flex:0 0 18px!important;margin-left:auto!important}
+ .workspace-search-row .global-search-trigger span{flex:0 1 auto!important;text-align:right!important}
+}
+
 </style>
 </head>
 <body>
