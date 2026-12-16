@@ -1828,7 +1828,7 @@ async function init(){
    msg('Falta configurar o Project URL e a Publishable key no ficheiro.');return;
  }
  try{
-  db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{storageKey:'jr-trainer-auth-v5',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{storageKey:'jr-trainer-auth-v6',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   db.auth.onAuthStateChange((event, session)=>{
    if(event==='PASSWORD_RECOVERY'){
     $('recoveryBox').classList.remove('hidden');
@@ -1925,6 +1925,12 @@ async function enterApp(user){
  if(error){showStatus('A sessão foi iniciada, mas ocorreu um erro ao consultar o perfil: '+error.message);throw error;}
  if(!profile){const e=new Error('Não existe um perfil associado a esta conta. Contacta o suporte antes de criar outra conta.');showStatus(e.message);throw e;}
  currentProfile=profile;isAdmin=profile.role==='admin';
+ // Ponto de segurança: assim que o perfil é confirmado, garantir que o Dashboard fica visível antes de carregar menus e módulos opcionais.
+ document.body.classList.add('authenticated');
+ $('login').classList.add('hidden');
+ $('app').classList.remove('hidden');
+ try{page('dashboard',false);}catch(navInitError){console.error('Não foi possível ativar o Dashboard:',navInitError);}
+ document.querySelectorAll('.admin-only').forEach(el=>el.classList.toggle('hidden',!isAdmin));
  // Mostrar a área assim que a autenticação e o perfil estão confirmados. Os elementos opcionais do painel não podem devolver o utilizador ao login.
  document.body.classList.add('authenticated');
  $('login').classList.add('hidden');$('app').classList.remove('hidden');$('globalSearchWrap')?.classList.remove('hidden');
@@ -3439,6 +3445,6 @@ init();
 
 
 <script>
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=110',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('Atualização da aplicação:',err)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=111',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('Atualização da aplicação:',err)));}
 </script>
 <script src="./repdb-library.js?v=2" defer></script>\n</body></html>
