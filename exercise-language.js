@@ -46,8 +46,9 @@
   },
   setLanguage:lang=>{
    current=['pt','en','es'].includes(lang)?lang:'pt';preparation=null;
+   const search=$('exerciseSearch');if(search)search.placeholder=current==='en'?'Search exercise name…':current==='es'?'Buscar ejercicio…':'Escreve o nome do exercício…';
    api.prepare(window.jrCurrentExercises||[]);
-   const search=$('exerciseSearch');if(search)search.dispatchEvent(new Event('input',{bubbles:true}));
+   if(search)search.dispatchEvent(new Event('input',{bubbles:true}));
    if(typeof window.jrRenderRepdb==='function')window.jrRenderRepdb();
   }
  };
