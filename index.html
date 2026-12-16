@@ -1268,6 +1268,26 @@ body.jr-compact main table th,body.jr-compact main table td{padding:8px!importan
 .workout-duplicate-modal select{width:100%;min-height:44px;padding:9px 11px;border:1px solid #dfe5dd;border-radius:10px;background:#fff;color:#243b30}
 .workout-duplicate-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
 .workout-duplicate-actions button{min-width:105px}
+
+/* Lista compacta e expansível de planos de treino */
+.workout-list-scroll{max-height:460px;overflow-y:auto;overscroll-behavior:contain;border:1px solid #e6e9e2;border-radius:14px;background:#fff;padding:6px;scrollbar-width:thin}
+.workout-accordion.workout-card{margin:0 0 6px;padding:0;border:1px solid #e8e3da;border-radius:10px;box-shadow:none;background:#fff}
+.workout-accordion.workout-card:last-child{margin-bottom:0}
+.workout-accordion.workout-card:before{width:3px}
+.workout-compact-summary{display:flex;align-items:center;gap:10px;min-height:58px;padding:9px 12px;cursor:pointer;list-style:none}
+.workout-compact-summary::-webkit-details-marker{display:none}
+.workout-compact-icon{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;background:#e9eee8;color:var(--green);font-size:19px}
+.workout-compact-main{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.workout-compact-main strong{overflow:hidden;color:var(--green);font-size:13px;text-overflow:ellipsis;white-space:nowrap}
+.workout-compact-main small{overflow:hidden;color:#788076;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+.workout-compact-chevron{flex:none;color:#718174;font-size:20px;transition:transform .2s}
+.workout-accordion[open] .workout-compact-chevron{transform:rotate(180deg)}
+.workout-expanded-content{padding:0 12px 12px;border-top:1px solid #f0eee8}
+.workout-expanded-content .workout-plan-summary{margin:10px 0}
+.workout-expanded-content .workout-exercise-list{margin-bottom:8px}
+.workout-expanded-content .workout-admin-actions{padding:8px 0 0}
+.workout-accordion[open]{background:#fff}
+@media(max-width:600px){.workout-list-scroll{max-height:400px;padding:5px}.workout-compact-summary{min-height:54px;padding:8px 9px}.workout-compact-main strong{font-size:12px}}
 </style>
 </head>
 <body>
@@ -2314,7 +2334,7 @@ function render(){
  $('paymentList').innerHTML=payments.map(p=>`<tr><td>${esc(studentName(p.student_id))}</td><td>${esc(p.payment_date)}</td><td>${esc(p.description)}</td><td>${Number(p.amount||0).toFixed(2)} €</td><td><button type="button" class="secondary" data-edit-payment="${esc(p.id)}">Editar</button> <button type="button" class="danger" data-delete-payment="${esc(p.id)}">Eliminar</button></td></tr>`).join('');
  renderMonthlyFinance();
  renderPaymentReminders();
-  $('workoutList').innerHTML=workouts.map(w=>{
+  $('workoutList').innerHTML=workouts.length?'<div class="workout-list-scroll">'+workouts.map(w=>{
   const detail=(w.notes||w.details||'').trim();
   const lines=detail.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
   const items=lines.map((line,index)=>{
@@ -2328,8 +2348,8 @@ function render(){
    return `<article class="workout-exercise"><div class="workout-exercise-number">${String(index+1).padStart(2,'0')}</div><div class="workout-exercise-body"><h4>${esc(title)}</h4>${pills.length?`<div class="workout-prescription-pills">${pills.map(p=>`<span>${esc(p)}</span>`).join('')}</div>`:''}<p>${esc(line)}</p></div></article>`;
   }).join('');
   const done=workoutCompletions.filter(c=>c.plan_id===w.id).sort((a,b)=>new Date(b.completed_at)-new Date(a.completed_at));const lastDone=done[0];const doneInfo=lastDone?`<div class="workout-last-done">✓ Último treino realizado: ${new Date(lastDone.completed_at).toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'})}</div>`:'';const completeAction=!isAdmin?`<button type="button" class="primary workout-done-button" data-workout-done="${esc(w.id)}">Registar treino realizado</button>`:'';const adminActions=isAdmin?`<div class="workout-admin-actions"><button type="button" class="secondary" data-workout-edit="${esc(w.id)}">✎ Editar</button><button type="button" class="secondary" data-workout-duplicate="${esc(w.id)}">⧉ Duplicar</button><button type="button" class="danger" data-workout-delete="${esc(w.id)}">Apagar</button></div>`:'';
-  return `<article class="workout-card"><div class="workout-card-heading"><div class="workout-heading-icon">♧</div><div class="workout-heading-text"><span class="workout-eyebrow">O TEU TREINO</span><h3>${esc(w.name||'Plano de treino')}</h3>${isAdmin?`<p>Aluno: <strong>${esc(studentName(w.student_id))}</strong></p>`:''}</div></div><div class="workout-plan-summary"><span>▤ ${lines.length} ${lines.length===1?'exercício / bloco':'exercícios / blocos'}</span><span>Dia: ${esc(w.training_day||'Não definido')}</span></div><div class="workout-exercise-list">${items||'<p class="muted">O teu personal trainer ainda não adicionou os exercícios a este plano.</p>'}</div>${doneInfo}${completeAction}${adminActions}</article>`;
- }).join('')||'<div class="workout-empty"><div class="workout-empty-icon">♧</div><h3>Ainda não tens planos disponíveis</h3><p>Quando o teu personal trainer preparar o teu treino, vais encontrá-lo aqui.</p></div>';
+  return `<details class="workout-card workout-accordion"><summary class="workout-compact-summary"><span class="workout-compact-icon">♧</span><span class="workout-compact-main"><strong>${esc(w.name||'Plano de treino')}</strong><small>${isAdmin?esc(studentName(w.student_id))+' · ':''}${esc(w.training_day||'Dia não definido')} · ${lines.length} ${lines.length===1?'exercício':'exercícios'}</small></span><span class="workout-compact-chevron">⌄</span></summary><div class="workout-expanded-content"><div class="workout-plan-summary"><span>▤ ${lines.length} ${lines.length===1?'exercício / bloco':'exercícios / blocos'}</span><span>Dia: ${esc(w.training_day||'Não definido')}</span></div><div class="workout-exercise-list">${items||'<p class="muted">O teu personal trainer ainda não adicionou os exercícios a este plano.</p>'}</div>${doneInfo}${completeAction}${adminActions}</div></details>`;
+ }).join('')+'</div>':'<div class="workout-empty"><div class="workout-empty-icon">♧</div><h3>Ainda não tens planos disponíveis</h3><p>Quando o teu personal trainer preparar o teu treino, vais encontrá-lo aqui.</p></div>';
  const completionRows=workoutCompletions.map(c=>{const plan=workouts.find(w=>w.id===c.plan_id);return {c,plan}}).filter(x=>x.plan).slice(0,30);
  if($('workoutCompletionAdmin'))$('workoutCompletionAdmin').innerHTML=completionRows.length?completionRows.map(({c,plan})=>`<div class="workout-completion-row"><div><strong>${esc(studentName(c.student_id))}</strong><p>${esc(plan.name)} · ${new Date(c.completed_at).toLocaleString('pt-PT',{dateStyle:'medium',timeStyle:'short'})}</p></div><span class="workout-completion-check">✓ Realizado</span></div>`).join(''):'<p class="muted">Ainda não existem registos de treinos realizados.</p>';
  if($('workoutCompletionStudent'))$('workoutCompletionStudent').innerHTML=completionRows.length?completionRows.filter(x=>!isAdmin?x.c.student_id===students[0]?.id:true).map(({c,plan})=>`<div class="workout-completion-row"><div><strong>${esc(plan.name)}</strong><p>${new Date(c.completed_at).toLocaleString('pt-PT',{dateStyle:'medium',timeStyle:'short'})}</p></div><span class="workout-completion-check">✓ Realizado</span></div>`).join(''):'<p class="muted">Ainda não registaste nenhum treino concluído.</p>';
@@ -3143,6 +3163,6 @@ init();
 
 
 <script>
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=98',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('Atualização da aplicação:',err)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=99',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('Atualização da aplicação:',err)));}
 </script>
 <script src="./repdb-library.js?v=2" defer></script>\n</body></html>
