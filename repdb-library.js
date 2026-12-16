@@ -39,6 +39,7 @@
   const equipmentNamesEN={dumbbell:'Dumbbells',barbell:'Barbell',bodyweight:'Bodyweight',cable:'Cable',machine:'Machines',kettlebell:'Kettlebell',resistance_band:'Resistance bands',bench:'Bench',ez_bar:'EZ bar',smith_machine:'Smith machine',stability_ball:'Stability ball',medicine_ball:'Medicine ball',foam_roller:'Foam roller',pull_up_bar:'Pull-up bar',ab_wheel:'Ab wheel'};
   const muscleNamesEN={chest:'Chest',back:'Back',shoulders:'Shoulders',biceps:'Biceps',triceps:'Triceps',quadriceps:'Quadriceps',hamstrings:'Hamstrings',glutes:'Glutes',abdominals:'Abdominals',calves:'Calves',forearms:'Forearms',full_body:'Full body',adductors:'Adductors',abductors:'Abductors',lats:'Lats',traps:'Traps',lower_back:'Lower back'};
   const equipmentGroupsEN={'Bodyweight':['bodyweight'],'Barbell':['barbell','ez_bar'],'Dumbbells':['dumbbell'],'Kettlebell':['kettlebell'],'TRX / Suspension':['trx','suspension_trainer','suspension'],'Resistance bands':['resistance_band'],'Machines':['machine','smith_machine'],'Cables':['cable'],'Benches and pull-up bars':['bench','pull_up_bar'],'Balls':['stability_ball','medicine_ball'],'Accessories':['foam_roller','ab_wheel']};
+  const equipmentGroupLabelsEN={'Peso corporal':'Bodyweight','Barra':'Barbell','Halteres':'Dumbbells','Kettlebell':'Kettlebell','TRX / Suspensão':'TRX / Suspension','Elásticos':'Resistance bands','Máquinas':'Machines','Polias':'Cables','Bancos e barras fixas':'Benches and pull-up bars','Bolas':'Balls','Acessórios':'Accessories'};
   const equipmentGroupNamesEN={'Peso corporal':'Bodyweight','Barra':'Barbell','Halteres':'Dumbbells','Kettlebell':'Kettlebell','TRX / Suspensão':'TRX / Suspension','Elásticos':'Resistance bands','Máquinas':'Machines','Polias':'Cables','Bancos e barras fixas':'Benches and pull-up bars','Bolas':'Balls','Acessórios':'Accessories'};
 
   function translateSpanish(value,isName){
@@ -158,7 +159,7 @@
       render();
       translateExerciseNames(all).then(()=>{
         const failed=all.filter(x=>x._translationFailed).length;
-        $('repdbStatus').textContent='Biblioteca carregada. Nomes, grupos musculares, equipamento e conteúdos em português de Portugal.'+(failed?' Alguns nomes não puderam ser traduzidos nesta ligação.':'')+' Os planos e exercícios já guardados foram preservados.';
+        $('repdbStatus').textContent=exerciseLanguage()==='en'?'Library loaded. English exercise names are available.'+(failed?' Some names could not be translated on this connection.':'')+' Existing plans and saved exercises were preserved.':'Biblioteca carregada. Nomes, grupos musculares, equipamento e conteúdos em português de Portugal.'+(failed?' Alguns nomes não puderam ser traduzidos nesta ligação.':'')+' Os planos e exercícios já guardados foram preservados.';
         render();
       }).catch(()=>{$('repdbStatus').textContent='Biblioteca carregada. Alguns nomes podem não ter sido traduzidos; podes pesquisar e filtrar os exercícios normalmente.';});
     }catch(error){
