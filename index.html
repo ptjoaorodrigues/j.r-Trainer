@@ -1912,10 +1912,7 @@ $('enablePushBtn').addEventListener('click',enablePushNotifications);
 
 async function enterApp(user){
  currentUser=user;
- document.body.classList.add('authenticated');
- $('login').classList.add('hidden');
- $('app').classList.remove('hidden');
- $('globalSearchWrap')?.classList.remove('hidden');
+ // Manter o formulário visível até confirmar que o perfil existe e foi carregado.
  const loginStatus=$('loginMsg');
  const showStatus=(text)=>{
   if(loginStatus){loginStatus.textContent=text;loginStatus.style.display='block';loginStatus.style.color='#b45309';}
@@ -2003,14 +2000,7 @@ $('loginForm').addEventListener('submit',async e=>{
   if(!data?.user)throw new Error('A autenticação não devolveu um utilizador. Tenta novamente.');
   authenticatedUser=data.user;
   currentUser=data.user;
-  // A autenticação já foi confirmada: mostrar imediatamente a área e não deixar o formulário desaparecer para um ecrã branco.
-  document.body.classList.add('authenticated');
-  $('login').classList.add('hidden');
-  $('app').classList.remove('hidden');
-  $('globalSearchWrap')?.classList.remove('hidden');
-  const openingStatus=$('authStatus');
-  if(openingStatus){openingStatus.textContent='Acesso confirmado. A preparar a tua área de treinador…';openingStatus.classList.remove('hidden');openingStatus.style.display='block';}
-  msg('Credenciais aceites. A abrir a área de treinador…');
+  msg('Credenciais aceites. A confirmar o perfil da tua área…');
   await enterApp(data.user);
   msg('');
  }catch(error){
@@ -2021,14 +2011,18 @@ $('loginForm').addEventListener('submit',async e=>{
   try{activeSession=(await db?.auth.getSession())?.data?.session||null;}catch(sessionError){console.warn('Não foi possível confirmar a sessão:',sessionError);}
   if(authenticatedUser || activeSession){
    currentUser=authenticatedUser||activeSession.user;
-   document.body.classList.add('authenticated');
-   $('login').classList.add('hidden');
-   $('app').classList.remove('hidden');
-   $('globalSearchWrap')?.classList.remove('hidden');
-   const status=$('authStatus');
-   if(status){status.textContent='A tua autenticação foi aceite. A área está aberta, mas ocorreu um erro ao preparar alguns elementos: '+detail;status.classList.remove('hidden');status.style.display='block';}
-   console.error('Sessão autenticada; erro na preparação da área:',detail);
-  }else{  document.body.classList.remove('authenticated');
+   // A sessão pode ser válida mesmo que o perfil ainda não tenha sido confirmado.
+   // Não esconder o formulário: permitir nova tentativa e mostrar o erro real.
+   document.body.classList.remove('authenticated');
+   $('login').classList.remove('hidden');
+   $('app').classList.add('hidden');
+   document.getElementById('mobileAppNav')?.remove();
+   document.getElementById('mobileMoreSheet')?.remove();
+   const status=$('loginMsg');
+   if(status)status.textContent='A autenticação foi aceite, mas não foi possível abrir o perfil: '+detail+'. Tenta novamente.';
+   console.error('Sessão autenticada; falha ao confirmar o perfil:',detail);
+  }else{
+   document.body.classList.remove('authenticated');
    $('login').classList.remove('hidden');
    $('app').classList.add('hidden');
    document.getElementById('mobileAppNav')?.remove();
