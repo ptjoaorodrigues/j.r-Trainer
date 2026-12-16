@@ -1946,41 +1946,46 @@ function renderAdminAvailability(studentId){
 $('availabilityStudent')?.addEventListener('change',e=>renderAdminAvailability(e.target.value));
 $('adminAvailabilityForm')?.addEventListener('submit',async e=>{
  e.preventDefault();
- if(!isAdmin){alert('Apenas o treinador pode registar disponibilidades.');return;}
+ const status=$('availabilityStatus');
+ const btn=$('saveAvailabilityBtn');
  const form=e.currentTarget;
- const studentId=$('availabilityStudent').value;
- if(!studentId){$('availabilityStatus').textContent='Seleciona primeiro um aluno.';return;}
+ const studentId=String($('availabilityStudent')?.value||'').trim();
+ if(!db){status.textContent='A ligação à base de dados ainda não está pronta. Atualiza a página e tenta novamente.';return;}
+ if(!isAdmin){status.textContent='Apenas o treinador pode registar disponibilidades.';return;}
+ if(!studentId){status.textContent='Seleciona primeiro um aluno.';return;}
  const days=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
  const selected=[];
- try{
-  for(let d=0;d<7;d++){
-   const on=form.querySelector('[data-avail-day="'+d+'"]').checked;
-   const a=form.querySelector('[data-avail-start="'+d+'"]').value;
-   const b=form.querySelector('[data-avail-end="'+d+'"]').value;
-   if(on){
-    if(!a||!b||b<=a)throw Error('Confirma o intervalo de '+days[d]+'.');
-    selected.push({student_id:studentId,weekday:d,start_time:a,end_time:b,updated_at:new Date().toISOString()});
-   }
+ for(let d=0;d<7;d++){
+  const day=form.querySelector('[data-avail-day="'+d+'"]');
+  const start=form.querySelector('[data-avail-start="'+d+'"]');
+  const finish=form.querySelector('[data-avail-end="'+d+'"]');
+  if(!day||!start||!finish){status.textContent='Não foi possível ler os campos da disponibilidade. Atualiza a página e tenta novamente.';return;}
+  if(day.checked){
+   if(!start.value||!finish.value||finish.value<=start.value){status.textContent='Confirma o intervalo de '+days[d]+'. A hora final tem de ser posterior à hora inicial.';return;}
+   selected.push({student_id:studentId,weekday:d,start_time:start.value,end_time:finish.value,updated_at:new Date().toISOString()});
   }
-  if(!selected.length)throw Error('Seleciona pelo menos um dia e define o respetivo horário.');
- }catch(err){
-  $('availabilityStatus').textContent=err.message||'Verifica os horários selecionados.';
-  return;
  }
- const btn=$('saveAvailabilityBtn');
  btn.disabled=true;
- $('availabilityStatus').textContent='A guardar disponibilidade…';
+ status.textContent='A guardar disponibilidade…';
  try{
-  const {error:upsertError}=await db.from('student_availability').upsert(selected,{onConflict:'student_id,weekday'});
-  if(upsertError)throw upsertError;
-  const keep=selected.map(x=>x.weekday);
-  const {error:deleteError}=await db.from('student_availability').delete().eq('student_id',studentId).not('weekday','in','('+keep.join(',')+')');
-  if(deleteError)throw deleteError;
+  const {data:existing,error:readError}=await db.from('student_availability').select('weekday').eq('student_id',studentId);
+  if(readError)throw readError;
+  if(selected.length){
+   const {error:upsertError}=await db.from('student_availability').upsert(selected,{onConflict:'student_id,weekday'});
+   if(upsertError)throw upsertError;
+  }
+  const keep=new Set(selected.map(x=>Number(x.weekday)));
+  const remove=(existing||[]).map(x=>Number(x.weekday)).filter(d=>!keep.has(d));
+  if(remove.length){
+   const {error:deleteError}=await db.from('student_availability').delete().eq('student_id',studentId).in('weekday',remove);
+   if(deleteError)throw deleteError;
+  }
   weeklyAvailability=await rows('student_availability',db.from('student_availability').select('*'));
   renderAdminAvailability(studentId);
-  $('availabilityStatus').textContent='Disponibilidade guardada com sucesso ('+selected.length+' dia(s)).';
+  status.textContent=selected.length?'Disponibilidade guardada com sucesso ('+selected.length+' dia(s)).':'Disponibilidade removida para este aluno.';
  }catch(err){
-  $('availabilityStatus').textContent='Não foi possível guardar: '+(err.message||'Erro de ligação ou permissões. Tenta novamente.');
+  console.error('Erro ao guardar disponibilidade:',err);
+  status.textContent='Não foi possível guardar: '+(err.message||err.details||err.hint||'Erro de ligação ou permissões.');
  }finally{
   btn.disabled=false;
  }
