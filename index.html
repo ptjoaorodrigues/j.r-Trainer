@@ -2534,18 +2534,18 @@ function render(){
  renderPaymentReminders();
   $('workoutList').innerHTML=workouts.length?'<div class="workout-list-scroll">'+workouts.map(w=>{
   const detail=(w.notes||w.details||'').trim();
-  const lines=detail.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
+  const lines=detail.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
   const items=lines.map((line,index)=>{
-   const separator=line.match(/\\s+[—–-]\\s+|:\\s+/);
+   const separator=line.match(/\s+[—–-]\s+|:\s+/);
    const title=(separator?line.slice(0,separator.index):line).trim();
-   const prescription=separator?line.slice(separator.index).replace(/^\\s+[—–-]\\s+|^:\\s+/,''): '';
-   const sets=prescription.match(/(\\d+)\\s*(?:séries|series|sets)\\b/i);
-   const reps=prescription.match(/(?:x|×)\\s*(\\d+)\\s*(?:repetições|reps)?/i);
-   const load=prescription.match(/Carga:\\s*([^·]+)/i);
-   const rest=prescription.match(/Descanso:\\s*(\\d+)\\s*(?:s|seg|segundos)?/i);
-   const tempo=prescription.match(/Cadência:\\s*([^·]+)/i);
-   const notes=prescription.match(/Notas:\\s*(.*?)(?=\\s*·|$)/i);
-   const pills=[sets?sets[1]+' séries':'',reps?reps[1]+' repetições':'',load?load[1].trim():'',rest?rest[1]+' s pausa':'',tempo?tempo[1].trim()+' cadência':''].filter(Boolean);
+   const prescription=separator?line.slice(separator.index).replace(/^\s+[—–-]\s+|^:\s+/,''): '';
+   const sets=prescription.match(/(\d+)\s*(?:séries|series|sets)\b/i);
+   const reps=prescription.match(/(?:x|×)\s*(\d+)\s*(?:repetições|reps)?/i);
+   const load=prescription.match(/Carga:\s*([^·]+)/i);
+   const rest=prescription.match(/Descanso:\s*(\d+)\s*(?:s|seg|segundos)?/i);
+   const tempo=prescription.match(/Cadência:\s*([^·]+)/i);
+   const notes=prescription.match(/Notas:\s*(.*?)(?=\s*·|$)/i);
+   const pills=[sets?sets[1]+' séries':'',reps?reps[1]+' repetições':'',load?load[1].trim():'',rest?rest[1]+' s descanso':'',tempo?tempo[1].trim()+' cadência':''].filter(Boolean);
    const extra=notes&&notes[1].trim()?'<details class="workout-exercise-notes"><summary>Ver instruções</summary><p>'+esc(notes[1].trim())+'</p></details>':'';
    return `<article class="workout-exercise"><div class="workout-exercise-number">${String(index+1).padStart(2,'0')}</div><div class="workout-exercise-body"><h4>${esc(title)}</h4>${pills.length?`<div class="workout-prescription-pills">${pills.map(p=>`<span>${esc(p)}</span>`).join('')}</div>`:''}${extra}</div></article>`;
   }).join('');
