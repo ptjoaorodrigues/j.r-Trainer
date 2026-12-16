@@ -48,7 +48,7 @@
     if(translationCache.has(key))return translationCache.get(key);
     const cached=readTranslationCache(key);if(cached){translationCache.set(key,cached);return cached;}
     const endpoint='https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=pt-PT&dt=t&q='+encodeURIComponent(source);
-    const response=await fetch(endpoint,{cache:'force-cache'});if(!response.ok)throw new Error('Serviço de tradução indisponível.');
+    const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),9000);let response;try{response=await fetch(endpoint,{cache:'force-cache',signal:controller.signal});}finally{clearTimeout(timeout);}if(!response.ok)throw new Error('Serviço de tradução indisponível.');
     const data=await response.json();
     const result=Array.isArray(data&&data[0])?data[0].map(part=>part&&part[0]||'').join('').trim():'';
     if(!result)throw new Error('Tradução vazia.');
@@ -56,7 +56,7 @@
   }
   async function translateExerciseNames(items){
     let index=0;
-    await Promise.all(Array.from({length:5},async()=>{while(index<items.length){const item=items[index++];try{item._namePT=await translateRemote(item.name_es||item.name_en||item.id);}catch(error){try{item._namePT=await translateRemote(item.name_en||item.name_es||item.id);}catch(secondError){item._namePT='Exercício '+item.id;item._translationFailed=true;}}}}));
+    await Promise.all(Array.from({length:5},async()=>{while(index<items.length){const item=items[index++];try{item._namePT=await translateRemote(item.name_es||item.name_en||item.id);}catch(error){try{item._namePT=await translateRemote(item.name_en||item.name_es||item.id);}catch(secondError){item._namePT=translateSpanish(item.name_en||item.name_es||'Exercício '+item.id,true);item._translationFailed=true;}}}}));
   }
   function translate(value,map){return map[value]||String(value||'').replace(/_/g,' ');}
   function imageUrl(path){if(!path)return '';try{return new URL(path,IMAGE_BASE).href;}catch{return '';}}
@@ -100,16 +100,18 @@
       const data=await response.json();
       if(!Array.isArray(data.exercises)||!data.exercises.length)throw new Error('O ficheiro recebido não tem a lista de exercícios esperada.');
       all=data.exercises;
-      $('repdbStatus').textContent='A traduzir os nomes dos exercícios para português de Portugal…';
-      await translateExerciseNames(all);
       const categories=[...new Set(all.map(x=>x.category).filter(Boolean))].sort();
       const equipment=Object.keys(equipmentGroups);
       $('repdbMuscle').innerHTML='<option value="">Todos os músculos</option>'+muscleFilters.map(([value,label])=>'<option value="'+esc(value)+'">'+esc(label)+'</option>').join('');
       $('repdbCategory').innerHTML='<option value="">Todas as categorias</option>'+categories.map(x=>'<option value="'+esc(x)+'">'+esc(translate(x,categoryNames))+'</option>').join('');
       $('repdbEquipment').innerHTML='<option value="">Todos os equipamentos</option>'+equipment.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');
-      const failed=all.filter(x=>x._translationFailed).length;
-      $('repdbStatus').textContent='Biblioteca carregada. Nomes, grupos musculares, equipamento e conteúdos em português de Portugal.'+(failed?' Alguns nomes não puderam ser traduzidos nesta ligação.':'')+' Os planos e exercícios já guardados foram preservados.';
+      $('repdbStatus').textContent='Biblioteca carregada. A preparar nomes em português de Portugal…';
       render();
+      translateExerciseNames(all).then(()=>{
+        const failed=all.filter(x=>x._translationFailed).length;
+        $('repdbStatus').textContent='Biblioteca carregada. Nomes, grupos musculares, equipamento e conteúdos em português de Portugal.'+(failed?' Alguns nomes não puderam ser traduzidos nesta ligação.':'')+' Os planos e exercícios já guardados foram preservados.';
+        render();
+      }).catch(()=>{$('repdbStatus').textContent='Biblioteca carregada. Alguns nomes podem não ter sido traduzidos; podes pesquisar e filtrar os exercícios normalmente.';});
     }catch(error){
       $('repdbStatus').textContent='Não foi possível carregar a biblioteca RepDB. Verifica a ligação à internet e tenta novamente. '+error.message;
       $('repdbResults').innerHTML='<button type="button" class="secondary" id="repdbRetry">Tentar novamente</button>';
