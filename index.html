@@ -1948,6 +1948,17 @@ header.app-header .header-top-actions{position:relative!important;z-index:2!impo
 }
 @media(max-width:380px){.quick-access-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.quick-access-card{gap:7px!important}.quick-access-icon{width:34px!important;height:34px!important;flex-basis:34px!important}}
 
+
+/* Ajuste de cabeçalho, marca e navegação móvel solicitado */
+.brand-lockup img{object-fit:contain!important;object-position:center!important}
+header.app-header .brand-lockup img{width:148px!important;height:66px!important;object-position:center!important}
+.workspace-search-row{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}
+.workspace-search-row .global-search-wrap{display:block!important;order:2!important;margin-left:auto!important;flex:0 1 420px!important;min-width:0!important}
+.workspace-search-row .global-search-trigger{width:100%!important;justify-content:flex-end!important}
+.workspace-search-row .global-search-trigger span{display:inline!important}
+.workspace-search-row .dashboard-mini-link{order:1!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;width:26px!important;height:26px!important;flex:0 0 26px!important;border:0!important;border-radius:7px!important;background:#edf2eb!important;color:var(--green)!important;padding:4px!important}
+.workspace-search-row .dashboard-mini-link svg{width:16px!important;height:16px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+@media(max-width:800px){.mobile-app-nav{display:none!important}.layout{padding-bottom:calc(18px + env(safe-area-inset-bottom))!important}header.app-header .brand-lockup img{width:142px!important;height:62px!important}.workspace-search-row{gap:8px!important}.workspace-search-row .global-search-wrap{flex:1 1 auto!important}.workspace-search-row .global-search-trigger{padding:8px 10px!important}.workspace-search-row .global-search-trigger span{display:block!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}}
 </style>
 </head>
 <body>
@@ -1959,6 +1970,7 @@ header.app-header .header-top-actions{position:relative!important;z-index:2!impo
  </div>
 </header>
 <div class="workspace-search-row">
+ <button type="button" class="dashboard-mini-link" aria-label="Dashboard" title="Dashboard" onclick="page('dashboard')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></button>
  <div class="global-search-wrap hidden" id="globalSearchWrap">
   <button type="button" id="globalSearchOpen" class="global-search-trigger" aria-label="Pesquisar na plataforma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span>Pesquisar alunos, sessões, pagamentos…</span><kbd>⌘ K</kbd></button>
   <div id="globalSearchPanel" class="global-search-panel hidden">
