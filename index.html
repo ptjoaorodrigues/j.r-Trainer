@@ -1987,6 +1987,30 @@ header.app-header .brand-lockup img{width:148px!important;height:66px!important;
  .workspace-search-row .global-search-trigger span{flex:0 1 auto!important;text-align:right!important}
 }
 
+
+/* Correção final: tiles compactos e ordem dos pares no acesso rápido */
+@media(max-width:800px){
+ .quick-access-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .quick-access-card{height:78px!important;min-height:78px!important;aspect-ratio:auto!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;padding:8px 9px!important;gap:8px!important}
+ .quick-access-card:nth-child(1){order:1}
+ .quick-access-card:nth-child(2){order:2}
+ .quick-access-card:nth-child(3){order:3}
+ .quick-access-card:nth-child(4){order:4}
+ .quick-access-card:nth-child(6){order:5}
+ .quick-access-card:nth-child(5){order:6}
+ .quick-access-card:nth-child(7){order:7}
+ .quick-access-card:nth-child(8){order:8}
+ .quick-access-card:nth-child(9){order:9}
+ .quick-access-card:nth-child(10){order:10}
+ .quick-access-icon{width:30px!important;height:30px!important;flex:0 0 30px!important}
+ .quick-access-card strong{font-size:11px!important;line-height:1.2!important}
+ .workspace-search-row .global-search-trigger{gap:7px!important}
+ .workspace-search-row .global-search-trigger svg{margin-left:auto!important}
+ .workspace-search-row .global-search-trigger span{text-align:right!important}
+ .mobile-app-nav,.mobile-more-sheet{display:none!important}
+ .layout{padding-bottom:0!important}
+}
+
 </style>
 </head>
 <body>
@@ -4096,7 +4120,7 @@ $('downloadPlatformQrBtn').addEventListener('click',()=>{const a=document.create
 
 
 <script>
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=128',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('Atualização da aplicação:',err)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=129',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('Atualização da aplicação:',err)));}
 </script>
 <script src="./platform-language.js?v=1" defer></script>
 <script src="./exercise-language.js?v=2" defer></script>
