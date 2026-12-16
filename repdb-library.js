@@ -134,7 +134,7 @@
       const tips=lang==='en'?(ex.tips_en||[]):(ex._tipsPT||[]);
       const imageHtml=images.length?'<div class="repdb-images">'+images.map((url,i)=>'<img loading="lazy" src="'+esc(url)+'" alt="'+name+(i?(lang==='en'?' — end position':' — posição final'):(lang==='en'?' — start position':' — posição inicial'))+'">').join('')+'</div>':'';
       const steps=instruction.length?'<ol>'+instruction.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>':'<p class="muted">'+(lang==='en'?'Instructions are not available yet.':'Abre este exercício para carregar as instruções em português.')+'</p>';
-      const tipsHtml=tips.length?'<p><strong>'+(lang==='en'?'Tips:':'Dicas:')+'</strong> '+tips.map(esc).join(' · ')+'</p>':'';
+      const tipsHtml=tips.length?'<p class="repdb-tips"><strong>'+(lang==='en'?'Tips:':'Dicas:')+'</strong> '+tips.map(esc).join(' · ')+'</p>':'';
       return '<article class="exercise exercise-library-item repdb-item"><button type="button" class="exercise-library-name repdb-toggle" aria-expanded="false" data-repdb-id="'+id+'"><span>'+name+'</span><span class="exercise-library-chevron" aria-hidden="true">⌄</span></button><div class="exercise-library-video repdb-detail hidden">'+imageHtml+'<p class="muted">'+esc(category)+' · '+esc(equipment)+(muscles?' · '+esc(muscles):'')+'</p>'+steps+tipsHtml+'</div></article>';
     }).join('')||'<p class="muted">'+(lang==='en'?'No exercises match these filters.':'Não foram encontrados exercícios com estes filtros.')+'</p>';
   }
@@ -195,7 +195,7 @@
           const oldList=detailBody.querySelector('ol');
           if(oldList)oldList.innerHTML=detailInstructions.map(x=>'<li>'+esc(x)+'</li>').join('');
           else if(detailInstructions.length){const p=detailBody.querySelector('p.muted');if(p)p.outerHTML='<ol>'+detailInstructions.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>';}
-          if(detailTips.length){const p=document.createElement('p');p.innerHTML='<strong>'+(english?'Tips:':'Dicas:')+'</strong> '+detailTips.map(esc).join(' · ');detailBody.appendChild(p);}
+          detailBody.querySelector('.repdb-tips')?.remove();if(detailTips.length){const p=document.createElement('p');p.className='repdb-tips';p.innerHTML='<strong>'+(english?'Tips:':'Dicas:')+'</strong> '+detailTips.map(esc).join(' · ');detailBody.appendChild(p);}
           item.dataset.translated='yes';
         }catch(error){item.dataset.translated='error';const p=document.createElement('p');p.className='muted';p.textContent='Não foi possível carregar a tradução. Verifica a ligação e tenta novamente.';detail.appendChild(p);}
       }
