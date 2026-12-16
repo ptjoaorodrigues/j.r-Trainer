@@ -1122,19 +1122,31 @@ body.jr-dark{background:#171d19!important;color:#e7ece7!important}body.jr-dark m
  }
 }
 
-\n/* RepDB — lista compacta e com scroll interno */
-#repdbLibrary #repdbResults{max-height:390px;overflow-y:auto;border:1px solid #dfe7df;border-radius:12px;background:#fff;padding:5px 10px;overscroll-behavior:contain}
+\n/* RepDB — estrutura isolada, sem sobreposição entre filtros e resultados */
+#repdbLibrary{display:block;position:relative;isolation:isolate;overflow:visible}
+#repdbLibrary>.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;align-items:start}
+#repdbLibrary>.grid>div{min-width:0;display:flex;flex-direction:column}
+#repdbLibrary label{display:block;line-height:1.35;margin:0 0 5px}
+#repdbLibrary input,#repdbLibrary select{display:block;width:100%;min-width:0;margin:0 0 12px}
+#repdbLibrary #repdbStatus,#repdbLibrary #repdbCount{display:block;position:static;margin:8px 0;line-height:1.4}
+#repdbLibrary #repdbResults{display:block;position:relative;isolation:isolate;contain:layout paint;box-sizing:border-box;width:100%;height:340px;max-height:340px;overflow-x:hidden;overflow-y:auto;border:1px solid #dfe7df;border-radius:12px;background:#fff;padding:5px 10px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #repdbLibrary #repdbResults:empty{display:none}
-#repdbLibrary .repdb-item{margin:0;padding:0;overflow:hidden;border:0;border-bottom:1px solid #edf0ec;border-radius:0}
+#repdbLibrary .repdb-item{display:block;position:relative;width:100%;min-height:0;margin:0;padding:0;overflow:hidden;border:0;border-bottom:1px solid #edf0ec;border-radius:0}
 #repdbLibrary .repdb-item:last-child{border-bottom:0}
-#repdbLibrary .repdb-toggle{font-size:13px;min-height:38px;padding:10px 7px;background:transparent;border-radius:6px}
+#repdbLibrary .repdb-toggle{display:flex;position:relative;width:100%;min-height:40px;align-items:center;justify-content:space-between;gap:8px;font-size:13px;line-height:1.35;padding:10px 7px;background:transparent;border-radius:6px;white-space:normal;text-align:left}
+#repdbLibrary .repdb-toggle>span:first-child{min-width:0;overflow-wrap:anywhere}
 #repdbLibrary .repdb-toggle:hover{background:#f5f8f4}
-#repdbLibrary .repdb-detail{padding:10px;font-size:13px;line-height:1.55;background:#fbfcfa}
+#repdbLibrary .repdb-detail{position:static;width:100%;padding:10px;font-size:13px;line-height:1.55;background:#fbfcfa;overflow-wrap:anywhere}
 #repdbLibrary .repdb-images{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
 #repdbLibrary .repdb-images img{width:min(46%,220px);height:auto;object-fit:contain;border-radius:8px;background:#f4f4f1}
 #repdbLibrary .repdb-detail ol{padding-left:22px}
 #repdbLibrary .repdb-detail li{margin:5px 0}
-@media(max-width:720px){#repdbLibrary #repdbResults{max-height:340px}#repdbLibrary .repdb-toggle{min-height:40px;padding:11px 7px}}
+#repdbLibrary+.panel{display:block;position:relative;clear:both;margin-top:18px}
+@media(max-width:720px){
+ #repdbLibrary>.grid{grid-template-columns:minmax(0,1fr);gap:0}
+ #repdbLibrary #repdbResults{height:320px;max-height:320px}
+ #repdbLibrary .repdb-toggle{min-height:42px;padding:11px 7px}
+}
 </style>
 </head>
 <body>
