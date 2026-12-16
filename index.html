@@ -2495,6 +2495,7 @@ function render(){
   progressStudent.innerHTML='<option value="">Seleciona um aluno</option>'+students.map(st=>'<option value="'+esc(st.id)+'">'+esc(st.full_name||st.name)+'</option>').join('');
   if(students.some(st=>String(st.id)===previous))progressStudent.value=previous;
   $('progressStudentEntry').innerHTML=students.map(st=>'<option value="'+esc(st.id)+'">'+esc(st.full_name||st.name)+'</option>').join('');
+  if(progressStudent.value)$('progressStudentEntry').value=progressStudent.value;
   $('progressHeading').textContent='Evolução dos alunos';
   $('progressIntro').textContent='Seleciona o aluno acima para consultar os seus resultados. Também podes registar aqui os resultados do treino acompanhado.';
  }else{
@@ -3157,7 +3158,13 @@ $('progressExerciseClear').addEventListener('click',()=>{
  $('progressExercise').value='';clearProgressExerciseSelection();renderProgressExerciseSearch();$('progressExercise').focus();
 });
 
-$('progressStudentFilter').addEventListener('change',()=>{window.jrSelectedProgressExercise='';render()});
+$('progressStudentFilter').addEventListener('change',()=>{
+ window.jrSelectedProgressExercise='';
+ $('progressExerciseDetail').innerHTML='';
+ $('progressExerciseDetail').classList.add('hidden');
+ if($('progressStudentFilter').value)$('progressStudentEntry').value=$('progressStudentFilter').value;
+ render();
+});
 $('progressList').addEventListener('click',e=>{
  const btn=e.target.closest('[data-progress-exercise]');
  if(btn){window.jrSelectedProgressExercise=btn.dataset.progressExercise;render();return;}
@@ -3167,7 +3174,7 @@ $('progressExerciseDetail').addEventListener('click',e=>{
 });
 $('progressForm').addEventListener('submit',async e=>{
  e.preventDefault();
- const studentId=isAdmin?$('progressStudentEntry').value:students[0]?.id;
+ const studentId=isAdmin?$('progressStudentFilter').value:students.find(x=>x.auth_user_id===currentUser?.id)?.id||students[0]?.id;
  if(!studentId){alert('Seleciona um aluno.');return;}
  const selectedExerciseId=$('progressExercise').dataset.selectedExercise;
  const selectedExercise=exercises.find(x=>String(x.id)===String(selectedExerciseId));
