@@ -3087,11 +3087,12 @@ window.jrExportWorkoutPDF=function(planId){
  const lines=raw.split(String.fromCharCode(10)).map(x=>x.trim()).filter(Boolean);
  const safe=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  const pdfExercises=lines.map((line,index)=>{
-  const split=line.split(new RegExp('\\s+[—–-]\\s+|:\\s+'));const name=(split.shift()||line).trim();
+  const separator=line.match(/\s+[—–-]\s+|:\s+/);
+  const name=(separator?line.slice(0,separator.index):line).trim();
   const norm=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-PT').replace(/[^a-z0-9]+/g,' ').trim();
   const linkedExercise=exercises.find(x=>norm(x.name)===norm(name));
   const videoImage=linkedExercise?.video_url?youtubeThumbnail(linkedExercise.video_url):null;
-  const detailText=line.slice(line.indexOf(name)+name.length).replace(/^\s*[—–-]\s*/,'');
+  const detailText=separator?line.slice(separator.index+separator[0].length).trim():'';
   const chunks=detailText.split(/\s+·\s+/).filter(Boolean);
   const icons={
    'Carga':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M6 9v8m12-8v8M4 17h16M9 6v3m6-3v3"/></svg>',
@@ -3101,26 +3102,39 @@ window.jrExportWorkoutPDF=function(planId){
    'Grupo':'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/></svg>',
    'RIR':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18V6m0 12h14M8 15l4-4 3 2 4-6"/><path d="M15 7h4v4"/></svg>',
    'Notas':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>',
-   'Séries':'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="4" rx="1.5"/><rect x="4" y="10" width="16" height="4" rx="1.5"/><rect x="4" y="15" width="16" height="4" rx="1.5"/><path d="M7 7h.01M7 12h.01M7 17h.01"/></svg>',
-   'Repetições':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10M7 19h10M9 5v14m6-14v14"/><path d="M4 8l2-2 2 2m10 8 2 2 2-2"/></svg>',
+   'Séries':'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="4.5" rx="2.1"/><rect x="3.5" y="9.75" width="17" height="4.5" rx="2.1"/><rect x="3.5" y="15.5" width="17" height="4.5" rx="2.1"/><path d="M7 6.25h.01M7 12h.01M7 17.75h.01"/></svg>',
+   'Repetições':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 7.1A7 7 0 0 1 19 10h-2.7M19 10l-2.5-2.4M16.8 16.9A7 7 0 0 1 5 14h2.7M5 14l2.5 2.4"/><path d="M12 8.8v6.4m-2.2-4.2L12 8.8l2.2 2.2"/></svg>',
    'Série':'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="4" rx="1.5"/><rect x="4" y="10" width="16" height="4" rx="1.5"/><rect x="4" y="15" width="16" height="4" rx="1.5"/></svg>',
    'Repetição':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10M7 19h10M9 5v14m6-14v14"/><path d="M4 8l2-2 2 2m10 8 2 2 2-2"/></svg>'
   };
-  const specs=chunks.flatMap((chunk,i)=>{
+  const specs=[];
+  chunks.forEach((chunk,i)=>{
    const match=chunk.match(/^([^:]+):\s*(.*)$/);
    let label=match?match[1].trim():(i===0?'Séries / repetições':'Detalhe');
-   const value=match?match[2].trim():chunk.trim();
-   if(!value)return [];
-   if(/^(s[eé]ries?\s*\/\s*repeti[cç][oõ]es?|reps?\s*\/\s*s[eé]ries?)$/i.test(label)){
-    const pair=value.match(/^\s*(\d+)\s*(?:s[eé]ries?\s*)?(?:x|×|\/)\s*(\d+)\s*(?:reps?|repeti[cç][oõ]es?)?\s*$/i);
-    if(pair)return [{label:'Séries',value:pair[1]},{label:'Repetições',value:pair[2]}];
-    return [{label:'Séries',value:value}];
+   let value=(match?match[2]:chunk).trim();
+   if(!value)return;
+   const combined=/^(s[eé]ries?\s*(?:\/|e)\s*(?:reps?|repeti[cç][oõ]es?)|reps?\s*(?:\/|e)\s*s[eé]ries?)$/i.test(label);
+   if(combined){
+    const pair=value.match(/^(\d+)\s*(?:s[eé]ries?\s*)?(?:x|×|\/)\s*(\d+)\s*(?:reps?|repeti[cç][oõ]es?)?$/i);
+    if(pair){specs.push({label:'Séries',value:pair[1]},{label:'Repetições',value:pair[2]});return;}
+    const named=value.match(/(\d+)\s*(?:s[eé]ries?)/i);
+    const reps=value.match(/(\d+)\s*(?:reps?|repeti[cç][oõ]es?)/i);
+    if(named)specs.push({label:'Séries',value:named[1]});
+    if(reps)specs.push({label:'Repetições',value:reps[1]});
+    if(named||reps)return;
    }
-   if(/^s[eé]rie$/i.test(label))label='Séries';
-   if(/^reps?$/i.test(label)||/^repeti[cç][aã]o$/i.test(label))label='Repetições';
-   if(/^s[eé]ries$/i.test(label))label='Séries';
-   return [{label,value}];
+   if(/^(s[eé]ries?|sets?)$/i.test(label)){specs.push({label:'Séries',value});return;}
+   if(/^(reps?|repeti[cç][oõ]es?)$/i.test(label)){specs.push({label:'Repetições',value});return;}
+   if(/^\d+\s*(?:x|×)\s*\d+$/i.test(value)&&/^(s[eé]ries?\s*\/\s*reps?)$/i.test(label)){
+    const pair=value.match(/^(\d+)\s*(?:x|×)\s*(\d+)$/i);
+    specs.push({label:'Séries',value:pair[1]},{label:'Repetições',value:pair[2]});return;
+   }
+   specs.push({label,value});
   });
+  if(specs.length===1&&specs[0].label==='Séries / repetições'){
+   const pair=specs[0].value.match(/^(\d+)\s*(?:x|×|\/)\s*(\d+)$/i);
+   if(pair)specs.splice(0,1,{label:'Séries',value:pair[1]},{label:'Repetições',value:pair[2]});
+  }
   return {line,name,index,videoImage,specs,icons,images:window.jrFindRepdbImages?window.jrFindRepdbImages(name):[]};
  });
  const student=students.find(item=>String(item.id)===String(plan.student_id));
