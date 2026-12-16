@@ -2219,7 +2219,7 @@ const SUPABASE_URL = 'https://vohpgedzntdstjnvmmli.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZvaHBnZWR6bnRkc3RqbnZtbWxpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNzk1OTcsImV4cCI6MjExMjg1NTU5N30.tviOg70lcajLu7ZAswlNj8TQr28uFgSok1QA9AUl6G0';
 let authInitPromise = null;
 let enterAppPromise = null;
-let db = null, currentUser = null, currentProfile = null, isAdmin = false, editingSessionId = null, editingStudentId = null, weeklyAvailability=[], weeklyScheduleTargets=[], scheduleDraft=[];
+let db = null, currentUser = null, currentProfile = null, isAdmin = false, lastAuthSession = null, editingSessionId = null, editingStudentId = null, weeklyAvailability=[], weeklyScheduleTargets=[], scheduleDraft=[];
 let students=[], sessions=[], payments=[], workouts=[], workoutTemplates=[], exercises=[], progress=[], bioAssessments=[], workoutCompletions=[], chatMessages=[], selectedChatStudentId=null, chatChannel=null, studentProfiles=[], ptContracts=[];
 
 const $ = id => document.getElementById(id);
@@ -2462,6 +2462,9 @@ async function init(){
    auth:{storageKey:'jr-trainer-auth-v8',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
   });
   db.auth.onAuthStateChange((event,session)=>{
+   // Guardar a sessão recebida no evento; não chamar métodos auth dentro deste callback.
+   if(session)lastAuthSession=session;
+   if(event==='SIGNED_OUT')lastAuthSession=null;
    if(event==='PASSWORD_RECOVERY'){
     $('recoveryBox').classList.remove('hidden');
     msg('Define agora uma nova palavra-passe.');
@@ -2637,6 +2640,7 @@ $('loginForm').addEventListener('submit',async e=>{
   if(error)throw error;
   if(!data?.user)throw new Error('A autenticação não devolveu um utilizador. Tenta novamente.');
   authenticatedUser=data.user;
+  lastAuthSession=data.session||lastAuthSession;
   currentUser=data.user;
   msg('Credenciais aceites. A confirmar o perfil da tua área…');
   await enterApp(data.user);
@@ -2645,8 +2649,9 @@ $('loginForm').addEventListener('submit',async e=>{
   console.error('Falha no início de sessão:',error);
   const detail=error?.message||'erro inesperado';
   // Se o Supabase já criou uma sessão válida, não esconder a aplicação nem limpar o formulário.
-  let activeSession=null;
-  try{activeSession=(await db?.auth.getSession())?.data?.session||null;}catch(sessionError){console.warn('Não foi possível confirmar a sessão:',sessionError);}
+  // Nunca aguardar getSession() aqui: no Safari essa chamada pode ficar bloqueada
+  // depois de um login aceite e impedir até a mensagem de erro de aparecer.
+  const activeSession=lastAuthSession;
   if(authenticatedUser || activeSession){
    currentUser=authenticatedUser||activeSession.user;
    // Se o perfil já foi confirmado, manter a área aberta mesmo que um módulo opcional falhe.
