@@ -1440,6 +1440,7 @@ function buildMobileAppNav(){
 
 }
 window.jrPageHistory=window.jrPageHistory||[];
+window.jrPageForwardHistory=window.jrPageForwardHistory||[];
 
 const TRAINER_PROFILE_KEY='jr-trainer-professional-profile-v1';
 function setAccountAvatar(photoUrl,zoom=100,x=0,y=0){document.querySelectorAll('#userArea .account-avatar:not(.account-avatar-header)').forEach(el=>{if(photoUrl){el.innerHTML='<img alt="Fotografia de perfil" src="'+esc(photoUrl)+'" style="width:100%;height:100%;object-fit:cover;transform:translate('+Number(x||0)+'px,'+Number(y||0)+'px) scale('+(Math.min(220,Math.max(100,Number(zoom)||100))/100)+')">';el.style.overflow='hidden';}else{el.textContent=(currentProfile?.full_name||'JR').split(/[\\s@._-]+/).filter(Boolean).slice(0,2).map(v=>v[0]).join('').toUpperCase()||'JR';}});}
@@ -1473,42 +1474,51 @@ $('clearTrainerProfilePhotoBtn')?.addEventListener('click',()=>{try{let data=JSO
 
 function page(id,track=true){
  const current=document.querySelector('.page.active')?.id;
- if(track&&current&&current!==id){window.jrPageHistory.push(current);if(window.jrPageHistory.length>30)window.jrPageHistory.shift();}
+ if(track&&current&&current!==id){window.jrPageHistory.push(current);if(window.jrPageHistory.length>30)window.jrPageHistory.shift();window.jrPageForwardHistory=[];}
  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(id)?.classList.add('active');
  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));
  document.querySelectorAll('#mobileAppNav [data-mobile-page]').forEach(x=>x.classList.toggle('active',x.dataset.mobilePage===id));
  document.getElementById('mobileMoreSheet')?.classList.remove('open');document.getElementById('globalSearchPanel')?.classList.add('hidden');document.getElementById('globalSearchInput')?.blur();
 }
 
-/* Gesto de voltar: apenas a partir dos cantos superior esquerdo ou inferior esquerdo */
+/* Gestos de navegação: voltar nos cantos esquerdos e avançar nos cantos direitos */
 (()=>{
- let startX=0,startY=0,startAt=0;
+ let startX=0,startY=0,startAt=0,gestureDirection='';
  const edgeWidth=34,cornerHeight=105;
  document.addEventListener('touchstart',e=>{
-  startAt=0;
+  startAt=0;gestureDirection='';
   if(e.touches.length!==1)return;
   const t=e.target;
   if(t.closest('input,textarea,select,button,a,[contenteditable="true"],#trainerProfilePhotoPreview,.account-menu'))return;
-  const touch=e.touches[0],height=window.innerHeight||document.documentElement.clientHeight;
-  const inLeftEdge=touch.clientX<=edgeWidth;
-  const inTopLeft=inLeftEdge&&touch.clientY<=cornerHeight;
-  const inBottomLeft=inLeftEdge&&touch.clientY>=height-cornerHeight;
-  if(!inTopLeft&&!inBottomLeft)return;
+  const touch=e.touches[0],height=window.innerHeight||document.documentElement.clientHeight,width=window.innerWidth||document.documentElement.clientWidth;
+  const inCornerBand=touch.clientY<=cornerHeight||touch.clientY>=height-cornerHeight;
+  if(!inCornerBand)return;
+  if(touch.clientX<=edgeWidth)gestureDirection='back';
+  else if(touch.clientX>=width-edgeWidth)gestureDirection='forward';
+  else return;
   startX=touch.clientX;startY=touch.clientY;startAt=Date.now();
  },{passive:true});
  document.addEventListener('touchend',e=>{
   if(!startAt||!e.changedTouches.length)return;
   const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;
   const elapsed=Date.now()-startAt;startAt=0;
-  if(dx>65&&Math.abs(dx)>Math.abs(dy)*1.35&&elapsed<850&&window.jrPageHistory?.length){
-   returnToPreviousPage();
-  }
+  if(Math.abs(dy)*1.35>=Math.abs(dx)||elapsed>=850)return;
+  if(gestureDirection==='back'&&dx>65&&window.jrPageHistory?.length)returnToPreviousPage();
+  if(gestureDirection==='forward'&&dx< -65&&window.jrPageForwardHistory?.length)returnToNextPage();
+  gestureDirection='';
  },{passive:true});
- document.addEventListener('touchcancel',()=>{startAt=0;},{passive:true});
+ document.addEventListener('touchcancel',()=>{startAt=0;gestureDirection='';},{passive:true});
 })();
+
 function returnToPreviousPage(){
  let target='';while(window.jrPageHistory.length&&!target){const candidate=window.jrPageHistory.pop();if($(candidate)&&candidate!==document.querySelector('.page.active')?.id)target=candidate;}
+ const current=document.querySelector('.page.active')?.id;if(target&&current)window.jrPageForwardHistory.push(current);
  page(target||'dashboard',false);
+}
+function returnToNextPage(){
+ let target='';while(window.jrPageForwardHistory.length&&!target){const candidate=window.jrPageForwardHistory.pop();if($(candidate)&&candidate!==document.querySelector('.page.active')?.id)target=candidate;}
+ const current=document.querySelector('.page.active')?.id;if(target&&current)window.jrPageHistory.push(current);
+ page(target,false);
 }
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
 document.querySelectorAll('[data-quick-page]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.quickPage)));
