@@ -134,8 +134,8 @@
       const equipment=lang==='en'?(equipmentNamesEN[ex.equipment]||ex.equipment||'Bodyweight'):lang==='es'?(equipmentNamesES[ex.equipment]||ex.equipment||'Peso corporal'):translate(ex.equipment||'Peso corporal',equipmentNames);
       const category=lang==='en'?(categoryNamesEN[ex.category]||ex.category):lang==='es'?(categoryNamesES[ex.category]||ex.category):translate(ex.category,categoryNames);
       const images=getImages(ex);
-      const instruction=lang==='en'?(ex.instructions_en||[]):(ex._instructionsPT||[]);
-      const tips=lang==='en'?(ex.tips_en||[]):(ex._tipsPT||[]);
+      const instruction=lang==='en'?(ex.instructions_en||[]):lang==='es'?(ex.instructions_es||[]):(ex._instructionsPT||[]);
+      const tips=lang==='en'?(ex.tips_en||[]):lang==='es'?(ex.tips_es||[]):(ex._tipsPT||[]);
       const imageHtml=images.length?'<div class="repdb-images">'+images.map((url,i)=>'<img loading="lazy" src="'+esc(url)+'" alt="'+name+(i?(lang==='en'?' — end position':lang==='es'?' — posición final':' — posição final'):(lang==='en'?' — start position':lang==='es'?' — posición inicial':' — posição inicial'))+'">').join('')+'</div>':'';
       const steps=instruction.length?'<ol>'+instruction.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>':'<p class="muted">'+(lang==='en'?'Instructions are not available yet.':lang==='es'?'Las instrucciones aún no están disponibles.':'Abre este exercício para carregar as instruções em português.')+'</p>';
       const tipsHtml=tips.length?'<p class="repdb-tips"><strong>'+(lang==='en'?'Tips:':lang==='es'?'Consejos:':'Dicas:')+'</strong> '+tips.map(esc).join(' · ')+'</p>':'';
@@ -199,7 +199,7 @@
           const oldList=detailBody.querySelector('ol');
           if(oldList)oldList.innerHTML=detailInstructions.map(x=>'<li>'+esc(x)+'</li>').join('');
           else if(detailInstructions.length){const p=detailBody.querySelector('p.muted');if(p)p.outerHTML='<ol>'+detailInstructions.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>';}
-          detailBody.querySelector('.repdb-tips')?.remove();if(detailTips.length){const p=document.createElement('p');p.className='repdb-tips';p.innerHTML='<strong>'+(english?'Tips:':'Dicas:')+'</strong> '+detailTips.map(esc).join(' · ');detailBody.appendChild(p);}
+          detailBody.querySelector('.repdb-tips')?.remove();if(detailTips.length){const p=document.createElement('p');p.className='repdb-tips';p.innerHTML='<strong>'+(lang==='en'?'Tips:':lang==='es'?'Consejos:':'Dicas:')+'</strong> '+detailTips.map(esc).join(' · ');detailBody.appendChild(p);}
           item.dataset.translated='yes';
         }catch(error){item.dataset.translated='error';const p=document.createElement('p');p.className='muted';p.textContent=exerciseLanguage()==='en'?'Could not load the translation. Check your connection and try again.':exerciseLanguage()==='es'?'No se pudo cargar la traducción. Comprueba tu conexión e inténtalo de nuevo.':'Não foi possível carregar a tradução. Verifica a ligação e tenta novamente.';detail.appendChild(p);}
       }
