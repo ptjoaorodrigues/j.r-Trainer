@@ -1679,6 +1679,19 @@ header.app-header #userArea .account-menu{position:absolute!important;right:0!im
 .workspace-search-row #globalSearchPanel.hidden{display:none!important}
 @media(max-width:800px){header.app-header .brand-lockup img{width:120px!important;height:50px!important}header.app-header #userArea .account-menu-trigger{width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important}header.app-header #userArea .account-avatar{width:40px!important;height:40px!important;flex-basis:40px!important}.workspace-search-row{margin:6px 0 12px!important}.workspace-search-row #globalSearchWrap{width:190px!important;max-width:52vw!important;flex:0 1 190px!important}.workspace-search-row #globalSearchOpen{min-height:32px!important;padding:6px 9px!important}.workspace-search-row #globalSearchOpen span{font-size:10px!important}}
 
+
+/* Normalizar ecrã de autenticação sem alterar a lógica de login */
+#login{display:block!important;position:relative!important;float:none!important;clear:both!important;width:calc(100% - 32px)!important;max-width:430px!important;min-width:0!important;margin:clamp(24px,8vh,64px) auto!important;padding:24px!important;transform:none!important;box-sizing:border-box!important;overflow:visible!important}
+#login h2,#login h3,#login p{max-width:100%!important;overflow-wrap:anywhere!important}
+#login form{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;width:100%!important;max-width:100%!important;margin:0!important;padding:0!important}
+#login form>*{position:relative!important;left:auto!important;right:auto!important;float:none!important;width:100%!important;max-width:100%!important;min-width:0!important;transform:none!important;box-sizing:border-box!important}
+#login input,#login select,#login textarea{display:block!important;width:100%!important;max-width:100%!important;margin:6px 0 14px!important}
+#login button{display:block!important;width:100%!important;max-width:100%!important;margin:8px 0!important;white-space:normal!important}
+#login .login-brand{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:100%!important;margin:0 0 20px!important;text-align:center!important}
+#login .login-brand img{display:block!important;width:100px!important;height:100px!important;max-width:100%!important;object-fit:contain!important;margin:0 auto 12px!important}
+#login .notice,#login [role=status]{width:100%!important;max-width:100%!important;overflow-wrap:anywhere!important}
+@media(max-width:720px){#login{width:calc(100% - 28px)!important;margin:24px auto!important;padding:20px 17px!important;border-radius:14px!important}#login .login-brand img{width:88px!important;height:88px!important}}
+
 </style>
 </head>
 <body>
