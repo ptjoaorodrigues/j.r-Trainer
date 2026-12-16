@@ -1631,13 +1631,47 @@ header.app-header #userArea .account-menu{position:absolute!important;right:0!im
  header.app-header .brand-lockup{margin:0 auto 0 0!important;left:0!important;justify-content:flex-start!important}
 }
 
+
+/* Pesquisa no cabeçalho verde, por baixo do avatar, sem ocupar a área do Dashboard */
+header.app-header{display:flex!important;flex-direction:row!important;align-items:flex-start!important;justify-content:space-between!important}
+header.app-header>.header-top-row{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;width:100%!important;gap:12px!important}
+header.app-header .brand-lockup{align-self:center!important;margin:0 auto 0 0!important}
+header.app-header .header-top-actions{display:flex!important;flex-direction:column!important;align-items:flex-end!important;justify-content:flex-start!important;gap:8px!important;margin:0 0 0 auto!important;min-width:0!important}
+header.app-header .header-search-row{display:flex!important;position:relative!important;width:min(280px,48vw)!important;max-width:280px!important;margin:0!important;padding:0!important;justify-content:flex-end!important}
+header.app-header .header-search-row #globalSearchWrap{display:flex!important;position:relative!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important}
+header.app-header .header-search-row #globalSearchOpen{display:flex!important;width:100%!important;min-width:0!important;min-height:38px!important;padding:8px 10px!important;gap:7px!important;border-radius:11px!important;background:#f7f5ef!important;color:#173f30!important}
+header.app-header .header-search-row #globalSearchOpen span{display:inline!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:11px!important}
+header.app-header .header-search-row #globalSearchOpen kbd{display:none!important}
+header.app-header .header-search-row #globalSearchPanel{position:absolute!important;top:calc(100% + 6px)!important;right:0!important;left:auto!important;width:min(320px,86vw)!important;max-width:86vw!important;z-index:1500!important}
+@media(max-width:800px){
+ header.app-header{min-height:90px!important;padding:8px 12px!important}
+ header.app-header>.header-top-row{align-items:flex-start!important}
+ header.app-header .brand-lockup{align-self:center!important;max-width:52%!important}
+ header.app-header .brand-lockup img{width:108px!important;height:48px!important}
+ header.app-header .header-top-actions{gap:5px!important}
+ header.app-header #userArea{height:42px!important}
+ header.app-header #userArea .account-menu-trigger{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important}
+ header.app-header #userArea .account-avatar{width:38px!important;height:38px!important;flex-basis:38px!important}
+ header.app-header .header-search-row{width:min(230px,55vw)!important;max-width:55vw!important}
+ header.app-header .header-search-row #globalSearchOpen{min-height:34px!important;padding:6px 8px!important}
+ header.app-header .header-search-row #globalSearchOpen span{font-size:10px!important}
+}
+
 </style>
 </head>
 <body>
 <header class="app-header">
  <div class="header-top-row">
   <div class="brand-lockup"><img src="./icon.svg?v=12" alt="j.r Trainer"></div>
-  <div class="header-top-actions"><div id="userArea"></div></div>
+  <div class="header-top-actions"><div id="userArea"></div><div class="header-search-row">
+ <div class="global-search-wrap hidden" id="globalSearchWrap">
+  <button type="button" id="globalSearchOpen" class="global-search-trigger" aria-label="Pesquisar na plataforma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span>Pesquisar alunos, sessões, pagamentos…</span><kbd>⌘ K</kbd></button>
+  <div id="globalSearchPanel" class="global-search-panel hidden">
+   <div class="global-search-input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="globalSearchInput" type="search" placeholder="Pesquisar alunos, sessões, pagamentos…" autocomplete="off"><button type="button" id="globalSearchClose" aria-label="Fechar pesquisa">×</button></div>
+   <div id="globalSearchResults" class="global-search-results"><p class="muted">Escreve para pesquisar em toda a plataforma.</p></div>
+  </div>
+</div>
+</div>
  </div>
 </header>
 <section id="login">
@@ -1701,14 +1735,6 @@ header.app-header #userArea .account-menu{position:absolute!important;right:0!im
 <button data-page="progress"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h17"/><path d="m7 15 4-4 3 2 6-7"/><path d="M16 6h4v4"/></svg></span><span>Minha evolução</span></button>
 <button data-page="tools" class="admin-only"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z"/></svg></span><span>Ferramentas</span></button></nav>
 <main>
-<div class="workspace-search-row">
- <div class="global-search-wrap hidden" id="globalSearchWrap">
-  <button type="button" id="globalSearchOpen" class="global-search-trigger" aria-label="Pesquisar na plataforma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span>Pesquisar alunos, sessões, pagamentos…</span><kbd>⌘ K</kbd></button>
-  <div id="globalSearchPanel" class="global-search-panel hidden">
-   <div class="global-search-input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="globalSearchInput" type="search" placeholder="Pesquisar alunos, sessões, pagamentos…" autocomplete="off"><button type="button" id="globalSearchClose" aria-label="Fechar pesquisa">×</button></div>
-   <div id="globalSearchResults" class="global-search-results"><p class="muted">Escreve para pesquisar em toda a plataforma.</p></div>
-  </div>
-</div>
 <div id="authStatus" class="notice hidden" role="status" aria-live="polite" style="display:none"></div>
 <section id="tools" class="page admin-only">
  <div class="tools-heading"><div><span class="section-eyebrow">PERSONALIZAÇÃO</span><h2>Ferramentas e definições</h2><p class="muted">Personaliza a plataforma, gere notificações e ajusta a tua experiência.</p></div></div>
