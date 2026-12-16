@@ -7,7 +7,19 @@
   const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   let all=[];
   const categoryNames={strength:'Força',stretching:'Alongamentos',cardio:'Cardio',olympic:'Levantamento olímpico',plyometrics:'Pliometria'};
-  const equipmentNames={dumbbell:'Halter',barbell:'Barra',bodyweight:'Peso corporal',cable:'Polia',machine:'Máquina',kettlebell:'Kettlebell',resistance_band:'Elástico',bench:'Banco',ez_bar:'Barra EZ',smith_machine:'Máquina Smith',stability_ball:'Bola suíça',medicine_ball:'Bola medicinal',foam_roller:'Rolo de espuma',pull_up_bar:'Barra fixa',ab_wheel:'Roda abdominal'};
+  const equipmentNames={dumbbell:'Halteres',barbell:'Barra',bodyweight:'Peso corporal',cable:'Polia',machine:'Máquinas',kettlebell:'Kettlebell',resistance_band:'Elásticos',bench:'Banco',ez_bar:'Barra EZ',smith_machine:'Máquinas',stability_ball:'Bola suíça',medicine_ball:'Bola medicinal',foam_roller:'Rolo de espuma',pull_up_bar:'Barra fixa',ab_wheel:'Roda abdominal'};
+  const equipmentGroups={
+    'Máquinas':['machine','smith_machine'],
+    'Peso corporal':['bodyweight'],
+    'Pesos livres':['dumbbell','barbell','ez_bar','kettlebell'],
+    'Polias':['cable'],
+    'Elásticos':['resistance_band'],
+    'Acessórios':['bench','stability_ball','medicine_ball','foam_roller','pull_up_bar','ab_wheel']
+  };
+  function equipmentGroup(value){
+    const key=value||'bodyweight';
+    return Object.keys(equipmentGroups).find(group=>equipmentGroups[group].includes(key))||'Acessórios';
+  }
   const muscleNames={chest:'Peito',back:'Costas',shoulders:'Ombros',biceps:'Bíceps',triceps:'Tríceps',quadriceps:'Quadríceps',hamstrings:'Isquiotibiais',glutes:'Glúteos',abdominals:'Abdominais',calves:'Gémeos',forearms:'Antebraços',full_body:'Corpo inteiro',adductors:'Adutores',abductors:'Abdutores',lats:'Dorsais',traps:'Trapézio',lower_back:'Lombar'};
   const phrasePT=[
     [/\bpush[- ]?ups?\b/gi,'flexões'],[/\bpull[- ]?ups?\b/gi,'elevações na barra'],[/\bchin[- ]?ups?\b/gi,'elevações com pega supinada'],[/\bdips\b/gi,'fundos'],[/\bsquat(?:s|ting)?\b/gi,'agachamento'],[/\bdeadlift\b/gi,'peso morto'],[/\bhip thrust\b/gi,'elevação da bacia'],[/\bglute bridge\b/gi,'ponte de glúteos'],[/\blunge(?:s)?\b/gi,'afundo'],[/\bplank\b/gi,'prancha'],[/\bcrunch(?:es)?\b/gi,'abdominal'],[/\bcurl\b/gi,'flexão'],[/\bextension\b/gi,'extensão'],[/\bpress\b/gi,'press'],[/\brow\b/gi,'remada'],[/\braise\b/gi,'elevação'],[/\bshoulder\b/gi,'ombro'],[/\bchest\b/gi,'peito'],[/\bback\b/gi,'costas'],[/\blegs?\b/gi,'pernas'],[/\bglutes?\b/gi,'glúteos'],[/\bcalves?\b/gi,'gémeos'],[/\bhamstrings?\b/gi,'isquiotibiais'],[/\bquadriceps?\b/gi,'quadríceps'],[/\bbiceps?\b/gi,'bíceps'],[/\btriceps?\b/gi,'tríceps'],[/\bforearms?\b/gi,'antebraços'],[/\bwith\b/gi,'com'],[/\bwithout\b/gi,'sem'],[/\bseated\b/gi,'sentado'],[/\bstanding\b/gi,'em pé'],[/\blying\b/gi,'deitado'],[/\bkneeling\b/gi,'ajoelhado'],[/\bsingle[- ]leg\b/gi,'unilateral'],[/\bone[- ]arm\b/gi,'com um braço'],[/\bdouble\b/gi,'bilateral'],[/\bincline\b/gi,'inclinado'],[/\bdecline\b/gi,'declinado'],[/\bwide[- ]grip\b/gi,'com pega larga'],[/\bclose[- ]grip\b/gi,'com pega fechada'],[/\bneutral[- ]grip\b/gi,'com pega neutra'],[/\breverse\b/gi,'invertido'],[/\bfront\b/gi,'frontal'],[/\bside\b/gi,'lateral'],[/\blateral\b/gi,'lateral'],[/\brear\b/gi,'posterior'],[/\bband(?:ed)?\b/gi,'com elástico'],[/\bdumbbell\b/gi,'com halteres'],[/\bbarbell\b/gi,'com barra'],[/\bkettlebell\b/gi,'com kettlebell'],[/\bcable\b/gi,'na polia'],[/\bmachine\b/gi,'na máquina'],[/\bbodyweight\b/gi,'com peso corporal'],[/\bball\b/gi,'com bola'],[/\bhold\b/gi,'isométrico'],[/\bstretch\b/gi,'alongamento'],[/\brotation\b/gi,'rotação'],[/\bextension\b/gi,'extensão'],[/\bfly\b/gi,'abertura'],[/\bface pull\b/gi,'puxada à cara'],[/\bcalf\b/gi,'gémeos'],[/\btoe\b/gi,'ponta do pé'],[/\bheel\b/gi,'calcanhar'],[/\bhip\b/gi,'anca'],[/\bankle\b/gi,'tornozelo'],[/\bwrist\b/gi,'pulso'],[/\bneck\b/gi,'pescoço'],[/\barm\b/gi,'braço'],[/\bleg\b/gi,'perna'],[/\bupper\b/gi,'superior'],[/\blower\b/gi,'inferior'],[/\bhigh\b/gi,'alto'],[/\blow\b/gi,'baixo'],[/\bwalking\b/gi,'a caminhar'],[/\brunning\b/gi,'corrida'],[/\bjump(?:ing)?\b/gi,'salto'],[/\bstep[- ]?up\b/gi,'subida ao banco'],[/\bstep[- ]?down\b/gi,'descida do banco'],[/\bwoodchop\b/gi,'corte diagonal'],[/\bdead bug\b/gi,'dead bug'],[/\bbird dog\b/gi,'bird dog'],[/\bmountain climber\b/gi,'alpinista'],[/\bbicycle\b/gi,'bicicleta'],[/\bair bike\b/gi,'bicicleta de ar'],[/\bfoam roller\b/gi,'rolo de espuma'],[/\bmedicine ball\b/gi,'bola medicinal'],[/\bstability ball\b/gi,'bola suíça'],[/\bwall sit\b/gi,'agachamento isométrico à parede'],[/\bgood morning\b/gi,'good morning'],[/\bfire hydrant\b/gi,'abdução da anca em quadrupedia'],[/\bclam(?:shell)?\b/gi,'abertura de anca deitado'],[/\bhip hinge\b/gi,'flexão da anca'],[/\brollout\b/gi,'extensão abdominal'],[/\barcher\b/gi,'arqueiro'],[/\bshrug\b/gi,'encolhimento de ombros'],[/\bscapular\b/gi,'escapular'],[/\bpec deck\b/gi,'aberturas na máquina'],[/\bskull crusher\b/gi,'extensão de tríceps deitado'],[/\bhammer\b/gi,'martelo'],[/\bpreacher\b/gi,'Scott'],[/\bconcentration\b/gi,'concentrado'],[/\bzottman\b/gi,'Zottman'],[/\barnold\b/gi,'Arnold'],[/\bromanian\b/gi,'romeno'],[/\bbulgarian\b/gi,'búlgaro'],[/\bsumo\b/gi,'sumo'],[/\bgoblet\b/gi,'goblet'],[/\brenegade\b/gi,'renegade'],[/\bto\b/gi,'para'],[/\band\b/gi,'e'],[/\bthe\b/gi,''],[/\ba\b/gi,''],[/\ban\b/gi,'']
@@ -54,7 +66,7 @@
     const q=($('repdbSearch')?.value||'').trim().toLocaleLowerCase('pt-PT');
     const cat=$('repdbCategory')?.value||'';
     const equip=$('repdbEquipment')?.value||'';
-    const filtered=all.filter(ex=>(!q||textFor(ex).includes(q))&&(!cat||ex.category===cat)&&(!equip||(ex.equipment||'bodyweight')===equip));
+    const filtered=all.filter(ex=>(!q||textFor(ex).includes(q))&&(!cat||ex.category===cat)&&(!equip||equipmentGroup(ex.equipment)===equip));
     $('repdbCount').textContent=filtered.length+' de '+all.length+' exercícios RepDB';
     $('repdbResults').innerHTML=filtered.slice(0,708).map(ex=>{
       const id=esc(ex.id);
@@ -84,9 +96,9 @@
       $('repdbStatus').textContent='A traduzir os nomes dos exercícios para português de Portugal…';
       await translateExerciseNames(all);
       const categories=[...new Set(all.map(x=>x.category).filter(Boolean))].sort();
-      const equipment=[...new Set(all.map(x=>x.equipment||'bodyweight'))].sort();
+      const equipment=Object.keys(equipmentGroups);
       $('repdbCategory').innerHTML='<option value="">Todas as categorias</option>'+categories.map(x=>'<option value="'+esc(x)+'">'+esc(translate(x,categoryNames))+'</option>').join('');
-      $('repdbEquipment').innerHTML='<option value="">Todos os equipamentos</option>'+equipment.map(x=>'<option value="'+esc(x)+'">'+esc(translate(x,equipmentNames))+'</option>').join('');
+      $('repdbEquipment').innerHTML='<option value="">Todos os equipamentos</option>'+equipment.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');
       const failed=all.filter(x=>x._translationFailed).length;
       $('repdbStatus').textContent='Biblioteca carregada. Nomes em português de Portugal.'+(failed?' Alguns nomes não puderam ser traduzidos nesta ligação.':'')+' Os planos e exercícios já guardados foram preservados.';
       render();
