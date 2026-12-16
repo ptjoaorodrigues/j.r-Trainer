@@ -2202,7 +2202,9 @@ function render(){
   return (!q||hay.includes(q))&&(!group||x.muscle_group===group)&&(!equipment||x.equipment===equipment);
  });
  $('exerciseCount').textContent=filteredExercises.length+' exercício(s) encontrados';
-  $('exerciseList').innerHTML=filteredExercises.map(x=>{const embed=x.video_url?youtubeEmbed(x.video_url):null;const searchUrl='https://www.youtube.com/results?search_query='+encodeURIComponent((x.name||'')+' execução exercício técnica');const video=embed?`<div class="exercise-video-frame"><iframe src="${embed}" title="Demonstração de ${esc(x.name)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`:x.video_url?`<a class="button-link" href="${esc(x.video_url)}" target="_blank" rel="noopener">Abrir vídeo</a>`:`<a class="button-link" href="${searchUrl}" target="_blank" rel="noopener">Procurar vídeo de demonstração</a>`;return `<article class="exercise exercise-library-item"><button type="button" class="exercise-library-name" data-library-exercise="${esc(x.id)}" aria-expanded="false"><span>${esc(x.name)}</span><span class="exercise-library-chevron" aria-hidden="true">⌄</span></button><div class="exercise-library-video hidden">${video}</div></article>`}).join('')||'<p class="muted">Ainda não existem exercícios.</p>';
+  $('exerciseList').innerHTML=filteredExercises.map(x=>{const embed=x.video_url?youtubeEmbed(x.video_url):null;const searchUrl='https://www.youtube.com/results?search_query='+encodeURIComponent((x.name||'')+' execução exercício técnica');const video=embed?`<div class="exercise-video-frame"><iframe src="${embed}" title="Demonstração de ${esc(x.name)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`:x.video_url?`<a class="button-link" href="${esc(x.video_url)}" target="_blank" rel="noopener">Abrir vídeo</a>`:`<p class="muted">Ainda não tens um vídeo associado a este exercício.</p>`;
+ const adminVideo=isAdmin?`<div class="exercise-video-admin" style="border-top:1px solid #eee;margin-top:10px;padding-top:10px"><a class="button-link" href="${searchUrl}" target="_blank" rel="noopener">Pesquisar vídeos no YouTube</a><label style="display:block;margin-top:9px">Link do vídeo escolhido</label><input type="url" data-exercise-video-url="${esc(x.id)}" value="${esc(x.video_url||'')}" placeholder="Cola aqui o link do vídeo do YouTube" style="width:100%;box-sizing:border-box"><button type="button" class="primary" data-save-exercise-video="${esc(x.id)}" style="margin-top:8px">Guardar vídeo neste exercício</button><small class="muted" style="display:block;margin-top:5px">Abre a pesquisa, escolhe o vídeo no YouTube e cola aqui o link. O vídeo fica guardado para este exercício.</small></div>`:'';
+ return `<article class="exercise exercise-library-item"><button type="button" class="exercise-library-name" data-library-exercise="${esc(x.id)}" aria-expanded="false"><span>${esc(x.name)}</span><span class="exercise-library-chevron" aria-hidden="true">⌄</span></button><div class="exercise-library-video hidden">${video}${adminVideo}</div></article>`}).join('')||'<p class="muted">Ainda não existem exercícios.</p>';
  $('upcoming').innerHTML=[...sessions].filter(x=>(x.session_date||'')>=(new Date().toISOString().slice(0,10))).sort((a,b)=>(a.session_date+a.session_time).localeCompare(b.session_date+b.session_time)).slice(0,6).map(s=>{const when=new Date(s.session_date+'T'+s.session_time+':00');return '<div class="upcoming-session-row"><span class="upcoming-session-dot" style="background:'+( /^#[0-9a-f]{6}$/i.test(s.location_color||'')?s.location_color:'#899783')+'"></span><span><strong>'+esc(studentName(s.student_id))+'</strong><small>'+esc(when.toLocaleDateString('pt-PT',{day:'2-digit',month:'short'}))+' — '+esc(s.session_time)+(s.location?' — '+esc(s.location):'')+'</small></span></div>';}).join('')||'Sem próximas sessões.';if(window.jrScheduleSessionReminders)window.jrScheduleSessionReminders();
  const progressStudent=$('progressStudentFilter');
  if(isAdmin){
@@ -2783,7 +2785,28 @@ $('workoutList').addEventListener('click',async e=>{
  alert('Treino registado! O teu Personal Trainer já pode consultar esta informação.');
 });
 $('exerciseForm').addEventListener('submit',async e=>{e.preventDefault();const {error}=await db.from('exercises').insert({name:$('exerciseName').value,muscle_group:$('exerciseMuscle').value,equipment:$('exerciseEquipment').value,instructions:$('exerciseInstructions').value,video_url:$('exerciseVideo').value.trim()||null});if(error)alert(error.message);else{e.target.reset();await loadAll()}});
-$('exercises').addEventListener('click',e=>{
+$('exercises').addEventListener('click',async e=>{
+ const saveButton=e.target.closest('button[data-save-exercise-video]');
+ if(saveButton && e.currentTarget.contains(saveButton)){
+  const exerciseId=saveButton.dataset.saveExerciseVideo;
+  const input=e.currentTarget.querySelector('[data-exercise-video-url="'+CSS.escape(exerciseId)+'"]');
+  const url=(input?.value||'').trim();
+  if(!url){alert('Cola primeiro o link do vídeo que escolheste no YouTube.');return;}
+  if(!youtubeEmbed(url)){alert('Este link não parece ser de um vídeo válido do YouTube. Usa um link youtube.com ou youtu.be.');return;}
+  saveButton.disabled=true;saveButton.textContent='A guardar…';
+  const {error}=await db.from('exercises').update({video_url:url}).eq('id',exerciseId);
+  if(error){alert('Não foi possível guardar o vídeo: '+error.message);saveButton.disabled=false;saveButton.textContent='Guardar vídeo neste exercício';return;}
+  const exercise=exercises.find(x=>String(x.id)===String(exerciseId));
+  if(exercise)exercise.video_url=url;
+  render();
+  const updated=[...document.querySelectorAll('.exercise-library-item')].find(item=>item.querySelector('[data-library-exercise="'+CSS.escape(exerciseId)+'"]'));
+  const toggle=updated?.querySelector('[data-library-exercise]');
+  const panel=updated?.querySelector('.exercise-library-video');
+  if(panel)panel.classList.remove('hidden');
+  if(toggle)toggle.setAttribute('aria-expanded','true');
+  alert('Vídeo guardado com sucesso neste exercício.');
+  return;
+ }
  const button=e.target.closest('button[data-library-exercise], button[data-library-video-toggle]');
  if(!button || !e.currentTarget.contains(button))return;
  const item=button.closest('.exercise-library-item');
