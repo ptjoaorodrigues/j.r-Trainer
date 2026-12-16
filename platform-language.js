@@ -5,7 +5,7 @@
  const SKIP='#userArea,#welcome,#upcoming,#studentList,#studentProfileAdminList,#sessionList,#weeklyMessageList,#contractStudentArea,#contractCurrent,#contractAcceptance,#contractAdminList,#contractAdminPreview,#studentBookingList,#agendaSummary,#weeklyAgenda,#paymentReminderList,#paymentList,#feeList,#bioHistory,#workoutExerciseResults,#workoutDraftList,#workoutDetails,#workoutTemplateList,#workoutList,#workoutCompletionAdmin,#workoutCompletionStudent,#exerciseList,#exerciseCount,#repdbResults,#repdbCount,#repdbStatus,#repdbSearch,#repdbCategory,#repdbEquipment,#repdbMuscle,#exerciseSearch,#exerciseGroupFilter,#exerciseEquipmentFilter,#chatStudentList,#chatHeading,#chatMessages,#progressHeading,#progressList,#progressExerciseSelected,#globalSearchResults,#platformLanguageStatus,#platformLanguageSelect';
  const DYNAMIC_SELECTS='#sessionStudent,#contractAdminStudent,#paymentStudent,#feeStudent,#workoutStudent,#availabilityStudent,#agendaStudentFilter,#progressStudentFilter';
  let language='pt',account='guest',generation=0;
- const textRecords=new Map(),attributeRecords=new Map(),cache=new Map();
+ const textRecords=new Map(),attributeRecords=new Map(),cache=new Map(),inflight=new Map();
  const $=id=>document.getElementById(id);
  function accountId(){try{return typeof currentUser!=='undefined'&&currentUser&&currentUser.id?String(currentUser.id):'guest';}catch(_){return 'guest';}}
  function readPreference(id){try{const v=localStorage.getItem(KEY+id);return LANGS.includes(v)?v:null;}catch(_){return null;}}
@@ -16,14 +16,18 @@
  async function translate(source,target){
   const value=String(source||'').trim();if(!value||target==='pt')return value;
   const cached=cacheRead(value,target);if(cached)return cached;
-  const endpoint='https://translate.googleapis.com/translate_a/single?client=gtx&sl=pt&tl='+target+'&dt=t&q='+encodeURIComponent(value);
-  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),10000);
-  let response;try{response=await fetch(endpoint,{cache:'force-cache',signal:controller.signal});}finally{clearTimeout(timeout);}
-  if(!response.ok)throw new Error('Translation unavailable');
-  const data=await response.json();
-  const result=Array.isArray(data&&data[0])?data[0].map(part=>part&&part[0]||'').join('').trim():'';
-  if(!result)throw new Error('Empty translation');
-  cacheWrite(value,target,result);return result;
+  const key=cacheKey(value,target);if(inflight.has(key))return inflight.get(key);
+  const task=(async()=>{
+   const endpoint='https://translate.googleapis.com/translate_a/single?client=gtx&sl=pt&tl='+target+'&dt=t&q='+encodeURIComponent(value);
+   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),10000);
+   let response;try{response=await fetch(endpoint,{cache:'force-cache',signal:controller.signal});}finally{clearTimeout(timeout);}
+   if(!response.ok)throw new Error('Translation unavailable');
+   const data=await response.json();
+   const result=Array.isArray(data&&data[0])?data[0].map(part=>part&&part[0]||'').join('').trim():'';
+   if(!result)throw new Error('Empty translation');
+   cacheWrite(value,target,result);return result;
+  })();
+  inflight.set(key,task);try{return await task;}finally{inflight.delete(key);}
  }
  function isSkipped(element){
   if(!element)return true;
