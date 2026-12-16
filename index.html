@@ -4125,3 +4125,26 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.se
 <script src="./platform-language.js?v=1" defer></script>
 <script src="./exercise-language.js?v=2" defer></script>
 <script src="./repdb-library.js?v=4" defer></script>\n</body></html>
+/* Ajuste visual solicitado: dashboard à esquerda, pesquisa encostada à direita e atalhos em tiles */
+@media(max-width:800px){
+ .workspace-search-row{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;width:100%!important}
+ .workspace-search-row .dashboard-mini-link{flex:0 0 30px!important;width:30px!important;height:38px!important;margin:0!important}
+ .workspace-search-row .global-search-wrap{flex:0 1 78%!important;width:auto!important;max-width:none!important;min-width:0!important;margin-left:auto!important}
+ .workspace-search-row #globalSearchOpen{width:100%!important;min-width:0!important;min-height:40px!important;padding:8px 10px!important;justify-content:flex-end!important;gap:7px!important}
+ .workspace-search-row #globalSearchOpen svg{flex:0 0 17px!important;margin-left:auto!important}
+ .workspace-search-row #globalSearchOpen span{flex:0 1 auto!important;text-align:right!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:11px!important}
+ .workspace-search-row #globalSearchOpen kbd{display:none!important}
+ .quick-access-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .quick-access-card{height:96px!important;min-height:96px!important;aspect-ratio:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:7px!important;padding:8px 5px!important;text-align:center!important;border-radius:14px!important}
+ .quick-access-icon{width:34px!important;height:34px!important;flex:0 0 34px!important}
+ .quick-access-card>span:nth-child(2){flex:0 1 auto!important;min-width:0!important}
+ .quick-access-card strong{font-size:11px!important;line-height:1.2!important;text-align:center!important}
+ .quick-access-card small,.quick-access-card>b{display:none!important}
+ .quick-access-card:nth-child(1){order:1}.quick-access-card:nth-child(2){order:2}
+ .quick-access-card:nth-child(3){order:3}.quick-access-card:nth-child(4){order:4}
+ .quick-access-card:nth-child(6){order:5}.quick-access-card:nth-child(5){order:6}
+ .quick-access-card:nth-child(7){order:7}.quick-access-card:nth-child(8){order:8}
+ .quick-access-card:nth-child(9){order:9}.quick-access-card:nth-child(10){order:10}
+ .mobile-app-nav,.mobile-more-sheet{display:none!important}
+ .layout{padding-bottom:0!important}
+}
