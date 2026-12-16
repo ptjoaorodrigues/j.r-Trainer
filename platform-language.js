@@ -4,6 +4,18 @@
  const LANGS=['pt','en','es'];
  const SKIP='#userArea,#welcome,#upcoming,#studentList,#studentProfileAdminList,#sessionList,#weeklyMessageList,#contractCurrent,#contractAcceptance,#contractAdminList,#contractAdminPreview,#studentBookingList,#agendaSummary,#weeklyAgenda,#paymentReminderList,#paymentList,#feeList,#bioHistory,#workoutExerciseResults,#workoutDraftList,#workoutFormTitle,#workoutDetails,#workoutTemplateList,#workoutList,#workoutCompletionAdmin,#workoutCompletionStudent,#exerciseList,#exerciseCount,#repdbResults,#repdbCount,#repdbStatus,#repdbSearch,#repdbCategory,#repdbEquipment,#repdbMuscle,#exerciseSearch,#exerciseGroupFilter,#exerciseEquipmentFilter,#chatStudentList,#chatHeading,#chatMessages,#progressHeading,#progressList,#progressExerciseSelected,#globalSearchResults,#platformLanguageStatus,#platformLanguageSelect';
  const DYNAMIC_SELECTS='#sessionStudent,#contractAdminStudent,#paymentStudent,#feeStudent,#workoutStudent,#availabilityStudent,#agendaStudentFilter,#progressStudentFilter';
+ const FIXED_UI={
+  'Editar':{en:'Edit',es:'Editar'},'Eliminar':{en:'Delete',es:'Eliminar'},'Apagar':{en:'Delete',es:'Eliminar'},'Apagar mensagem':{en:'Delete message',es:'Eliminar mensaje'},
+  'Registar treino realizado':{en:'Mark workout as completed',es:'Registrar entrenamiento realizado'},'Exportar PDF':{en:'Export PDF',es:'Exportar PDF'},'Guardar modelo':{en:'Save template',es:'Guardar plantilla'},'Atribuir plano':{en:'Assign plan',es:'Asignar plan'},
+  'Ver instruções':{en:'View instructions',es:'Ver instrucciones'},'Ler todas as condições':{en:'Read all terms',es:'Leer todas las condiciones'},'Aceitar contrato':{en:'Accept contract',es:'Aceptar contrato'},
+  'Contrato aceite — edição bloqueada':{en:'Contract accepted — editing locked',es:'Contrato aceptado — edición bloqueada'},'Ainda não existem propostas ou contratos.':{en:'There are no proposals or contracts yet.',es:'Todavía no hay propuestas ni contratos.'},
+  'Ainda não existem alunos.':{en:'There are no students yet.',es:'Todavía no hay alumnos.'},'Ainda não existem mensagens. Podes começar a conversa aqui.':{en:'There are no messages yet. You can start the conversation here.',es:'Todavía no hay mensajes. Puedes empezar la conversación aquí.'},
+  'Ficheiro indisponível neste momento.':{en:'File unavailable at the moment.',es:'Archivo no disponible en este momento.'},'Tu':{en:'You',es:'Tú'},'Aluno':{en:'Student',es:'Alumno'},'Personal Trainer':{en:'Personal Trainer',es:'Entrenador personal'},
+  'Lida':{en:'Read',es:'Leído'},'Enviada':{en:'Sent',es:'Enviado'},'Fotografia':{en:'Photo',es:'Fotografía'},'Vídeo':{en:'Video',es:'Vídeo'},'Mensagem de áudio':{en:'Audio message',es:'Mensaje de audio'},
+  'Por confirmar':{en:'Awaiting confirmation',es:'Pendiente de confirmación'},'Pendente':{en:'Pending',es:'Pendiente'},'Confirmada':{en:'Confirmed',es:'Confirmada'},'Cancelada':{en:'Cancelled',es:'Cancelada'},
+  'Concluído':{en:'Completed',es:'Completado'},'Realizado':{en:'Completed',es:'Realizado'},'Guardar':{en:'Save',es:'Guardar'},'Cancelar':{en:'Cancel',es:'Cancelar'},'Fechar':{en:'Close',es:'Cerrar'},'Abrir':{en:'Open',es:'Abrir'},
+  'Selecionar':{en:'Select',es:'Seleccionar'},'Sem dados':{en:'No data',es:'Sin datos'},'Ainda não existem sessões registadas.':{en:'No sessions have been recorded yet.',es:'Todavía no hay sesiones registradas.'}
+ };
  let language='pt',account='guest',generation=0;
  const textRecords=new Map(),attributeRecords=new Map(),cache=new Map(),inflight=new Map();
  const $=id=>document.getElementById(id);
@@ -57,9 +69,12 @@
   return record;
  }
  async function applyTextNode(node,target,token){
-  if(!node||!node.parentElement||isSkipped(node.parentElement))return;
+  if(!node||!node.parentElement)return;
   const record=recordForText(node);
+  const fixed=FIXED_UI[record.source.trim()];
+  if(isSkipped(node.parentElement)&&!fixed)return;
   if(!validText(record.source))return;
+  if(fixed){const result=target==='pt'?record.source:(fixed[target]||record.source);if(node.nodeValue!==result)node.nodeValue=result;record.translated=result;record.lang=target;return;}
   if(target==='pt'){if(node.nodeValue!==record.source)node.nodeValue=record.source;record.translated=record.source;record.lang='pt';return;}
   if(record.lang===target&&node.nodeValue===record.translated)return;
   if(record.busy)return;
@@ -73,9 +88,12 @@
   finally{record.busy=false;if(token!==generation&&node.isConnected)applyTextNode(node,language,generation);}
  }
  async function applyAttribute(element,name,target,token){
-  if(!element||isSkipped(element))return;
+  if(!element)return;
   const record=recordForAttribute(element,name);
+  const fixed=FIXED_UI[record.source.trim()];
+  if(isSkipped(element)&&!fixed)return;
   if(!validText(record.source))return;
+  if(fixed){const result=target==='pt'?record.source:(fixed[target]||record.source);if(element.getAttribute(name)!==result)element.setAttribute(name,result);record.translated=result;record.lang=target;return;}
   if(target==='pt'){if(element.getAttribute(name)!==record.source)element.setAttribute(name,record.source);record.translated=record.source;record.lang='pt';return;}
   if(record.lang===target&&element.getAttribute(name)===record.translated)return;
   if(record.busy)return;
@@ -94,13 +112,12 @@
   if(root.nodeType===3){nodes.push(root);return {nodes,attrs};}
   if(root.nodeType!==1&&root!==document)return {nodes,attrs};
   const base=root===document?document.body:root;
-  if(base.nodeType===1&&isSkipped(base))return {nodes,attrs};
   const walker=document.createTreeWalker(base,NodeFilter.SHOW_TEXT);
-  let node;while((node=walker.nextNode())){if(node.parentElement&&!isSkipped(node.parentElement))nodes.push(node);}
+  let node;while((node=walker.nextNode())){if(node.parentElement&&(!isSkipped(node.parentElement)||FIXED_UI[(node.nodeValue||'').trim()]))nodes.push(node);}
   const elements=[];
   if(base.nodeType===1)elements.push(base);
   if(base.querySelectorAll)elements.push(...base.querySelectorAll('[placeholder],[title],[aria-label]'));
-  for(const el of elements){if(isSkipped(el))continue;for(const name of ['placeholder','title','aria-label'])if(el.hasAttribute(name))attrs.push([el,name]);}
+  for(const el of elements){for(const name of ['placeholder','title','aria-label'])if(el.hasAttribute(name)&&(!isSkipped(el)||FIXED_UI[(el.getAttribute(name)||'').trim()]))attrs.push([el,name]);}
   return {nodes,attrs};
  }
  async function process(root,token){
