@@ -2455,11 +2455,16 @@ async function notifyWorkoutStudent(studentId,planName,isUpdate=false){
 }
 
 
-function enterApp(user){
- // Impedir que a restauração automática da sessão e o clique em Entrar carreguem
- // simultaneamente o perfil e alterem o ecrã em sentidos opostos (Safari/iOS).
- if(enterAppPromise)return enterAppPromise;
- enterAppPromise=enterAppInternal(user).finally(()=>{enterAppPromise=null;});
+let enterAppUserId=null;
+async function enterApp(user){
+ // Não reutilizar a promessa de carregamento de uma sessão diferente.
+ // O Safari pode restaurar uma sessão antiga enquanto o utilizador faz login.
+ if(enterAppPromise){
+  if(enterAppUserId===user.id)return enterAppPromise;
+  try{await enterAppPromise;}catch(e){console.warn('Carregamento anterior da sessão falhou:',e);}
+ }
+ enterAppUserId=user.id;
+ enterAppPromise=enterAppInternal(user).finally(()=>{enterAppPromise=null;enterAppUserId=null;});
  return enterAppPromise;
 }
 
