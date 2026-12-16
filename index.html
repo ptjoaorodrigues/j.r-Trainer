@@ -1828,7 +1828,7 @@ async function init(){
    msg('Falta configurar o Project URL e a Publishable key no ficheiro.');return;
  }
  try{
-  db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{storageKey:'jr-trainer-auth-v4',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{storageKey:'jr-trainer-auth-v5',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   db.auth.onAuthStateChange((event, session)=>{
    if(event==='PASSWORD_RECOVERY'){
     $('recoveryBox').classList.remove('hidden');
@@ -3439,6 +3439,6 @@ init();
 
 
 <script>
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=109',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('Atualização da aplicação:',err)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=110',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('Atualização da aplicação:',err)));}
 </script>
 <script src="./repdb-library.js?v=2" defer></script>\n</body></html>
