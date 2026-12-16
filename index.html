@@ -1835,7 +1835,6 @@ async function init(){
     msg('Define agora uma nova palavra-passe.');
    }
    // A transição visual é controlada por enterApp após confirmar o perfil; evita esconder o login prematuramente no iOS.
-   }
   });
   const {data:{session},error}=await db.auth.getSession();
   if(error){
