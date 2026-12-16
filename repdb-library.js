@@ -167,7 +167,7 @@
       }).catch(()=>{$('repdbStatus').textContent=exerciseLanguage()==='en'?'Library loaded. Some names may not have been translated; you can still search and filter exercises.':exerciseLanguage()==='es'?'Biblioteca cargada. Algunos nombres pueden no haberse traducido; puedes seguir buscando y filtrando ejercicios.':'Biblioteca carregada. Alguns nomes podem não ter sido traduzidos; podes pesquisar e filtrar os exercícios normalmente.';});
     }catch(error){
       $('repdbStatus').textContent=exerciseLanguage()==='en'?'Could not load the RepDB library. Check your internet connection and try again. '+error.message:exerciseLanguage()==='es'?'No se pudo cargar la biblioteca RepDB. Comprueba tu conexión a Internet e inténtalo de nuevo. '+error.message:'Não foi possível carregar a biblioteca RepDB. Verifica a ligação à internet e tenta novamente. '+error.message;
-      $('repdbResults').innerHTML='<button type="button" class="secondary" id="repdbRetry">Tentar novamente</button>';
+      $('repdbResults').innerHTML='<button type="button" class="secondary" id="repdbRetry">'+(exerciseLanguage()==='en'?'Try again':exerciseLanguage()==='es'?'Intentar de nuevo':'Tentar novamente')+'</button>';
       $('repdbRetry')?.addEventListener('click',start);
     }
   }
