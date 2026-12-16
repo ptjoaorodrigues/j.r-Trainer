@@ -10,7 +10,7 @@ jobs:
       - name: Check inline scripts
         run: |
           python3 - <<'PY'
-          import re, subprocess
+          import re, subprocess, sys
           html = open('index.html', encoding='utf-8').read()
           scripts = re.findall(r'<script[^>]*>(.*?)</script>', html, re.I | re.S)
           scripts = [s for s in scripts if s.strip()]
@@ -19,5 +19,15 @@ jobs:
               path = f'/tmp/inline-{i}.js'
               open(path, 'w', encoding='utf-8').write(script)
               print(f'Checking inline script {i}: {len(script)} characters')
-              subprocess.run(['node', '--check', path], check=True)
+              p = subprocess.run(['node', '--check', path], capture_output=True, text=True)
+              if p.returncode:
+                  lines = p.stderr.splitlines()
+                  print('\n'.join(lines[:3]))
+                  for j, line in enumerate(lines):
+                      if line.strip() and set(line.strip()) == {'^'} and j:
+                          col = line.index('^')
+                          src = lines[j-1]
+                          print('ERROR COLUMN:', col)
+                          print('ERROR CONTEXT:', src[max(0,col-120):col+120])
+                  sys.exit(p.returncode)
           PY
