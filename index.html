@@ -1828,7 +1828,7 @@ async function init(){
    msg('Falta configurar o Project URL e a Publishable key no ficheiro.');return;
  }
  try{
-  db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{storageKey:'jr-trainer-auth-v6',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{storageKey:'jr-trainer-auth-v7',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   db.auth.onAuthStateChange((event, session)=>{
    if(event==='PASSWORD_RECOVERY'){
     $('recoveryBox').classList.remove('hidden');
@@ -1931,6 +1931,10 @@ async function enterApp(user){
  $('app').classList.remove('hidden');
  try{page('dashboard',false);}catch(navInitError){console.error('Não foi possível ativar o Dashboard:',navInitError);}
  document.querySelectorAll('.admin-only').forEach(el=>el.classList.toggle('hidden',!isAdmin));
+ // Carregar primeiro os dados essenciais, antes de inicializar menus e elementos opcionais que podem falhar em Safari/PWA.
+ showStatus('Autenticação confirmada. A carregar os dados da tua área…');
+ try{await loadAll();showStatus('Sessão iniciada.');}
+ catch(dataError){console.error('Erro no carregamento inicial dos dados:',dataError);showStatus('Sessão iniciada, mas houve um problema ao carregar os dados: '+(dataError?.message||dataError));}
  // Mostrar a área assim que a autenticação e o perfil estão confirmados. Os elementos opcionais do painel não podem devolver o utilizador ao login.
  document.body.classList.add('authenticated');
  $('login').classList.add('hidden');$('app').classList.remove('hidden');$('globalSearchWrap')?.classList.remove('hidden');
@@ -1947,14 +1951,7 @@ async function enterApp(user){
  $('myBookingsNav').classList.toggle('hidden',isAdmin);
  $('welcome').textContent=isAdmin?'Bem-vindo ao j.r Trainer':'Bem-vindo à tua área de treino';
  try{buildMobileAppNav();}catch(navError){console.warn('Navegação móvel não inicializada:',navError);}
- showStatus('Sessão iniciada. A carregar os dados da plataforma…');
  refreshPushStatus();
- try{
-  await Promise.race([
-   loadAll(),
-   new Promise((_,reject)=>setTimeout(()=>reject(new Error('O carregamento dos dados está a demorar mais do que o esperado. A sessão está ativa; atualiza a página para tentar novamente.')),30000))
-  ]);
- }catch(e){showStatus('Entraste na conta, mas alguns dados não carregaram: '+(e.message||e));}
  if(chatChannel)db.removeChannel(chatChannel);
  chatChannel=db.channel('jr-trainer-live').on('postgres_changes',{event:'*',schema:'public',table:'chat_messages'},()=>{loadAll()}).on('postgres_changes',{event:'*',schema:'public',table:'sessions'},()=>{loadAll()}).subscribe();
  if(loginStatus)loginStatus.textContent='';
@@ -3445,6 +3442,6 @@ init();
 
 
 <script>
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=111',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('Atualização da aplicação:',err)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=112',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('Atualização da aplicação:',err)));}
 </script>
 <script src="./repdb-library.js?v=2" defer></script>\n</body></html>
