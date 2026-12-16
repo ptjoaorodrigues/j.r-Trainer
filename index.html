@@ -1904,6 +1904,28 @@ body>header .brand-lockup img{display:block!important;width:clamp(72px,28vw,110p
 }
 @media(max-width:380px){#dashboard .quick-access-grid{grid-template-columns:1fr!important}#login{padding:16px!important}}
 
+
+/* HEADER FIX: keep full brand visible and account/settings avatar anchored on right */
+header.app-header{width:100%!important;max-width:100%!important;min-width:0!important;padding:12px 16px!important;overflow:visible!important}
+header.app-header .header-top-row{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow:visible!important}
+header.app-header .brand-lockup{display:flex!important;align-items:center!important;justify-content:flex-start!important;flex:0 1 auto!important;width:auto!important;max-width:calc(100% - 60px)!important;min-width:0!important;margin:0!important;padding:0!important;overflow:visible!important}
+header.app-header .brand-lockup img{display:block!important;width:145px!important;height:76px!important;max-width:100%!important;min-width:0!important;object-fit:contain!important;object-position:center center!important;margin:0!important;padding:0!important;overflow:visible!important}
+header.app-header .header-top-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;flex:0 0 auto!important;width:auto!important;max-width:60px!important;min-width:44px!important;margin:0!important;padding:0!important;overflow:visible!important}
+header.app-header #userArea{display:flex!important;align-items:center!important;justify-content:flex-end!important;width:auto!important;max-width:60px!important;min-width:44px!important;margin:0!important;padding:0!important;overflow:visible!important}
+header.app-header #userArea .account-menu-wrap{display:flex!important;align-items:center!important;justify-content:flex-end!important;width:auto!important;min-width:44px!important;position:relative!important;overflow:visible!important}
+header.app-header #userArea .account-menu-trigger{display:flex!important;align-items:center!important;justify-content:center!important;width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;padding:0!important;margin:0!important;border-radius:50%!important;background:transparent!important;overflow:visible!important}
+header.app-header #userArea .account-avatar.account-avatar-header{display:grid!important;place-items:center!important;width:42px!important;height:42px!important;min-width:42px!important;flex:0 0 42px!important;border-radius:50%!important;background:linear-gradient(145deg,#f3bd8f,#d98245)!important;color:#fff!important;font-size:19px!important;font-weight:850!important;box-shadow:0 3px 9px #0002!important}
+header.app-header #userArea .account-menu-trigger>svg{display:none!important}
+header.app-header #userArea .account-menu{right:0!important;left:auto!important;top:calc(100% + 8px)!important;max-width:calc(100vw - 16px)!important;z-index:20000!important}
+@media(max-width:480px){
+ header.app-header{padding:10px 12px!important}
+ header.app-header .brand-lockup{max-width:calc(100% - 54px)!important}
+ header.app-header .brand-lockup img{width:132px!important;height:68px!important}
+ header.app-header .header-top-actions,header.app-header #userArea{max-width:50px!important;min-width:44px!important}
+ header.app-header #userArea .account-menu-trigger{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}
+ header.app-header #userArea .account-avatar.account-avatar-header{width:40px!important;height:40px!important;min-width:40px!important;flex-basis:40px!important}
+}
+
 </style>
 </head>
 <body>
