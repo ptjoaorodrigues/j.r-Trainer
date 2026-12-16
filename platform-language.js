@@ -49,7 +49,7 @@
   const value=element.getAttribute(name)||'';
   let record=map[name];
   if(!record){record={source:value,translated:value,lang:'pt',busy:false};map[name]=record;}
-  else if(value!==record.translated){record.source=value;record.translated=value;}
+  else if(value!==record.translated){record.source=value;record.translated=value;record.lang='pt';}
   return record;
  }
  async function applyTextNode(node,target,token){
