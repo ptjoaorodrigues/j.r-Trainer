@@ -39,6 +39,7 @@
   const equipmentNamesEN={dumbbell:'Dumbbells',barbell:'Barbell',bodyweight:'Bodyweight',cable:'Cable',machine:'Machines',kettlebell:'Kettlebell',resistance_band:'Resistance bands',bench:'Bench',ez_bar:'EZ bar',smith_machine:'Smith machine',stability_ball:'Stability ball',medicine_ball:'Medicine ball',foam_roller:'Foam roller',pull_up_bar:'Pull-up bar',ab_wheel:'Ab wheel'};
   const muscleNamesEN={chest:'Chest',back:'Back',shoulders:'Shoulders',biceps:'Biceps',triceps:'Triceps',quadriceps:'Quadriceps',hamstrings:'Hamstrings',glutes:'Glutes',abdominals:'Abdominals',calves:'Calves',forearms:'Forearms',full_body:'Full body',adductors:'Adductors',abductors:'Abductors',lats:'Lats',traps:'Traps',lower_back:'Lower back'};
   const equipmentGroupsEN={'Bodyweight':['bodyweight'],'Barbell':['barbell','ez_bar'],'Dumbbells':['dumbbell'],'Kettlebell':['kettlebell'],'TRX / Suspension':['trx','suspension_trainer','suspension'],'Resistance bands':['resistance_band'],'Machines':['machine','smith_machine'],'Cables':['cable'],'Benches and pull-up bars':['bench','pull_up_bar'],'Balls':['stability_ball','medicine_ball'],'Accessories':['foam_roller','ab_wheel']};
+  const equipmentGroupNamesEN={'Peso corporal':'Bodyweight','Barra':'Barbell','Halteres':'Dumbbells','Kettlebell':'Kettlebell','TRX / Suspensão':'TRX / Suspension','Elásticos':'Resistance bands','Máquinas':'Machines','Polias':'Cables','Bancos e barras fixas':'Benches and pull-up bars','Bolas':'Balls','Acessórios':'Accessories'};
 
   function translateSpanish(value,isName){
     let out=String(value||'');
@@ -112,7 +113,7 @@
     const previousMuscle=$('repdbMuscle')?.value||'';
     $('repdbMuscle').innerHTML='<option value="">'+(lang==='en'?'All muscles':'Todos os músculos')+'</option>'+muscleFilters.map(([value,label])=>'<option value="'+esc(value)+'">'+esc(lang==='en'?(muscleNamesEN[value]||label):label)+'</option>').join('');
     $('repdbCategory').innerHTML='<option value="">'+(lang==='en'?'All categories':'Todas as categorias')+'</option>'+Object.keys(categoryNames).map(value=>'<option value="'+esc(value)+'">'+esc(lang==='en'?categoryNamesEN[value]:categoryNames[value])+'</option>').join('');
-    $('repdbEquipment').innerHTML='<option value="">'+(lang==='en'?'All equipment':'Todos os equipamentos')+'</option>'+Object.keys(equipmentGroups).map(value=>'<option value="'+esc(value)+'">'+esc(lang==='en'?value:value)+'</option>').join('');
+    $('repdbEquipment').innerHTML='<option value="">'+(lang==='en'?'All equipment':'Todos os equipamentos')+'</option>'+Object.keys(equipmentGroups).map(value=>'<option value="'+esc(value)+'">'+esc(lang==='en'?(equipmentGroupNamesEN[value]||value):value)+'</option>').join('');
     if(previousCategory)$('repdbCategory').value=previousCategory;
     if(previousEquipment)$('repdbEquipment').value=previousEquipment;
     if(previousMuscle)$('repdbMuscle').value=previousMuscle;
