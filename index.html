@@ -1708,6 +1708,7 @@ function setupSessionReminders(){
 }
 setupSessionReminders();
 async function logoutFromPlatform(btn){
+ if(!window.confirm('Queres mesmo terminar a sessão na j.r Trainer?'))return;
  if(btn){btn.disabled=true;const label=btn.querySelector('strong');if(label)label.textContent='A terminar sessão…';}
  try{const {error}=await db.auth.signOut({scope:'local'});if(error)throw error;location.reload();}
  catch(e){if(btn){btn.disabled=false;const label=btn.querySelector('strong');if(label)label.textContent='Terminar sessão';}msg('Não foi possível terminar sessão: '+(e.message||e));}
@@ -1855,8 +1856,9 @@ async function init(){
   if(error){
    const detail=String(error.message||error);
    if(/refresh token|invalid.*token|session.*not found/i.test(detail)){
-    await db.auth.signOut({scope:'local'}).catch(()=>{});
-    msg('A sessão anterior expirou. Introduz novamente o teu email e palavra-passe.');
+    // Não terminar automaticamente a sessão: no iOS isto pode competir com o login seguinte.
+    // Mantém o formulário disponível para o utilizador autenticar novamente.
+    msg('A sessão guardada expirou. Introduz novamente o teu email e palavra-passe para entrar.');
     return;
    }
    throw error;
@@ -3474,6 +3476,6 @@ $('downloadPlatformQrBtn').addEventListener('click',()=>{const a=document.create
 
 
 <script>
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=118',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('Atualização da aplicação:',err)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=119',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('Atualização da aplicação:',err)));}
 </script>
 <script src="./repdb-library.js?v=2" defer></script>\n</body></html>
