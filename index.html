@@ -1957,6 +1957,9 @@ async function enterApp(user){
  if(loginStatus)loginStatus.textContent='';
  const appStatus=$('authStatus');if(appStatus){appStatus.textContent='';appStatus.classList.add('hidden');appStatus.style.display='none';}
 }
+// Arrancar a verificação da sessão assim que a função de entrada estiver definida.
+// Não deixar que um erro num módulo opcional impeça a autenticação de iniciar.
+init();
 $('forgotBtn').onclick=async()=>{
  if(!db){await init();if(!db)return}
  const email=$('email').value.trim();
@@ -3437,11 +3440,10 @@ $('sharePlatformLinkBtn').addEventListener('click',async()=>{
 });
 $('downloadPlatformQrBtn').addEventListener('click',()=>{const a=document.createElement('a');a.href=PLATFORM_QR_URL;a.download='j.r-Trainer-QR.png';document.body.appendChild(a);a.click();a.remove();$('sharePlatformStatus').textContent='QR code pronto para guardar e enviar.';});
 
-init();
 </script>
 
 
 <script>
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=113',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('Atualização da aplicação:',err)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=114',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('Atualização da aplicação:',err)));}
 </script>
 <script src="./repdb-library.js?v=2" defer></script>\n</body></html>
