@@ -62,11 +62,18 @@
   function imageUrl(path){if(!path)return '';try{return new URL(path,IMAGE_BASE).href;}catch{return '';}}
   function getImages(ex){const flat=ex.images?.flat||{};return [flat.start||flat.main,flat.peak].filter(Boolean).map(imageUrl);}
   function textFor(ex){return [ex._namePT,translate(ex.equipment||'bodyweight',equipmentNames),translate(ex.category,categoryNames),...(ex.primary_muscles||[]).map(m=>translate(m,muscleNames))].join(' ').toLocaleLowerCase('pt-PT');}
+  const muscleFilters=[
+    ['chest','Peito'],['back','Costas'],['shoulders','Ombros'],['biceps','Bíceps'],['triceps','Tríceps'],
+    ['abdominals','Abdominais'],['quadriceps','Quadríceps'],['hamstrings','Isquiotibiais'],['glutes','Glúteos'],
+    ['calves','Gémeos'],['forearms','Antebraços'],['adductors','Adutores'],['abductors','Abdutores'],
+    ['lower_back','Lombar'],['full_body','Corpo inteiro']
+  ];
   function render(){
     const q=($('repdbSearch')?.value||'').trim().toLocaleLowerCase('pt-PT');
     const cat=$('repdbCategory')?.value||'';
     const equip=$('repdbEquipment')?.value||'';
-    const filtered=all.filter(ex=>(!q||textFor(ex).includes(q))&&(!cat||ex.category===cat)&&(!equip||equipmentGroup(ex.equipment)===equip));
+    const muscle=$('repdbMuscle')?.value||'';
+    const filtered=all.filter(ex=>(!q||textFor(ex).includes(q))&&(!cat||ex.category===cat)&&(!equip||equipmentGroup(ex.equipment)===equip)&&(!muscle||[...(ex.primary_muscles||[]),...(ex.secondary_muscles||[])].includes(muscle)));
     $('repdbCount').textContent=filtered.length+' de '+all.length+' exercícios RepDB';
     $('repdbResults').innerHTML=filtered.slice(0,708).map(ex=>{
       const id=esc(ex.id);
@@ -97,6 +104,7 @@
       await translateExerciseNames(all);
       const categories=[...new Set(all.map(x=>x.category).filter(Boolean))].sort();
       const equipment=Object.keys(equipmentGroups);
+      $('repdbMuscle').innerHTML='<option value="">Todos os músculos</option>'+muscleFilters.map(([value,label])=>'<option value="'+esc(value)+'">'+esc(label)+'</option>').join('');
       $('repdbCategory').innerHTML='<option value="">Todas as categorias</option>'+categories.map(x=>'<option value="'+esc(x)+'">'+esc(translate(x,categoryNames))+'</option>').join('');
       $('repdbEquipment').innerHTML='<option value="">Todos os equipamentos</option>'+equipment.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');
       const failed=all.filter(x=>x._translationFailed).length;
@@ -109,7 +117,7 @@
     }
   }
   document.addEventListener('DOMContentLoaded',()=>{
-    ['repdbSearch','repdbCategory','repdbEquipment'].forEach(id=>$(id)?.addEventListener(id==='repdbSearch'?'input':'change',render));
+    ['repdbSearch','repdbCategory','repdbEquipment','repdbMuscle'].forEach(id=>$(id)?.addEventListener(id==='repdbSearch'?'input':'change',render));
     $('repdbResults')?.addEventListener('click',async event=>{
       const button=event.target.closest('[data-repdb-id]');
       if(!button)return;
