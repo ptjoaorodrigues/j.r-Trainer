@@ -30,12 +30,12 @@ input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radiu
 label{font-size:13px;color:#555}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
 table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid #eee;font-size:14px}.tablewrap{overflow-x:auto}
 .exercise{border:1px solid #eee;border-radius:10px;padding:14px;margin:10px 0}.muted{color:#777}.hidden{display:none!important}
-.exercise-library-item{padding:0;overflow:hidden;margin:4px 0;border-radius:9px}
-.exercise-library-name{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:9px 11px;text-align:left;background:#fff;color:#234735;font-size:13px;line-height:1.25;font-weight:700;min-height:38px}
-.exercise-library-name:focus-visible{outline:3px solid #829486;outline-offset:-3px}
-.exercise-library-chevron{color:#c58a57;font-size:17px;transition:transform .18s ease;flex:0 0 auto}
+.exercise-library-item{padding:0;overflow:hidden;margin:3px 0;border-radius:7px}
+.exercise-library-name{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;padding:6px 9px;text-align:left;background:#fff;color:#234735;font-size:12px;line-height:1.2;font-weight:600;min-height:30px;border-radius:7px}
+.exercise-library-name:focus-visible{outline:2px solid #829486;outline-offset:-2px}
+.exercise-library-chevron{color:#c58a57;font-size:14px;transition:transform .18s ease;flex:0 0 auto}
 .exercise-library-name[aria-expanded="true"] .exercise-library-chevron{transform:rotate(180deg)}
-.exercise-library-video{padding:0 10px 10px}
+.exercise-library-video{padding:0 8px 8px}
 .exercise-video-frame{position:relative;width:100%;max-width:560px;aspect-ratio:16/9;margin:0 auto}
 .exercise-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px}
 .ymove-library-item{margin:0}
@@ -2784,14 +2784,14 @@ $('workoutList').addEventListener('click',async e=>{
 });
 $('exerciseForm').addEventListener('submit',async e=>{e.preventDefault();const {error}=await db.from('exercises').insert({name:$('exerciseName').value,muscle_group:$('exerciseMuscle').value,equipment:$('exerciseEquipment').value,instructions:$('exerciseInstructions').value,video_url:$('exerciseVideo').value.trim()||null});if(error)alert(error.message);else{e.target.reset();await loadAll()}});
 $('exercises').addEventListener('click',e=>{
- const button=e.target.closest('[data-library-exercise], [data-library-video-toggle]');
- if(!button)return;
+ const button=e.target.closest('button[data-library-exercise], button[data-library-video-toggle]');
+ if(!button || !e.currentTarget.contains(button))return;
  const item=button.closest('.exercise-library-item');
- const video=item?.querySelector('.exercise-library-video');
+ const video=item && item.querySelector('.exercise-library-video');
  if(!video)return;
  const opening=video.classList.contains('hidden');
  video.classList.toggle('hidden',!opening);
- button.setAttribute('aria-expanded',String(opening));
+ button.setAttribute('aria-expanded',opening?'true':'false');
 });
 $('progressStudentFilter').addEventListener('change',()=>{window.jrSelectedProgressExercise='';render()});
 $('progressList').addEventListener('click',e=>{
