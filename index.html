@@ -2639,7 +2639,7 @@ $('loginForm').addEventListener('submit',async e=>{
   // Não terminar a sessão local antes do login: isso podia provocar um ciclo de autenticação no iOS.
   const email=$('email').value.trim().toLowerCase();
   const password=$('password').value;
-  const {data,error}=await db.auth.signInWithPassword({email,password});
+  const loginResult=await Promise.race([\n   db.auth.signInWithPassword({email,password}),\n   new Promise((_,reject)=>setTimeout(()=>reject(new Error('O serviço de autenticação demorou demasiado tempo. Atualiza a página e tenta novamente.')),20000))\n  ]);\n  const {data,error}=loginResult;
   if(error)throw error;
   if(!data?.user)throw new Error('A autenticação não devolveu um utilizador. Tenta novamente.');
   authenticatedUser=data.user;
@@ -2652,7 +2652,7 @@ $('loginForm').addEventListener('submit',async e=>{
   const detail=error?.message||'erro inesperado';
   // Se o Supabase já criou uma sessão válida, não esconder a aplicação nem limpar o formulário.
   let activeSession=null;
-  try{activeSession=(await db?.auth.getSession())?.data?.session||null;}catch(sessionError){console.warn('Não foi possível confirmar a sessão:',sessionError);}
+  try{\n   const sessionCheck=await Promise.race([db?.auth.getSession(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Verificação da sessão excedeu o tempo limite')),3000))]);\n   activeSession=sessionCheck?.data?.session||null;\n  }catch(sessionError){console.warn('Verificação de sessão falhou/expirou; libertar o formulário:',sessionError);}
   if(authenticatedUser || activeSession){
    currentUser=authenticatedUser||activeSession.user;
    // A sessão pode ser válida mesmo que o perfil ainda não tenha sido confirmado.
