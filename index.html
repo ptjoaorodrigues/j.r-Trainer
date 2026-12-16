@@ -1441,11 +1441,51 @@ main .grid>div,main form>div{min-width:0}
 .workout-draft-actions button{min-height:30px;border-radius:8px!important}
 .workout-save-exercise-icon{width:38px!important;height:36px!important;margin-top:9px!important;border-radius:10px!important}
 @media(max-width:600px){.workout-draft-summary{min-height:56px!important;padding:9px!important;gap:8px!important}.workout-draft-summary-index{width:27px;height:27px}.workout-draft-summary-name{font-size:12px!important}.workout-draft-summary-meta{max-width:39%!important;padding:4px 6px;font-size:9px!important}}
-.exercise-language-switch{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid #e7e9e3;border-radius:12px;padding:12px 14px;margin:12px 0 16px}.exercise-language-switch strong{display:block;color:var(--green);font-size:13px}.exercise-language-switch small{display:block;color:#777;font-size:11px;margin-top:3px}.exercise-language-buttons{display:flex;gap:5px;background:#f1f3ef;padding:4px;border-radius:9px}.exercise-language-buttons button{padding:8px 12px;border-radius:7px;background:transparent;color:#536257;font-size:12px}.exercise-language-buttons button[aria-pressed="true"]{background:var(--green);color:#fff}.exercise-language-switch p{flex-basis:100%;margin:0;font-size:11px}#platformLanguageWrap{display:flex;align-items:center;gap:6px;margin-left:auto;flex-shrink:0}#platformLanguageWrap label{font-size:11px;color:var(--muted,#6b7280);white-space:nowrap}#platformLanguageSelect{width:auto;min-width:122px;max-width:150px;padding:8px 26px 8px 9px;border:1px solid #dfe5dc;border-radius:9px;background:#fff;color:var(--green);font-size:12px;font-weight:650}#platformLanguageStatus{display:block;font-size:10px;color:#7a8279;min-height:12px;margin:2px 0 0;text-align:right}@media(max-width:520px){#platformLanguageWrap{gap:3px}#platformLanguageWrap label{display:none}#platformLanguageSelect{min-width:94px;max-width:112px;padding:7px 20px 7px 6px;font-size:11px}}</style>
+.exercise-language-switch{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid #e7e9e3;border-radius:12px;padding:12px 14px;margin:12px 0 16px}.exercise-language-switch strong{display:block;color:var(--green);font-size:13px}.exercise-language-switch small{display:block;color:#777;font-size:11px;margin-top:3px}.exercise-language-buttons{display:flex;gap:5px;background:#f1f3ef;padding:4px;border-radius:9px}.exercise-language-buttons button{padding:8px 12px;border-radius:7px;background:transparent;color:#536257;font-size:12px}.exercise-language-buttons button[aria-pressed="true"]{background:var(--green);color:#fff}.exercise-language-switch p{flex-basis:100%;margin:0;font-size:11px}#platformLanguageWrap{display:flex;align-items:center;gap:6px;margin-left:auto;flex-shrink:0}#platformLanguageWrap label{font-size:11px;color:var(--muted,#6b7280);white-space:nowrap}#platformLanguageSelect{width:auto;min-width:122px;max-width:150px;padding:8px 26px 8px 9px;border:1px solid #dfe5dc;border-radius:9px;background:#fff;color:var(--green);font-size:12px;font-weight:650}#platformLanguageStatus{display:block;font-size:10px;color:#7a8279;min-height:12px;margin:2px 0 0;text-align:right}@media(max-width:520px){#platformLanguageWrap{gap:3px}#platformLanguageWrap label{display:none}#platformLanguageSelect{min-width:94px;max-width:112px;padding:7px 20px 7px 6px;font-size:11px}}
+/* Cabeçalho reorganizado: logótipo, idioma e pesquisa */
+header.app-header{display:flex;flex-direction:column;align-items:stretch;gap:7px;min-height:0;padding:10px clamp(14px,4vw,48px) 11px}
+.app-header .header-top-row,.app-header .header-bottom-row{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-width:0}
+.app-header .brand-lockup{display:flex;align-items:center;min-width:0}
+.app-header .brand-lockup img{display:block;width:148px;height:48px;object-fit:contain;object-position:left center}
+.app-header .header-top-actions{display:flex;align-items:center;gap:12px;margin-left:auto}
+.app-header #userArea{margin-left:0;min-width:0}
+.app-header .header-j-mark{width:37px;height:37px;display:grid;place-items:center;flex:0 0 37px;border:1.5px solid var(--orange);border-radius:12px;color:var(--orange);font-family:Georgia,"Times New Roman",serif;font-size:27px;font-weight:800;line-height:1}
+.app-header .header-bottom-row{padding-top:2px}
+.app-header #platformLanguageWrap{margin:0;order:0}
+.app-header #platformLanguageWrap label{color:#e8e4d8}
+.app-header #platformLanguageSelect{margin:0;min-width:120px}
+.app-header .global-search-wrap{margin:0 0 0 auto;order:1}
+.app-header .global-search-trigger{min-width:142px;justify-content:center}
+.app-header .global-search-panel{z-index:150}
+@media(max-width:700px){
+ header.app-header{gap:5px;padding:9px 14px 10px}
+ .app-header .brand-lockup img{width:126px;height:43px}
+ .app-header .header-top-actions{gap:7px}
+ .app-header .header-j-mark{width:33px;height:33px;flex-basis:33px;font-size:24px;border-radius:10px}
+ .app-header .header-bottom-row{gap:8px}
+ .app-header #platformLanguageSelect{min-width:104px;max-width:122px;padding:7px 20px 7px 7px;font-size:11px}
+ .app-header #platformLanguageWrap label{display:none}
+ .app-header .global-search-wrap{width:auto;flex:0 0 auto}
+ .app-header .global-search-trigger{width:auto;min-width:104px;height:35px;padding:7px 11px;border-radius:10px;justify-content:center}
+ .app-header .global-search-trigger span{display:inline}
+ .app-header .global-search-trigger kbd{display:none}
+ .app-header .global-search-panel{position:fixed;top:104px;left:10px;right:10px;width:auto;max-width:none;z-index:150}
+}
+</style>
 </head>
 <body>
-<header><div class="brand-lockup"><img src="./icon.svg?v=12" alt="j.r Trainer"></div><div id="userArea"></div><div id="platformLanguageWrap"><label for="platformLanguageSelect">Idioma</label><select id="platformLanguageSelect" aria-label="Idioma da plataforma"><option value="pt">🇵🇹 Português</option><option value="en">🇬🇧 English</option><option value="es">🇪🇸 Español</option></select></div>
+<header class="app-header">
+ <div class="header-top-row">
+  <div class="brand-lockup"><img src="./icon.svg?v=12" alt="j.r Trainer"></div>
+  <div class="header-top-actions"><div id="userArea"></div><div class="header-j-mark" aria-label="J.R" title="J.R">J</div></div>
+ </div>
+ <div class="header-bottom-row">
+  <div id="platformLanguageWrap"><label for="platformLanguageSelect">Idioma</label><select id="platformLanguageSelect" aria-label="Idioma da plataforma"><option value="pt">🇵🇹 Português</option><option value="en">🇬🇧 English</option><option value="es">🇪🇸 Español</option></select></div>
+  <div class="global-search-wrap hidden" id="globalSearchWrap"><button type="button" id="globalSearchOpen" class="global-search-trigger" aria-label="Pesquisar na plataforma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span>Pesquisar</span><kbd>⌘ K</kbd></button><div id="globalSearchPanel" class="global-search-panel hidden"><div class="global-search-input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="globalSearchInput" type="search" placeholder="Pesquisar alunos, sessões, pagamentos…" autocomplete="off"><button type="button" id="globalSearchClose" aria-label="Fechar pesquisa">×</button></div><div id="globalSearchResults" class="global-search-results"><p class="muted">Escreve para pesquisar em toda a plataforma.</p></div></div>
 
+
+</div
+ </div>
 </header>
 <section id="login">
 <div class="login-brand"><div class="login-logo" role="img" aria-label="j.r Trainer"><span>j.r</span><small>TRAINER</small></div><h2>Acesso j.r Trainer</h2></div>
@@ -1509,10 +1549,7 @@ main .grid>div,main form>div{min-width:0}
 <button data-page="tools" class="admin-only"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z"/></svg></span><span>Ferramentas</span></button></nav>
 <main>
 <div id="authStatus" class="notice hidden" role="status" aria-live="polite" style="display:none"></div>
-<div class="global-search-wrap hidden" id="globalSearchWrap"><button type="button" id="globalSearchOpen" class="global-search-trigger" aria-label="Pesquisar na plataforma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span>Pesquisar</span><kbd>⌘ K</kbd></button><div id="globalSearchPanel" class="global-search-panel hidden"><div class="global-search-input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="globalSearchInput" type="search" placeholder="Pesquisar alunos, sessões, pagamentos…" autocomplete="off"><button type="button" id="globalSearchClose" aria-label="Fechar pesquisa">×</button></div><div id="globalSearchResults" class="global-search-results"><p class="muted">Escreve para pesquisar em toda a plataforma.</p></div></div>
-
-
-</div>
+>
 <section id="tools" class="page admin-only">
  <div class="tools-heading"><div><span class="section-eyebrow">PERSONALIZAÇÃO</span><h2>Ferramentas e definições</h2><p class="muted">Personaliza a plataforma, gere notificações e ajusta a tua experiência.</p></div></div>
  <div class="tools-grid">
