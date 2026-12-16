@@ -2631,7 +2631,9 @@ $('loginForm').addEventListener('submit',async e=>{
   // Não terminar a sessão local antes do login: isso podia provocar um ciclo de autenticação no iOS.
   const email=$('email').value.trim().toLowerCase();
   const password=$('password').value;
-  const {data,error}=await db.auth.signInWithPassword({email,password});
+  const loginRequest=db.auth.signInWithPassword({email,password});
+  const loginTimeout=new Promise((_,reject)=>setTimeout(()=>reject(new Error('O servidor de autenticação não respondeu em 20 segundos. Verifica a ligação e tenta novamente.')),20000));
+  const {data,error}=await Promise.race([loginRequest,loginTimeout]);
   if(error)throw error;
   if(!data?.user)throw new Error('A autenticação não devolveu um utilizador. Tenta novamente.');
   authenticatedUser=data.user;
