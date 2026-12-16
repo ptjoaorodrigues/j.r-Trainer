@@ -1076,9 +1076,9 @@ body.jr-dark{background:#171d19!important;color:#e7ece7!important}body.jr-dark m
 
 /* Cabeçalho mobile: marca no canto superior esquerdo e conta no canto superior direito */
 @media(max-width:800px){
- header{position:sticky!important;isolation:isolate!important;display:flex!important;justify-content:space-between!important;align-items:center!important;min-height:64px!important;height:64px!important;padding:7px 16px!important;gap:12px!important}
+ header{position:sticky!important;isolation:isolate!important;display:flex!important;justify-content:space-between!important;align-items:center!important;min-height:66px!important;height:66px!important;padding:7px 14px!important;gap:10px!important}
  header .brand-lockup{position:relative!important;left:auto!important;top:auto!important;transform:none!important;z-index:2!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;width:auto!important;max-width:48%!important;margin:0 auto 0 0!important}
- header .brand-lockup img{width:96px!important;height:50px!important;object-fit:contain!important;object-position:left center!important}
+ header .brand-lockup img{width:94px!important;height:52px!important;object-fit:contain!important;object-position:left center!important}
  header #userArea{position:relative!important;left:auto!important;right:auto!important;top:auto!important;transform:none!important;z-index:4!important;margin:0 0 0 auto!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;width:auto!important;height:48px!important;flex:0 0 auto!important}
  #userArea .account-menu-wrap{width:auto!important;height:100%!important;display:flex!important;align-items:center!important;justify-content:flex-end!important}
  #userArea .account-menu-trigger{width:auto!important;min-width:48px!important;height:48px!important;padding:2px!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
@@ -1166,14 +1166,529 @@ body.jr-dark{background:#171d19!important;color:#e7ece7!important}body.jr-dark m
  #repdbLibrary .repdb-toggle{min-height:42px;padding:11px 7px}
 }
 
-/* Pesquisa simples e alinhada, sem atalho duplicado para o Dashboard */
- #globalSearchWrap{display:flex;align-items:center;gap:8px}
- #globalSearchOpen{min-width:0!important;padding-left:11px!important;padding-right:11px!important}
- @media(max-width:800px){
-  #globalSearchWrap{gap:7px!important}
-  #globalSearchOpen{width:auto!important;min-width:0!important;min-height:38px!important;padding:7px 10px!important;gap:6px!important}
-  #globalSearchOpen svg{width:18px!important;height:18px!important;flex-basis:18px!important}
-  #globalSearchOpen span{font-size:12px!important}
+/* Atalho discreto de navegação junto à pesquisa — sem alterar os restantes controlos */
+#globalSearchWrap{display:flex;align-items:center;gap:8px}
+#quickNavigationBtn{display:inline-flex;align-items:center;justify-content:center;flex:0 0 40px;width:40px;height:40px;padding:8px;border:1px solid #e3e9e1;border-radius:12px;background:#fff;color:var(--green);box-shadow:0 2px 8px #173d2e0b}
+#quickNavigationBtn svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#globalSearchOpen{min-width:0!important;padding-left:11px!important;padding-right:11px!important}
+@media(max-width:800px){
+ #globalSearchWrap{gap:7px!important}
+ #quickNavigationBtn{width:38px;height:38px;flex-basis:38px;border-radius:11px}
+ #globalSearchOpen{width:auto!important;min-width:0!important;min-height:38px!important;padding:7px 10px!important;gap:6px!important}
+ #globalSearchOpen svg{width:18px!important;height:18px!important;flex-basis:18px!important}
+ #globalSearchOpen span{font-size:12px!important}
+}
+
+
+/* Biblioteca de exercícios: ordem e densidade visual compacta */
+#exercises>.panel{padding:15px 16px;margin:10px 0;border-radius:15px}
+#exercises .exercises-section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+#exercises .exercises-section-heading h3{margin:0;font-size:16px;line-height:1.25;color:var(--green)}
+#exercises .exercises-section-count{font-size:10px;color:#78857b;background:#f1f4ef;border-radius:20px;padding:5px 8px;white-space:nowrap}
+#exercises .panel>p.muted{font-size:12px;line-height:1.45;margin:7px 0}
+#exercises label{font-size:11px}
+#exercises input,#exercises select,#exercises textarea{padding:9px 10px;margin:4px 0 9px;font-size:13px;border-radius:9px}
+#exercises .grid{gap:8px}
+#exercises .exercises-primary-library{order:0}
+#exercises #exerciseList{max-height:340px}
+#exercises #repdbLibrary{order:1}
+#exercises .exercises-add-panel{order:2}
+#exercises .exercises-seed-compact{padding:9px 11px;background:#f7f8f5;border:1px solid #e8ece5;border-radius:10px;margin:0 0 10px}
+#exercises .exercises-seed-compact h4{margin:0 0 4px;font-size:12px;color:var(--green)}
+#exercises .exercises-seed-compact p{font-size:11px;margin:4px 0 7px}
+#exercises .exercises-seed-compact button{padding:8px 11px;font-size:11px}
+#exercises .exercises-add-form{border-top:1px solid #edf0eb;padding-top:9px}
+#exercises .exercises-add-form h3{display:none}
+#exercises .exercises-add-form button{padding:9px 13px;font-size:12px}
+#exercises #repdbResults{max-height:340px}
+@media(max-width:720px){
+ #exercises>.panel{padding:12px;margin:8px 0}
+ #exercises .exercises-section-heading h3{font-size:15px}
+ #exercises #exerciseList,#exercises #repdbResults{max-height:300px}
+}
+
+
+/* Ajuste compacto global e grelha responsiva da agenda */
+body.jr-compact main{font-size:calc(14px * var(--app-font-scale, .9))!important}
+body.jr-compact main h2{font-size:calc(21px * var(--app-font-scale, .9))!important}
+body.jr-compact main h3{font-size:calc(15px * var(--app-font-scale, .9))!important}
+body.jr-compact main p,body.jr-compact main label,body.jr-compact main small{line-height:1.4}
+body.jr-compact main input:not([type="checkbox"]):not([type="radio"]),body.jr-compact main select,body.jr-compact main textarea{
+ box-sizing:border-box!important;max-width:100%!important;min-width:0!important;
+ min-height:36px!important;padding:8px 10px!important;font-size:13px!important;border-radius:9px!important;
+}
+body.jr-compact main button{
+ font-size:12px!important;padding:8px 11px!important;min-height:36px;
+}
+body.jr-compact main .panel,body.jr-compact main .card{padding:11px!important;margin:9px 0!important}
+body.jr-compact main .panel p.muted{font-size:11px!important}
+body.jr-compact main .tablewrap{font-size:11px!important}
+body.jr-compact main table th,body.jr-compact main table td{padding:8px!important}
+#agenda .agenda-toolbar{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:7px!important;align-items:end!important}
+#agenda .agenda-toolbar>*{min-width:0!important;max-width:100%!important}
+#agenda .agenda-toolbar>div{min-width:0!important;display:flex!important;flex-direction:column!important;gap:4px!important}
+#agenda .agenda-toolbar label{display:block!important;margin:0!important;font-size:11px!important;line-height:1.25!important}
+#agenda .agenda-toolbar input,#agenda .agenda-toolbar select{width:100%!important;min-width:0!important;max-width:100%!important;height:38px!important;padding:7px 8px!important;font-size:12px!important}
+#agenda .agenda-toolbar button{min-width:0!important;white-space:normal!important;padding:8px 7px!important;font-size:11px!important;line-height:1.2!important}
+#agenda .agenda-range{min-width:0!important;overflow-wrap:anywhere!important;font-size:12px!important;padding:8px 4px!important}
+@media(max-width:800px){
+ #agenda .agenda-toolbar{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:7px!important}
+ #agenda .agenda-toolbar>button{grid-column:span 2!important;width:100%!important}
+ #agenda .agenda-toolbar .agenda-range{grid-column:1/-1!important;grid-row:auto!important}
+ #agenda .agenda-toolbar>div{grid-column:span 3!important;width:100%!important}
+ #agenda .agenda-toolbar>div label{font-size:10px!important;white-space:normal!important}
+ #agenda .agenda-toolbar input,#agenda .agenda-toolbar select{height:36px!important;font-size:11px!important;padding:6px 7px!important}
+ #agenda .agenda-toolbar button{min-height:36px!important;font-size:10px!important;padding:7px 5px!important}
+ #agenda .agenda-summary{gap:6px!important;margin:7px 0 10px!important}
+ #agenda .agenda-chip{font-size:10px!important;padding:6px 8px!important}
+ #agenda .agenda-day{padding:8px!important;min-width:165px!important}
+ #agenda .agenda-session{padding:7px!important;margin:6px 0!important}
+ #agenda .agenda-session-time{font-size:12px!important}
+ #agenda .agenda-session-name{font-size:11px!important}
+ #agenda .agenda-session-meta{font-size:10px!important}
+}
+\n.workout-admin-actions{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 16px}.workout-admin-actions button{flex:1;min-width:82px;padding:9px 10px;font-size:12px}.workout-form-actions{display:flex;gap:8px;flex-wrap:wrap}.workout-form-actions button{min-width:130px}.workout-form-actions button.hidden{display:none!important}\n
+/* Alinhamento do campo de data na agenda: impede a largura intrínseca do date picker de sair do cartão */
+#agenda .agenda-toolbar>.agenda-date-field{box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;overflow:hidden!important}
+#agenda .agenda-toolbar>.agenda-date-field input[type="date"]{display:block!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;height:36px!important;min-height:36px!important;max-height:36px!important;line-height:20px!important;margin:0!important;padding:6px 7px!important;justify-self:stretch!important;align-self:end!important}
+@media(max-width:800px){#agenda .agenda-toolbar>div{box-sizing:border-box!important;width:auto!important;min-width:0!important;max-width:100%!important;justify-self:stretch!important}#agenda .agenda-toolbar>div:nth-of-type(1){grid-column:1 / span 3!important}#agenda .agenda-toolbar>.agenda-date-field{grid-column:4 / span 3!important;box-sizing:border-box!important;width:auto!important;min-width:0!important;max-width:100%!important;justify-self:stretch!important;overflow:hidden!important}#agenda .agenda-toolbar>div:nth-of-type(3){grid-column:1 / span 3!important}#agenda .agenda-toolbar>div:nth-of-type(4){grid-column:4 / span 3!important}#agenda .agenda-toolbar>.agenda-date-field input[type="date"]{display:block!important;box-sizing:border-box!important;-webkit-appearance:none!important;appearance:none!important;width:100%!important;min-width:0!important;max-width:100%!important;height:36px!important;min-height:36px!important;max-height:36px!important;font-size:11px!important;letter-spacing:-.25px!important;padding:6px 7px!important;margin:0!important}}
+
+/* Exercícios do plano: cartões recolhidos após guardar cada prescrição */
+.workout-draft-item{padding:0;overflow:hidden;background:#fff;border:1px solid #e3e9e1;border-radius:12px}
+.workout-draft-item.is-saved{background:#f8faf7}
+.workout-draft-summary{display:flex;align-items:center;gap:9px;width:100%;min-height:54px;padding:10px 12px;border:0;background:transparent;text-align:left;cursor:pointer}
+.workout-draft-summary-name{flex:1;min-width:0;color:#294536;font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.workout-draft-summary-meta{max-width:45%;color:#7a8579;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.workout-draft-chevron{flex:none;color:#718174;font-size:19px}
+.workout-draft-editor{padding:10px 11px 12px;border-top:1px solid #edf0eb}
+.workout-draft-editor[hidden]{display:none!important}
+.workout-draft-editor .workout-draft-top{margin-bottom:8px}
+.workout-save-exercise-icon{display:flex;align-items:center;justify-content:center;width:42px;height:40px;margin:10px 0 0 auto;padding:0;border-radius:11px}.workout-save-exercise-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.workout-save-exercise-icon:active{transform:scale(.96)}
+.workout-draft-item.is-editing{border-color:#cbd8c9;box-shadow:0 0 0 2px #89978318}
+@media(max-width:600px){.workout-draft-summary{min-height:50px;padding:9px}.workout-draft-summary-meta{max-width:38%;font-size:9px}}
+/* Editor de planos — pesquisa e prescrição a partir da biblioteca */
+.workout-exercise-picker{position:relative;margin:7px 0 15px}
+.workout-exercise-picker input{margin:0}
+.workout-exercise-results{display:none;max-height:230px;overflow:auto;margin-top:6px;border:1px solid #dfe5dd;border-radius:12px;background:#fff;box-shadow:0 8px 20px #173d2e12}
+.workout-exercise-results.has-results{display:block}
+.workout-exercise-result{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:10px 12px;border:0;border-bottom:1px solid #edf0eb;border-radius:0;background:#fff;color:#294536;text-align:left}
+.workout-exercise-result:last-child{border-bottom:0}
+.workout-exercise-result small{display:block;color:#81877f;font-size:11px;font-weight:400;margin-top:3px}
+.workout-exercise-result .primary{flex:none;padding:7px 10px;font-size:11px}
+.workout-builder-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0 7px;color:#234735;font-size:13px}
+.workout-builder-heading span{font-size:11px;color:#7b847b}
+.workout-draft-list{display:grid;gap:8px;margin-bottom:14px}
+.workout-draft-item{padding:11px;border:1px solid #e4e9e1;border-radius:12px;background:#f9faf7}
+.workout-draft-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.workout-draft-top strong{font-size:13px;color:#234735}
+.workout-draft-actions{display:flex;gap:4px;flex:none}
+.workout-draft-actions button{padding:5px 8px;font-size:11px}
+.workout-draft-item label{display:block;font-size:11px;margin:4px 0}
+.workout-draft-item input{margin:2px 0 0;padding:9px 10px;font-size:12px}
+@media(max-width:600px){.workout-draft-item{padding:9px}.workout-exercise-result{padding:9px}.workout-exercise-results{max-height:190px}}
+
+/* Prescrição avançada no editor de planos */
+.workout-prescription-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.workout-prescription-grid>div{min-width:0}
+.workout-prescription-grid label{display:block;font-size:11px;margin:3px 0}
+.workout-prescription-grid input,.workout-prescription-grid select{width:100%;min-width:0;box-sizing:border-box;padding:8px 9px;font-size:12px}
+.workout-prescription-wide{grid-column:1/-1}
+@media(min-width:700px){.workout-prescription-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Seletor visual do dia ao duplicar planos */
+.workout-duplicate-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(20,35,27,.48)}
+.workout-duplicate-modal{width:min(100%,390px);padding:20px;border-radius:16px;background:#fff;box-shadow:0 18px 55px #0003}
+.workout-duplicate-modal h3{margin:0 0 8px;color:#234735}
+.workout-duplicate-modal p{margin:0 0 15px;font-size:13px}
+.workout-duplicate-modal label{display:block;margin:0 0 6px;font-size:12px;font-weight:600}
+.workout-duplicate-modal select{width:100%;min-height:44px;padding:9px 11px;border:1px solid #dfe5dd;border-radius:10px;background:#fff;color:#243b30}
+.workout-duplicate-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.workout-duplicate-actions button{min-width:105px}
+
+/* Lista compacta e expansível de planos de treino */
+.workout-list-scroll{max-height:460px;overflow-y:auto;overscroll-behavior:contain;border:1px solid #e6e9e2;border-radius:14px;background:#fff;padding:6px;scrollbar-width:thin}
+.workout-accordion.workout-card{margin:0 0 6px;padding:0;border:1px solid #e8e3da;border-radius:10px;box-shadow:none;background:#fff}
+.workout-accordion.workout-card:last-child{margin-bottom:0}
+.workout-accordion.workout-card:before{width:3px}
+.workout-compact-summary{display:flex;align-items:center;gap:10px;min-height:58px;padding:9px 12px;cursor:pointer;list-style:none}
+.workout-compact-summary::-webkit-details-marker{display:none}
+.workout-compact-icon{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;background:#e9eee8;color:var(--green);font-size:19px}
+.workout-compact-main{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.workout-compact-main strong{overflow:hidden;color:var(--green);font-size:13px;text-overflow:ellipsis;white-space:nowrap}
+.workout-compact-main small{overflow:hidden;color:#788076;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+.workout-compact-chevron{flex:none;color:#718174;font-size:20px;transition:transform .2s}
+.workout-accordion[open] .workout-compact-chevron{transform:rotate(180deg)}
+.workout-expanded-content{padding:0 12px 12px;border-top:1px solid #f0eee8}
+.workout-expanded-content .workout-plan-summary{margin:10px 0}
+.workout-expanded-content .workout-exercise-list{margin-bottom:8px}
+.workout-expanded-content .workout-admin-actions{padding:8px 0 0}
+.workout-accordion[open]{background:#fff}
+@media(max-width:600px){.workout-list-scroll{max-height:400px;padding:5px}.workout-compact-summary{min-height:54px;padding:8px 9px}.workout-compact-main strong{font-size:12px}}
+
+/* Biblioteca de modelos reutilizáveis de treino */
+.workout-template-optin{display:flex;align-items:center;gap:8px;margin:12px 0;padding:10px 12px;border:1px solid #e3e9df;border-radius:10px;background:#f8faf6;font-size:12px;color:#365342}
+.workout-template-optin input{width:17px;height:17px;flex:none;margin:0}
+.workout-template-library{margin-top:14px}
+.workout-template-scroll{max-height:340px;overflow-y:auto;border:1px solid #e6e9e2;border-radius:12px;padding:5px;background:#fff;scrollbar-width:thin}
+.workout-template-row{border:1px solid #e8e3da;border-radius:10px;margin-bottom:5px;background:#fff;overflow:hidden}
+.workout-template-row:last-child{margin-bottom:0}
+.workout-template-row>summary{display:flex;align-items:center;gap:9px;min-height:54px;padding:8px 10px;list-style:none;cursor:pointer}
+.workout-template-row>summary::-webkit-details-marker{display:none}
+.workout-template-assign{padding:10px;border-top:1px solid #f0eee8}
+.workout-template-assign label{display:block;font-size:11px;margin:0 0 5px}
+.workout-template-assign select{width:100%;min-width:0;padding:9px;border:1px solid #dfe5dd;border-radius:9px;background:#fff}
+.workout-template-actions{display:flex;gap:7px;margin-top:9px}
+.workout-template-actions button{flex:1;padding:8px;font-size:11px}
+.workout-assigned-heading h3{margin:14px 0 6px;color:var(--green);font-size:15px}
+
+
+/* Revisão global de alinhamento — campos, cartões e grelhas */
+main,main *{box-sizing:border-box}
+main .panel,main .card,main .exercise,main .workout-card,main .booking-card{min-width:0;max-width:100%}
+main .grid,main .cards,main form .grid,main .workout-prescription-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+main .grid>*,main .cards>*,main form .grid>*,main .workout-prescription-grid>*{min-width:0;max-width:100%}
+main input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]),main select,main textarea{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+main input[type="date"],main input[type="time"],main input[type="datetime-local"]{min-width:0;max-width:100%;width:100%;box-sizing:border-box}
+main .tablewrap{width:100%;max-width:100%;min-width:0;overflow-x:auto}
+main table{max-width:100%}
+main img,main video,main iframe{max-width:100%}
+main .grid>div,main form>div{min-width:0}
+@media(max-width:720px){
+ main .panel,main .card{min-width:0;max-width:100%}
+ main .grid,main .cards,main form .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ main .grid>*,main form .grid>*{min-width:0}
+ main input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]),main select,main textarea{font-size:16px;max-width:100%;min-width:0}
+ main input[type="date"],main input[type="time"],main input[type="datetime-local"]{-webkit-appearance:none;appearance:none;min-width:0;width:100%;max-width:100%;padding-left:9px;padding-right:7px}
+}
+@media(max-width:380px){main .grid,main .cards,main form .grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Cores da paleta e iconografia moderna dos planos */
+.quick-access-card[data-quick-page="workouts"] .quick-access-icon{background:linear-gradient(145deg,#f3e7d5,#ead6bb)!important;color:#8a6038!important}
+.quick-access-card[data-quick-page="workouts"] .quick-access-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.workout-compact-icon{background:linear-gradient(145deg,#e9eee8,#dce7dc)!important;color:#315640!important}
+.workout-compact-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Dashboard: ordem e dimensões compactas, mantendo a identidade visual */
+#dashboard>.quick-access{margin:10px 0 16px!important}
+#dashboard>.dashboard-stats-cards{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;margin:0 0 14px!important}
+#dashboard>.dashboard-stats-cards>.card{min-width:0!important;margin:0!important;padding:12px 13px!important;border-radius:13px!important;box-shadow:0 3px 12px #1b382508!important}
+#dashboard>.dashboard-stats-cards>.card small{display:block;font-size:11px!important;line-height:1.3!important;min-height:28px;color:#778078!important}
+#dashboard>.dashboard-stats-cards>.card strong{font-size:clamp(19px,2.1vw,25px)!important;line-height:1.1!important;margin-top:4px!important;overflow-wrap:anywhere}
+#dashboard>.dashboard-finance-panel{margin-top:0!important}
+#dashboard>.birthday-compact-panel{margin-top:10px!important}
+#dashboard>.dashboard-upcoming-panel{margin-top:14px!important;padding:17px 18px!important;border:1px solid #dce6dc!important;border-left:5px solid var(--orange)!important;background:linear-gradient(125deg,#fff 0%,#f4f7f1 100%)!important;box-shadow:0 8px 24px #173d2e12!important}
+#dashboard .dashboard-upcoming-heading{display:flex;align-items:center;gap:11px;margin:0 0 12px}
+#dashboard .dashboard-upcoming-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:13px;background:#e8eee7;font-size:21px}
+#dashboard .dashboard-upcoming-heading h3{margin:0;color:var(--green);font-size:17px}
+#dashboard .dashboard-upcoming-heading p{margin:4px 0 0;color:#7a857c;font-size:11px}
+#dashboard .dashboard-upcoming-panel #upcoming{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:7px}
+#dashboard .dashboard-upcoming-panel .upcoming-session-row{margin:0;min-width:0;background:#fff;border-color:#e7ece5;padding:11px 12px}
+@media(max-width:720px){#dashboard>.dashboard-stats-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}#dashboard>.dashboard-stats-cards>.card{padding:10px 11px!important}#dashboard>.dashboard-stats-cards>.card small{font-size:10px!important;min-height:0}#dashboard>.dashboard-stats-cards>.card strong{font-size:21px!important}#dashboard>.dashboard-upcoming-panel{padding:14px!important}#dashboard .dashboard-upcoming-heading h3{font-size:16px}}
+@media(max-width:380px){#dashboard>.dashboard-stats-cards{gap:7px!important}#dashboard>.dashboard-stats-cards>.card{padding:9px!important}}
+
+/* Evolução: pesquisa de exercícios ligada à biblioteca oficial */
+.progress-exercise-picker{position:relative;margin:5px 0 14px}
+.progress-exercise-input-wrap{display:flex;align-items:center;gap:8px;min-width:0;padding:0 10px;border:1px solid #dfe6dd;border-radius:12px;background:#fff;box-shadow:0 2px 8px #173d2e08}
+.progress-exercise-input-wrap:focus-within{border-color:#8fa58e;box-shadow:0 0 0 3px #89978322}
+.progress-exercise-input-wrap>span{font-size:23px;line-height:1;color:#829184}
+.progress-exercise-input-wrap input{flex:1;min-width:0;width:100%;margin:0!important;padding:12px 2px!important;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important}
+.progress-exercise-clear{flex:0 0 30px;width:30px;height:30px;min-height:30px!important;padding:0!important;border-radius:50%!important;background:#f0f3ef!important;color:#607064!important;font-size:20px!important}
+.progress-exercise-results{display:none;position:relative;z-index:5;max-height:250px;overflow:auto;margin-top:7px;border:1px solid #e1e8df;border-radius:12px;background:#fff;box-shadow:0 9px 24px #173d2e14}
+.progress-exercise-results.has-results{display:block}
+.progress-exercise-results>p{margin:0;padding:12px;font-size:12px}
+.progress-exercise-option{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:45px;padding:10px 12px!important;border:0;border-bottom:1px solid #f0f2ed;border-radius:0!important;background:#fff!important;color:#294536!important;text-align:left!important}
+.progress-exercise-option:last-child{border-bottom:0}
+.progress-exercise-option strong{font-size:12px;font-weight:700}
+.progress-exercise-option small{display:block;margin-top:3px;color:#859087;font-size:10px;font-weight:400}
+.progress-exercise-option>span:last-child{color:#8a9b8a;font-size:18px}
+.progress-exercise-option:active,.progress-exercise-option:hover{background:#f5f8f3!important}
+.progress-exercise-selected{align-items:center;gap:8px;margin-top:7px;padding:9px 11px;border:1px solid #dce8dc;border-radius:10px;background:#f3f7f1;color:#365343;font-size:12px;font-weight:700}
+.progress-exercise-selected:not(.hidden){display:flex}
+.progress-exercise-selected>span:first-child{color:#4d8b5a;font-size:15px}
+@media(max-width:720px){.progress-exercise-results{max-height:220px}.progress-exercise-option{min-height:46px;padding:11px 10px!important}}
+
+/* Editor de planos: cartões de exercícios mais compactos */
+.workout-draft-item{padding:9px 11px!important;margin:6px 0!important;border-radius:12px!important}
+.workout-draft-editor{padding:9px!important}
+.workout-draft-top{margin-bottom:5px!important}
+.workout-prescription-grid{gap:6px!important;margin-top:6px!important}
+.workout-prescription-grid label{font-size:10px!important;margin:2px 0!important}
+.workout-prescription-grid input,.workout-prescription-grid select{min-height:34px!important;padding:6px 8px!important;font-size:12px!important}
+.workout-plan-summary{display:flex;flex-wrap:wrap;gap:7px 12px;align-items:center}
+.workout-plan-summary span{font-size:11px}
+@media(max-width:600px){.workout-draft-item{padding:8px!important}.workout-draft-editor{padding:8px!important}.workout-prescription-grid{gap:5px!important}}
+
+/* Metadados do plano e editor mais compacto */
+.workout-prescription-grid{gap:7px;margin-top:7px}
+.workout-draft-item{padding:10px 12px!important;margin:7px 0!important;border-radius:12px!important}
+.workout-draft-editor{padding:10px!important}
+.workout-draft-top{margin-bottom:6px!important}
+.workout-prescription-grid input,.workout-prescription-grid select{min-height:36px!important;padding:7px 9px!important}
+.workout-plan-summary{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.workout-plan-summary span{font-size:11px}
+@media(max-width:600px){.workout-draft-item{padding:8px!important}.workout-draft-editor{padding:8px!important}.workout-prescription-grid{gap:6px}}
+/* Cartões de exercício: apresentação minimalista e focada no essencial */
+.workout-draft-item{padding:0!important;margin:0!important;overflow:hidden;border:1px solid #e7ece5!important;border-radius:13px!important;background:#fff!important;box-shadow:0 2px 8px rgba(35,71,53,.045)!important;transition:border-color .18s,box-shadow .18s}
+.workout-draft-item.is-saved{background:linear-gradient(180deg,#fff 0%,#fbfcfa 100%)!important}
+.workout-draft-item.is-editing{border-color:#b8cbb8!important;box-shadow:0 0 0 2px rgba(92,132,94,.09)!important}
+.workout-draft-summary{min-height:62px!important;padding:10px 12px!important;gap:10px!important}
+.workout-draft-summary-index{display:grid;place-items:center;flex:none;width:29px;height:29px;border-radius:9px;background:#edf3eb;color:#42634b;font-size:11px;font-weight:800}
+.workout-draft-summary-name{font-size:13px!important;font-weight:750!important;color:#263f31!important}
+.workout-draft-summary-meta{max-width:42%!important;padding:5px 8px;border-radius:8px;background:#f0f4ee;color:#617563!important;font-size:10px!important;font-weight:650; text-align:center}
+.workout-draft-chevron{display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:#f5f7f3;color:#66796a!important;font-size:17px!important}
+.workout-draft-editor{padding:12px!important;background:#fbfcfa;border-top:1px solid #edf1eb!important}
+.workout-draft-top strong{font-size:12px!important;letter-spacing:.01em}
+.workout-draft-actions button{min-height:30px;border-radius:8px!important}
+.workout-save-exercise-icon{width:38px!important;height:36px!important;margin-top:9px!important;border-radius:10px!important}
+@media(max-width:600px){.workout-draft-summary{min-height:56px!important;padding:9px!important;gap:8px!important}.workout-draft-summary-index{width:27px;height:27px}.workout-draft-summary-name{font-size:12px!important}.workout-draft-summary-meta{max-width:39%!important;padding:4px 6px;font-size:9px!important}}
+</style>
+</head>
+<body>
+<header><div class="brand-lockup"><img src="./icon.svg?v=12" alt="j.r Trainer"></div><div id="userArea"></div>
+
+</header>
+<section id="login">
+<div class="login-brand"><div class="login-logo" role="img" aria-label="j.r Trainer"><span>j.r</span><small>TRAINER</small></div><h2>Acesso j.r Trainer</h2></div>
+<p class="muted">Entra com o email e a palavra-passe que te foram atribuídos.</p>
+<form id="loginForm" autocomplete="on">
+<label>Email</label><input id="email" name="username" type="email" autocomplete="username" required>
+<label>Palavra-passe</label><input id="password" name="password" type="password" autocomplete="current-password" required>
+<button class="primary" id="loginBtn" type="submit">Entrar</button>
+</form>
+<div style="margin:14px 0 6px;text-align:center">
+ <button type="button" class="button-link" id="showSignupBtn">Ainda não tens acesso? Criar conta</button>
+</div>
+<p class="login-password-note">Podes guardar os dados de acesso no gestor de palavras-passe seguro do iPhone, Android ou navegador. A j.r Trainer não guarda a tua palavra-passe.</p>
+
+<div id="signupBox" class="panel hidden" style="margin-top:14px">
+ <h3>Criar conta de aluno</h3>
+ <p class="muted" style="font-size:13px">O teu Personal Trainer tem de te adicionar primeiro à lista de alunos. Depois, cria a conta usando exatamente o mesmo email que forneceste. Se ainda não foste adicionado, pede ao teu Personal Trainer para registar os teus dados.</p>
+ <form id="signupForm" autocomplete="on">
+  <label>Email</label><input id="signupEmail" type="email" autocomplete="email" required>
+  <label>Criar palavra-passe (mínimo 8 caracteres)</label><input id="signupPassword" type="password" minlength="8" autocomplete="new-password" required>
+  <label>Confirmar palavra-passe</label><input id="signupPasswordConfirm" type="password" minlength="8" autocomplete="new-password" required>
+  <button class="primary" id="signupBtn" type="submit">Criar a minha conta</button>
+  <button class="secondary" id="hideSignupBtn" type="button" style="margin-left:6px">Cancelar</button>
+ </form>
+ <p id="signupMsg" class="muted" aria-live="polite"></p>
+</div>
+<div style="display:block!important;margin:14px 0"><button type="button" class="secondary" id="forgotBtn" style="display:inline-block!important;visibility:visible!important;opacity:1!important">RECUPERAR ACESSO / ESQUECI-ME DA PALAVRA-PASSE</button></div>
+<div id="recoveryBox" class="hidden panel">
+ <h3>Definir nova palavra-passe</h3>
+ <label>Nova palavra-passe</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password">
+ <button type="button" class="primary" id="savePasswordBtn">Guardar nova palavra-passe</button>
+</div>
+<p id="loginMsg" class="muted"></p>
+<div class="panel login-share-card" id="publicSharePanel">
+ <div class="login-share-heading"><span class="login-share-mark">j.r</span><span><strong>j.r Trainer</strong><small>A tua área de treino</small></span></div>
+ <img id="platformQr" src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&format=png&data=https%3A%2F%2Fptjoaorodrigues.github.io%2Fj.r-Trainer%2F" alt="QR code para aceder à j.r Trainer">
+ <p>Lê o código com a câmara para abrir a plataforma.</p>
+ <a id="openPlatformDirect" href="https://ptjoaorodrigues.github.io/j.r-Trainer/" target="_blank" rel="noopener" class="primary">Abrir plataforma <span aria-hidden="true">↗</span></a>
+ <button type="button" class="secondary" id="sharePlatformLinkBtn">Partilhar link</button>
+ <div class="hidden"><button type="button" id="sharePlatformBtn"></button><button type="button" id="downloadPlatformQrBtn"></button></div>
+ <p id="sharePlatformStatus" class="muted" aria-live="polite"></p>
+</div>
+</section>
+
+<div id="app" class="layout hidden">
+<nav id="nav">
+<button class="active" data-page="dashboard"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Dashboard</span></button>
+<button data-page="chat"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg></span><span>Chat</span></button>
+<button data-page="myBookings" id="myBookingsNav"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 14h3m-3 3h7"/></svg></span><span>As minhas marcações</span></button>
+<button data-page="myProfile" id="myProfileNav" class="hidden"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/></svg></span><span>O meu perfil</span></button>
+<button data-page="contracts" id="contractsNav"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7m-7 4h7"/></svg></span><span>Contrato PT</span></button>
+<button data-page="students" class="admin-only"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0m2-9a3 3 0 1 0 0-6m1 9a5 5 0 0 1 3 6"/></svg></span><span>Alunos</span></button>
+<button data-page="calendar" class="admin-only"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4m8-4v4M3 9h18m-13 4h3m-3 4h6"/></svg></span><span>Marcações</span></button>
+<button data-page="agenda" class="admin-only"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M7 2v4m10-4v4M3 9h18m-13 4h8m-8 4h5"/></svg></span><span>Agenda</span></button>
+<button data-page="payments" class="admin-only"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18m-13 5h4"/></svg></span><span>Pagamentos</span></button>
+<button data-page="fees" class="admin-only"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 8.5c-.7-.7-1.6-1-3-1-1.7 0-2.8.8-2.8 2s1 1.8 2.8 2.2 2.8 1 2.8 2.2-1.1 2.1-2.8 2.1c-1.3 0-2.4-.4-3.2-1.2M12 5.5v13"/></svg></span><span>Mensalidades</span></button>
+<button data-page="bioimpedance"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4m0 10v4M3 12h4m10 0h4"/><circle cx="12" cy="12" r="7"/><path d="m9 13 2 2 4-5"/></svg></span><span>Avaliação corporal</span></button>
+<button data-page="workouts"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8v8m4-11v14m8-14v14m4-11v8M2 12h20"/></svg></span><span>Planos de treino</span></button>
+<button data-page="exercises"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8v8m4-11v14m8-14v14m4-11v8M2 12h20"/></svg></span><span>Exercícios</span></button>
+<button data-page="progress"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h17"/><path d="m7 15 4-4 3 2 6-7"/><path d="M16 6h4v4"/></svg></span><span>Minha evolução</span></button>
+<button data-page="tools" class="admin-only"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z"/></svg></span><span>Ferramentas</span></button></nav>
+<main>
+<div id="authStatus" class="notice hidden" role="status" aria-live="polite" style="display:none"></div>
+<div class="global-search-wrap hidden" id="globalSearchWrap"><button type="button" id="globalSearchOpen" class="global-search-trigger" aria-label="Pesquisar na plataforma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span>Pesquisar</span><kbd>⌘ K</kbd></button><div id="globalSearchPanel" class="global-search-panel hidden"><div class="global-search-input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="globalSearchInput" type="search" placeholder="Pesquisar alunos, sessões, pagamentos…" autocomplete="off"><button type="button" id="globalSearchClose" aria-label="Fechar pesquisa">×</button></div><div id="globalSearchResults" class="global-search-results"><p class="muted">Escreve para pesquisar em toda a plataforma.</p></div></div>
+
+
+</div>
+<section id="tools" class="page admin-only">
+ <div class="tools-heading"><div><span class="section-eyebrow">PERSONALIZAÇÃO</span><h2>Ferramentas e definições</h2><p class="muted">Personaliza a plataforma, gere notificações e ajusta a tua experiência.</p></div></div>
+ <div class="tools-grid">
+  <div class="panel tools-card"><div class="tools-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M12 5v14m-5 0h10M8 9h8"/></svg></div><h3>Tipo e tamanho do texto</h3><p class="muted">Escolhe a dimensão mais confortável para ler a plataforma.</p><div class="font-settings-row"><button type="button" id="fontDecrease" aria-label="Diminuir texto">A−</button><span id="fontScaleLabel">100%</span><button type="button" id="fontIncrease" aria-label="Aumentar texto">A+</button><button type="button" id="fontReset">Repor</button></div></div>
+  <div class="panel tools-card"><div class="tools-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></div><h3>Notificações da plataforma</h3><p class="muted">Ativa as notificações para receber avisos de novas mensagens, novos planos de treino e atualizações neste dispositivo.</p><div class="push-compact" id="pushSettingsPanel"><div class="push-compact-icon" aria-hidden="true">♧</div><div class="push-compact-copy"><strong>Notificações</strong><span>Recebe avisos de novas mensagens e atualizações.</span><small id="pushStatus" class="muted" aria-live="polite"></small></div><button type="button" class="push-compact-button" id="enablePushBtn">Ativar notificações</button></div></div>
+  <div class="panel tools-card"><div class="tools-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2"/></svg></div><h3>Visual e apresentação</h3><p class="muted">Personaliza a aparência da plataforma neste dispositivo.</p><label for="appAppearance">Tema</label><select id="appAppearance"><option value="light">Claro</option><option value="dark">Escuro</option><option value="system">Automático (dispositivo)</option></select><label for="appDensity">Espaçamento</label><select id="appDensity"><option value="comfortable">Confortável</option><option value="compact">Compacto</option></select><p class="tools-note">As preferências ficam guardadas neste dispositivo e podem ser alteradas quando quiseres.</p></div>
+  <div class="panel tools-card"><div class="tools-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></div><h3>Lembretes das próximas sessões</h3><p class="muted">Recebe um aviso antes de cada sessão agendada.</p><label class="tools-toggle"><input type="checkbox" id="sessionReminderEnabled"><span>Ativar lembretes</span></label><label for="sessionReminderLead">Antecedência do aviso</label><select id="sessionReminderLead"><option value="15">15 minutos antes</option><option value="30" selected>30 minutos antes</option><option value="45">45 minutos antes</option><option value="60">1 hora antes</option><option value="120">2 horas antes</option></select><p class="tools-note" id="sessionReminderStatus" aria-live="polite">Desativado. Podes ativar quando quiseres.</p><p class="tools-note">Os lembretes locais funcionam enquanto a plataforma estiver aberta.</p></div>
+  <div class="panel tools-card"><div class="tools-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg></div><h3>Navegação</h3><p class="muted">Volta ao ecrã principal da plataforma.</p><button type="button" class="secondary" data-quick-page="dashboard">Ir para a página principal</button></div>
+ </div>
+</section>
+<section id="dashboard" class="page active"><div class="dashboard-welcome-row"><h2 id="welcome">Bem-vindo ao j.r Trainer</h2></div>
+
+<div class="quick-access">
+<div class="quick-access-heading"><div><span class="section-eyebrow">ATALHOS</span><h3>Acesso rápido</h3></div><span class="quick-access-hint">O que precisas fazer hoje</span></div>
+<div class="quick-access-grid">
+<button type="button" class="quick-access-card admin-only" data-quick-page="agenda"><span class="quick-access-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4m8-4v4M3 9h18M7 13h3m-3 4h3m4-4h3"/></svg></span><span><strong>Agenda</strong><small>Consultar treinos e horários</small></span><b>›</b></button>
+<button type="button" class="quick-access-card admin-only" data-quick-page="calendar"><span class="quick-access-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M8 2.5v4m8-4v4M3 9.5h18"/><path d="M8 13h2m4 0h2m-8 4h2m4 0h2"/></svg></span><span><strong>Calendário</strong><small>Ver marcações no calendário</small></span><b>›</b></button>
+<button type="button" class="quick-access-card admin-only" data-quick-page="students"><span class="quick-access-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0m2-10a3 3 0 1 0 0-6m1 9a5 5 0 0 1 3 6"/></svg></span><span><strong>Alunos</strong><small>Gerir alunos e perfis</small></span><b>›</b></button>
+<button type="button" class="quick-access-card admin-only" data-quick-page="payments"><span class="quick-access-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3 10h18m-13 5h4"/><circle cx="17.5" cy="15" r="1"/></svg></span><span><strong>Pagamentos</strong><small>Ver recebimentos</small></span><b>›</b></button>
+<button type="button" class="quick-access-card" data-quick-page="workouts"><span class="quick-access-icon workout-quick-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6m3-9v12m10-12v12m3-9v6M2 12h20"/><path d="M7 12h10"/></svg></span><span><strong>Planos de treino</strong><small>Consultar os planos</small></span><b>›</b></button>
+<button type="button" class="quick-access-card" data-quick-page="chat"><span class="quick-access-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 9 9 0 0 1-4-.9L3 21l1.8-4.8a8.4 8.4 0 1 1 16.2-4.7Z"/><path d="M8 10h8m-8 4h5"/></svg></span><span><strong>Mensagens</strong><small>Falar com o treinador</small></span><b>›</b></button>
+<button type="button" class="quick-access-card" data-quick-page="myBookings"><span class="quick-access-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M8 2.5v4m8-4v4M3 9.5h18m-13 4h3m-3 4h7"/></svg></span><span><strong>Marcações</strong><small>Consultar sessões marcadas</small></span><b>›</b></button>
+<button type="button" class="quick-access-card admin-only" data-quick-page="contracts"><span class="quick-access-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V5a1.5 1.5 0 0 1 1-1.5Z"/><path d="M14 3.5V8h4M9 12h6m-6 3.5h6"/></svg></span><span><strong>Contrato PT</strong><small>Adesão ao serviço</small></span><b>›</b></button>
+<button type="button" class="quick-access-card" data-quick-page="progress"><span class="quick-access-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5m0 14.5h16"/><path d="m7 15 3.2-3.2 2.8 2.1 5-6.1"/><path d="M15.5 7.8H18v2.5"/></svg></span><span><strong>Minha evolução</strong><small>Acompanhar resultados</small></span><b>›</b></button>
+<button type="button" class="quick-access-card" data-quick-page="exercises"><span class="quick-access-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h6l2 2h8v11H4z"/><path d="M8 12h8m-8 3.5h5"/></svg></span><span><strong>Biblioteca de exercícios</strong><small>Consultar exercícios</small></span><b>›</b></button>
+</div></div>
+<div class="cards dashboard-stats-cards"><div class="card admin-only"><small>Total de alunos</small><strong id="totalStudents">0</strong></div><div class="card admin-only"><small>Sessões</small><strong id="totalSessions">0</strong></div><div class="card admin-only"><small>Pagamentos registados</small><strong id="totalPaid">0 €</strong></div><div class="card"><small>Exercícios disponíveis</small><strong id="totalExercises">0</strong></div></div>
+<div class="panel admin-only dashboard-compact-panel dashboard-finance-panel"><h3>Resumo financeiro do mês</h3><div class="grid dashboard-finance-grid"><div class="dashboard-finance-month"><label for="dashboardFinanceMonth">Mês</label><input id="dashboardFinanceMonth" type="month"></div><div class="dashboard-finance-metric"><small class="muted">Total recebido</small><strong id="dashboardMonthIncome">0,00 €</strong></div><div class="dashboard-finance-metric"><small class="muted">Renda do ginásio</small><strong class="finance-rent">-500,00 €</strong></div><div class="dashboard-finance-metric"><small class="muted">Recebido após renda</small><strong id="dashboardMonthBalance">-500,00 €</strong></div></div></div>
+<div class="panel admin-only dashboard-compact-panel birthday-compact-panel"><h3>🎂 Aniversários próximos</h3><p class="muted">Lembretes dos aniversários de hoje e dos próximos 7 dias.</p><div id="birthdayReminders"></div></div><div class="panel dashboard-upcoming-panel"><div class="dashboard-upcoming-heading"><span class="dashboard-upcoming-icon" aria-hidden="true">📅</span><div><h3>Próximas sessões</h3><p>Os teus próximos treinos agendados</p></div></div><div id="upcoming" class="muted">A carregar…</div></div></section>
+
+<section id="students" class="page admin-only"><h2>Gestão de alunos</h2><div class="panel"><h3>Adicionar aluno</h3>
+<form id="studentForm"><div class="grid"><div><label>Nome completo</label><input id="studentName" required></div><div><label>Email</label><input id="studentEmail" type="email"></div><div><label>Telefone</label><input id="studentPhone"></div><div><label>Data de nascimento</label><input id="studentBirthDate" type="date"></div><div><label>Altura (cm)</label><input id="studentHeight" type="number" min="50" max="250" step="0.1" placeholder="Ex.: 175"></div><div><label>Treinos por semana</label><select id="studentWeeklySessions" required><option value="">Selecionar frequência…</option><option value="1">1 vez por semana</option><option value="2">2 vezes por semana</option><option value="3">3 vezes por semana</option><option value="4">4 vezes por semana</option><option value="5">5 vezes por semana</option><option value="6">6 vezes por semana</option><option value="7">7 vezes por semana</option></select><small class="muted">A agenda automática usa esta frequência para distribuir os treinos.</small></div><div><label>Objetivo</label><select id="studentGoal"><option>Hipertrofia</option><option>Perda de gordura</option><option>Recomposição corporal</option><option>Condição física</option><option>Saúde e bem-estar</option></select></div><div><label>Local / modalidade de treino</label><select id="studentTrainingLocation"><option>VivaGym Parque das Nações</option><option>VivaGym Marquês de Pombal</option><option>Outdoor</option><option>Online</option><option>Condomínio</option></select></div><div id="studentCondoWrap" class="hidden"><label>Nome do condomínio / local</label><input id="studentCondoName"></div><div><label style="display:flex;align-items:center;gap:8px"><input id="studentFixedSchedule" type="checkbox" style="width:18px;height:18px;margin:0"> Horário fixo (não alterar automaticamente)</label></div><div><label>Utilizador Supabase (UUID)</label><input id="studentAuthId" placeholder="Associar depois de criar o acesso"></div></div><button class="primary" id="saveStudentBtn">Guardar aluno</button> <button type="button" class="secondary hidden" id="cancelStudentEditBtn">Cancelar edição</button></form>
+<p class="muted">Cria primeiro a conta do aluno em Supabase → Authentication → Users. Depois associa aqui o respetivo User UID.</p></div><div class="panel"><h3>Disponibilidade semanal dos alunos</h3><p class="muted">Tu recolhes a disponibilidade junto de cada aluno e registas aqui os dias e horários. Esta informação alimenta o gerador da agenda semanal.</p><label for="availabilityStudent">Selecionar aluno</label><select id="availabilityStudent"><option value="">Escolher aluno…</option></select><form id="adminAvailabilityForm"><div class="availability-grid"><div class="availability-day"><label class="availability-day-toggle"><input type="checkbox" data-avail-day="1"><span>Segunda-feira</span></label><div class="availability-times"><label>Das<input type="time" data-avail-start="1" value="06:00"></label><label>Às<input type="time" data-avail-end="1" value="12:00"></label></div></div><div class="availability-day"><label class="availability-day-toggle"><input type="checkbox" data-avail-day="2"><span>Terça-feira</span></label><div class="availability-times"><label>Das<input type="time" data-avail-start="2" value="06:00"></label><label>Às<input type="time" data-avail-end="2" value="12:00"></label></div></div><div class="availability-day"><label class="availability-day-toggle"><input type="checkbox" data-avail-day="3"><span>Quarta-feira</span></label><div class="availability-times"><label>Das<input type="time" data-avail-start="3" value="06:00"></label><label>Às<input type="time" data-avail-end="3" value="12:00"></label></div></div><div class="availability-day"><label class="availability-day-toggle"><input type="checkbox" data-avail-day="4"><span>Quinta-feira</span></label><div class="availability-times"><label>Das<input type="time" data-avail-start="4" value="06:00"></label><label>Às<input type="time" data-avail-end="4" value="12:00"></label></div></div><div class="availability-day"><label class="availability-day-toggle"><input type="checkbox" data-avail-day="5"><span>Sexta-feira</span></label><div class="availability-times"><label>Das<input type="time" data-avail-start="5" value="06:00"></label><label>Às<input type="time" data-avail-end="5" value="12:00"></label></div></div><div class="availability-day"><label class="availability-day-toggle"><input type="checkbox" data-avail-day="6"><span>Sábado</span></label><div class="availability-times"><label>Das<input type="time" data-avail-start="6" value="06:00"></label><label>Às<input type="time" data-avail-end="6" value="12:00"></label></div></div><div class="availability-day"><label class="availability-day-toggle"><input type="checkbox" data-avail-day="0"><span>Domingo</span></label><div class="availability-times"><label>Das<input type="time" data-avail-start="0" value="06:00"></label><label>Às<input type="time" data-avail-end="0" value="12:00"></label></div></div></div><div class="availability-actions"><button class="primary" type="submit" id="saveAvailabilityBtn">Guardar disponibilidade</button><span id="availabilityStatus" class="muted" aria-live="polite"></span></div></form></div><div class="panel"><h3>Lista de alunos</h3><div class="tablewrap"><table><thead><tr><th>Nome</th><th>Idade</th><th>Nascimento</th><th>Altura</th><th>Email</th><th>Telefone</th><th>Objetivo</th><th>Ações</th></tr></thead><tbody id="studentList"></tbody></table></div></div><div class="panel"><h3>Perfis preenchidos pelos alunos</h3><div id="studentProfileAdminList" class="grid"><p class="muted">A carregar perfis…</p></div></div></section>
+
+<section id="calendar" class="page admin-only"><h2>Marcações</h2><div class="panel"><h3>Adicionar sessão</h3><form id="sessionForm"><label>Aluno</label><select id="sessionStudent" required></select><div class="grid"><div><label>Data</label><input id="sessionDate" type="date" required></div><div><label>Hora</label><input id="sessionTime" type="time" required></div><div><label>Duração</label><select id="sessionDuration"><option>30 minutos</option><option>45 minutos</option><option selected>60 minutos</option></select></div><div style="position:relative"><label>Local de treino</label><input id="sessionLocation" autocomplete="off" placeholder="Começa a escrever o local…"><div id="locationSuggestions" class="location-suggestions hidden"></div><small class="muted">Escreve para procurar um local já utilizado ou introduz um novo.</small></div><div class="session-color-field"><label>Cor deste local</label><div id="sessionColorPalette" class="session-color-palette" role="group" aria-label="Escolher uma cor para o local">
+<button type="button" class="session-color-swatch" data-session-color="#6F8F78" aria-label="Verde" title="Verde" style="--swatch:#6F8F78"></button><button type="button" class="session-color-swatch" data-session-color="#A7B99A" aria-label="Sálvia" title="Sálvia" style="--swatch:#A7B99A"></button><button type="button" class="session-color-swatch" data-session-color="#4F8F8A" aria-label="Verde-água" title="Verde-água" style="--swatch:#4F8F8A"></button><button type="button" class="session-color-swatch" data-session-color="#6F91B8" aria-label="Azul" title="Azul" style="--swatch:#6F91B8"></button><button type="button" class="session-color-swatch" data-session-color="#8791C5" aria-label="Índigo" title="Índigo" style="--swatch:#8791C5"></button><button type="button" class="session-color-swatch" data-session-color="#A58BC2" aria-label="Lilás" title="Lilás" style="--swatch:#A58BC2"></button><button type="button" class="session-color-swatch" data-session-color="#C18DA8" aria-label="Rosa" title="Rosa" style="--swatch:#C18DA8"></button><button type="button" class="session-color-swatch" data-session-color="#D98278" aria-label="Coral" title="Coral" style="--swatch:#D98278"></button><button type="button" class="session-color-swatch" data-session-color="#D98245" aria-label="Laranja" title="Laranja" style="--swatch:#D98245"></button><button type="button" class="session-color-swatch" data-session-color="#D5A34F" aria-label="Dourado" title="Dourado" style="--swatch:#D5A34F"></button><button type="button" class="session-color-swatch" data-session-color="#B8A66A" aria-label="Oliva" title="Oliva" style="--swatch:#B8A66A"></button><button type="button" class="session-color-swatch" data-session-color="#8C969B" aria-label="Cinza" title="Cinza" style="--swatch:#8C969B"></button>
+</div><div class="session-color-custom"><input id="sessionLocationColor" type="color" value="#899783" aria-label="Escolher cor personalizada"><span>Personalizar cor</span></div></div></div><p class="muted">A cor fica associada ao local e será sugerida automaticamente nos próximos treinos nesse mesmo local.</p><button class="primary" id="saveSessionBtn">Agendar sessão</button> <button type="button" class="secondary hidden" id="cancelSessionEditBtn">Cancelar edição</button></form></div><div class="panel"><h3>Sessões registadas</h3><div class="tablewrap"><table><thead><tr><th>Data</th><th>Hora</th><th>Aluno</th><th>Duração</th><th>Local</th><th>Presença</th><th>Ações</th></tr></thead><tbody id="sessionList"></tbody></table></div></div><div class="panel"><h3>Enviar horários aos alunos</h3><p class="muted">Escolhe o primeiro dia do período de 7 dias. Preparamos uma mensagem individual por aluno. Podes preparar o envio por WhatsApp, SMS ou email. O SMS abre a aplicação Mensagens do teu telemóvel e pode ter custos da operadora.</p><label>Início do período</label><input id="messageWeekStart" type="date"><div id="weeklyMessageList" class="muted">A carregar horários…</div></div></section>
+
+<section id="myProfile" class="page"><h2>O meu perfil</h2><p class="muted">Completa os teus dados para o teu Personal Trainer te acompanhar melhor. Os campos são opcionais.</p><div class="panel"><div id="profileAvatarPreview" style="width:112px;height:112px;border-radius:50%;background:#e8eee7;display:grid;place-items:center;overflow:hidden;margin:0 auto 14px;color:#35503f;font-size:38px">👤</div><form id="studentProfileForm"><label for="profileAvatar">Fotografia de perfil (opcional)</label><input id="profileAvatar" type="file" accept="image/jpeg,image/png,image/webp"><div class="grid"><div><label for="profilePhone">Telemóvel</label><input id="profilePhone" type="tel"></div><div><label for="profileAddress">Morada (opcional)</label><input id="profileAddress" autocomplete="street-address" placeholder="Rua, código postal e localidade"></div><div><label for="profileNif">NIF (opcional)</label><input id="profileNif" inputmode="numeric" maxlength="9" placeholder="9 dígitos"></div><div><label for="profileGender">Género (opcional)</label><select id="profileGender"><option value="">Prefiro não indicar</option><option>Feminino</option><option>Masculino</option><option>Outro</option></select></div><div><label for="profileProfession">Profissão (opcional)</label><input id="profileProfession"></div><div><label for="profileExperience">Experiência de treino (opcional)</label><select id="profileExperience"><option value="">Selecionar</option><option>Iniciante</option><option>Intermédia</option><option>Avançada</option></select></div><div><label for="profileWeight">Peso atual (kg, opcional)</label><input id="profileWeight" type="number" min="20" max="400" step="0.1" placeholder="Ex.: 72.5"></div></div><label for="profileNotes">Observações que queiras partilhar (opcional)</label><textarea id="profileNotes" rows="3" placeholder="Informação relevante para o acompanhamento…"></textarea><div class="grid"><div><label>Data de nascimento</label><input id="profileBirthDate" disabled></div><div><label>Altura registada</label><input id="profileHeight" disabled></div><div><label>Objetivo atual</label><input id="profileObjective" disabled></div></div><button class="primary" id="saveStudentProfileBtn">Guardar perfil</button> <button type="button" class="secondary" id="removeProfileAvatarBtn">Remover fotografia</button><p id="studentProfileStatus" class="muted" aria-live="polite"></p></form></div></section>
+
+<section id="trainerProfile" class="page admin-only">
+ <div class="trainer-profile-heading"><span class="section-eyebrow">IDENTIDADE PROFISSIONAL</span><h2>O meu perfil de treinador</h2><p class="muted">Apresenta-te aos teus alunos e mantém a tua informação profissional organizada.</p></div>
+ <div class="panel trainer-profile-card">
+  <div class="trainer-profile-photo-wrap"><div id="trainerProfilePhotoPreview" class="trainer-profile-photo">JR</div><label class="trainer-profile-photo-button" for="trainerProfilePhoto"> <span aria-hidden="true">＋</span> Adicionar fotografia</label><input id="trainerProfilePhoto" type="file" accept="image/jpeg,image/png,image/webp" class="hidden"><div class="trainer-photo-adjust"><label for="trainerProfilePhotoZoom">Ajustar tamanho da fotografia</label><input id="trainerProfilePhotoZoom" type="range" min="100" max="220" step="5" value="100"><span id="trainerProfilePhotoZoomValue">100%</span><small class="crop-help">Pré-visualização: arrasta a fotografia com um dedo para centrar. Usa dois dedos para ampliar ou reduzir. Também podes usar a barra.</small></div></div>
+  <form id="trainerProfileForm">
+   <div class="grid">
+    <div><label for="trainerProfileName">Nome profissional</label><input id="trainerProfileName" placeholder="O teu nome"></div>
+    <div><label for="trainerProfileTitle">Título / especialidade principal</label><input id="trainerProfileTitle" placeholder="Ex.: Personal Trainer"></div>
+    <div><label for="trainerProfileExperience">Anos de experiência</label><input id="trainerProfileExperience" placeholder="Ex.: Desde 2019"></div>
+    <div><label for="trainerProfilePhone">Contacto profissional</label><input id="trainerProfilePhone" type="tel" placeholder="Telemóvel"></div>
+    <div><label for="trainerProfileInstagram">Instagram</label><input id="trainerProfileInstagram" placeholder="@o_teu_perfil"></div>
+    <div><label for="trainerProfileLocation">Local de atendimento</label><input id="trainerProfileLocation" placeholder="Ginásio / zona"></div>
+   </div>
+   <label for="trainerProfileSpecialties">Especialidades</label><textarea id="trainerProfileSpecialties" rows="2" placeholder="Ex.: Hipertrofia, emagrecimento, treino funcional…"></textarea>
+   <label for="trainerProfileQualifications">Formação e certificações</label><textarea id="trainerProfileQualifications" rows="2" placeholder="Cursos, certificações e formação relevante…"></textarea>
+   <label for="trainerProfileBio">Sobre mim</label><textarea id="trainerProfileBio" rows="4" placeholder="Apresenta a tua experiência, metodologia e forma como acompanhas os alunos…"></textarea>
+   <div class="trainer-profile-actions"><button class="primary" type="submit" id="saveTrainerProfileBtn">Guardar perfil</button><button type="button" class="secondary" id="clearTrainerProfilePhotoBtn">Remover fotografia</button></div>
+   <p id="trainerProfileStatus" class="muted" aria-live="polite"></p>
+   <p class="trainer-profile-storage-note">A informação deste perfil fica guardada neste dispositivo/navegador.</p>
+  </form>
+ </div>
+</section>
+
+<section id="contracts" class="page">
+ <h2>Contrato de adesão ao Personal Training</h2><p class="muted">O Personal Trainer prepara a proposta e o aluno consulta e aceita digitalmente as condições.</p>
+ <div id="contractStudentArea" class="panel"><div id="contractCurrent"></div>
+  <div id="contractAcceptance" class="hidden"></div>
+ </div>
+ <div id="contractAdminArea" class="panel admin-only">
+  <h3>Criar proposta de contrato</h3><p class="muted">Escolhe o aluno, a duração e a mensalidade. A proposta fica pendente até o aluno iniciar sessão e aceitar.</p>
+  <form id="adminPtContractForm">
+   <label for="contractAdminStudent">Aluno</label><select id="contractAdminStudent" required></select>
+   <div class="grid">
+    <div><label for="contractAdminTerm">Duração</label><select id="contractAdminTerm" required><option value="3">3 meses</option><option value="6">6 meses</option><option value="9">9 meses</option><option value="12">12 meses</option><option value="open">Sem termo (mínimo inicial de 3 meses)</option></select></div>
+    <div><label for="contractAdminFee">Mensalidade (€)</label><input id="contractAdminFee" type="number" min="0" step="0.01" required></div>
+    <div><label for="contractAdminWeekly">Treinos por semana</label><select id="contractAdminWeekly" required><option value="1">1 vez por semana</option><option value="2">2 vezes por semana</option><option value="3">3 vezes por semana</option><option value="4">4 vezes por semana</option><option value="5">5 vezes por semana</option><option value="6">6 vezes por semana</option><option value="7">7 vezes por semana</option></select></div>
+    <div><label for="contractAdminDuration">Duração de cada sessão</label><select id="contractAdminDuration" required><option value="30">30 minutos</option><option value="45">45 minutos</option><option value="60">60 minutos</option></select></div>
+   </div>
+   <div id="contractAdminPreview" class="notice"></div>
+   <button class="primary" type="submit" id="createPtContractBtn">Criar proposta para o aluno</button> <button class="secondary hidden" type="button" id="cancelPtContractEditBtn">Cancelar edição</button><p id="contractAdminStatus" class="muted" aria-live="polite"></p>
+  </form>
+  <h3 style="margin-top:24px">Contratos dos alunos</h3><p class="muted">Consulta o estado, duração, datas, valor mensal e registo de aceitação.</p>
+  <div class="tablewrap"><table><thead><tr><th>Aluno</th><th>Duração</th><th>Estado</th><th>Início</th><th>Fim</th><th>Frequência</th><th>Sessão</th><th>Mensalidade</th><th>Aceite em</th><th>Ações</th><th>Contrato</th></tr></thead><tbody id="contractAdminList"></tbody></table></div>
+ </div>
+</section>
+<section id="myBookings" class="page"><h2>As minhas marcações</h2><p class="muted">Consulta as sessões que o teu Personal Trainer te propôs e confirma se podes comparecer.</p><div id="studentBookingList"></div></section>
+<section id="agenda" class="page admin-only"><h2>Agenda de treino</h2><div class="panel"><h3>Gerar proposta de agenda semanal</h3><p class="muted">Usa a disponibilidade dos alunos, preserva os treinos já marcados e respeita os teus horários e deslocações. Nada é adicionado sem confirmação.</p><div class="grid"><div><label for="scheduleWeekStart">Semana a organizar (segunda-feira)</label><input id="scheduleWeekStart" type="date"></div><div style="display:flex;align-items:end"><button type="button" class="primary" id="generateScheduleBtn">Gerar proposta automática</button></div></div><div class="panel" style="margin-top:14px"><h4>Frequência excecional desta semana</h4><p class="muted">Se um aluno treinar mais ou menos vezes nesta semana, altera aqui sem modificar a frequência habitual do perfil.</p><div class="grid"><div><label for="scheduleTargetStudent">Aluno</label><select id="scheduleTargetStudent"><option value="">Selecionar aluno…</option></select></div><div><label for="scheduleTargetCount">Treinos nesta semana</label><select id="scheduleTargetCount"><option value="0">0 vezes</option><option value="1">1 vez</option><option value="2">2 vezes</option><option value="3">3 vezes</option><option value="4">4 vezes</option><option value="5">5 vezes</option><option value="6">6 vezes</option><option value="7">7 vezes</option></select></div><div style="display:flex;align-items:end"><button type="button" class="secondary" id="saveWeekTargetBtn">Guardar alteração da semana</button></div></div><p id="weekTargetStatus" class="muted" aria-live="polite"></p></div><div id="scheduleProposal"></div></div><div class="panel"><h3>Agenda de treino</h3><p class="muted">Consulta todos os treinos por dia. As cores identificam os locais e podes editar ou eliminar diretamente cada sessão.</p><div class="agenda-toolbar"><button type="button" class="secondary" id="agendaPrev">← Anterior</button><button type="button" class="secondary" id="agendaToday">Hoje</button><button type="button" class="secondary" id="agendaNext">Seguinte →</button><div class="agenda-range" id="agendaRange"></div><div><label for="agendaView">Vista</label><select id="agendaView"><option value="day">Dia</option><option value="week" selected>Semana</option><option value="month">Mês</option></select></div><div class="agenda-date-field"><label for="agendaDate">Escolher data</label><input id="agendaDate" type="date"></div><div><label for="agendaStudentFilter">Filtrar aluno</label><select id="agendaStudentFilter"><option value="">Todos os alunos</option></select></div><div><label for="agendaLocationFilter">Filtrar local</label><select id="agendaLocationFilter"><option value="">Todos os locais</option></select></div></div><div id="agendaSummary" class="agenda-summary"></div><div id="weeklyAgenda" class="agenda-grid"></div></div></section>
+
+<section id="payments" class="page admin-only"><h2>Gestão de pagamentos</h2><div class="panel"><h3>Resumo financeiro mensal</h3><p class="muted">Compara as mensalidades previstas dos alunos com os pagamentos que já registaste. A renda do ginásio é sempre descontada.</p><div class="grid"><div><label for="financeMonth">Mês</label><input id="financeMonth" type="month"></div><div><small class="muted">Total previsto a receber</small><strong id="monthExpected" style="display:block;color:var(--green);font-size:23px">0,00 €</strong></div><div><small class="muted">Total já recebido</small><strong id="monthIncome" style="display:block;color:var(--green);font-size:23px">0,00 €</strong></div><div><small class="muted">Falta receber</small><strong id="monthPending" style="display:block;color:var(--orange);font-size:23px">0,00 €</strong></div><div><small class="muted">Renda do ginásio</small><strong id="monthRent" style="display:block;color:#B94A3B;font-size:23px">-500,00 €</strong></div><div><small class="muted">Recebido após renda</small><strong id="monthBalance" style="display:block;color:var(--green);font-size:23px">-500,00 €</strong></div></div><p class="muted">O total previsto soma as mensalidades definidas na ficha de cada aluno. O total recebido soma os pagamentos registados no mês selecionado.</p></div><div class="panel"><h3>Registar pagamento</h3><form id="paymentForm"><label>Aluno</label><select id="paymentStudent" required></select><div class="grid"><div><label>Valor (€)</label><input id="paymentAmount" type="number" min="0" step=".01" required></div><div><label>Data</label><input id="paymentDate" type="date" required></div><div><label>Descrição</label><input id="paymentDescription" placeholder="Mensalidade, sessões…"></div></div><button class="primary">Registar pagamento</button></form></div><div class="panel"><h3>Lembretes de pagamento por WhatsApp</h3><p class="muted">Seleciona o mês para identificar mensalidades em falta. A mensagem fica preparada para cada aluno e só é enviada quando confirmares no WhatsApp.</p><label>Mês a consultar</label><input id="paymentReminderMonth" type="month"><div id="paymentReminderList" class="muted">A carregar lembretes…</div></div><div class="panel"><h3>Histórico</h3><div class="tablewrap"><table><thead><tr><th>Aluno</th><th>Data</th><th>Descrição</th><th>Valor</th><th>Ações</th></tr></thead><tbody id="paymentList"></tbody></table></div></div></section>
+
+<section id="fees" class="page admin-only"><h2>Mensalidades dos alunos</h2><div class="panel"><h3>Definir mensalidade</h3><p class="muted">O valor definido é apenas o valor previsto a pagar — não fica registado como recebido até confirmares o pagamento.</p><form id="feeForm"><label>Aluno</label><select id="feeStudent" required></select><label>Valor mensal (€)</label><input id="feeAmount" type="number" min="0" step=".01" placeholder="Ex.: 160" required><label><strong>Quantas vezes por semana este aluno treina comigo?</strong></label><select id="feeWeeklySessions"><option value="0">Por definir</option><option value="1">1 vez por semana</option><option value="2">2 vezes por semana</option><option value="3">3 vezes por semana</option><option value="4">4 vezes por semana</option><option value="5">5 vezes por semana</option><option value="6">6 vezes por semana</option><option value="7">7 vezes por semana</option></select><button class="primary">Guardar mensalidade</button></form><p id="feeMessage" class="muted"></p></div><div class="panel"><h3>Frequência semanal dos alunos</h3><p class="muted">Resumo dos treinos semanais previstos para os alunos ativos, com base na frequência que definiste.</p><div id="weeklyFrequencySummary" class="cards"></div><h4 style="color:var(--green);margin:18px 0 8px">Frequência individual de cada aluno</h4><div id="weeklyFrequencyStudents" class="grid"></div></div><div class="panel"><h3>Controlo de recebimentos</h3><p class="muted">Escolhe o mês e coloca o visto em “Já pagou?” quando receberes a mensalidade. A app regista automaticamente o valor e a data no histórico de pagamentos. Se já recebeste uma parte, só será registado o valor que falta.</p><label for="feeControlMonth">Mês a consultar</label><input id="feeControlMonth" type="month"><div class="tablewrap"><table><thead><tr><th>Aluno</th><th>Treinos/semana</th><th>Pagamento</th><th>Previsto</th><th>Recebido</th><th>Falta</th></tr></thead><tbody id="feeList"></tbody></table></div></div></section><section id="bioimpedance" class="page"><h2>Avaliação corporal</h2>
+<div class="panel admin-only"><h3>Registar avaliação de bioimpedância</h3>
+<form id="bioForm"><label>Aluno</label><select id="bioStudent" required></select>
+<div class="grid">
+<div><label>Data da avaliação</label><input id="bioDate" type="date" required></div><div><label>Altura do aluno (cm)</label><input id="bioHeight" type="number" min="50" max="250" step="0.1" placeholder="Seleciona um aluno"></div>
+<div><label>Peso corporal (kg)</label><input id="bioWeight" type="number" min="0" step="0.1"></div>
+<div><label>Gordura corporal (%)</label><input id="bioFatPct" type="number" min="0" max="100" step="0.1"></div>
+<div><label>Massa gorda (kg)</label><input id="bioFatMass" type="number" min="0" step="0.1"></div>
+<div><label>Massa muscular (kg)</label><input id="bioMuscle" type="number" min="0" step="0.1"></div>
+<div><label>Massa muscular esquelética (kg)</label><input id="bioSkeletal" type="number" min="0" step="0.1"></div>
+<div><label>Água corporal (%)</label><input id="bioWater" type="number" min="0" max="100" step="0.1"></div>
+<div><label>Gordura visceral (índice)</label><input id="bioVisceral" type="number" min="0" step="0.1"></div>
+<div><label>Massa óssea (kg)</label><input id="bioBone" type="number" min="0" step="0.1"></div>
+<div><label>IMC</label><input id="bioBmi" type="number" min="0" step="0.1"></div>
+<div><label>Metabolismo basal (kcal)</label><input id="bioBmr" type="number" min="0" step="1"></div>
+</div><label>Observações (opcional)</label><textarea id="bioNotes" rows="2"></textarea>
+<button class="primary">Guardar avaliação</button></form></div>
+<div class="panel"><h3>Histórico de avaliações</h3><div id="bioHistory" class="tablewrap">Ainda não existem avaliações.</div></div>
+</section>
+<section id="workouts" class="page"><h2>Planos de treino</h2><div class="panel admin-only"><h3 id="workoutFormTitle">Criar plano</h3><form id="workoutForm"><input type="hidden" id="workoutEditingId"><label>Aluno</label><select id="workoutStudent" required></select><div class="grid"><div><label>Nome do plano</label><input id="workoutName" required placeholder="Plano A — Membros superiores"></div><div><label>Dia de treino</label><select id="workoutDay"><option value="">Sem dia definido</option><option>Segunda-feira</option><option>Terça-feira</option><option>Quarta-feira</option><option>Quinta-feira</option><option>Sexta-feira</option><option>Sábado</option><option>Domingo</option></select></div><div><label for="workoutDuration">Duração da sessão</label><select id="workoutDuration" required><option value="" selected disabled>Selecionar duração…</option><option value="30 minutos">30 minutos</option><option value="45 minutos" selected>45 minutos</option><option value="60 minutos">60 minutos</option></select></div><div><label for="workoutGoal">Objetivo do treino</label><select id="workoutGoal" required><option value="" selected disabled>Selecionar objetivo…</option><option value="Perda de massa gorda">Perda de massa gorda</option><option value="Hipertrofia">Hipertrofia</option><option value="Tonificação">Tonificação</option><option value="Recomposição corporal">Recomposição corporal</option><option value="Força">Força</option><option value="Resistência muscular">Resistência muscular</option><option value="Condicionamento físico">Condicionamento físico</option><option value="Mobilidade e flexibilidade">Mobilidade e flexibilidade</option><option value="Manutenção e saúde">Manutenção e saúde</option><option value="Reabilitação / retorno ao movimento">Reabilitação / retorno ao movimento</option></select></div></div><label>Adicionar exercícios da biblioteca</label><div class="workout-exercise-picker"><input id="workoutExerciseSearch" type="search" autocomplete="off" placeholder="Pesquisar por nome, grupo muscular ou material…"><div id="workoutExerciseResults" class="workout-exercise-results" aria-live="polite"><p class="muted">Começa a escrever para consultar os exercícios da biblioteca.</p></div></div><div class="workout-builder-heading"><strong>Exercícios do plano</strong><span id="workoutDraftCount">0 exercícios</span></div><div id="workoutDraftList" class="workout-draft-list"><p class="muted">Ainda não adicionaste exercícios. Pesquisa acima e carrega em “Adicionar”.</p></div><textarea id="workoutDetails" class="hidden" aria-hidden="true" tabindex="-1"></textarea><label class="workout-template-optin"><input id="workoutSaveTemplate" type="checkbox" checked> Guardar também na biblioteca de planos reutilizáveis</label><div class="workout-form-actions"><button class="primary" id="workoutSaveBtn" type="submit">Guardar plano</button><button class="secondary hidden" id="workoutCancelEdit" type="button">Cancelar edição</button></div><p class="muted" id="workoutFormHint">Podes editar, duplicar ou apagar cada plano depois de o criares.</p></form></div><div class="panel admin-only workout-template-library"><div class="exercises-section-heading"><h3>Biblioteca de planos reutilizáveis</h3><span class="exercises-section-count">Modelos para vários alunos</span></div><p class="muted">Guarda aqui os planos que queres voltar a utilizar. Escolhe um aluno e atribui-lhe uma cópia, sem alterar o modelo original.</p><div id="workoutTemplateList"></div></div><div class="workout-assigned-heading admin-only"><h3>Planos atribuídos aos alunos</h3></div><div id="workoutList"></div><div class="panel admin-only"><h3>Registos de treinos realizados</h3><p class="muted">Aqui recebes a informação sempre que um aluno registar que realizou um dos seus planos.</p><div id="workoutCompletionAdmin"></div></div><div class="panel"><h3>Os meus treinos realizados</h3><div id="workoutCompletionStudent"></div></div></section>
+
+<section id="exercises" class="page"><h2>Biblioteca de exercícios</h2><div class="panel exercises-primary-library"><div class="exercises-section-heading"><h3>Exercícios da j.r Trainer</h3><span class="exercises-section-count" id="exerciseCountHeading">Biblioteca principal · 290 exercícios</span></div><div class="panel"><div class="grid"><div><label for="exerciseGroupFilter">1. Escolher grupo muscular</label><select id="exerciseGroupFilter"><option value="">Todos os grupos musculares</option></select></div><div><label for="exerciseSearch">2. Pesquisar exercício</label><input id="exerciseSearch" placeholder="Escreve o nome do exercício…" /></div></div><div style="margin-top:10px"><label for="exerciseEquipmentFilter">Filtrar por material (opcional)</label><select id="exerciseEquipmentFilter"><option value="">Todos os materiais</option></select></div><div id="exerciseCount" class="muted" style="margin:10px 0 7px"></div><div id="exerciseList" aria-live="polite"></div></div></div><div class="panel" id="repdbLibrary"><div class="exercises-section-heading"><h3>Biblioteca RepDB</h3><span class="exercises-section-count">Biblioteca complementar</span></div><p class="muted">Pesquisa os exercícios, consulta imagens das posições inicial e final e lê as instruções em português de Portugal. Os exercícios já guardados nos teus planos mantêm-se.</p><div class="grid"><div><label for="repdbSearch">Pesquisar na RepDB</label><input id="repdbSearch" type="search" placeholder="Nome, músculo ou equipamento…"></div><div><label for="repdbCategory">Categoria</label><select id="repdbCategory"><option value="">A carregar…</option></select></div><div><label for="repdbEquipment">Equipamento</label><select id="repdbEquipment"><option value="">A carregar…</option></select></div><div><label for="repdbMuscle">Grupo muscular</label><select id="repdbMuscle"><option value="">A carregar…</option></select></div></div><p id="repdbStatus" class="muted" aria-live="polite">A preparar biblioteca…</p><p id="repdbCount" class="muted"></p><div id="repdbResults"></div><p class="muted" style="font-size:11px">Exercise data by <a href="https://repdb.co/" target="_blank" rel="noopener nofollow">RepDB</a>. Conteúdo gratuito utilizado ao abrigo da licença RepDB, com atribuição.</p></div><div class="panel admin-only exercises-add-panel"><div class="exercises-section-heading"><h3>Adicionar exercício</h3><span class="exercises-section-count">Gestão da biblioteca</span></div><div class="exercises-seed-compact"><h4>Biblioteca inicial</h4><p class="muted">Carrega um conjunto inicial de exercícios por grupo muscular. Os exercícios já existentes não serão duplicados.</p><button type="button" class="primary" id="seedExercisesBtn">Carregar exercícios iniciais</button><p id="seedExercisesMsg" class="muted"></p></div><div class="exercises-add-form"><form id="exerciseForm"><label>Nome</label><input id="exerciseName" required><div class="grid"><div><label>Grupo muscular</label><select id="exerciseMuscle"><option>Peito</option><option>Costas</option><option>Ombros</option><option>Bíceps</option><option>Tríceps</option><option>Pernas</option><option>Glúteos</option><option>Abdómen</option><option>Corpo inteiro</option></select></div><div><label>Equipamento</label><input id="exerciseEquipment" placeholder="Halteres, máquina, elástico…"></div><div><label>Objetivo</label><select id="exerciseGoal"><option>Hipertrofia</option><option>Força</option><option>Emagrecimento</option><option>Mobilidade</option><option>Resistência</option></select></div><div><label>Dificuldade</label><select id="exerciseLevel"><option>Iniciante</option><option>Intermédio</option><option>Avançado</option></select></div></div><label>Instruções</label><textarea id="exerciseInstructions" rows="3"></textarea><label>Link do vídeo de demonstração (YouTube)</label><input id="exerciseVideo" type="url" placeholder="https://www.youtube.com/watch?v=…"><button class="primary">Adicionar exercício</button></form></div></section>
+
+<section id="chat" class="page"><h2>Chat j.r Trainer</h2><p class="muted">Conversa privada entre ti e o teu Personal Trainer.</p><div class="chat-layout"><aside class="panel admin-only"><h3>Conversas dos alunos</h3><div id="chatStudentList"></div></aside><div class="panel chat-main"><div id="chatHeading" class="chat-heading">Conversa</div><div id="chatMessages" class="chat-messages"><p class="muted">A carregar mensagens…</p></div><form id="chatForm" class="chat-compose"><textarea id="chatInput" rows="2" maxlength="5000" placeholder="Escreve uma mensagem…"></textarea><input id="chatMediaInput" type="file" accept="image/*,video/*" hidden><div class="chat-actions"><button class="secondary" type="button" id="chatMediaBtn">📎 Foto / vídeo</button><button class="secondary" type="button" id="chatEmojiBtn">😊 Emojis</button><button class="secondary" type="button" id="chatGifBtn">GIF</button><button class="primary" type="submit">Enviar mensagem</button><button class="secondary" type="button" id="chatRecord">🎙️ Gravar áudio</button><button class="primary" type="button" id="chatSendAudio" disabled>Enviar áudio</button><button class="danger" type="button" id="chatCancelAudio" hidden>Cancelar</button></div><p id="chatMediaStatus" class="muted" aria-live="polite">Envia fotografias ou vídeos dos exercícios para esclarecer dúvidas (máximo 50 MB por ficheiro).</p><div id="chatEmojiPicker" class="chat-emoji-picker hidden" aria-label="Escolher emoji"></div><p id="chatGifStatus" class="muted" aria-live="polite">Para enviar um GIF, cola um link direto de um GIF do Giphy ou Tenor.</p><p id="chatAudioStatus" class="muted" aria-live="polite">Também podes enviar mensagens de voz.</p><audio id="chatAudioPreview" controls hidden style="width:100%;margin-top:8px"></audio></form></div></div></section>
+<section id="progress" class="page"><h2 id="progressHeading">Minha evolução</h2><div class="panel admin-only"><label for="progressStudentFilter">Consultar evolução do aluno</label><select id="progressStudentFilter"><option value="">Seleciona um aluno</option></select><p class="muted">Seleciona o aluno para consultar os registos de carga, repetições e evolução.</p></div><div class="panel"><p class="muted" id="progressIntro">Regista a carga e as repetições realizadas nos teus exercícios. Estes registos ficam associados à tua conta.</p><form id="progressForm"><div class="admin-only"><label for="progressStudentEntry">Aluno</label><select id="progressStudentEntry"></select></div><label for="progressExercise">Exercício da biblioteca</label><div class="progress-exercise-picker"><div class="progress-exercise-input-wrap"><span aria-hidden="true">⌕</span><input id="progressExercise" autocomplete="off" placeholder="Pesquisar exercício pelo nome…" aria-label="Pesquisar exercício na biblioteca" aria-controls="progressExerciseResults" aria-autocomplete="list" required><button type="button" id="progressExerciseClear" class="progress-exercise-clear hidden" aria-label="Limpar exercício">×</button></div><div id="progressExerciseResults" class="progress-exercise-results has-results" role="listbox"><p class="muted">Começa a escrever para procurar na biblioteca.</p></div><div id="progressExerciseSelected" class="progress-exercise-selected hidden" aria-live="polite"></div></div><div class="grid"><div><label>Carga (kg)</label><input id="progressWeight" type="number" min="0" step=".5"></div><div><label>Repetições realizadas</label><input id="progressReps" type="number" min="0"></div></div><label>Notas</label><textarea id="progressNotes" rows="2"></textarea><button class="primary">Guardar evolução</button></form></div><div id="progressExerciseDetail" class="panel hidden"></div><div id="progressList"></div></section>
+</main></div>
+<footer>j.r Trainer · Personal Training Management</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* CONFIGURAÇÃO: substituir pelos dados Project URL e Publishable key do teu projeto Supabase. */
+const SUPABASE_URL = 'https://vohpgedzntdstjnvmmli.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZvaHBnZWR6bnRkc3RqbnZtbWxpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNzk1OTcsImV4cCI6MjExMjg1NTU5N30.tviOg70lcajLu7ZAswlNj8TQr28uFgSok1QA9AUl6G0';
+let authInitPromise = null;
+let db = null, currentUser = null, currentProfile = null, isAdmin = false, editingSessionId = null, editingStudentId = null, weeklyAvailability=[], weeklyScheduleTargets=[], scheduleDraft=[];
+let students=[], sessions=[], payments=[], workouts=[], workoutTemplates=[], exercises=[], progress=[], bioAssessments=[], workoutCompletions=[], chatMessages=[], selectedChatStudentId=null, chatChannel=null, studentProfiles=[], ptContracts=[];
+
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function msg(t){$('loginMsg').textContent=t}
+function calculateAge(birthDate,reference=new Date()){if(!birthDate)return null;const p=String(birthDate).split('-').map(Number);if(p.length!==3||!p[0]||!p[1]||!p[2])return null;let age=reference.getFullYear()-p[0];if(reference.getMonth()+1<p[1]||(reference.getMonth()+1===p[1]&&reference.getDate()<p[2]))age--;return age>=0?age:null}
+function birthdayInfo(birthDate,now=new Date()){if(!birthDate)return null;const p=String(birthDate).split('-').map(Number);if(p.length!==3||!p[1]||!p[2])return null;const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());let next=new Date(today.getFullYear(),p[1]-1,p[2]);if(next<today)next=new Date(today.getFullYear()+1,p[1]-1,p[2]);const days=Math.round((Date.UTC(next.getFullYear(),next.getMonth(),next.getDate())-Date.UTC(today.getFullYear(),today.getMonth(),today.getDate()))/86400000);return {days,next,age:calculateAge(birthDate,new Date(next.getFullYear(),next.getMonth(),next.getDate()))}}
+function birthdayReminderHtml(){const upcoming=students.filter(st=>st.is_active!==false).map(st=>({student:st,info:birthdayInfo(st.birth_date)})).filter(x=>x.info&&x.info.days<=7).sort((a,b)=>a.info.days-b.info.days);if(!upcoming.length)return '<p class="muted">Não há aniversários nos próximos 7 dias.</p>';return '<div>'+upcoming.map(x=>'<div class="notice"><strong>'+esc(x.student.full_name||x.student.name)+'</strong> — '+(x.info.days===0?'🎂 Faz anos hoje!':'faz anos dentro de '+x.info.days+' dia(s)')+' · '+x.info.age+' anos <span class="muted">('+esc(x.info.next.toLocaleDateString('pt-PT'))+')</span></div>').join('')+'</div>'}
+
+
+function initFontSizeControls(){
+ const key='jr-trainer-font-scale-v2',allowed=[0.9,1,1.1,1.2,1.3];
+ let scale=Number(localStorage.getItem(key)||0.9);if(!allowed.includes(scale))scale=0.9;
+ const apply=()=>{document.documentElement.style.setProperty('--app-font-scale',String(scale));if($('fontScaleLabel'))$('fontScaleLabel').textContent=Math.round(scale*100)+'%';};
+ apply();
+ $('fontDecrease')?.addEventListener('click',()=>{scale=allowed[Math.max(0,allowed.indexOf(scale)-1)];localStorage.setItem(key,String(scale));apply();});
+ $('fontIncrease')?.addEventListener('click',()=>{scale=allowed[Math.min(allowed.length-1,allowed.indexOf(scale)+1)];localStorage.setItem(key,String(scale));apply();});
+ $('fontReset')?.addEventListener('click',()=>{scale=1;localStorage.setItem(key,'1');apply();});
+}
+initFontSizeControls();
+function initAppearanceSettings(){
+ const themeKey='jr-trainer-app-theme',densityKey='jr-trainer-app-density-v2',theme=$('appAppearance'),density=$('appDensity');
+ const applyTheme=value=>{document.body.classList.toggle('jr-dark',value==='dark'||(value==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches));};
+ const savedTheme=localStorage.getItem(themeKey)||'light',savedDensity=localStorage.getItem(densityKey)||'compact';
+ if(theme)theme.value=savedTheme;if(density)density.value=savedDensity;
+ applyTheme(savedTheme);document.body.classList.toggle('jr-compact',savedDensity==='compact');
+ theme?.addEventListener('change',()=>{localStorage.setItem(themeKey,theme.value);applyTheme(theme.value);});
+ density?.addEventListener('change',()=>{localStorage.setItem(densityKey,density.value);document.body.classList.toggle('jr-compact',density.value==='compact');});
+ if(window.matchMedia){window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{if((localStorage.getItem(themeKey)||'light')==='system')applyTheme('system');});}
+}
+initAppearanceSettings();
+function setupGlobalSearch(){
+ const panel=$('globalSearchPanel'),input=$('globalSearchInput'),results=$('globalSearchResults');
+ const open=()=>{panel.classList.remove('hidden');input.focus();};
+ const close=()=>{panel.classList.add('hidden');input.value='';results.innerHTML='<p class="muted">Escreve para pesquisar em toda a plataforma.</p>';};
+ $('globalSearchOpen')?.addEventListener('click',()=>panel.classList.contains('hidden')?open():close());
+ $('globalSearchClose')?.addEventListener('click',close);
+ document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open();}if(e.key==='Escape')close();});
+ function entries(){
+  const out=[];
+  const add=(title,detail,pageId,terms='',action=null)=>out.push({title:String(title||''),detail:String(detail||''),pageId,hay:(String(title||'')+' '+String(detail||'')+' '+terms).toLocaleLowerCase('pt-PT'),action});
+  const pages=[['Dashboard','Resumo e atalhos','dashboard'],['Alunos','Gestão de alunos, adicionar aluno, disponibilidade semanal','students'],['Agenda','Agenda semanal, proposta automática, horários','agenda'],['Marcações','Agendar sessões, calendário','calendar'],['Pagamentos','Pagamentos recebidos, histórico','payments'],['Mensalidades','Mensalidades e valores','fees'],['Chat','Mensagens, fotografias, vídeos','chat'],['Planos de treino','Treinos e exercícios prescritos','workouts'],['Exercícios','Biblioteca de exercícios','exercises'],['Avaliação corporal','Bioimpedância e avaliações','bioimpedance'],['Minha evolução','Progresso e resultados','progress'],['Ferramentas e definições','Tamanho do texto, lembretes, preferências','tools']];
+  pages.forEach(p=>add(p[0],p[1],p[2]));
+  document.querySelectorAll('.page').forEach(section=>{const pageId=section.id;section.querySelectorAll('h2,h3,h4,label,button').forEach(el=>{const label=(el.innerText||el.textContent||'').trim();if(label&&label.length>2)add(label,'Secção ou ferramenta',pageId);});});
+  if(typeof students!=='undefined')students.forEach(st=>add(st.full_name||st.name,'Aluno · '+(st.email||'')+' '+(st.phone||''),'students','aluno '+(st.goal||'')));
+  if(typeof sessions!=='undefined')sessions.forEach(x=>add(studentName(x.student_id),'Sessão · '+(x.session_date||'')+' às '+(x.session_time||'')+' · '+(x.location||''),'agenda','marcação treino'));
+  if(typeof payments!=='undefined')payments.forEach(x=>add(studentName(x.student_id),'Pagamento · '+(x.payment_date||'')+' · '+(x.amount||0)+' €','payments','mensalidade recebido'));
+  if(typeof exercises!=='undefined')exercises.forEach(x=>add(x.name,'Exercício · '+(x.muscle_group||'')+' · '+(x.equipment||''),'exercises'));
+  if(typeof workouts!=='undefined')workouts.forEach(x=>add(x.name,'Plano de treino · '+studentName(x.student_id),'workouts'));
+  if(typeof progress!=='undefined')progress.forEach(x=>add(String(x.notes||'Registo de evolução'),'Evolução · '+studentName(x.student_id),'progress','carga repetições'));
+  return out;
  }
  function render(){
   const q=input.value.trim().toLocaleLowerCase('pt-PT');
