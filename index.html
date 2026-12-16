@@ -1481,10 +1481,13 @@ header.app-header{display:flex;flex-direction:column;align-items:stretch;gap:7px
  </div>
  <div class="header-bottom-row">
   <div id="platformLanguageWrap"><label for="platformLanguageSelect">Idioma</label><select id="platformLanguageSelect" aria-label="Idioma da plataforma"><option value="pt">🇵🇹 Português</option><option value="en">🇬🇧 English</option><option value="es">🇪🇸 Español</option></select></div>
-  <div class="global-search-wrap hidden" id="globalSearchWrap"><button type="button" id="globalSearchOpen" class="global-search-trigger" aria-label="Pesquisar na plataforma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span>Pesquisar</span><kbd>⌘ K</kbd></button><div id="globalSearchPanel" class="global-search-panel hidden"><div class="global-search-input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="globalSearchInput" type="search" placeholder="Pesquisar alunos, sessões, pagamentos…" autocomplete="off"><button type="button" id="globalSearchClose" aria-label="Fechar pesquisa">×</button></div><div id="globalSearchResults" class="global-search-results"><p class="muted">Escreve para pesquisar em toda a plataforma.</p></div></div>
-
-
-</div
+  <div class="global-search-wrap hidden" id="globalSearchWrap">
+   <button type="button" id="globalSearchOpen" class="global-search-trigger" aria-label="Pesquisar na plataforma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span>Pesquisar</span><kbd>⌘ K</kbd></button>
+   <div id="globalSearchPanel" class="global-search-panel hidden">
+    <div class="global-search-input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="globalSearchInput" type="search" placeholder="Pesquisar alunos, sessões, pagamentos…" autocomplete="off"><button type="button" id="globalSearchClose" aria-label="Fechar pesquisa">×</button></div>
+    <div id="globalSearchResults" class="global-search-results"><p class="muted">Escreve para pesquisar em toda a plataforma.</p></div>
+   </div>
+  </div>
  </div>
 </header>
 <section id="login">
@@ -1549,7 +1552,6 @@ header.app-header{display:flex;flex-direction:column;align-items:stretch;gap:7px
 <button data-page="tools" class="admin-only"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z"/></svg></span><span>Ferramentas</span></button></nav>
 <main>
 <div id="authStatus" class="notice hidden" role="status" aria-live="polite" style="display:none"></div>
->
 <section id="tools" class="page admin-only">
  <div class="tools-heading"><div><span class="section-eyebrow">PERSONALIZAÇÃO</span><h2>Ferramentas e definições</h2><p class="muted">Personaliza a plataforma, gere notificações e ajusta a tua experiência.</p></div></div>
  <div class="tools-grid">
