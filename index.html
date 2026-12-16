@@ -1945,27 +1945,45 @@ function renderAdminAvailability(studentId){
 }
 $('availabilityStudent')?.addEventListener('change',e=>renderAdminAvailability(e.target.value));
 $('adminAvailabilityForm')?.addEventListener('submit',async e=>{
- e.preventDefault();if(!isAdmin){alert('Apenas o treinador pode registar disponibilidades.');return;}
- const studentId=$('availabilityStudent').value;if(!studentId){$('availabilityStatus').textContent='Seleciona primeiro um aluno.';return;}
- const btn=$('saveAvailabilityBtn');btn.disabled=true;$('availabilityStatus').textContent='A guardar…';
+ e.preventDefault();
+ if(!isAdmin){alert('Apenas o treinador pode registar disponibilidades.');return;}
+ const form=e.currentTarget;
+ const studentId=$('availabilityStudent').value;
+ if(!studentId){$('availabilityStatus').textContent='Seleciona primeiro um aluno.';return;}
+ const days=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+ const selected=[];
  try{
   for(let d=0;d<7;d++){
-   const on=e.currentTarget.querySelector('[data-avail-day="'+d+'"]').checked;
-   const a=e.currentTarget.querySelector('[data-avail-start="'+d+'"]').value;
-   const b=e.currentTarget.querySelector('[data-avail-end="'+d+'"]').value;
+   const on=form.querySelector('[data-avail-day="'+d+'"]').checked;
+   const a=form.querySelector('[data-avail-start="'+d+'"]').value;
+   const b=form.querySelector('[data-avail-end="'+d+'"]').value;
    if(on){
-    if(!a||!b||b<=a)throw Error('Confirma o intervalo de '+['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'][d]+'.');
-    const {error}=await db.from('student_availability').upsert({student_id:studentId,weekday:d,start_time:a,end_time:b,updated_at:new Date().toISOString()},{onConflict:'student_id,weekday'});
-    if(error)throw error;
-   }else{
-    const {error}=await db.from('student_availability').delete().eq('student_id',studentId).eq('weekday',d);
-    if(error)throw error;
+    if(!a||!b||b<=a)throw Error('Confirma o intervalo de '+days[d]+'.');
+    selected.push({student_id:studentId,weekday:d,start_time:a,end_time:b,updated_at:new Date().toISOString()});
    }
   }
+  if(!selected.length)throw Error('Seleciona pelo menos um dia e define o respetivo horário.');
+ }catch(err){
+  $('availabilityStatus').textContent=err.message||'Verifica os horários selecionados.';
+  return;
+ }
+ const btn=$('saveAvailabilityBtn');
+ btn.disabled=true;
+ $('availabilityStatus').textContent='A guardar disponibilidade…';
+ try{
+  const {error:upsertError}=await db.from('student_availability').upsert(selected,{onConflict:'student_id,weekday'});
+  if(upsertError)throw upsertError;
+  const keep=selected.map(x=>x.weekday);
+  const {error:deleteError}=await db.from('student_availability').delete().eq('student_id',studentId).not('weekday','in','('+keep.join(',')+')');
+  if(deleteError)throw deleteError;
   weeklyAvailability=await rows('student_availability',db.from('student_availability').select('*'));
-  renderAdminAvailability(studentId);$('availabilityStatus').textContent='Disponibilidade guardada com sucesso.';
- }catch(err){$('availabilityStatus').textContent='Não foi possível guardar: '+(err.message||err);}
- finally{btn.disabled=false;}
+  renderAdminAvailability(studentId);
+  $('availabilityStatus').textContent='Disponibilidade guardada com sucesso ('+selected.length+' dia(s)).';
+ }catch(err){
+  $('availabilityStatus').textContent='Não foi possível guardar: '+(err.message||'Erro de ligação ou permissões. Tenta novamente.');
+ }finally{
+  btn.disabled=false;
+ }
 });
 function mins(t){const p=String(t).slice(0,5).split(':').map(Number);return p[0]*60+p[1]}function hhmm(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}function dkey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function loc(st){return st.training_location||'Local por definir'}function online(st){return st.training_mode==='online'||loc(st)==='Online'}function travel(a,b){return !online(a)&&!online(b)&&loc(a).toLowerCase()!==loc(b).toLowerCase()}
