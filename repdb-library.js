@@ -16,7 +16,7 @@
     [/\bsiéntate\b/gi,'senta-te'],[/\bsiéntese\b/gi,'sente-se'],[/\bsiéntate\b/gi,'senta-te'],[/\bsiéntate\b/gi,'senta-te'],[/\bsiéntate\b/gi,'senta-te'],[/\bsiéntate\b/gi,'senta-te'],[/\bsiéntate\b/gi,'senta-te'],[/\bsiéntate\b/gi,'senta-te'],[/\bsiéntate\b/gi,'senta-te'],[/\bsiéntate\b/gi,'senta-te'],[/\bsiéntate\b/gi,'senta-te'],[/\bsiéntate\b/gi,'senta-te'],[/\bsiéntate\b/gi,'senta-te'],[/\bsiéntate\b/gi,'senta-te'],[/\bsiéntate\b/gi,'senta-te'],
     [/\bcolócate\b/gi,'coloca-te'],[/\bcoloca\b/gi,'coloca'],[/\bcoloque\b/gi,'coloque'],[/\bacuéstate\b/gi,'deita-te'],[/\btúmbate\b/gi,'deita-te'],[/\bde pie\b/gi,'em pé'],[/\bmantén\b/gi,'mantém'],[/\bmantenga\b/gi,'mantenha'],[/\bflexiona\b/gi,'flete'],[/\bflexionada\b/gi,'fletida'],[/\bflexionado\b/gi,'fletido'],[/\bestira\b/gi,'estende'],[/\bestirado\b/gi,'estendido'],[/\bestirada\b/gi,'estendida'],[/\beleva\b/gi,'eleva'],[/\beleva\b/gi,'eleva'],[/\bbaja\b/gi,'desce'],[/\bsube\b/gi,'sobe'],[/\bapoya\b/gi,'apoia'],[/\bapoyado\b/gi,'apoiado'],[/\bapoyada\b/gi,'apoiada'],[/\bsujeta\b/gi,'segura'],[/\bagarra\b/gi,'agarra'],[/\bcontrae\b/gi,'contrai'],[/\bactiva\b/gi,'ativa'],[/\bpresiona\b/gi,'pressiona'],[/\bempuja\b/gi,'empurra'],[/\btira\b/gi,'puxa'],[/\brespira\b/gi,'respira'],[/\binhala\b/gi,'inspira'],[/\bexhala\b/gi,'expira'],[/\bmanteniendo\b/gi,'mantendo'],[/\bmanteniendo\b/gi,'mantendo'],[/\bcon\b/gi,'com'],[/\bsin\b/gi,'sem'],[/\bdesde\b/gi,'a partir de'],[/\bhasta\b/gi,'até'],[/\bhacia\b/gi,'em direção a'],[/\bdelante\b/gi,'à frente'],[/\bdetrás\b/gi,'atrás'],[/\barriba\b/gi,'acima'],[/\babajo\b/gi,'abaixo'],[/\bdebajo\b/gi,'por baixo'],[/\bencima\b/gi,'por cima'],[/\bizquierda\b/gi,'esquerda'],[/\bderecha\b/gi,'direita'],[/\bambos\b/gi,'ambos'],[/\bambas\b/gi,'ambas'],[/\bpierna\b/gi,'perna'],[/\bpiernas\b/gi,'pernas'],[/\bbrazo\b/gi,'braço'],[/\bbrazos\b/gi,'braços'],[/\bespalda\b/gi,'costas'],[/\bpecho\b/gi,'peito'],[/\bcadera\b/gi,'anca'],[/\bcaderas\b/gi,'ancas'],[/\brodilla\b/gi,'joelho'],[/\brodillas\b/gi,'joelhos'],[/\bcodo\b/gi,'cotovelo'],[/\bcodos\b/gi,'cotovelos'],[/\bmuñeca\b/gi,'pulso'],[/\bmanos\b/gi,'mãos'],[/\bmano\b/gi,'mão'],[/\bglúteos\b/gi,'glúteos'],[/\bmuslos\b/gi,'coxas'],[/\bmuslo\b/gi,'coxa'],[/\btronco\b/gi,'tronco'],[/\bcuerpo\b/gi,'corpo'],[/\bcabeza\b/gi,'cabeça'],[/\bcuello\b/gi,'pescoço'],[/\bhombros\b/gi,'ombros'],[/\bhombro\b/gi,'ombro'],[/\bbarra\b/gi,'barra'],[/\bmancuernas\b/gi,'halteres'],[/\bmancuerna\b/gi,'halter'],[/\bmáquina\b/gi,'máquina'],[/\bbanda elástica\b/gi,'elástico'],[/\bbanda\b/gi,'elástico'],[/\bpelota de estabilidad\b/gi,'bola suíça'],[/\bpelota\b/gi,'bola'],[/\bsuelo\b/gi,'chão'],[/\bbanco\b/gi,'banco'],[/\banchura\b/gi,'largura'],[/\bseparados\b/gi,'afastados'],[/\bseparadas\b/gi,'afastadas'],[/\brecto\b/gi,'direito'],[/\brecta\b/gi,'direita'],[/\brectos\b/gi,'direitos'],[/\brectas\b/gi,'direitas'],[/\bneutral\b/gi,'neutra'],[/\bneutro\b/gi,'neutro'],[/\baproximadamente\b/gi,'aproximadamente'],[/\bligeramente\b/gi,'ligeiramente'],[/\blentamente\b/gi,'lentamente'],[/\bcontroladamente\b/gi,'de forma controlada'],[/\bmantén\b/gi,'mantém'],[/\bposición\b/gi,'posição'],[/\bposiciones\b/gi,'posições'],[/\bmovimiento\b/gi,'movimento'],[/\bmovimientos\b/gi,'movimentos'],[/\brespiración\b/gi,'respiração'],[/\banchos\b/gi,'largos'],[/\banchas\b/gi,'largas'],[/\bflexión\b/gi,'flexão'],[/\bextensión\b/gi,'extensão'],[/\brotación\b/gi,'rotação'],[/\bmanteniendo\b/gi,'mantendo'],[/\bpara\b/gi,'para'],[/\by\b/gi,'e'],[/\bo\b/gi,'ou'],[/\buna\b/gi,'uma'],[/\bun\b/gi,'um'],[/\bel\b/gi,'o'],[/\bla\b/gi,'a'],[/\blos\b/gi,'os'],[/\blas\b/gi,'as']
   ];
-  function translateName(ex){return translateSpanish(ex.name_es||ex.name_en||ex.id,true);}
+  function translateName(ex){return ex._namePT||'Exercício';}
   function translateSpanish(value,isName){
     let out=String(value||'');
     const rules=isName?phrasePT:spanishPT;
@@ -25,10 +25,31 @@
     if(isName)out=out.charAt(0).toLocaleUpperCase('pt-PT')+out.slice(1);
     return out;
   }
+
+  const translationCache=new Map();
+  function readTranslationCache(key){try{return localStorage.getItem('jr_pt_'+key)||'';}catch{return '';}}
+  function writeTranslationCache(key,value){try{localStorage.setItem('jr_pt_'+key,value);}catch{}}
+  function cacheKey(source){return Array.from(new TextEncoder().encode(source)).map(n=>n.toString(16).padStart(2,'0')).join('').slice(0,180);}
+  async function translateRemote(value){
+    const source=String(value||'').trim();if(!source)return '';
+    const key=cacheKey(source);
+    if(translationCache.has(key))return translationCache.get(key);
+    const cached=readTranslationCache(key);if(cached){translationCache.set(key,cached);return cached;}
+    const endpoint='https://translate.googleapis.com/translate_a/single?client=gtx&sl=es&tl=pt&dt=t&q='+encodeURIComponent(source);
+    const response=await fetch(endpoint,{cache:'force-cache'});if(!response.ok)throw new Error('Serviço de tradução indisponível.');
+    const data=await response.json();
+    const result=Array.isArray(data&&data[0])?data[0].map(part=>part&&part[0]||'').join('').trim():'';
+    if(!result)throw new Error('Tradução vazia.');
+    translationCache.set(key,result);writeTranslationCache(key,result);return result;
+  }
+  async function translateExerciseNames(items){
+    let index=0;
+    await Promise.all(Array.from({length:5},async()=>{while(index<items.length){const item=items[index++];try{item._namePT=await translateRemote(item.name_es||item.name_en||item.id);}catch(error){item._namePT=item.name_en||('Exercício '+item.id);item._translationFailed=true;}}}));
+  }
   function translate(value,map){return map[value]||String(value||'').replace(/_/g,' ');}
   function imageUrl(path){if(!path)return '';try{return new URL(path,IMAGE_BASE).href;}catch{return '';}}
   function getImages(ex){const flat=ex.images?.flat||{};return [flat.start||flat.main,flat.peak].filter(Boolean).map(imageUrl);}
-  function textFor(ex){return [ex.name_es,ex.name_en,ex.description_es,ex.description_en,...(ex.instructions_es||[]),...(ex.instructions_en||[]),ex.equipment,ex.body_part,...(ex.primary_muscles||[])].join(' ').toLocaleLowerCase('pt-PT');}
+  function textFor(ex){return [ex._namePT,translate(ex.equipment||'bodyweight',equipmentNames),translate(ex.category,categoryNames),...(ex.primary_muscles||[]).map(m=>translate(m,muscleNames))].join(' ').toLocaleLowerCase('pt-PT');}
   function render(){
     const q=($('repdbSearch')?.value||'').trim().toLocaleLowerCase('pt-PT');
     const cat=$('repdbCategory')?.value||'';
@@ -42,10 +63,10 @@
       const equipment=translate(ex.equipment||'Peso corporal',equipmentNames);
       const category=translate(ex.category,categoryNames);
       const images=getImages(ex);
-      const instruction=(ex.instructions_es||ex.instructions_en||[]).map(x=>translateSpanish(x,false));
-      const tips=(ex.tips_es||ex.tips_en||[]).map(x=>translateSpanish(x,false));
+      const instruction=ex._instructionsPT||[];
+      const tips=ex._tipsPT||[];
       const imageHtml=images.length?'<div class="repdb-images">'+images.map((url,i)=>'<img loading="lazy" src="'+esc(url)+'" alt="'+name+(i?' — posição final':' — posição inicial')+'">').join('')+'</div>':'';
-      const steps=instruction.length?'<ol>'+instruction.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>':'<p class="muted">Instruções não disponíveis.</p>';
+      const steps=instruction.length?'<ol>'+instruction.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>':'<p class="muted">Abre este exercício para carregar as instruções em português.</p>';
       const tipsHtml=tips.length?'<p><strong>Dicas:</strong> '+tips.map(esc).join(' · ')+'</p>':'';
       return '<article class="exercise exercise-library-item repdb-item"><button type="button" class="exercise-library-name repdb-toggle" aria-expanded="false" data-repdb-id="'+id+'"><span>'+name+'</span><span class="exercise-library-chevron" aria-hidden="true">⌄</span></button><div class="exercise-library-video repdb-detail hidden">'+imageHtml+'<p class="muted">'+esc(category)+' · '+esc(equipment)+(muscles?' · '+esc(muscles):'')+'</p>'+steps+tipsHtml+'</div></article>';
     }).join('')||'<p class="muted">Não foram encontrados exercícios com estes filtros.</p>';
@@ -60,11 +81,14 @@
       const data=await response.json();
       if(!Array.isArray(data.exercises)||!data.exercises.length)throw new Error('O ficheiro recebido não tem a lista de exercícios esperada.');
       all=data.exercises;
+      $('repdbStatus').textContent='A traduzir os nomes dos exercícios para português de Portugal…';
+      await translateExerciseNames(all);
       const categories=[...new Set(all.map(x=>x.category).filter(Boolean))].sort();
       const equipment=[...new Set(all.map(x=>x.equipment||'bodyweight'))].sort();
       $('repdbCategory').innerHTML='<option value="">Todas as categorias</option>'+categories.map(x=>'<option value="'+esc(x)+'">'+esc(translate(x,categoryNames))+'</option>').join('');
       $('repdbEquipment').innerHTML='<option value="">Todos os equipamentos</option>'+equipment.map(x=>'<option value="'+esc(x)+'">'+esc(translate(x,equipmentNames))+'</option>').join('');
-      $('repdbStatus').textContent='Biblioteca carregada. Conteúdo externo RepDB; os teus exercícios atuais não foram alterados.';
+      const failed=all.filter(x=>x._translationFailed).length;
+      $('repdbStatus').textContent='Biblioteca carregada. Nomes em português de Portugal.'+(failed?' Alguns nomes não puderam ser traduzidos nesta ligação.':'')+' Os planos e exercícios já guardados foram preservados.';
       render();
     }catch(error){
       $('repdbStatus').textContent='Não foi possível carregar a biblioteca RepDB. Verifica a ligação à internet e tenta novamente. '+error.message;
@@ -74,7 +98,7 @@
   }
   document.addEventListener('DOMContentLoaded',()=>{
     ['repdbSearch','repdbCategory','repdbEquipment'].forEach(id=>$(id)?.addEventListener(id==='repdbSearch'?'input':'change',render));
-    $('repdbResults')?.addEventListener('click',event=>{
+    $('repdbResults')?.addEventListener('click',async event=>{
       const button=event.target.closest('[data-repdb-id]');
       if(!button)return;
       const item=button.closest('.repdb-item');
@@ -83,6 +107,22 @@
       const open=detail.classList.contains('hidden');
       detail.classList.toggle('hidden',!open);
       button.setAttribute('aria-expanded',String(open));
+      if(open&&!item.dataset.translated){
+        item.dataset.translated='loading';
+        const ex=all.find(x=>String(x.id)===button.dataset.repdbId);
+        try{
+          const sourceInstructions=ex.instructions_es||ex.instructions_en||[];
+          const sourceTips=ex.tips_es||ex.tips_en||[];
+          ex._instructionsPT=await Promise.all(sourceInstructions.map(translateRemote));
+          ex._tipsPT=await Promise.all(sourceTips.map(translateRemote));
+          const detailBody=item.querySelector('.repdb-detail');
+          const oldList=detailBody.querySelector('ol');
+          if(oldList)oldList.innerHTML=ex._instructionsPT.map(x=>'<li>'+esc(x)+'</li>').join('');
+          else if(ex._instructionsPT.length){const p=detailBody.querySelector('p.muted');if(p)p.outerHTML='<ol>'+ex._instructionsPT.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>';}
+          if(ex._tipsPT.length){const p=document.createElement('p');p.innerHTML='<strong>Dicas:</strong> '+ex._tipsPT.map(esc).join(' · ');detailBody.appendChild(p);}
+          item.dataset.translated='yes';
+        }catch(error){item.dataset.translated='error';const p=document.createElement('p');p.className='muted';p.textContent='Não foi possível carregar a tradução. Verifica a ligação e tenta novamente.';detail.appendChild(p);}
+      }
     });
     start();
   });
