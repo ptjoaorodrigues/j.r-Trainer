@@ -1314,6 +1314,27 @@ body.jr-compact main table th,body.jr-compact main table td{padding:8px!importan
 .workout-template-actions button{flex:1;padding:8px;font-size:11px}
 .workout-assigned-heading h3{margin:14px 0 6px;color:var(--green);font-size:15px}
 
+
+/* Revisão global de alinhamento — campos, cartões e grelhas */
+main,main *{box-sizing:border-box}
+main .panel,main .card,main .exercise,main .workout-card,main .booking-card{min-width:0;max-width:100%}
+main .grid,main .cards,main form .grid,main .workout-prescription-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+main .grid>*,main .cards>*,main form .grid>*,main .workout-prescription-grid>*{min-width:0;max-width:100%}
+main input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]),main select,main textarea{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+main input[type="date"],main input[type="time"],main input[type="datetime-local"]{min-width:0;max-width:100%;width:100%;box-sizing:border-box}
+main .tablewrap{width:100%;max-width:100%;min-width:0;overflow-x:auto}
+main table{max-width:100%}
+main img,main video,main iframe{max-width:100%}
+main .grid>div,main form>div{min-width:0}
+@media(max-width:720px){
+ main .panel,main .card{min-width:0;max-width:100%}
+ main .grid,main .cards,main form .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ main .grid>*,main form .grid>*{min-width:0}
+ main input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]),main select,main textarea{font-size:16px;max-width:100%;min-width:0}
+ main input[type="date"],main input[type="time"],main input[type="datetime-local"]{-webkit-appearance:none;appearance:none;min-width:0;width:100%;max-width:100%;padding-left:9px;padding-right:7px}
+}
+@media(max-width:380px){main .grid,main .cards,main form .grid{grid-template-columns:minmax(0,1fr)}}
+
 /* Cores da paleta e iconografia moderna dos planos */
 .quick-access-card[data-quick-page="workouts"] .quick-access-icon{background:linear-gradient(145deg,#f3e7d5,#ead6bb)!important;color:#8a6038!important}
 .quick-access-card[data-quick-page="workouts"] .quick-access-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
