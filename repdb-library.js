@@ -28,7 +28,7 @@
     [/\bsiéntate\b/gi,'senta-te'],[/\bsiéntese\b/gi,'sente-se'],[/\bsiéntate\b/gi,'senta-te'],[/\bsiéntate\b/gi,'senta-te'],[/\bsiéntate\b/gi,'senta-te'],[/\bsiéntate\b/gi,'senta-te'],[/\bsiéntate\b/gi,'senta-te'],[/\bsiéntate\b/gi,'senta-te'],[/\bsiéntate\b/gi,'senta-te'],[/\bsiéntate\b/gi,'senta-te'],[/\bsiéntate\b/gi,'senta-te'],[/\bsiéntate\b/gi,'senta-te'],[/\bsiéntate\b/gi,'senta-te'],[/\bsiéntate\b/gi,'senta-te'],[/\bsiéntate\b/gi,'senta-te'],
     [/\bcolócate\b/gi,'coloca-te'],[/\bcoloca\b/gi,'coloca'],[/\bcoloque\b/gi,'coloque'],[/\bacuéstate\b/gi,'deita-te'],[/\btúmbate\b/gi,'deita-te'],[/\bde pie\b/gi,'em pé'],[/\bmantén\b/gi,'mantém'],[/\bmantenga\b/gi,'mantenha'],[/\bflexiona\b/gi,'flete'],[/\bflexionada\b/gi,'fletida'],[/\bflexionado\b/gi,'fletido'],[/\bestira\b/gi,'estende'],[/\bestirado\b/gi,'estendido'],[/\bestirada\b/gi,'estendida'],[/\beleva\b/gi,'eleva'],[/\beleva\b/gi,'eleva'],[/\bbaja\b/gi,'desce'],[/\bsube\b/gi,'sobe'],[/\bapoya\b/gi,'apoia'],[/\bapoyado\b/gi,'apoiado'],[/\bapoyada\b/gi,'apoiada'],[/\bsujeta\b/gi,'segura'],[/\bagarra\b/gi,'agarra'],[/\bcontrae\b/gi,'contrai'],[/\bactiva\b/gi,'ativa'],[/\bpresiona\b/gi,'pressiona'],[/\bempuja\b/gi,'empurra'],[/\btira\b/gi,'puxa'],[/\brespira\b/gi,'respira'],[/\binhala\b/gi,'inspira'],[/\bexhala\b/gi,'expira'],[/\bmanteniendo\b/gi,'mantendo'],[/\bmanteniendo\b/gi,'mantendo'],[/\bcon\b/gi,'com'],[/\bsin\b/gi,'sem'],[/\bdesde\b/gi,'a partir de'],[/\bhasta\b/gi,'até'],[/\bhacia\b/gi,'em direção a'],[/\bdelante\b/gi,'à frente'],[/\bdetrás\b/gi,'atrás'],[/\barriba\b/gi,'acima'],[/\babajo\b/gi,'abaixo'],[/\bdebajo\b/gi,'por baixo'],[/\bencima\b/gi,'por cima'],[/\bizquierda\b/gi,'esquerda'],[/\bderecha\b/gi,'direita'],[/\bambos\b/gi,'ambos'],[/\bambas\b/gi,'ambas'],[/\bpierna\b/gi,'perna'],[/\bpiernas\b/gi,'pernas'],[/\bbrazo\b/gi,'braço'],[/\bbrazos\b/gi,'braços'],[/\bespalda\b/gi,'costas'],[/\bpecho\b/gi,'peito'],[/\bcadera\b/gi,'anca'],[/\bcaderas\b/gi,'ancas'],[/\brodilla\b/gi,'joelho'],[/\brodillas\b/gi,'joelhos'],[/\bcodo\b/gi,'cotovelo'],[/\bcodos\b/gi,'cotovelos'],[/\bmuñeca\b/gi,'pulso'],[/\bmanos\b/gi,'mãos'],[/\bmano\b/gi,'mão'],[/\bglúteos\b/gi,'glúteos'],[/\bmuslos\b/gi,'coxas'],[/\bmuslo\b/gi,'coxa'],[/\btronco\b/gi,'tronco'],[/\bcuerpo\b/gi,'corpo'],[/\bcabeza\b/gi,'cabeça'],[/\bcuello\b/gi,'pescoço'],[/\bhombros\b/gi,'ombros'],[/\bhombro\b/gi,'ombro'],[/\bbarra\b/gi,'barra'],[/\bmancuernas\b/gi,'halteres'],[/\bmancuerna\b/gi,'halter'],[/\bmáquina\b/gi,'máquina'],[/\bbanda elástica\b/gi,'elástico'],[/\bbanda\b/gi,'elástico'],[/\bpelota de estabilidad\b/gi,'bola suíça'],[/\bpelota\b/gi,'bola'],[/\bsuelo\b/gi,'chão'],[/\bbanco\b/gi,'banco'],[/\banchura\b/gi,'largura'],[/\bseparados\b/gi,'afastados'],[/\bseparadas\b/gi,'afastadas'],[/\brecto\b/gi,'direito'],[/\brecta\b/gi,'direita'],[/\brectos\b/gi,'direitos'],[/\brectas\b/gi,'direitas'],[/\bneutral\b/gi,'neutra'],[/\bneutro\b/gi,'neutro'],[/\baproximadamente\b/gi,'aproximadamente'],[/\bligeramente\b/gi,'ligeiramente'],[/\blentamente\b/gi,'lentamente'],[/\bcontroladamente\b/gi,'de forma controlada'],[/\bmantén\b/gi,'mantém'],[/\bposición\b/gi,'posição'],[/\bposiciones\b/gi,'posições'],[/\bmovimiento\b/gi,'movimento'],[/\bmovimientos\b/gi,'movimentos'],[/\brespiración\b/gi,'respiração'],[/\banchos\b/gi,'largos'],[/\banchas\b/gi,'largas'],[/\bflexión\b/gi,'flexão'],[/\bextensión\b/gi,'extensão'],[/\brotación\b/gi,'rotação'],[/\bmanteniendo\b/gi,'mantendo'],[/\bpara\b/gi,'para'],[/\by\b/gi,'e'],[/\bo\b/gi,'ou'],[/\buna\b/gi,'uma'],[/\bun\b/gi,'um'],[/\bel\b/gi,'o'],[/\bla\b/gi,'a'],[/\blos\b/gi,'os'],[/\blas\b/gi,'as']
   ];
-  function translateName(ex){return ex._namePT||'Exercício';}
+  function translateName(ex){return ex._namePT||fallbackExerciseName(ex);}
   function translateSpanish(value,isName){
     let out=String(value||'');
     const rules=isName?phrasePT:spanishPT;
@@ -36,6 +36,26 @@
     out=out.replace(/\s+/g,' ').replace(/\s+([,.;:])/g,'$1').trim();
     if(isName)out=out.charAt(0).toLocaleUpperCase('pt-PT')+out.slice(1);
     return out;
+  }
+
+  const nameTokenPT=[
+    [/\bpress de banca\b/gi,'supino'],[/\bpress banca\b/gi,'supino'],[/\bpress de pecho\b/gi,'supino'],[/\bpress militar\b/gi,'press de ombros'],[/\bpress de hombros\b/gi,'press de ombros'],
+    [/\bcurl de bíceps\b/gi,'flexão de bíceps'],[/\bcurl bíceps\b/gi,'flexão de bíceps'],[/\bcurl de biceps\b/gi,'flexão de bíceps'],[/\bcurl\b/gi,'flexão'],[/\bremo\b/gi,'remada'],[/\bjalón\b/gi,'puxada'],[/\bdominadas\b/gi,'elevações na barra'],[/\bflexiones\b/gi,'flexões'],[/\bflexión\b/gi,'flexão'],[/\bsentadilla\b/gi,'agachamento'],[/\bsentadillas\b/gi,'agachamentos'],[/\bpeso muerto\b/gi,'peso morto'],[/\bzancada\b/gi,'afundo'],[/\bzancadas\b/gi,'afundos'],[/\belevación\b/gi,'elevação'],[/\belevaciones\b/gi,'elevações'],[/\bapertura\b/gi,'abertura'],[/\baperturas\b/gi,'aberturas'],[/\bextensión\b/gi,'extensão'],[/\bextensiones\b/gi,'extensões'],[/\bpatada\b/gi,'coice'],[/\bpuente\b/gi,'ponte'],[/\bplancha\b/gi,'prancha'],[/\babdominales\b/gi,'abdominais'],[/\bencogimiento\b/gi,'encolhimento'],[/\bencogimientos\b/gi,'encolhimentos'],[/\bremo al mentón\b/gi,'remada ao queixo'],[/\bpájaros\b/gi,'aberturas inversas'],[/\bface pull\b/gi,'puxada à cara'],[/\bpress\b/gi,'press'],[/\bcon mancuernas\b/gi,'com halteres'],[/\bmancuernas\b/gi,'halteres'],[/\bcon barra\b/gi,'com barra'],[/\bbarra\b/gi,'barra'],[/\ben polea\b/gi,'na polia'],[/\bpolea\b/gi,'polia'],[/\ben máquina\b/gi,'na máquina'],[/\bmáquina\b/gi,'máquina'],[/\bcon cable\b/gi,'na polia'],[/\bcable\b/gi,'polia'],[/\bcon peso corporal\b/gi,'com peso corporal'],[/\bsentado\b/gi,'sentado'],[/\bsentada\b/gi,'sentada'],[/\bde pie\b/gi,'em pé'],[/\binclinado\b/gi,'inclinado'],[/\binclinada\b/gi,'inclinada'],[/\bdeclinado\b/gi,'declinado'],[/\bdeclinada\b/gi,'declinada'],[/\bunilateral\b/gi,'unilateral'],[/\balternado\b/gi,'alternado'],[/\balternada\b/gi,'alternada'],[/\bfrontal\b/gi,'frontal'],[/\blateral\b/gi,'lateral'],[/\btrasero\b/gi,'posterior'],[/\bposterior\b/gi,'posterior'],[/\bbíceps\b/gi,'bíceps'],[/\btríceps\b/gi,'tríceps'],[/\bpecho\b/gi,'peito'],[/\bespalda\b/gi,'costas'],[/\bhombros\b/gi,'ombros'],[/\bcuádriceps\b/gi,'quadríceps'],[/\bfemorales\b/gi,'isquiotibiais'],[/\bglúteos\b/gi,'glúteos'],[/\babductores\b/gi,'abdutores'],[/\baductores\b/gi,'adutores'],[/\bgemelos\b/gi,'gémeos'],[/\bantebrazos\b/gi,'antebraços'],[/\bcore\b/gi,'zona abdominal'],[/\bde cadera\b/gi,'da anca'],[/\bde piernas\b/gi,'de pernas'],[/\bde pecho\b/gi,'de peito'],[/\bde espalda\b/gi,'de costas'],[/\bde hombros\b/gi,'de ombros'],[/\bde bíceps\b/gi,'de bíceps'],[/\bde tríceps\b/gi,'de tríceps']
+  ];
+  function fallbackExerciseName(ex){
+    let source=String(ex.name_es||ex.name_en||'').trim();
+    let out=source;
+    for(const [pattern,replacement] of nameTokenPT)out=out.replace(pattern,replacement);
+    out=out.replace(/\s+/g,' ').replace(/\s+([,.;:])/g,'$1').trim();
+    const muscles=(ex.primary_muscles||[]).map(m=>translate(m,muscleNames));
+    if(!out||/^exercício(?:\s+\w+)?$/i.test(out)){
+      const muscle=muscles[0]||translate(ex.body_part,muscleNames)||'corpo inteiro';
+      const equip=equipmentNames[ex.equipment]||'peso corporal';
+      const movement=String(ex.id||'').split('-').map(x=>x.replace(/\b\d+\b/g,'')).filter(Boolean).join(' ');
+      out=(movement?translateSpanish(movement,true)+' — ':'')+muscle+' ('+equip+')';
+    }
+    if(!/[áàâãéêíóôõúç]/i.test(out) && muscles.length) out=muscles[0]+' — '+out;
+    return out.charAt(0).toLocaleUpperCase('pt-PT')+out.slice(1);
   }
 
   const translationCache=new Map();
@@ -47,7 +67,7 @@
     const key=cacheKey(source);
     if(translationCache.has(key))return translationCache.get(key);
     const cached=readTranslationCache(key);if(cached){translationCache.set(key,cached);return cached;}
-    const endpoint='https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=pt-PT&dt=t&q='+encodeURIComponent(source);
+    const endpoint='https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=pt&dt=t&q='+encodeURIComponent(source);
     const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),9000);let response;try{response=await fetch(endpoint,{cache:'force-cache',signal:controller.signal});}finally{clearTimeout(timeout);}if(!response.ok)throw new Error('Serviço de tradução indisponível.');
     const data=await response.json();
     const result=Array.isArray(data&&data[0])?data[0].map(part=>part&&part[0]||'').join('').trim():'';
@@ -56,7 +76,7 @@
   }
   async function translateExerciseNames(items){
     let index=0;
-    await Promise.all(Array.from({length:5},async()=>{while(index<items.length){const item=items[index++];try{item._namePT=await translateRemote(item.name_es||item.name_en||item.id);}catch(error){try{item._namePT=await translateRemote(item.name_en||item.name_es||item.id);}catch(secondError){item._namePT=translateSpanish(item.name_en||item.name_es||'Exercício '+item.id,true);item._translationFailed=true;}}}}));
+    await Promise.all(Array.from({length:5},async()=>{while(index<items.length){const item=items[index++];try{item._namePT=await translateRemote(item.name_es||item.name_en||item.id);}catch(error){try{item._namePT=await translateRemote(item.name_en||item.name_es||item.id);}catch(secondError){item._namePT=fallbackExerciseName(item);item._translationFailed=true;}}}}));
   }
   function translate(value,map){return map[value]||String(value||'').replace(/_/g,' ');}
   function imageUrl(path){if(!path)return '';try{return new URL(path,IMAGE_BASE).href;}catch{return '';}}
