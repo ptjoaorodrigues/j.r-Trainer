@@ -2453,37 +2453,33 @@ function ensureAuthInitialized(){
 }
 async function init(){
  if(SUPABASE_URL.startsWith('COLOCA_') || SUPABASE_PUBLISHABLE_KEY.startsWith('COLOCA_')){
-   msg('Falta configurar o Project URL e a Publishable key no ficheiro.');return;
+  msg('Falta configurar o Project URL e a Publishable key no ficheiro.');return;
  }
  try{
-  db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{storageKey:'jr-trainer-auth-v7',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-  db.auth.onAuthStateChange((event, session)=>{
-   if(event==='PASSWORD_RECOVERY'){
-    $('recoveryBox').classList.remove('hidden');
-    msg('Define agora uma nova palavra-passe.');
-   }
-   // A transição visual é controlada por enterApp após confirmar o perfil; evita esconder o login prematuramente no iOS.
-  });
-  // Safari/iOS pode ficar preso a recuperar um refresh token antigo. Não deixar
-  // essa recuperação bloquear o formulário de autenticação.
-  let session=null;
-  try{
-   const sessionResult=await Promise.race([
-    db.auth.getSession(),
-    new Promise((_,reject)=>setTimeout(()=>reject(new Error('A recuperação da sessão anterior excedeu o tempo limite.')),7000))
-   ]);
-   if(sessionResult.error)throw sessionResult.error;
-   session=sessionResult.data?.session||null;
-  }catch(sessionError){
-   console.warn('Sessão guardada indisponível; mantém o login manual:',sessionError);
-   msg('A sessão anterior não foi recuperada. Podes entrar novamente com o teu email e palavra-passe.');
+  // Inicialização rápida e sem getSession no arranque: evita que a recuperação
+  // de refresh tokens antigos do Safari bloqueie ou concorra com o login manual.
+  if(!db){
+   db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{
+    auth:{
+     storageKey:'jr-trainer-auth-v7',
+     persistSession:true,
+     autoRefreshToken:true,
+     detectSessionInUrl:true,
+     flowType:'pkce'
+    }
+   });
+   db.auth.onAuthStateChange((event,session)=>{
+    if(event==='PASSWORD_RECOVERY'){
+     $('recoveryBox').classList.remove('hidden');
+     msg('Define agora uma nova palavra-passe.');
+    }
+   });
   }
-  if(session && !location.hash.includes('type=recovery')){
-   // Restaurar sessão em segundo plano: nunca bloquear o formulário de login à espera
-   // do carregamento completo da área (especialmente no Safari/iOS).
-   enterApp(session.user).catch(e=>{console.warn('Falha ao restaurar sessão; mantém o login disponível:',e);document.body.classList.remove('authenticated');$('login').classList.remove('hidden');$('app').classList.add('hidden');msg('A sessão anterior não conseguiu abrir a área. Entra novamente com email e palavra-passe.');});
-  }else if(!session)msg('Introduz as tuas credenciais.');
- }catch(e){msg('Erro de ligação: '+(e.message||e))}
+  msg('Introduz as tuas credenciais.');
+ }catch(e){
+  db=null;
+  msg('Erro ao preparar a autenticação: '+(e.message||e));
+ }
 }
 async function refreshPushStatus(){
  const status=$('pushStatus'),btn=$('enablePushBtn');
