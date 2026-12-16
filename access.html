@@ -51,7 +51,7 @@ form.addEventListener('submit',async event=>{
   if(profileError)throw new Error('Login aceite, mas não foi possível confirmar o perfil: '+profileError.message);
   if(!profile)throw new Error('A conta entrou, mas não tem perfil associado. Contacta o suporte.');
   status.textContent='Acesso confirmado. A abrir a tua plataforma…';
-  window.location.replace('./?access=confirmed&v=20261216-auth7');
+  window.location.replace('./?access=confirmed&v=20261216-auth8');
  }catch(error){
   console.error('Acesso j.r Trainer:',error);
   status.textContent=error?.message||'Não foi possível autenticar. Tenta novamente.';
