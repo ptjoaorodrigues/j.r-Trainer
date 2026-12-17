@@ -35,7 +35,7 @@ a{display:block;text-align:center;color:var(--green);font-size:13px;margin-top:1
 <script>
 const SUPABASE_URL='https://vohpgedzntdstjnvmmli.supabase.co';
 const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZvaHBnZWR6bnRkc3RqbnZtbWxpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNzk1OTcsImV4cCI6MjExMjg1NTU5N30.tviOg70lcajLu7ZAswlNj8TQr28uFgSok1QA9AUl6G0';
-const client=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storageKey:'jr-trainer-auth-v7',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+const client=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storageKey:'jr-trainer-auth-v8',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
 const form=document.getElementById('accessForm'),button=document.getElementById('submit'),status=document.getElementById('status');
 form.addEventListener('submit',async event=>{
  event.preventDefault();if(button.disabled)return;
