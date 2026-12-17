@@ -47,10 +47,16 @@ form.addEventListener('submit',async event=>{
   if(error)throw error;
   if(!data.user)throw new Error('O serviço não devolveu a conta autenticada.');
   status.textContent='Credenciais aceites. A abrir a plataforma…';
-  // Não fazer consulta extra à tabela profiles aqui: pode bloquear o redirecionamento.
-  // A página principal restaura a sessão e carrega o perfil com tratamento de timeout.
   clearTimeout(timeout);
-  window.location.replace('https://ptjoaorodrigues.github.io/j.r-Trainer/?access=confirmed&v=20261217-absolute');
+  // Diagnóstico de handoff: token válido guardado e redirecionamento absoluto ao painel.
+  // Faz refresh da sessão no próprio cliente antes de sair do login para confirmar persistência.
+  const {data:sessionData,error:sessionError}=await Promise.race([client.auth.getSession(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Login aceite, mas sessão não ficou disponível no navegador em 8s.')),8000))]);
+  if(sessionError)throw sessionError;
+  if(!sessionData?.session?.access_token)throw new Error('Login aceite pelo Supabase, mas não foi possível recuperar a sessão no navegador. Ativa cookies/armazenamento do Safari e tenta novamente.');
+  status.textContent='Sessão confirmada. A abrir o painel…';
+  const destination='https://ptjoaorodrigues.github.io/j.r-Trainer/?access=confirmed&diag=handoff&v='+Date.now();
+  window.location.href=destination;
+  setTimeout(()=>{status.textContent='Sessão confirmada, mas o navegador não mudou de página. Toca aqui para abrir o painel.';const link=document.createElement('a');link.href=destination;link.textContent='Abrir painel J.R Trainer';link.style.fontWeight='700';status.appendChild(link);button.disabled=false;button.textContent='Entrar na plataforma';},2500);
  }catch(error){
   clearTimeout(timeout);
   console.error('Acesso j.r Trainer:',error);
