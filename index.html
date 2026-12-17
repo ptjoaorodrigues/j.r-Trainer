@@ -2462,7 +2462,6 @@ async function init(){
    auth:{storageKey:'jr-trainer-auth-v8',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
   });
   db.auth.onAuthStateChange((event,session)=>{
-   // Guardar sessão recebida; no retorno da página de acesso, carregar a plataforma após a sessão restaurar.
    if(session)lastAuthSession=session;
    if(event==='SIGNED_OUT')lastAuthSession=null;
    if(event==='INITIAL_SESSION' && session && new URLSearchParams(location.search).get('access')==='confirmed'){
@@ -2473,7 +2472,21 @@ async function init(){
     msg('Define agora uma nova palavra-passe.');
    }
   });
-  msg('Introduz as tuas credenciais.');
+  // Corrigir o retorno do login da página access.html: não depender apenas do evento INITIAL_SESSION,
+  // que pode não disparar/ser tratado a tempo no Safari iOS após redirecionamento.
+  if(new URLSearchParams(location.search).get('access')==='confirmed'){
+   const restored=await Promise.race([
+    db.auth.getSession(),
+    new Promise((_,reject)=>setTimeout(()=>reject(new Error('A sessão autenticada não foi restaurada pelo Safari.')),10000))
+   ]);
+   if(restored.error)throw restored.error;
+   if(restored.data?.session){
+    lastAuthSession=restored.data.session;
+    await enterApp(restored.data.session.user);
+   }else{
+    msg('Login aceite, mas a sessão não chegou à plataforma. Volta à página de acesso e tenta novamente.');
+   }
+  }else msg('Introduz as tuas credenciais.');
  }catch(e){
   db=null;
   msg('Erro de ligação à autenticação: '+(e.message||e));
