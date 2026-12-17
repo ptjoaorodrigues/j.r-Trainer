@@ -46,12 +46,11 @@ form.addEventListener('submit',async event=>{
   const {data,error}=await Promise.race([client.auth.signInWithPassword({email,password}),new Promise((_,reject)=>setTimeout(()=>reject(new Error('O Supabase não respondeu em 20 segundos.')),20000))]);
   if(error)throw error;
   if(!data.user)throw new Error('O serviço não devolveu a conta autenticada.');
-  status.textContent='Credenciais aceites. A confirmar o perfil…';
-  const {data:profile,error:profileError}=await client.from('profiles').select('id,role').eq('id',data.user.id).maybeSingle();
-  if(profileError)throw new Error('Login aceite, mas não foi possível confirmar o perfil: '+profileError.message);
-  if(!profile)throw new Error('A conta entrou, mas não tem perfil associado. Contacta o suporte.');
-  clearTimeout(timeout);status.textContent='Acesso confirmado. A abrir a tua plataforma…';
-  window.location.replace('./?access=confirmed&v=20261216-auth8');
+  status.textContent='Credenciais aceites. A abrir a plataforma…';
+  // Não fazer consulta extra à tabela profiles aqui: pode bloquear o redirecionamento.
+  // A página principal restaura a sessão e carrega o perfil com tratamento de timeout.
+  clearTimeout(timeout);
+  window.location.replace('./?access=confirmed&v=20261217-direct');
  }catch(error){
   clearTimeout(timeout);
   console.error('Acesso j.r Trainer:',error);
