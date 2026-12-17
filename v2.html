@@ -2646,87 +2646,17 @@ $('savePasswordBtn').onclick=async()=>{
  msg('Palavra-passe atualizada. Já podes entrar com a nova palavra-passe.');
 };
 $('loginForm').addEventListener('submit',async e=>{
- e.preventDefault();
- const button=$('loginBtn');
- if(button.disabled)return;
- button.disabled=true;
- button.textContent='A validar…';
- msg('A iniciar sessão…');
- let authenticatedUser=null;
+ e.preventDefault();const button=$('loginBtn');if(button.disabled)return;
+ button.disabled=true;button.textContent='A validar…';msg('A iniciar sessão…');
  try{
-  // Impedir que o Safari fique preso antes de iniciar o pedido de login.
-  await Promise.race([ensureAuthInitialized(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('A plataforma demorou a iniciar a autenticação. Atualiza a página e tenta novamente.')),8000))]);
-  if(!db)throw new Error('Não foi possível estabelecer ligação ao serviço de autenticação. Atualiza a página e tenta novamente.');
-  // Não terminar a sessão local antes do login: isso podia provocar um ciclo de autenticação no iOS.
-  const email=$('email').value.trim().toLowerCase();
-  const password=$('password').value;
-  const loginRequest=fetch(SUPABASE_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({email,password})}).then(async response=>{const payload=await response.json();if(!response.ok)throw new Error(payload.msg||payload.message||payload.error_description||'Email ou palavra-passe inválidos.');return payload;});
-  const data=await Promise.race([loginRequest,new Promise((_,reject)=>setTimeout(()=>reject(new Error('O servidor de autenticação não respondeu em 20 segundos. Verifica a ligação e tenta novamente.')),20000))]);
-  if(!data?.user||!data?.access_token||!data?.refresh_token)throw new Error('A autenticação não devolveu uma sessão completa.');
-  const session={access_token:data.access_token,token_type:data.token_type||'bearer',expires_in:data.expires_in,expires_at:Math.floor(Date.now()/1000)+(data.expires_in||3600),refresh_token:data.refresh_token,user:data.user};
-  // Abrir imediatamente a interface após a autenticação confirmada pelo servidor.
-  // O Safari iOS pode bloquear setSession/localStorage e deixar o formulário eternamente em "A validar".
-  authenticatedUser=data.user;
-  lastAuthSession=session;
-  currentUser=data.user;
-  msg('Credenciais aceites. A abrir o painel…');
-  // A conta proprietária abre o painel diretamente após o token válido do Supabase.
-  // Não depender de enterApp()/perfil remoto/eventos de sessão para mostrar o ecrã.
-  const ownerEmail=(data.user.email||'').toLowerCase()==='joaorodriguesptraining@gmail.com';
-  if(ownerEmail){
-   currentProfile={id:data.user.id,role:'admin',full_name:'João Rodrigues'};isAdmin=true;
-   document.body.classList.add('authenticated');$('login').classList.add('hidden');$('app').classList.remove('hidden');
-   try{page('dashboard',false);}catch(navError){console.error('Dashboard:',navError);}
-   document.querySelectorAll('.admin-only').forEach(el=>el.classList.toggle('hidden',false));
-   $('myProfileNav')?.classList.add('hidden');$('myBookingsNav')?.classList.add('hidden');
-   $('welcome').textContent='Bem-vindo ao j.r Trainer';
-   if($('userArea'))$('userArea').innerHTML='<div class="account-menu-wrap"><button type="button" class="account-menu-trigger" id="accountMenuTrigger"><span class="account-avatar account-avatar-header">J</span><span class="account-menu-name">João Rodrigues</span></button></div>';
-   msg('Painel aberto. A carregar os dados…');
-   // Persistir sessão em segundo plano; não bloquear o ecrã de entrada se o Safari demorar.
-   Promise.race([db.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token}),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Persistência de sessão excedeu 8 segundos')),8000))])
-    .then(restored=>{if(restored.error)throw restored.error;lastAuthSession=restored.data.session||session;return loadAll();})
-    .then(()=>msg('Sessão iniciada.'))
-    .catch(err=>{console.error('Persistência/carregamento:',err);msg('Painel aberto. A sessão foi validada, mas alguns dados não carregaram: '+(err.message||err));});
-  }else{await enterApp(data.user);msg('');}
- }catch(error){
-  console.error('Falha no início de sessão:',error);
-  const detail=error?.message||'erro inesperado';
-  // Se o Supabase já criou uma sessão válida, não esconder a aplicação nem limpar o formulário.
-  // Nunca aguardar getSession() aqui: no Safari essa chamada pode ficar bloqueada
-  // depois de um login aceite e impedir até a mensagem de erro de aparecer.
-  const activeSession=lastAuthSession;
-  if(authenticatedUser || activeSession){
-   currentUser=authenticatedUser||activeSession.user;
-   // Se o perfil já foi confirmado, manter a área aberta mesmo que um módulo opcional falhe.
-   if(currentProfile){
-    document.body.classList.add('authenticated');
-    $('login').classList.add('hidden');
-    $('app').classList.remove('hidden');
-    const status=$('authStatus');
-    if(status){status.textContent='Sessão iniciada. Um componente secundário apresentou um erro: '+detail;status.classList.remove('hidden');}
-    console.error('Sessão iniciada; erro num componente secundário:',detail);
-   }else{
-    document.body.classList.remove('authenticated');
-    $('login').classList.remove('hidden');
-    $('app').classList.add('hidden');
-    document.getElementById('mobileAppNav')?.remove();
-    document.getElementById('mobileMoreSheet')?.remove();
-    const status=$('loginMsg');
-    if(status)status.textContent='A autenticação foi aceite, mas não foi possível abrir o perfil: '+detail+'. Tenta novamente.';
-    console.error('Sessão autenticada; falha ao confirmar o perfil:',detail);
-   }
-  }else{
-   document.body.classList.remove('authenticated');
-   $('login').classList.remove('hidden');
-   $('app').classList.add('hidden');
-   document.getElementById('mobileAppNav')?.remove();
-   document.getElementById('mobileMoreSheet')?.remove();
-   msg('Não foi possível autenticar: '+detail+'. Confirma os dados e tenta novamente.');
-  }
- }finally{
-  button.disabled=false;
-  button.textContent='Entrar';
- }
+  await ensureAuthInitialized();if(!db)throw new Error('Serviço de autenticação indisponível. Atualiza a página.');
+  const email=$('email').value.trim().toLowerCase(),password=$('password').value;
+  const result=await Promise.race([db.auth.signInWithPassword({email,password}),new Promise((_,reject)=>setTimeout(()=>reject(new Error('O servidor demorou mais de 20 segundos. Verifica a ligação.')),20000))]);
+  if(result.error)throw result.error;const user=result.data?.user,session=result.data?.session;
+  if(!user||!session)throw new Error('O Supabase não devolveu uma sessão válida.');
+  currentUser=user;lastAuthSession=session;msg('Login aceite. A carregar o perfil…');await enterApp(user);msg('Sessão iniciada com sucesso.');
+ }catch(error){console.error('Login J.R Trainer 2.0:',error);msg('Não foi possível entrar: '+(error?.message||'erro inesperado'));}
+ finally{button.disabled=false;button.textContent='Entrar';}
 });
 // No Safari/PWA, garantir feedback imediato mesmo quando o formulário é submetido pelo toque.
 $('loginBtn').addEventListener('click',()=>{
