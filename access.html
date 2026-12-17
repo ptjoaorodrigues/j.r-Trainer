@@ -49,7 +49,8 @@ form.addEventListener('submit',async event=>{
  try{
   const email=document.getElementById('email').value.trim().toLowerCase();
   const password=document.getElementById('password').value;
-  const {data,error}=await Promise.race([client.auth.signInWithPassword({email,password}),new Promise((_,reject)=>setTimeout(()=>reject(new Error('O Supabase não respondeu em 20 segundos.')),20000))]);
+  const authClient=getAuthClient();
+  const {data,error}=await Promise.race([authClient.auth.signInWithPassword({email,password}),new Promise((_,reject)=>setTimeout(()=>reject(new Error('O Supabase não respondeu em 20 segundos.')),20000))]);
   if(error)throw error;
   if(!data.user)throw new Error('O serviço não devolveu a conta autenticada.');
   status.textContent='Credenciais aceites. A abrir a plataforma…';
