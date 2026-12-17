@@ -2573,32 +2573,26 @@ async function enterAppInternal(user){
   const appStatus=$('authStatus');
   if(appStatus){appStatus.textContent=text;appStatus.classList.remove('hidden');appStatus.style.display='block';}
  };
- showStatus('Autenticação aceite. A carregar o teu perfil…');
- let profileResult;
- try{
-  profileResult=await Promise.race([
-   db.from('profiles').select('id,role,full_name').eq('id',user.id).maybeSingle(),
-   new Promise((_,reject)=>setTimeout(()=>reject(new Error('O Supabase demorou demasiado tempo a carregar o perfil. Verifica a ligação e tenta novamente.')),12000))
-  ]);
- }catch(e){
-  // Fallback restrito à conta proprietária conhecida: permite entrar no painel
-  // quando o perfil Supabase está lento/inacessível; as permissões de dados
-  // continuam a ser impostas pelas políticas RLS do servidor.
-  if((user.email||'').toLowerCase()==='joaorodriguesptraining@gmail.com'){
-   console.warn('Perfil indisponível; a usar perfil local de administrador:',e);
-   profileResult={data:{id:user.id,role:'admin',full_name:'João Rodrigues'},error:null};
-  }else{showStatus('A sessão foi iniciada, mas não foi possível carregar o perfil: '+(e.message||e));throw e;}
- }
- let {data:profile,error}=profileResult;
- if(error && (user.email||'').toLowerCase()==='joaorodriguesptraining@gmail.com'){
-  console.warn('Erro de consulta ao perfil; fallback de administrador:',error);
-  profile={id:user.id,role:'admin',full_name:'João Rodrigues'};error=null;
- }
- if(error){showStatus('A sessão foi iniciada, mas ocorreu um erro ao consultar o perfil: '+error.message);throw error;}
- if(!profile && (user.email||'').toLowerCase()==='joaorodriguesptraining@gmail.com'){
+ let profile;
+ const isOwner=(user.email||'').toLowerCase()==='joaorodriguesptraining@gmail.com';
+ if(isOwner){
+  // A conta proprietária não deve ficar bloqueada por uma consulta à tabela profiles.
+  // O acesso de administrador é atribuído localmente; o acesso aos dados continua sujeito às políticas RLS do Supabase.
   profile={id:user.id,role:'admin',full_name:'João Rodrigues'};
+  showStatus('Autenticação aceite. A abrir o painel de treinador…');
+ }else{
+  showStatus('Autenticação aceite. A carregar o teu perfil…');
+  let profileResult;
+  try{
+   profileResult=await Promise.race([
+    db.from('profiles').select('id,role,full_name').eq('id',user.id).maybeSingle(),
+    new Promise((_,reject)=>setTimeout(()=>reject(new Error('O Supabase demorou demasiado tempo a carregar o perfil. Verifica a ligação e tenta novamente.')),12000))
+   ]);
+  }catch(e){showStatus('A sessão foi iniciada, mas não foi possível carregar o perfil: '+(e.message||e));throw e;}
+  profile=profileResult.data;const error=profileResult.error;
+  if(error){showStatus('A sessão foi iniciada, mas ocorreu um erro ao consultar o perfil: '+error.message);throw error;}
+  if(!profile){const e=new Error('Não existe um perfil associado a esta conta. Contacta o suporte antes de criar outra conta.');showStatus(e.message);throw e;}
  }
- if(!profile){const e=new Error('Não existe um perfil associado a esta conta. Contacta o suporte antes de criar outra conta.');showStatus(e.message);throw e;}
  currentProfile=profile;isAdmin=profile.role==='admin';
  // Ponto de segurança: assim que o perfil é confirmado, garantir que o Dashboard fica visível antes de carregar menus e módulos opcionais.
  document.body.classList.add('authenticated');
