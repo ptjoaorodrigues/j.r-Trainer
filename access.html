@@ -35,39 +35,24 @@ a{display:block;text-align:center;color:var(--green);font-size:13px;margin-top:1
 <script>
 const SUPABASE_URL='https://vohpgedzntdstjnvmmli.supabase.co';
 const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZvaHBnZWR6bnRkc3RqbnZtbWxpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNzk1OTcsImV4cCI6MjExMjg1NTU5N30.tviOg70lcajLu7ZAswlNj8TQr28uFgSok1QA9AUl6G0';
-let client=null;
-function getAuthClient(){
- if(client)return client;
- if(!window.supabase||typeof window.supabase.createClient!=='function')throw new Error('A biblioteca de autenticação não carregou. Atualiza a página ou tenta abrir no Safari sem bloqueadores de conteúdo.');
- client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storageKey:'jr-trainer-auth-v8',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
- return client;
-}
 const form=document.getElementById('accessForm'),button=document.getElementById('submit'),status=document.getElementById('status');
 form.addEventListener('submit',async event=>{
- event.preventDefault();if(button.disabled)return;
- button.disabled=true;button.textContent='A validar acesso…';status.textContent='A contactar o serviço de autenticação…';const timeout=setTimeout(()=>{status.textContent='A autenticação está a demorar. Verifica a ligação ou tenta atualizar a página.';button.disabled=false;button.textContent='Entrar na plataforma';},15000);
+ event.preventDefault();
+ button.disabled=true;button.textContent='A validar acesso…';status.textContent='A contactar o serviço de autenticação…';
  try{
   const email=document.getElementById('email').value.trim().toLowerCase();
   const password=document.getElementById('password').value;
-  const authClient=getAuthClient();
-  const {data,error}=await Promise.race([authClient.auth.signInWithPassword({email,password}),new Promise((_,reject)=>setTimeout(()=>reject(new Error('O Supabase não respondeu em 20 segundos.')),20000))]);
-  if(error)throw error;
-  if(!data.user)throw new Error('O serviço não devolveu a conta autenticada.');
-  status.textContent='Credenciais aceites. A abrir a plataforma…';
-  clearTimeout(timeout);
-  // Diagnóstico de handoff: token válido guardado e redirecionamento absoluto ao painel.
-  // Faz refresh da sessão no próprio cliente antes de sair do login para confirmar persistência.
-  const {data:sessionData,error:sessionError}=await Promise.race([authClient.auth.getSession(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Login aceite, mas sessão não ficou disponível no navegador em 8s.')),8000))]);
-  if(sessionError)throw sessionError;
-  if(!sessionData?.session?.access_token)throw new Error('Login aceite pelo Supabase, mas não foi possível recuperar a sessão no navegador. Ativa cookies/armazenamento do Safari e tenta novamente.');
-  status.textContent='Sessão confirmada. A abrir o painel…';
-  const destination='https://ptjoaorodrigues.github.io/j.r-Trainer/?access=confirmed&diag=handoff&v='+Date.now();
-  window.location.href=destination;
-  setTimeout(()=>{status.textContent='Sessão confirmada, mas o navegador não mudou de página. Toca aqui para abrir o painel.';const link=document.createElement('a');link.href=destination;link.textContent='Abrir painel J.R Trainer';link.style.fontWeight='700';status.appendChild(link);button.disabled=false;button.textContent='Entrar na plataforma';},2500);
+  const response=await fetch(SUPABASE_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY},body:JSON.stringify({email,password})});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.msg||data.message||data.error_description||'Email ou palavra-passe inválidos.');
+  if(!data.access_token||!data.user)throw new Error('Autenticação sem token de sessão. Tenta novamente.');
+  const session={access_token:data.access_token,token_type:data.token_type||'bearer',expires_in:data.expires_in,expires_at:Math.floor(Date.now()/1000)+(data.expires_in||3600),refresh_token:data.refresh_token,user:data.user};
+  localStorage.setItem('jr-trainer-auth-v8',JSON.stringify(session));
+  status.textContent='Login aceite. A abrir o painel…';
+  window.location.replace('https://ptjoaorodrigues.github.io/j.r-Trainer/?access=confirmed&diag=direct-rest&v='+Date.now());
  }catch(error){
-  clearTimeout(timeout);
   console.error('Acesso j.r Trainer:',error);
-  status.textContent=error?.message||'Não foi possível autenticar. Tenta novamente.';
+  status.textContent=error.message||'Erro ao autenticar. Verifica os dados e tenta novamente.';
   button.disabled=false;button.textContent='Entrar na plataforma';
  }
 });
