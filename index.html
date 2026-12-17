@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#35483D">
 <meta name="description" content="j.r Trainer — gestão de treino pessoal, alunos e evolução.">
-<link rel="manifest" href="./manifest.webmanifest?v=28">
+<link rel="manifest" href="./manifest.webmanifest?v=31">
 <link rel="icon" type="image/png" sizes="180x180" href="./jr-trainer-icon-180-clean.png?v=30">
 <link rel="apple-touch-icon" sizes="180x180" href="./jr-trainer-icon-180-clean.png?v=30">
 
@@ -2011,12 +2011,49 @@ header.app-header .brand-lockup img{width:148px!important;height:66px!important;
  .layout{padding-bottom:0!important}
 }
 
+
+/* J.R Trainer UI refresh — modernização visual mantendo o HTML e a lógica funcional completos */
+:root{--green:#35483D;--sage:#899783;--beige:#D8CBB7;--taupe:#A99B8C;--orange:#D98245;--bg:#F5F3EF;--white:#fff}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#f5f3ef;color:#303a32}
+header.app-header{background:#35483D!important;min-height:72px;padding:8px 18px!important;box-shadow:0 3px 14px #26392b14}
+.app-header .brand-lockup img{width:128px!important;height:52px!important;object-position:left center!important}
+.workspace-search-row{padding:0 14px!important;margin:0 0 16px!important}
+.workspace-search-row #globalSearchOpen{min-height:39px!important;padding:8px 12px!important;border-radius:11px!important;max-width:330px!important}
+#nav{background:#fff!important;border-right:1px solid #e8ebe5!important;padding:12px!important}
+#nav button{min-height:45px!important;border-radius:12px!important;padding:7px 10px!important;font-weight:650!important;color:#465b4a!important}
+#nav button.active{background:#35483D!important;color:#fff!important;box-shadow:0 4px 10px #35483d20}
+#nav button.active .nav-icon{background:#ffffff20!important;color:#f3dfc7!important;box-shadow:none!important}
+.nav-icon{width:34px!important;height:34px!important;flex:0 0 34px!important;border-radius:11px!important;background:#edf1eb!important;color:#48634e!important}
+.nav-icon svg{width:19px!important;height:19px!important;stroke-width:1.8!important}
+main{padding:22px!important}
+.page h2,.dashboard-welcome-row h2{color:#35483D!important;letter-spacing:-.4px;font-weight:750!important}
+.panel,.card{border:1px solid #e6e9e2!important;border-radius:16px!important;box-shadow:0 5px 20px #35483d0a!important}
+.quick-access-heading{margin-bottom:13px!important}
+.quick-access-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+.quick-access-card{min-height:78px!important;border-radius:15px!important;padding:12px 13px!important;background:#fff!important;box-shadow:0 4px 16px #35483d0b!important;border-color:#e6e9e2!important}
+.quick-access-card:hover{transform:translateY(-1px)!important;border-color:#cbd6c9!important}
+.quick-access-icon{width:40px!important;height:40px!important;flex:0 0 40px!important;border-radius:12px!important;background:#edf1eb!important;color:#35483D!important;box-shadow:none!important}
+.quick-access-card:nth-child(4n) .quick-access-icon,.quick-access-card:nth-child(5n) .quick-access-icon{background:#f7e9dc!important;color:#b56b38!important}
+.quick-access-card strong{font-size:13px!important;color:#35483D!important}
+.quick-access-card small{font-size:10px!important;color:#7a867b!important}
+.quick-access-card>b{color:#b3beb2!important}
+#login{width:calc(100% - 28px)!important;max-width:430px!important;margin:clamp(22px,7vh,65px) auto!important;padding:27px 24px!important;border:1px solid #e5e9e2!important;border-radius:22px!important;box-shadow:0 16px 46px #35483d14!important;background:#fff!important}
+#login .login-logo{background:#35483D!important;color:#D8CBB7!important;border-radius:22px!important;width:80px!important;height:80px!important}
+#login .login-brand h2{font-size:23px!important;color:#35483D!important}
+#login form input{height:47px!important;border-radius:11px!important;background:#fbfcfa!important}
+#login form #loginBtn{background:#D98245!important;color:#fff!important;border-radius:11px!important;height:47px!important}
+#login #showSignupBtn{background:#edf1eb!important;color:#35483D!important;border-radius:11px!important}
+button{transition:filter .15s ease,transform .15s ease}
+button:active{transform:scale(.985)}
+@media(max-width:800px){main{padding:14px!important}#nav{padding:8px 10px!important}#nav button{min-height:40px!important;padding:7px 10px!important}.quick-access-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.quick-access-card{min-height:76px!important;padding:9px!important;gap:8px!important}.quick-access-icon{width:34px!important;height:34px!important;flex:0 0 34px!important}.quick-access-card strong{font-size:11px!important}.quick-access-card small{font-size:9px!important}.workspace-search-row{padding:0 10px!important}.workspace-search-row #globalSearchOpen{max-width:100%!important}}
+@media(max-width:360px){.quick-access-grid{grid-template-columns:1fr!important}}
+
 </style>
 </head>
 <body>
 <header class="app-header">
  <div class="header-top-row">
-  <div class="brand-lockup"><img src="./icon.svg?v=12" alt="j.r Trainer"></div>
+  <div class="brand-lockup"><img src="./icon.svg?v=31" alt="j.r Trainer"></div>
   <div class="header-top-actions"><div id="userArea"></div>
 </div>
  </div>
