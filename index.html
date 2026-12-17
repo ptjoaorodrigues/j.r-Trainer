@@ -2702,14 +2702,12 @@ $('loginForm').addEventListener('submit',async e=>{
   if(!data?.user||!data?.access_token||!data?.refresh_token)throw new Error('A autenticação não devolveu uma sessão completa.');
   const session={access_token:data.access_token,token_type:data.token_type||'bearer',expires_in:data.expires_in,expires_at:Math.floor(Date.now()/1000)+(data.expires_in||3600),refresh_token:data.refresh_token,user:data.user};
   localStorage.setItem('jr-trainer-auth-v8',JSON.stringify(session));
-  const restored=await db.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});
-  if(restored.error)throw restored.error;
   authenticatedUser=data.user;
-  lastAuthSession=restored.data.session||session;
+  lastAuthSession=session;
   currentUser=data.user;
   msg('Credenciais aceites. A abrir o painel…');
-  // A conta proprietária abre o painel diretamente após o token válido do Supabase.
-  // Não depender de enterApp()/perfil remoto/eventos de sessão para mostrar o ecrã.
+  // Mostrar imediatamente o painel do proprietário após o token ser validado.
+  // Aguardar setSession antes de mostrar o painel podia deixar o Safari preso no login.
   const ownerEmail=(data.user.email||'').toLowerCase()==='joaorodriguesptraining@gmail.com';
   if(ownerEmail){
    currentProfile={id:data.user.id,role:'admin',full_name:'João Rodrigues'};isAdmin=true;
@@ -2719,9 +2717,17 @@ $('loginForm').addEventListener('submit',async e=>{
    $('myProfileNav')?.classList.add('hidden');$('myBookingsNav')?.classList.add('hidden');
    $('welcome').textContent='Bem-vindo ao j.r Trainer';
    if($('userArea'))$('userArea').innerHTML='<div class="account-menu-wrap"><button type="button" class="account-menu-trigger" id="accountMenuTrigger"><span class="account-avatar account-avatar-header">J</span><span class="account-menu-name">João Rodrigues</span></button></div>';
-   msg('Painel aberto. A carregar os dados…');
-   loadAll().then(()=>msg('Sessão iniciada.')).catch(err=>{console.error('Dados painel:',err);msg('Painel aberto; alguns dados não carregaram: '+(err.message||err));});
-  }else{await enterApp(data.user);msg('');}
+   msg('Login aceite. A preparar a ligação aos dados…');
+   Promise.race([db.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token}),new Promise((_,reject)=>setTimeout(()=>reject(new Error('A ligação da sessão demorou demasiado no Safari.')),8000))])
+    .then(restored=>{if(restored.error)throw restored.error;lastAuthSession=restored.data.session||session;return loadAll();})
+    .then(()=>msg('Sessão iniciada.'))
+    .catch(err=>{console.error('Ligação da sessão/dados:',err);msg('Login efetuado; o painel abriu, mas os dados não carregaram: '+(err.message||err));});
+  }else{
+   const restored=await db.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});
+   if(restored.error)throw restored.error;
+   lastAuthSession=restored.data.session||session;
+   await enterApp(data.user);msg('');
+  }
  }catch(error){
   console.error('Falha no início de sessão:',error);
   const detail=error?.message||'erro inesperado';
