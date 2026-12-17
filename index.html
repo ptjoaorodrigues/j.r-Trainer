@@ -2629,7 +2629,8 @@ $('loginForm').addEventListener('submit',async e=>{
  msg('A iniciar sessão…');
  let authenticatedUser=null;
  try{
-  await ensureAuthInitialized();
+  // Impedir que o Safari fique preso antes de iniciar o pedido de login.
+  await Promise.race([ensureAuthInitialized(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('A plataforma demorou a iniciar a autenticação. Atualiza a página e tenta novamente.')),8000))]);
   if(!db)throw new Error('Não foi possível estabelecer ligação ao serviço de autenticação. Atualiza a página e tenta novamente.');
   // Não terminar a sessão local antes do login: isso podia provocar um ciclo de autenticação no iOS.
   const email=$('email').value.trim().toLowerCase();
@@ -2684,6 +2685,10 @@ $('loginForm').addEventListener('submit',async e=>{
   button.disabled=false;
   button.textContent='Entrar';
  }
+});
+// No Safari/PWA, garantir feedback imediato mesmo quando o formulário é submetido pelo toque.
+$('loginBtn').addEventListener('click',()=>{
+ if(!$('loginBtn').disabled){msg('A iniciar sessão…');}
 });
 $('showSignupBtn').onclick=()=>{$('signupBox').classList.remove('hidden');$('signupEmail').value=$('email').value.trim();$('signupMsg').textContent='';};
 $('hideSignupBtn').onclick=()=>{$('signupBox').classList.add('hidden');};
