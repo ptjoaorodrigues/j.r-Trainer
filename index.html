@@ -2669,23 +2669,20 @@ $('loginForm').addEventListener('submit',async e=>{
   lastAuthSession=data.session||lastAuthSession;
   currentUser=data.user;
   msg('Credenciais aceites. A abrir o painel…');
-  // Fallback de emergência para Safari/iOS: se a rotina de entrada ficar presa,
-  // revelar o painel do proprietário sem aguardar consultas ou módulos.
+  // A conta proprietária abre o painel diretamente após o token válido do Supabase.
+  // Não depender de enterApp()/perfil remoto/eventos de sessão para mostrar o ecrã.
   const ownerEmail=(data.user.email||'').toLowerCase()==='joaorodriguesptraining@gmail.com';
-  let fallbackOpened=false;
-  const ownerFallback=setTimeout(()=>{
-   if(!ownerEmail||fallbackOpened||document.body.classList.contains('authenticated'))return;
-   fallbackOpened=true;
+  if(ownerEmail){
    currentProfile={id:data.user.id,role:'admin',full_name:'João Rodrigues'};isAdmin=true;
    document.body.classList.add('authenticated');$('login').classList.add('hidden');$('app').classList.remove('hidden');
-   try{page('dashboard',false);}catch(err){console.error('Fallback painel:',err);}
+   try{page('dashboard',false);}catch(navError){console.error('Dashboard:',navError);}
    document.querySelectorAll('.admin-only').forEach(el=>el.classList.toggle('hidden',false));
+   $('myProfileNav')?.classList.add('hidden');$('myBookingsNav')?.classList.add('hidden');
    $('welcome').textContent='Bem-vindo ao j.r Trainer';
-   msg('Painel aberto. A carregar os dados em segundo plano…');
+   if($('userArea'))$('userArea').innerHTML='<div class="account-menu-wrap"><button type="button" class="account-menu-trigger" id="accountMenuTrigger"><span class="account-avatar account-avatar-header">J</span><span class="account-menu-name">João Rodrigues</span></button></div>';
+   msg('Painel aberto. A carregar os dados…');
    loadAll().then(()=>msg('Sessão iniciada.')).catch(err=>{console.error('Dados painel:',err);msg('Painel aberto; alguns dados não carregaram: '+(err.message||err));});
-  },2500);
-  try{await enterApp(data.user);clearTimeout(ownerFallback);msg('');}
-  catch(err){clearTimeout(ownerFallback);throw err;}
+  }else{await enterApp(data.user);msg('');}
  }catch(error){
   console.error('Falha no início de sessão:',error);
   const detail=error?.message||'erro inesperado';
