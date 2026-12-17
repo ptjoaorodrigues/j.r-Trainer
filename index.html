@@ -2462,9 +2462,12 @@ async function init(){
    auth:{storageKey:'jr-trainer-auth-v8',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
   });
   db.auth.onAuthStateChange((event,session)=>{
-   // Guardar a sessão recebida no evento; não chamar métodos auth dentro deste callback.
+   // Guardar sessão recebida; no retorno da página de acesso, carregar a plataforma após a sessão restaurar.
    if(session)lastAuthSession=session;
    if(event==='SIGNED_OUT')lastAuthSession=null;
+   if(event==='INITIAL_SESSION' && session && new URLSearchParams(location.search).get('access')==='confirmed'){
+    queueMicrotask(()=>enterApp(session.user).catch(err=>{console.error('Falha ao abrir após autenticação:',err);msg('Login aceite, mas a plataforma não abriu: '+(err.message||err));}));
+   }
    if(event==='PASSWORD_RECOVERY'){
     $('recoveryBox').classList.remove('hidden');
     msg('Define agora uma nova palavra-passe.');
