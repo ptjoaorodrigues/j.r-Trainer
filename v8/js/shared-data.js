@@ -13,8 +13,8 @@
  function findStudentById(id){return students().find(s=>s.id===id)||null}
  const mapToDb={name:"full_name",experience:"level",service_type:"modality",goal:"objective"};
  const numericFields=["height_cm","weight_kg","weekly_frequency","monthly_fee","sessions_per_week","session_duration"];
- function toDb(input){const out={};Object.entries(input||{}).forEach(([k,v])=>{if(k==="status"){out.active=v!=="Inativo";return}const key=mapToDb[k]||k;if(v===""||v===undefined)out[key]=null;else if(numericFields.includes(key))out[key]=Number(v);else out[key]=v});return out}
- function fromDb(row){if(!row)return null;const out={...row};Object.entries(mapToDb).forEach(([k,v])=>{out[k]=row[v]});out.status=row.active?"Ativo":"Inativo";return out}
+ function toDb(input){const out={};Object.entries(input||{}).forEach(([k,v])=>{if(k==="status"){out.status=v||"Ativo";out.active=v!=="Inativo";return}const key=mapToDb[k]||k;if(v===""||v===undefined)out[key]=null;else if(k==="session_duration")out[key]=parseInt(v,10)||null;else if(numericFields.includes(key))out[key]=Number(v);else out[key]=v});return out}
+ function fromDb(row){if(!row)return null;const out={...row};Object.entries(mapToDb).forEach(([k,v])=>{out[k]=row[v]});out.status=row.status||(row.active?"Ativo":"Inativo");return out}
  async function getTrainerId(client){const {data,error}=await client.auth.getUser();if(error)throw error;if(!data?.user?.id)throw new Error("Sessão Supabase não autenticada. Inicia sessão antes de aceder aos alunos.");return data.user.id}
  const studentsRepository={
   async list(){if(mode()==="demo")return students();const client=window.JRV8Supabase.client;await getTrainerId(client);const {data,error}=await client.from("students").select("*").order("full_name",{ascending:true});if(error)throw error;return (data||[]).map(fromDb)},
