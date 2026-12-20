@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#183d32"><title>J.R Trainer V8 · Pré-visualização</title>
+<style>
+:root{--green:#183d32;--green2:#2e604c;--mint:#e4eee6;--cream:#f7f5ee;--orange:#f2a45c;--ink:#20352b;--muted:#758278;--line:#e4e9e1;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}button,input{font:inherit}button{cursor:pointer}
+.wrap{max-width:1180px;margin:auto;padding:24px}.login{min-height:100vh;display:grid;place-items:center;padding:22px;background:linear-gradient(145deg,#173b30,#2e604c)}.loginbox{width:min(100%,410px);background:#fff;border-radius:26px;padding:34px;box-shadow:0 20px 60px #10281d55}.brand{font-weight:850;font-size:26px;letter-spacing:-1px;color:var(--green)}.brand span{color:var(--orange)}.sub{color:var(--muted);font-size:14px;margin:8px 0 28px}.field{display:block;font-size:13px;font-weight:650;margin:15px 0 7px}.input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fafbf8;outline-color:var(--green2)}.btn{border:0;border-radius:12px;background:var(--green);color:white;padding:13px 18px;font-weight:700}.btn.full{width:100%;margin-top:20px}.demo{font-size:12px;color:#8b958c;margin-top:16px;text-align:center}.app{display:none}.top{background:var(--green);color:#fff;padding:19px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}.top .brand{color:#fff}.top .brand span{color:var(--orange)}.top small{color:#c6d6c9}.top button{background:#ffffff1a;border:1px solid #ffffff30;color:#fff;border-radius:10px;padding:10px 12px}.main{max-width:1180px;margin:auto;padding:26px 22px}.welcome{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.welcome h1{font-size:26px;margin:0 0 6px}.welcome p{color:var(--muted);margin:0;font-size:14px}.tag{background:#fff1df;color:#9a5d22;border-radius:20px;padding:8px 12px;font-size:12px;font-weight:700}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:19px}.stat .ico{background:var(--mint);width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px}.stat label{display:block;color:var(--muted);font-size:13px;margin:15px 0 5px}.stat strong{font-size:27px}.content{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-top:18px}.panel h2{font-size:17px;margin:0 0 16px}.session{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.session:last-child{border-bottom:0}.time{background:var(--mint);color:var(--green);padding:9px 10px;border-radius:10px;font-weight:750;font-size:13px}.session b{display:block;font-size:14px}.session small{display:block;color:var(--muted);margin-top:4px}.dot{margin-left:auto;width:8px;height:8px;border-radius:50%;background:#75ad83}.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quick button{background:#f8faf6;border:1px solid var(--line);border-radius:13px;padding:15px;text-align:left;color:var(--green);font-weight:700}.quick span{display:block;font-size:22px;margin-bottom:9px}.note{font-size:12px;color:var(--muted);margin-top:20px;text-align:center}
+@media(max-width:750px){.wrap{padding:14px}.main{padding:20px 14px}.stats{grid-template-columns:1fr 1fr;gap:10px}.stat{padding:15px}.stat strong{font-size:24px}.content{grid-template-columns:1fr}.welcome h1{font-size:22px}.top{padding:16px}.loginbox{padding:28px}}
+</style>
+</head>
+<body>
+<section class="login" id="login">
+ <div class="loginbox">
+  <div class="brand">j<span>•</span>r Trainer <span>V8</span></div>
+  <p class="sub">A tua gestão de Personal Training, num só lugar.</p>
+  <label class="field" for="email">Email</label><input class="input" id="email" type="email" placeholder="teu@email.pt" autocomplete="email">
+  <label class="field" for="password">Palavra-passe</label><input class="input" id="password" type="password" placeholder="••••••••" autocomplete="current-password">
+  <button class="btn full" onclick="demoLogin()">Entrar na pré-visualização →</button>
+  <div class="demo">V8 em desenvolvimento · acesso de demonstração</div>
+ </div>
+</section>
+<section class="app" id="app">
+ <header class="top"><div><div class="brand">j<span>•</span>r Trainer <small>V8</small></div><small>Gestão de Personal Training</small></div><button onclick="logout()">↪ Terminar sessão</button></header>
+ <main class="main">
+  <div class="welcome"><div><h1>Bom dia, João 👋</h1><p>Resumo da tua atividade · dados de demonstração</p></div><span class="tag">● Pré-visualização</span></div>
+  <div class="stats">
+   <article class="stat"><div class="ico">♙</div><label>Alunos ativos</label><strong>24</strong></article>
+   <article class="stat"><div class="ico">▦</div><label>Treinos hoje</label><strong>6</strong></article>
+   <article class="stat"><div class="ico">€</div><label>Pagamentos pendentes</label><strong>3</strong></article>
+   <article class="stat"><div class="ico">▤</div><label>Planos de treino</label><strong>18</strong></article>
+  </div>
+  <div class="content">
+   <section class="panel"><h2>Agenda de hoje</h2>
+    <div class="session"><div class="time">08:00</div><div><b>Aluno de demonstração</b><small>Hipertrofia · VivaGym Parque das Nações</small></div><i class="dot"></i></div>
+    <div class="session"><div class="time">09:00</div><div><b>Aluno de demonstração</b><small>Perda de massa gorda · Outdoor</small></div><i class="dot"></i></div>
+    <div class="session"><div class="time">10:30</div><div><b>Aluno de demonstração</b><small>Treino funcional · VivaGym Marquês</small></div><i class="dot"></i></div>
+    <div class="session"><div class="time">18:00</div><div><b>Aluno de demonstração</b><small>Hipertrofia · Privado</small></div><i class="dot"></i></div>
+   </section>
+   <section class="panel"><h2>Acesso rápido</h2><div class="quick">
+    <button onclick="demoAlert('Área de alunos')"><span>♙</span>Alunos</button>
+    <button onclick="demoAlert('Agenda')"><span>▦</span>Agenda</button>
+    <button onclick="demoAlert('Pagamentos')"><span>€</span>Pagamentos</button>
+    <button onclick="demoAlert('Planos de treino')"><span>▤</span>Planos de treino</button>
+    <button onclick="demoAlert('Biblioteca de exercícios')"><span>▶</span>Exercícios</button>
+    <button onclick="demoAlert('Marcações')"><span>✉</span>Marcações</button>
+   </div></section>
+  </div>
+  <p class="note">Esta versão é apenas um protótipo visual. Não guarda dados nem está ligada ao Supabase. Não introduzas credenciais reais.</p>
+ </main>
+</section>
+<script>
+function demoLogin(){document.getElementById('login').style.display='none';document.getElementById('app').style.display='block';window.scrollTo(0,0)}
+function logout(){document.getElementById('app').style.display='none';document.getElementById('login').style.display='grid';window.scrollTo(0,0)}
+function demoAlert(name){alert(name+' — módulo previsto para a próxima fase. Esta é uma pré-visualização com dados fictícios.')}
+</script>
+</body></html>
