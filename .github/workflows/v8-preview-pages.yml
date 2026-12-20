@@ -1,0 +1,49 @@
+name: Publish isolated V8 preview (preserve V7)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-preview
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout current live site (V7)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: site
+      - name: Checkout V8 development branch
+        uses: actions/checkout@v4
+        with:
+          ref: develop/v8
+          path: v8-source
+      - name: Add V8 under a separate preview path
+        run: |
+          mkdir -p site/v8-test
+          cp -R v8-source/v8/. site/v8-test/
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy combined site (V7 root + V8 test subpath)
+        id: deployment
+        uses: actions/deploy-pages@v4
