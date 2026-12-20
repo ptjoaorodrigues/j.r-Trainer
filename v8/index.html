@@ -18,7 +18,8 @@
   <label class="field" for="email">Email</label><input class="input" id="email" type="email" placeholder="teu@email.pt" autocomplete="email">
   <label class="field" for="password">Palavra-passe</label><input class="input" id="password" type="password" placeholder="••••••••" autocomplete="current-password">
   <button class="btn full" onclick="demoLogin()">Entrar na pré-visualização →</button>
-  <div class="demo">V8 em desenvolvimento · login demonstrativo sem autenticação real</div>
+  <button type="button" style="width:100%;margin-top:12px;background:transparent;border:0;color:#315d49;font-size:13px;font-weight:650" onclick="passwordHelp()">Esqueci-me da palavra-passe</button>
+  <div class="demo">Protótipo demonstrativo · não valida credenciais reais nem envia emails</div>
  </div>
 </section>
 <section class="app" id="app">
@@ -51,8 +52,18 @@
  </main>
 </section>
 <script>
-function demoLogin(){document.getElementById('login').style.display='none';document.getElementById('app').style.display='block';window.scrollTo(0,0)}
-function logout(){document.getElementById('app').style.display='none';document.getElementById('login').style.display='grid';window.scrollTo(0,0)}
+function demoLogin(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ if(!email || !email.includes("@")){alert("Introduz um email válido para a demonstração.");return}
+ if(!password){alert("Introduz uma palavra-passe fictícia para continuar.");return}
+ sessionStorage.setItem("jr-trainer-v8-demo-session",JSON.stringify({mode:"demo",email,startedAt:new Date().toISOString()}));
+ showApp();
+}
+function showApp(){document.getElementById("login").style.display="none";document.getElementById("app").style.display="block";window.scrollTo(0,0)}
+function logout(){sessionStorage.removeItem("jr-trainer-v8-demo-session");document.getElementById("app").style.display="none";document.getElementById("login").style.display="grid";document.getElementById("password").value="";window.scrollTo(0,0)}
+function passwordHelp(){alert("A recuperação por email será ativada quando a V8 estiver ligada ao seu próprio Supabase Auth. Esta pré-visualização não envia emails.");}
+(function restoreDemoSession(){try{const session=JSON.parse(sessionStorage.getItem("jr-trainer-v8-demo-session")||"null");if(session?.mode==="demo"&&session.email)showApp();}catch{sessionStorage.removeItem("jr-trainer-v8-demo-session");}})();
 function demoAlert(name){alert(name+' — módulo previsto para a próxima fase. Esta é uma pré-visualização com dados fictícios.')}
 </script>
 </body></html>
