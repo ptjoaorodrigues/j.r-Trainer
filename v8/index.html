@@ -53,7 +53,7 @@
 </section>
 <!-- Supabase JS v2; config example stays in demo mode until configured for a dedicated V8 project. -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/supabase-config.example.js"></script>
+<script src="js/supabase-config.js"></script>
 <script src="js/supabase-client.js"></script>
 <script type="module">
 import { authRepository, AUTH_MODE } from "./js/auth-layer.js";
@@ -109,7 +109,7 @@ try {
 }
 if(AUTH_MODE()==="supabase"){
  document.querySelector("#login .btn.full").textContent="Entrar →";
- document.querySelector(".demo").textContent="Autenticação Supabase V8 · projeto independente";
+ document.querySelector(".demo").textContent="Autenticação Supabase · backend jr-trainer-platform";
  authRepository.onAuthStateChange((event,session)=>{
    if(event==="SIGNED_IN" && session?.user?.id) showApp();
    if(event==="SIGNED_OUT") showLogin();
