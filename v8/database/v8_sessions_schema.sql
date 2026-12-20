@@ -10,7 +10,7 @@ create table if not exists public.v8_sessions (
     'VivaGym Parque das Nações',
     'VivaGym Marquês de Pombal',
     'Outdoor',
-    'Privado'
+    'Privado','On-line','Outro'
   )),
   objective text,
   status text not null default 'scheduled'
