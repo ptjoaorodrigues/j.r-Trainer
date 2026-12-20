@@ -22,7 +22,7 @@
 4. Copiar `js/supabase-config.example.js` para `js/supabase-config.js` (ficheiro local não versionado ou configuração de deployment segura) e preencher URL e chave pública do projeto V8.
 5. Carregar Supabase JS v2 UMD, configuração e `js/supabase-client.js` antes de usar `auth-layer.js` como módulo.
 6. O modo demo é o padrão; o módulo usa Supabase apenas quando o client bootstrap declara `mode: "supabase"` e `ready: true`.
-7. Implementar a ligação do UI de login e logout ao repositório (o dashboard atual continua com login demo inline; ainda não foi ligado ao módulo).
+7. O dashboard `index.html` já chama o repositório Auth para login, restaurar sessão, logout e recuperação de password. O ficheiro de configuração atualmente carregado é o exemplo em modo demo, por isso não autentica contas reais.
 8. Testar com duas contas de treinador: cada conta só pode ver/editar os próprios registos; testar logout, sessão expirada, recuperação de password, erros de rede e exportação/eliminação de dados.
 
 ## Limitações atuais
