@@ -51,19 +51,60 @@
   <p class="note">Dashboard demonstrativo. O módulo Alunos abre uma ficha local de protótipo; nenhum dado é enviado para servidor. Não introduzas dados reais nem credenciais.</p>
  </main>
 </section>
-<script>
-function demoLogin(){
+<!-- Supabase JS v2; config example stays in demo mode until configured for a dedicated V8 project. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.example.js"></script>
+<script src="js/supabase-client.js"></script>
+<script type="module">
+import { authRepository, AUTH_MODE } from "./js/auth-layer.js";
+
+function showApp(){document.getElementById("login").style.display="none";document.getElementById("app").style.display="block";window.scrollTo(0,0)}
+function showLogin(){document.getElementById("app").style.display="none";document.getElementById("login").style.display="grid";document.getElementById("password").value="";window.scrollTo(0,0)}
+
+window.demoLogin=async function(){
  const email=document.getElementById("email").value.trim();
  const password=document.getElementById("password").value;
- if(!email || !email.includes("@")){alert("Introduz um email válido para a demonstração.");return}
- if(!password){alert("Introduz uma palavra-passe fictícia para continuar.");return}
- sessionStorage.setItem("jr-trainer-v8-demo-session",JSON.stringify({mode:"demo",email,startedAt:new Date().toISOString()}));
- showApp();
+ const button=document.querySelector("#login .btn.full");
+ button.disabled=true;button.textContent="A entrar…";
+ try {
+   await authRepository.signIn(email,password);
+   showApp();
+ } catch(error) {
+   alert(error?.message || "Não foi possível iniciar sessão.");
+ } finally {
+   button.disabled=false;
+   button.textContent=AUTH_MODE()==="supabase" ? "Entrar →" : "Entrar na pré-visualização →";
+ }
+};
+
+window.logout=async function(){
+ try { await authRepository.signOut(); }
+ catch(error){ alert(error?.message || "Não foi possível terminar sessão."); return; }
+ showLogin();
+};
+
+window.passwordHelp=async function(){
+ const email=document.getElementById("email").value.trim();
+ if(!email){alert("Introduz primeiro o teu email.");return}
+ try {
+   await authRepository.requestPasswordReset(email,window.location.origin+window.location.pathname);
+   alert("Se o email estiver registado, receberás instruções para redefinir a palavra-passe.");
+ } catch(error) {
+   alert(error?.message || "A recuperação de palavra-passe não está disponível.");
+ }
+};
+
+window.demoAlert=function(name){alert(name+" — módulo previsto para a próxima fase. Esta é uma pré-visualização com dados fictícios.")};
+
+try {
+ const session=await authRepository.getSession();
+ if(session?.user?.id) showApp();
+} catch(error) {
+ console.warn("[J.R Trainer V8] Não foi possível restaurar sessão.",error);
 }
-function showApp(){document.getElementById("login").style.display="none";document.getElementById("app").style.display="block";window.scrollTo(0,0)}
-function logout(){sessionStorage.removeItem("jr-trainer-v8-demo-session");document.getElementById("app").style.display="none";document.getElementById("login").style.display="grid";document.getElementById("password").value="";window.scrollTo(0,0)}
-function passwordHelp(){alert("A recuperação por email será ativada quando a V8 estiver ligada ao seu próprio Supabase Auth. Esta pré-visualização não envia emails.");}
-(function restoreDemoSession(){try{const session=JSON.parse(sessionStorage.getItem("jr-trainer-v8-demo-session")||"null");if(session?.mode==="demo"&&session.email)showApp();}catch{sessionStorage.removeItem("jr-trainer-v8-demo-session");}})();
-function demoAlert(name){alert(name+' — módulo previsto para a próxima fase. Esta é uma pré-visualização com dados fictícios.')}
+if(AUTH_MODE()==="supabase"){
+ document.querySelector("#login .btn.full").textContent="Entrar →";
+ document.querySelector(".demo").textContent="Autenticação Supabase V8 · projeto independente";
+}
 </script>
 </body></html>
