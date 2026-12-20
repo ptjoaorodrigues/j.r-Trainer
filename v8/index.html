@@ -18,7 +18,7 @@
   <label class="field" for="email">Email</label><input class="input" id="email" type="email" placeholder="teu@email.pt" autocomplete="email">
   <label class="field" for="password">Palavra-passe</label><input class="input" id="password" type="password" placeholder="••••••••" autocomplete="current-password">
   <button class="btn full" onclick="demoLogin()">Entrar na pré-visualização →</button>
-  <div class="demo">V8 em desenvolvimento · acesso de demonstração</div>
+  <div class="demo">V8 em desenvolvimento · login demonstrativo sem autenticação real</div>
  </div>
 </section>
 <section class="app" id="app">
@@ -39,7 +39,7 @@
     <div class="session"><div class="time">18:00</div><div><b>Aluno de demonstração</b><small>Hipertrofia · Privado</small></div><i class="dot"></i></div>
    </section>
    <section class="panel"><h2>Acesso rápido</h2><div class="quick">
-    <button onclick="demoAlert('Área de alunos')"><span>♙</span>Alunos</button>
+    <button onclick="location.href='students.html'"><span>♙</span>Alunos</button>
     <button onclick="demoAlert('Agenda')"><span>▦</span>Agenda</button>
     <button onclick="demoAlert('Pagamentos')"><span>€</span>Pagamentos</button>
     <button onclick="demoAlert('Planos de treino')"><span>▤</span>Planos de treino</button>
@@ -47,7 +47,7 @@
     <button onclick="demoAlert('Marcações')"><span>✉</span>Marcações</button>
    </div></section>
   </div>
-  <p class="note">Esta versão é apenas um protótipo visual. Não guarda dados nem está ligada ao Supabase. Não introduzas credenciais reais.</p>
+  <p class="note">Dashboard demonstrativo. O módulo Alunos abre uma ficha local de protótipo; nenhum dado é enviado para servidor. Não introduzas dados reais nem credenciais.</p>
  </main>
 </section>
 <script>
