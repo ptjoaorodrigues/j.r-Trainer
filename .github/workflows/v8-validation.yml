@@ -1,0 +1,49 @@
+name: J.R Trainer V8 validation
+
+on:
+  push:
+    branches: [develop/v8]
+    paths:
+      - "v8/**"
+      - ".github/workflows/v8-validation.yml"
+  pull_request:
+    paths:
+      - "v8/**"
+      - ".github/workflows/v8-validation.yml"
+  workflow_dispatch:
+
+jobs:
+  static-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout V8 branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref || github.ref }}
+      - name: Check HTML and required integration files
+        run: |
+          test -f v8/index.html
+          test -f v8/students.html
+          test -f v8/js/auth-layer.js
+          test -f v8/js/supabase-client.js
+          test -f v8/js/supabase-config.js
+          test -f v8/js/shared-data.js
+      - name: Validate auth and student adapter wiring
+        run: |
+          grep -q 'signInWithPassword' v8/js/auth-layer.js
+          grep -q 'resetPasswordForEmail' v8/js/auth-layer.js
+          grep -q 'authRepository.signIn' v8/index.html
+          grep -q 'authRepository.signOut' v8/index.html
+          grep -q '.from("students")' v8/js/shared-data.js
+          ! grep -q '.from("v8_students")' v8/js/shared-data.js
+          grep -q 'out.status=v||"Ativo"' v8/js/shared-data.js
+          grep -q 'out.status=row.status' v8/js/shared-data.js
+      - name: Verify dashboard links point to existing modules
+        run: |
+          for page in students agenda payments training bookings sessions-tracking assessment contracts reminders settings; do
+            test -f "v8/$page.html"
+            grep -q "href=\"$page.html\"" v8/index.html
+          done
+      - name: Ensure no service-role key is embedded
+        run: |
+          ! grep -R -E 'service_role|SUPABASE_SERVICE_ROLE_KEY' v8/js
