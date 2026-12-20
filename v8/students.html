@@ -25,13 +25,15 @@
 </main><script src="js/shared-data.js"></script><script>
 const fields=['name','birth_date','sex','email','phone','nif','address','postal_code','city','emergency_contact','emergency_phone','goal','height_cm','weight_kg','occupation','experience','weekly_frequency','training_history','health_notes','assessment_notes','status','service_type','location','session_duration','monthly_fee','sessions_per_week','start_date','review_date','lead_source','availability_notes','notes'];
 const repo=window.JRV8Data.studentsRepository;
-let records=repo.list();
-function showTab(t){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===t));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===t));if(t==='list')renderList();window.scrollTo(0,0)}
+let records=[];
+async function loadRecords(){records=await repo.list();renderList()}
+function showError(error){alert("Não foi possível concluir a operação. "+(error?.message||"Verifica a ligação e a sessão."))}
+function showTab(t){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===t));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===t));if(t==='list')loadRecords().catch(showError);window.scrollTo(0,0)}
 function newStudent(){document.getElementById('studentForm').reset();document.getElementById('studentId').value='';showTab('form')}
-function saveStudent(e){e.preventDefault();let id=document.getElementById('studentId').value;let obj={};fields.forEach(f=>obj[f]=document.getElementById(f).value.trim());if(id)repo.update(id,obj);else repo.create(obj);records=repo.list();showTab('list')}
-function editStudent(id){let o=repo.get(id);if(!o)return;fields.forEach(f=>document.getElementById(f).value=o[f]||'');document.getElementById('studentId').value=id;showTab('form')}
-function deleteStudent(id){if(!confirm('Eliminar esta ficha de demonstração?'))return;repo.remove(id);records=repo.list();renderList()}
+async function saveStudent(e){e.preventDefault();let id=document.getElementById('studentId').value,obj={};fields.forEach(f=>obj[f]=document.getElementById(f).value.trim());try{if(id)await repo.update(id,obj);else await repo.create(obj);await loadRecords();showTab('list')}catch(error){showError(error)}}
+async function editStudent(id){try{let o=await repo.get(id);if(!o)return;fields.forEach(f=>document.getElementById(f).value=o[f]||'');document.getElementById('studentId').value=id;showTab('form')}catch(error){showError(error)}}
+async function deleteStudent(id){if(!confirm('Eliminar esta ficha?'))return;try{await repo.remove(id);await loadRecords()}catch(error){showError(error)}}
 function renderList(){let q=(document.getElementById('search').value||'').toLowerCase();let arr=records.filter(x=>[x.name,x.email,x.phone].join(' ').toLowerCase().includes(q));document.getElementById('students').innerHTML=arr.length?arr.map(x=>'<article class="student"><div><b>'+esc(x.name)+'</b><small>'+esc(x.phone||'Sem telefone')+' · '+esc(x.goal||'Objetivo por definir')+'</small><br><span class="badge">'+esc(x.status||'Estado não definido')+'</span></div><div><button class="btn light" onclick="editStudent(\''+x.id+'\')">Editar</button> <button class="btn light" onclick="deleteStudent(\''+x.id+'\')">×</button></div></article>').join(''):'<div class="card empty">Ainda não existem fichas. Carrega em “Adicionar aluno” para criar a primeira.</div>'}
 function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-renderList();
+loadRecords().catch(showError);
 </script></body></html>
