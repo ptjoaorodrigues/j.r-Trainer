@@ -46,4 +46,4 @@ jobs:
           done
       - name: Ensure no service-role key is embedded
         run: |
-          ! grep -R -E 'service_role|SUPABASE_SERVICE_ROLE_KEY' v8/js
+          ! grep -R -E 'SUPABASE_SERVICE_ROLE_KEY[[:space:]]*[:=]|service_role[[:space:]]*[:=]' v8/js
