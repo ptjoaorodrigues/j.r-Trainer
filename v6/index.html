@@ -331,7 +331,18 @@ function renderMarkings(){
   const own=items.filter(s=>s.one===st.id&&!s.two);
   if(own.length)html+='<div class="rowitem"><div><strong>'+escapeHTML(st.name)+'</strong><small>'+own.length+' sessão(ões) · proposta semanal pronta para WhatsApp</small></div><button type="button" data-send-student="'+st.id+'">Enviar proposta</button></div>';
  });
- items.filter(s=>s.two).forEach(s=>{html+='<div class="rowitem"><div><strong>'+escapeHTML(nameOf(s.one)+' + '+nameOf(s.two))+'</strong><small>'+escapeHTML(s.date)+' · '+escapeHTML(s.time)+' · PT Duo</small></div><button type="button" data-send-duo="'+s.id+'">WhatsApp grupo</button></div>'});
+ const duoGroups=new Map();
+ items.filter(s=>s.two).forEach(s=>{
+  const pair=[s.one,s.two].sort().join('|');
+  if(!duoGroups.has(pair))duoGroups.set(pair,[]);
+  duoGroups.get(pair).push(s);
+ });
+ duoGroups.forEach(group=>{
+  const first=group[0];
+  const label=nameOf(first.one)+' + '+nameOf(first.two);
+  const schedule=group.map(s=>s.date.split('-').reverse().join('/')+' · '+s.time).join(' | ');
+  html+='<div class="rowitem"><div><strong>'+escapeHTML(label)+'</strong><small>'+group.length+' treino(s) · '+escapeHTML(schedule)+' · PT Duo</small></div><button type="button" data-send-duo="'+first.id+'">Preparar mensagem WhatsApp</button></div>';
+ });
  $('markingResults').innerHTML=html;
 }
 window.sendWeeklyStudent=id=>{
