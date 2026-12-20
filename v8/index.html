@@ -110,6 +110,11 @@ try {
 if(AUTH_MODE()==="supabase"){
  document.querySelector("#login .btn.full").textContent="Entrar →";
  document.querySelector(".demo").textContent="Autenticação Supabase V8 · projeto independente";
+ authRepository.onAuthStateChange((event,session)=>{
+   if(event==="SIGNED_IN" && session?.user?.id) showApp();
+   if(event==="SIGNED_OUT") showLogin();
+   if(event==="PASSWORD_RECOVERY") showRecoveryForm();
+ });
 }
 </script>
 </body></html>
