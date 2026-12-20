@@ -230,15 +230,7 @@ try{
  const box=$('error');if(box){box.textContent='Erro ao iniciar a aplicação: '+initError.message;box.style.display='block'}
 }
 const dateInput=$('sessionDate');if(dateInput){dateInput.addEventListener('change',()=>{if(!dateInput.value)return;const d=new Date(dateInput.value+'T12:00:00');if(d.getDay()===0){d.setDate(d.getDate()+1);dateInput.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');alert('A semana na agenda começa à segunda-feira. A data foi ajustada para segunda-feira.')}});}
-const initialStudents=[
-['Ade','932542223'],['Andreia Martins','913432063'],['António Trincão','926997542'],['André Marques','919996034'],['Charlie','964523565'],['Cristiana Fernandes','966599904'],['Cristina Ribeiro','967556295'],['Diogo Sousa','926384073'],['Filipa Chareca','926300886'],['Filipa Costa','932111548'],['Francisco Alves','960003324'],['Inês Lourenço','919128025'],['João Cardoso','966766836'],['João Cardote','914919831'],['João Rodrigues','913933325'],['Jorge Sá','916947095'],['Nuno Silvério','912755733'],['Margarida Fernandes','966047257'],['Pedro Paiva','911125845'],['Ricardo','919827258'],['Ricardo Trindade','911821994'],['Ricardo Sousa','934330478'],['Rita Sena','913223169'],['Rita Martins','913607008'],['Sónia Trindade','962367926']
-];
-try{
- if(localStorage.getItem('jr_v4_roster_imported')!=='yes'){
-  initialStudents.forEach(([name,phone])=>{if(!students.some(s=>(s.phone||'')===phone||String(s.name||'').toLowerCase()===name.toLowerCase()))students.push({id:crypto.randomUUID(),name,phone,email:''})});
-  localStorage.setItem('jr_v4_students',JSON.stringify(students));localStorage.setItem('jr_v4_roster_imported','yes');
- }
-}catch(storageInitError){console.warn('Dados locais indisponíveis:',storageInitError)}
+/* Importação automática de alunos fictícios removida na preparação para dados reais. */
 function save(){localStorage.setItem('jr_v4_students',JSON.stringify(students));localStorage.setItem('jr_v4_sessions',JSON.stringify(sessions));render()}
 function showApp(){
  if(window.lucide)window.lucide.createIcons(); $('login').style.display='none';$('app').style.display='block';$('error').style.display='none';$('status').textContent='Sessão iniciada';try{document.querySelectorAll('#app .section').forEach(x=>x.classList.toggle('active',x.id==='home'));document.querySelectorAll('#app [data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab==='home'));render()}catch(appError){console.error('Painel após login:',appError);let box=$('appStartupError');if(!box){box=document.createElement('div');box.id='appStartupError';box.className='panel error';box.style.display='block';$('app').prepend(box)}box.textContent='Entraste com sucesso, mas o painel teve um erro ao carregar: '+(appError.message||appError)+'. Atualiza a página ou termina sessão e volta a entrar.'}}
