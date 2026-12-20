@@ -221,6 +221,26 @@ button{border-radius:13px;font-weight:650}button.primary{background:#e9a04d;colo
 const SUPABASE_URL='https://ejhxlcaockjxcqjmvbqc.supabase.co';
 const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVqaHhsY2FvY2tqeGNxam12YnFjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3NzE4MTQsImV4cCI6MjExMzM0NzgxNH0.ed2S6xJKQSDCKWJQ9ZkBQvLeKUqxUJWefTluk2ALaoQ';
 const $=id=>document.getElementById(id);
+// Diagnóstico de arranque iniciado imediatamente, antes da lógica da aplicação.
+(function earlyStartupDiagnostics(){
+ const set=(id,msg)=>{const el=$('diag'+id);if(el)el.textContent=msg};
+ set('Library','… A verificar biblioteca Supabase');
+ set('Request','○ Formulário a preparar');
+ set('Auth','○ Autenticação ainda não iniciada');
+ set('Session','○ Sessão ainda não recebida');
+ set('App','○ Aplicação ainda não aberta');
+ window.addEventListener('error',function(ev){
+  const msg=(ev.message||'Erro JavaScript')+' · linha '+(ev.lineno||'?');
+  const box=$('diagError');if(box){box.style.display='block';box.textContent='Erro durante o arranque: '+msg.slice(0,350)}
+  set('Library','✕ Erro JavaScript durante o arranque');
+  console.error('Arranque V7:',ev.message,ev.filename,ev.lineno,ev.error);
+ });
+ window.addEventListener('unhandledrejection',function(ev){
+  const reason=ev.reason&&ev.reason.message?ev.reason.message:String(ev.reason||'Erro assíncrono');
+  const box=$('diagError');if(box){box.style.display='block';box.textContent='Erro assíncrono no arranque: '+reason.slice(0,350)}
+  console.error('Arranque V7 rejeição não tratada:',ev.reason);
+ });
+})();
 let client=null,students=[],sessions=[],editingSessionId=null;
 try{
  if(!window.supabase||!window.supabase.createClient)throw new Error('A biblioteca de autenticação não carregou. Verifica a ligação à internet e tenta novamente.');
@@ -390,7 +410,7 @@ $('sessionForm').addEventListener('submit',async e=>{e.preventDefault();if($('cl
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));if(b.dataset.tab!=='home')window.scrollTo({top:0,behavior:'smooth'});renderCustomIcons()}));
 function diagStep(id,msg){const el=$('diag'+id);if(el)el.textContent='✓ '+msg}
 function diagFail(msg){const el=$('diagError');if(el){el.style.display='block';el.textContent='Detalhe: '+String(msg||'Erro sem mensagem').slice(0,350)}}
-diagStep('Library',client?'Biblioteca Supabase carregada':'Biblioteca Supabase indisponível');
+diagStep('Library',client?'Biblioteca Supabase inicializada':'Biblioteca Supabase indisponível');diagStep('Request','Formulário de login preparado');
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('error').style.display='none';$('diagError').style.display='none';$('diagRequest').textContent='… Pedido de login enviado';$('diagAuth').textContent='○ A aguardar autenticação';$('diagSession').textContent='○ Sessão recebida';$('diagApp').textContent='○ Aplicação aberta';$('submit').disabled=true;$('submit').textContent='A autenticar…';$('status').textContent='A contactar o servidor…';try{if(!client)throw new Error('A autenticação não foi inicializada. Atualiza a página e tenta novamente.');localStorage.removeItem('jr_v5_manual_logout');const {data,error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});diagStep('Request','Pedido de login respondido pelo servidor');if(error)throw error;diagStep('Auth','Autenticação confirmada');if(!data.session)throw new Error('O servidor não devolveu uma sessão.');diagStep('Session','Token de sessão recebido (não apresentado)');$('status').textContent='Login validado · a abrir a aplicação…';await showApp();diagStep('App','Aplicação aberta após login')}catch(err){$('error').textContent=err.message||'Falha de autenticação.';$('error').style.display='block';$('status').textContent='Login não concluído';diagFail(err.message||err);console.error('Diagnóstico login V7:',err)}finally{$('submit').disabled=false;$('submit').textContent='Entrar'}});
 
 function handleLogoutClick(e){
