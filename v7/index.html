@@ -178,7 +178,7 @@ button{border-radius:13px;font-weight:650}button.primary{background:#e9a04d;colo
  set('diagApp','○ Aplicação ainda não aberta');
  const form=document.getElementById('loginForm');
  if(form)form.addEventListener('submit',function(){set('diagRequest','… Botão Entrar clicado · formulário submetido');set('diagAuth','○ A aguardar resposta do script de login');},true);
- window.addEventListener('error',function(e){const b=document.getElementById('diagError');if(b){b.style.display='block';b.textContent='Erro JavaScript: '+String(e.message||'erro').slice(0,250)}set('diagLibrary','✕ Erro JavaScript detetado');});
+ window.addEventListener('error',function(e){const b=document.getElementById('diagError');if(b){b.style.display='block';b.textContent='Erro JavaScript: '+String(e.message||'erro').slice(0,250)+' · ficheiro '+String(e.filename||'desconhecido')+' · linha '+String(e.lineno||'?')+' · coluna '+String(e.colno||'?')}set('diagLibrary','✕ Erro JavaScript detetado');});
  window.addEventListener('unhandledrejection',function(e){const b=document.getElementById('diagError');if(b){b.style.display='block';b.textContent='Erro assíncrono: '+String(e.reason&&e.reason.message||e.reason||'erro').slice(0,250)}});
 })();
 </script>
