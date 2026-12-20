@@ -22,7 +22,7 @@
 4. Copiar `js/supabase-config.example.js` para `js/supabase-config.js` (ficheiro local não versionado ou configuração de deployment segura) e preencher URL e chave pública do projeto V8.
 5. Carregar Supabase JS v2 UMD, configuração e `js/supabase-client.js` antes de usar `auth-layer.js` como módulo.
 6. O modo demo é o padrão; o módulo usa Supabase apenas quando o client bootstrap declara `mode: "supabase"` e `ready: true`.
-7. O dashboard `index.html` já chama o repositório Auth para login, restaurar sessão, logout e recuperação de password. O ficheiro de configuração atualmente carregado é o exemplo em modo demo, por isso não autentica contas reais.
+7. O dashboard `index.html` chama o repositório Auth para login com email/password, restaurar sessão, logout e pedir reset de password. Quando o Supabase sinaliza `PASSWORD_RECOVERY`, a interface pede uma nova palavra-passe e chama `updateUser`. O ficheiro de configuração atualmente carregado é o exemplo em modo demo, por isso não autentica contas reais.
 8. Testar com duas contas de treinador: cada conta só pode ver/editar os próprios registos; testar logout, sessão expirada, recuperação de password, erros de rede e exportação/eliminação de dados.
 
 ## Adaptador de dados de alunos
@@ -31,7 +31,7 @@
 - Em Supabase, as operações usam `v8_students`; obtêm o utilizador via Auth e não aceitam `trainer_id` vindo do browser/formulário.
 - O adaptador está preparado em código, mas não testado com backend real. A configuração permanece demo até validação do SQL e RLS.
 
-## Limitações atuais
+## Fluxos Auth implementados no dashboard\n- Login: valida email e palavra-passe através de `signInWithPassword` quando Supabase está configurado.\n- Sessão: consulta sessão inicial e acompanha eventos `SIGNED_IN`/`SIGNED_OUT`.\n- Logout: termina sessão Supabase antes de regressar ao ecrã de login.\n- Recuperação: pede reset por email e, após redirecionamento com evento `PASSWORD_RECOVERY`, solicita nova palavra-passe (mínimo 8 caracteres) e atualiza via Auth.\n- No modo demo, login apenas abre a pré-visualização local; recuperação de palavra-passe não simula envio de email.\n\n## Limitações atuais
 - O scaffold não liga automaticamente os módulos existentes ao Supabase.
 - O login no dashboard V8 atual continua a ser demonstração de interface, não autenticação real.
 - O módulo Auth foi preparado, mas não executado em browser nem validado com projeto remoto.
