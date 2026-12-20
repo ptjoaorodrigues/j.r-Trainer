@@ -1,5 +1,6 @@
 name: Publish isolated V8 preview (preserve V7)
 
+# Re-trigger deployment after repository Pages source was set to GitHub Actions.
 on:
   workflow_dispatch:
   push:
