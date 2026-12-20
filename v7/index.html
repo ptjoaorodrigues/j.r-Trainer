@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#153d32"><title>J.R. Trainer V6 Premium</title>
+<style>
+:root{--green:#153d32;--light:#b8d5bd;--cream:#f7f3e8;--orange:#e89b4c;--ink:#20352c;--muted:#718078;--line:#e1e8df}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);min-height:100vh}
+header{background:var(--green);color:white;padding:22px 18px 24px;border-radius:0 0 25px 25px;text-align:center}.logo{font-size:30px;font-weight:780;letter-spacing:-1px}.logo span{color:var(--light)}header p{margin:4px 0 0;color:#dce9df;font-size:13px}
+main{width:min(650px,calc(100% - 28px));margin:20px auto 40px}.panel{background:white;border-radius:19px;padding:20px;box-shadow:0 8px 26px #153d3210;margin-bottom:16px}
+h1{font-size:23px;margin:0 0 7px}h2{font-size:18px;margin:0 0 14px}p.muted{color:var(--muted);font-size:14px;margin:0 0 18px}
+label{display:block;font-size:13px;font-weight:650;margin:13px 0 6px}input,select{width:100%;padding:12px;border:1px solid #dce4dc;border-radius:11px;font-size:16px;background:#fcfcfa;color:var(--ink)}
+button{border:0;border-radius:11px;padding:13px 15px;font-size:15px;font-weight:700;cursor:pointer;background:var(--green);color:white;margin-top:12px}
+button:disabled{opacity:.6}.error{display:none;margin-top:15px;padding:12px;border-radius:10px;background:#fff0eb;color:#9d3e25;font-size:14px;overflow-wrap:anywhere}.status{margin-top:13px;color:#62766a;font-size:13px;text-align:center}
+#app{display:none}.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}.nav button{margin:0;background:#e4ede3;color:var(--green);padding:11px 5px;font-size:13px}.nav button.active{background:var(--green);color:white}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#eff5ee;border-radius:13px;padding:14px}.stat strong{font-size:24px;display:block}.stat span{font-size:12px;color:var(--muted)}
+.rowitem{border:1px solid var(--line);border-radius:12px;padding:13px;margin:9px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}.rowitem small{display:block;color:var(--muted);margin-top:4px}.rowitem button{margin:0;padding:8px 10px;background:#fff0eb;color:#9d3e25;font-size:12px;width:auto}
+.primary{width:100%;background:var(--orange);color:#29372d}.empty{color:var(--muted);font-size:14px;padding:8px 0}.formgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}.formgrid>div{min-width:0}.formgrid input{display:block;width:100%;min-width:0;max-width:100%;appearance:auto}.formgrid label{margin-top:13px}.formgrid .wide{grid-column:1/-1}@media(max-width:420px){.formgrid{grid-template-columns:1fr;gap:4px}}.section{display:none}.section.active{display:block}.logout{background:#e8eee7;color:var(--green);width:100%}.note{font-size:12px;color:var(--muted);line-height:1.5}.pill{background:#eaf3e9;color:#315b40;padding:4px 8px;border-radius:99px;font-size:11px}
+.student-sessions{border:1px solid var(--line);border-radius:13px;margin:9px 0;background:#fff;overflow:hidden}
+.student-sessions summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px;cursor:pointer;list-style:none}
+.student-sessions summary::-webkit-details-marker{display:none}
+.student-sessions summary:after{content:"⌄";font-size:20px;color:var(--muted);margin-left:auto}
+.student-sessions[open] summary:after{content:"⌃"}
+.session-details{padding:0 10px 8px}
+.session-details .rowitem{margin:7px 0}
+.session-details .rowitem button{padding:8px;font-size:12px}
+
+/* V4 dashboard refresh */
+:root{--green:#123d2e;--light:#c8dfc0;--cream:#f7f2e7;--orange:#e87922;--ink:#17251e;--muted:#758177;--line:#e7e0d4}
+body{background:var(--cream);color:var(--ink)}
+header{position:relative;text-align:left;padding:22px 22px 30px;border-radius:0 0 30px 30px;background:linear-gradient(145deg,#103729,#17543d 70%,#2b684b);overflow:hidden}
+header:after{content:"";position:absolute;right:-60px;bottom:-75px;width:280px;height:150px;border-radius:50%;background:#ffffff0b;transform:rotate(-18deg)}
+.logo{font-size:28px;letter-spacing:-.8px}.logo span{color:var(--orange)}header p{font-size:12px;letter-spacing:.3px}
+main{width:min(980px,calc(100% - 24px));margin:16px auto 34px}
+.panel{background:#fffdf8;border:1px solid #eae3d7;border-radius:22px;padding:18px;box-shadow:0 5px 16px #153d320c;margin-bottom:14px}
+#home .welcome{background:transparent;border:0;box-shadow:none;padding:6px 3px 14px;margin-bottom:2px}
+.welcome h1{font-size:27px;letter-spacing:-.6px}.welcome .muted{margin:5px 0 0}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{position:relative;min-height:110px;border-radius:18px;padding:15px;background:#e4eedb;border:1px solid #d5e4ce}
+.stat:nth-child(2){background:#f8ead8;border-color:#f0dfc8}.stat:nth-child(3){background:#fbe5d2;border-color:#f2d5bb}.stat:nth-child(4){background:#e2edda;border-color:#d4e2ca}
+.stat strong{font-size:29px;letter-spacing:-.7px;color:#15251b}.stat span{font-size:12px;font-weight:650;color:#4e6254}
+.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:14px;align-items:start}
+.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}.panel-heading h2{margin:0;font-size:19px}.text-link{background:transparent;color:var(--orange);padding:5px 0;margin:0;font-size:13px}
+.rowitem{border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 2px;margin:0;align-items:center}.rowitem small{font-size:12px;line-height:1.45}
+.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.quick-link{margin:0;min-height:90px;background:#fffdf8;border:1px solid #e9e1d5;color:var(--green);border-radius:17px;padding:14px 6px;box-shadow:0 4px 10px #153d3209;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;font-size:12px}.quick-link .qicon{font-size:25px;line-height:1;color:var(--green)}.quick-link:active{transform:scale(.98)}
+.info-card{border:1px solid #e9e1d5;background:#fffdf8;border-radius:20px;padding:16px;margin-bottom:12px}.info-card h2{margin:0 0 10px;font-size:17px}.info-card .big{font-size:25px;font-weight:800}.info-card p{font-size:13px;color:var(--muted);margin:7px 0 0}
+.nav{grid-template-columns:repeat(4,1fr);gap:7px}.nav button{border-radius:14px;padding:12px 4px;font-size:12px;background:#e5ecdf}.nav button.active{background:var(--green);color:white}
+@media(min-width:650px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:620px){.dashboard-grid{grid-template-columns:1fr}.quick-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.quick-link{min-height:82px;padding:10px 3px;font-size:11px}.panel{padding:16px}.welcome h1{font-size:25px}}
+/* Reference-mockup dashboard refinements */
+:root{--green:#06432f;--light:#d5e5c7;--cream:#f8f3e8;--orange:#e87922;--ink:#151d18;--muted:#69766c;--line:#e6dfd1}body{background:var(--cream);padding-bottom:90px}header{min-height:230px;padding:22px 20px 30px;text-align:left;border-radius:0 0 34px 34px;background:linear-gradient(165deg,#063b2a 0%,#06432f 68%,#205d40 69%,#7da66e 100%);position:relative;overflow:hidden}.brandline{display:flex;justify-content:space-between;align-items:center}.logo{font-size:32px;letter-spacing:-.8px}.logo span{color:var(--orange)}.header-actions{display:flex;align-items:center;gap:14px}.bell{font-size:25px;position:relative}.bell i{position:absolute;width:9px;height:9px;background:var(--orange);border-radius:50%;right:-2px;top:0}.avatar{width:48px;height:48px;border-radius:50%;background:#d5e5c7;color:#06432f;display:grid;place-items:center;font-weight:800;border:2px solid #f4e9d7}header p{font-size:12px;letter-spacing:.3px}main{width:min(1200px,calc(100% - 24px));margin:-15px auto 35px;position:relative}#home .welcome{background:transparent;border:0;box-shadow:none;padding:0 5px 16px;margin:0;color:white;position:absolute;top:-135px;left:0;right:0}#home .welcome h1{font-size:27px;color:white;margin:0 0 6px}#home .welcome .muted{color:#f0f5ef;font-size:15px;margin:0}#home>.panel:nth-of-type(2){padding:14px;background:#fffdf7;border-radius:25px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.stat{min-height:130px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;border-radius:18px;padding:12px 8px;background:#d8e6cc;border:0}.stat:before{font-size:25px;line-height:1.2;color:#14563b;font-weight:700}.stat:nth-child(1):before{content:"♧"}.stat:nth-child(2){background:#f6ead7}.stat:nth-child(2):before{content:"▦";color:var(--orange)}.stat:nth-child(3){background:#f8e4cf}.stat:nth-child(3):before{content:"▤";color:var(--orange)}.stat:nth-child(4){background:#d8e6cc}.stat:nth-child(4):before{content:"▤"}.stat strong{font-size:28px}.stat span{font-size:13px;color:#18251c}.dashboard-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:14px;margin-top:14px}.panel-heading h2{font-size:21px}.panel-heading .text-link{color:#c45d14;font-size:14px}#todaySessions .rowitem{display:grid;grid-template-columns:76px 1fr auto;gap:12px;padding:12px 2px}.time-block{background:#e2ebd6;border-left:5px solid #28754c;border-radius:9px;padding:9px 5px;text-align:center;font-weight:750;color:#183d2c}.quick-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.quick-link{min-height:112px;background:#fbf6ec;border-radius:19px;border:1px solid #e8dfd1;box-shadow:0 4px 8px #0000000a;font-size:14px;gap:10px}.quick-link .qicon{font-size:30px;color:#06432f}.info-card{background:#fffdf7;border-radius:22px;border:1px solid #e8dfd1;box-shadow:0 4px 10px #00000008;padding:18px;margin-bottom:14px}.info-card h2{font-size:19px}.info-card .big{font-size:30px;color:#10271b}.info-card p{line-height:1.5}#app>.nav{position:fixed;z-index:20;bottom:0;left:0;right:0;margin:0;padding:9px 8px calc(9px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);background:#06432f;border-radius:23px 23px 0 0;box-shadow:0 -4px 18px #00000016}#app>.nav button{background:transparent;color:#f6f3e8;border-radius:12px;padding:8px 3px;font-size:12px;margin:0;display:flex;flex-direction:column;align-items:center;gap:4px}#app>.nav button:before{font-size:22px;line-height:1.1}#app>.nav button[data-tab="home"]:before{content:"⌂"}#app>.nav button[data-tab="students"]:before{content:"♧"}#app>.nav button[data-tab="agenda"]:before{content:"▦"}#app>.nav button[data-tab="markings"]:before{content:"▣"}#app>.nav button.active{color:#f2a13d;background:#ffffff0b}#app>.nav button.active:after{content:"";height:4px;width:40px;background:#e87922;border-radius:4px;position:absolute;bottom:3px}@media(max-width:680px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{min-height:115px}.dashboard-grid{grid-template-columns:1fr}.quick-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.quick-link{min-height:94px;font-size:11px;padding:9px 3px}.quick-link .qicon{font-size:26px}#todaySessions .rowitem{grid-template-columns:65px 1fr;gap:8px}}@media(min-width:681px){#app>.nav{position:sticky;top:10px;left:auto;right:auto;bottom:auto;border-radius:18px;margin-bottom:15px;padding:8px;grid-template-columns:repeat(4,1fr)}body{padding-bottom:0}}
+/* Phase 1 — Premium dashboard with live local data */
+.welcome{padding:10px 4px 18px!important}.welcome h1{font-size:27px!important;color:var(--ink);letter-spacing:-.7px}.welcome .muted{font-size:14px}.metrics-panel{padding:14px!important}.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.stat{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:130px;padding:14px 8px;border:0;border-radius:18px;background:#dce9d2}.stat:nth-child(2){background:#f5e9d7}.stat:nth-child(3){background:#f7e2cf}.stat:nth-child(4){background:#e2eadb}.metric-icon{font-size:25px;color:var(--green);margin-bottom:5px}.stat strong{font-size:29px;line-height:1.15}.stat span:last-child{font-size:12px;font-weight:650;color:#4b6252;margin-top:6px}.dashboard-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr)}.info-card .big{font-size:21px;line-height:1.35}.info-card p{color:var(--muted)}.quick-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.quick-link{min-height:105px;font-size:13px}.quick-link .qicon{font-size:28px}.rowitem .time-block{min-width:65px;background:#e1ead7;border-left:4px solid #28754c;border-radius:8px;padding:8px 5px;text-align:center;font-weight:750}.dashboard-session{display:grid;grid-template-columns:68px minmax(0,1fr) auto;align-items:center;gap:10px;border-top:1px solid var(--line);padding:12px 0}.dashboard-session .details strong{display:block;font-size:14px}.dashboard-session .details small{display:block;color:var(--muted);font-size:12px;margin-top:4px}.dashboard-session .type{font-size:10px;background:#edf3e9;color:#315b40;border-radius:99px;padding:5px 7px}@media(max-width:620px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{min-height:112px}.dashboard-grid{grid-template-columns:1fr}.quick-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.quick-link{min-height:90px;font-size:11px;padding:9px 3px}.quick-link .qicon{font-size:25px}.dashboard-session{grid-template-columns:60px minmax(0,1fr)}.dashboard-session .type{grid-column:2;justify-self:start}}
+
+/* Phase 2 — Lucide line icons + responsive navigation */
+.nav{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px;background:#fffdf8;border:1px solid #e8e1d6;border-radius:18px;box-shadow:0 5px 16px #153d320c;margin:0 0 16px}.nav button{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:9px;min-width:0;flex:1;margin:0;padding:12px 10px;border-radius:13px;background:transparent;color:#486052;font-size:13px;font-weight:650;transition:background .18s,color .18s}.nav button.active{background:var(--green);color:white;box-shadow:0 3px 8px #153d3220}.nav button i,.nav button svg{width:19px;height:19px;stroke-width:1.8}.metric-icon{display:flex;align-items:center;justify-content:center}.metric-icon svg{width:26px;height:26px;stroke-width:1.8}.quick-link .qicon{display:flex;align-items:center;justify-content:center}.quick-link .qicon svg{width:29px;height:29px;stroke-width:1.8}.text-link{display:inline-flex;align-items:center;gap:6px}.text-link svg{width:16px;height:16px}.rowitem button{display:inline-flex;align-items:center;gap:6px}.rowitem button svg{width:15px;height:15px}.logout{display:flex;align-items:center;justify-content:center;gap:9px}.logout svg{width:18px;height:18px}
+@media(max-width:620px){body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}.nav{position:fixed;z-index:30;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin:0;padding:8px 5px;background:#103d2d;border:1px solid #285843;border-radius:20px;box-shadow:0 7px 25px #102f2360}.nav button{flex-direction:column;gap:4px;padding:8px 2px;background:transparent;color:#e4eee5;border-radius:12px;font-size:10px;line-height:1.1}.nav button.active{background:#ffffff12;color:#f2a04b;box-shadow:none}.nav button i,.nav button svg{width:22px;height:22px}.nav button.active:after{display:none}}
+@media(min-width:621px){.nav{position:sticky;top:10px;z-index:20}}
+
+/* Icon consistency fix: custom inline SVGs only; disable legacy symbol glyphs */
+.stat:before,#app>.nav button:before{content:none!important;display:none!important}.metric-icon{font-size:0!important}.quick-link .qicon{font-size:0!important}.bell{font-size:0!important}.bell:before{content:none!important}.nav button{position:relative}.nav button svg{display:block;flex:0 0 auto;width:23px;height:23px;stroke-width:1.75}.metric-icon svg{width:27px;height:27px;stroke-width:1.85}.quick-link .qicon svg{width:29px;height:29px;stroke-width:1.85}.bell svg{width:25px;height:25px;stroke:currentColor;fill:none}.nav button.active:after{pointer-events:none}
+
+/* Calm premium rebrand: restrained custom icons, soft surfaces, low visual noise */
+:root{--green:#174634;--light:#dce8d5;--cream:#f6f3eb;--orange:#c98243;--ink:#24332a;--muted:#7b867d;--line:#e7e5dc}
+body{background:var(--cream);color:var(--ink)}header{background:#174634;color:#f8f7f1}header:after{opacity:.45}.logo{font-weight:700;letter-spacing:-1px}.logo span{color:#d18b50}
+.panel,.info-card{box-shadow:0 2px 12px rgba(30,55,40,.045);border-color:#e8e5dc;background:#fffefa}.stat{border:1px solid rgba(30,55,40,.035);box-shadow:none}.stat strong{font-weight:650}.stat span{font-weight:500!important;color:#66746a!important}
+.metric-icon,.quick-link .qicon{color:#426c55}.metric-icon svg{width:23px;height:23px;stroke-width:1.55}.quick-link .qicon svg{width:25px;height:25px;stroke-width:1.55}.quick-link{box-shadow:none;border-color:#e9e5db;background:#fffefa;color:#344a3b;font-weight:550}.quick-link:active{transform:none;background:#f1f3eb}
+#app>.nav{background:#174634;box-shadow:0 -2px 12px rgba(22,52,37,.08);border:0;border-radius:20px 20px 0 0}#app>.nav button{color:#e6eee6;font-weight:500;font-size:11px}#app>.nav button svg{width:21px;height:21px;stroke-width:1.55}#app>.nav button.active{color:#e0b07b;background:rgba(255,255,255,.07)}#app>.nav button.active:after{height:2px;width:25px;background:#d18b50}
+.bell{display:inline-flex;position:relative;font-size:0;width:28px;height:28px;color:#f5f4eb}.bell svg{width:25px;height:25px;stroke-width:1.5}.bell-dot{position:absolute;right:1px;top:1px;width:7px;height:7px;border-radius:50%;background:#d18b50}
+.text-link{color:#b9763e;font-weight:550}.rowitem{border-color:#efede6}.time-block{border-left-width:3px;font-weight:600}.info-card .big{font-weight:650}
+@media(max-width:620px){.quick-link{min-height:84px;font-size:10px}.quick-link .qicon svg{width:23px;height:23px}.stat{min-height:108px}}
+
+/* Phase 3 — weekly agenda calendar, clean and responsive */
+.week-calendar-panel{padding:18px!important}.week-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.week-toolbar h1{font-size:22px;margin:0}.week-toolbar .muted{margin:5px 0 0}.week-arrows{display:flex;align-items:center;gap:5px}.week-arrows button{margin:0;padding:8px 11px;background:#edf2e9;color:#315b43;border-radius:10px;font-size:13px;font-weight:550}.week-arrows button:first-child,.week-arrows button:last-child{font-size:20px;padding:5px 11px}.calendar-filters{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}.calendar-filters select{font-size:13px;padding:10px;border-radius:10px}.week-calendar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.calendar-day{min-width:0;background:#f8f7f1;border:1px solid #e8e7de;border-radius:13px;padding:10px 7px;min-height:100px}.calendar-day.today{border-color:#b7cfb6;background:#f1f5ed}.calendar-day-head{display:flex;flex-direction:column;gap:3px;padding-bottom:8px;margin-bottom:7px;border-bottom:1px solid #e4e5dc}.calendar-day-head b{font-size:12px;color:#405548}.calendar-day-head span{font-size:17px;font-weight:650;color:#24382c}.calendar-event{display:block;width:100%;margin:6px 0 0;padding:8px 7px;text-align:left;background:#e1ead9;color:#294c37;border-radius:9px;border-left:3px solid #62886a;font-size:11px;font-weight:550;line-height:1.35}.calendar-event .event-time{display:block;font-size:12px;font-weight:700;margin-bottom:3px}.calendar-event .event-name{display:block;overflow-wrap:anywhere}.calendar-event .event-meta{display:block;font-size:10px;opacity:.78;margin-top:3px}.calendar-event.location-pn{background:#e2ebdc;border-color:#54815e;color:#31553a}.calendar-event.location-mp{background:#f4e8d8;border-color:#c58b54;color:#81572f}.calendar-event.location-outdoor{background:#e1ece8;border-color:#719b8d;color:#355e53}.calendar-event.location-private{background:#eee7f0;border-color:#a28aab;color:#66516f}.calendar-event.location-other{background:#e8e9ee;border-color:#8c91a5;color:#50566b}.calendar-event.location-online{background:#e4edf4;border-color:#7c9db8;color:#456780}.calendar-empty{font-size:11px;color:#b1b8ae;text-align:center;padding:9px 0}.calendar-add{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#edf3e9;color:#315b43;font-size:14px;font-weight:600;margin-top:14px}.calendar-add span{font-size:20px;color:#b9763e}@media(max-width:680px){.week-calendar{grid-template-columns:repeat(6,minmax(105px,1fr));overflow-x:auto;padding-bottom:7px}.calendar-day{min-height:125px}.week-toolbar{align-items:flex-start;flex-direction:column}.week-arrows{width:100%;justify-content:flex-end}.calendar-filters{grid-template-columns:1fr}.week-calendar-panel{padding:15px!important}}
+
+/* Phase 3.1: day/week/month agenda views, Monday through Sunday */
+.view-switch{display:flex;gap:4px;padding:4px;background:#eeefe8;border-radius:12px;margin:12px 0 15px}.view-switch button{flex:1;margin:0;padding:9px 5px;background:transparent;color:#5d6e61;border-radius:9px;font-size:13px;font-weight:550}.view-switch button.active{background:#174634;color:#f7f5ec;box-shadow:0 2px 6px #173e2c18}.week-calendar{grid-template-columns:repeat(7,minmax(0,1fr))}.month-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.month-day{min-height:60px;border:1px solid #e8e7de;background:#faf9f4;border-radius:9px;padding:7px 4px;text-align:center;color:#435447;font-size:12px}.month-day.outside{opacity:.35}.month-day.today{border-color:#9bb99a;background:#edf3e8}.month-day.selected{background:#174634;color:#fff;border-color:#174634}.month-day .dots{display:flex;justify-content:center;gap:3px;margin-top:6px}.month-day .dots i{width:5px;height:5px;border-radius:50%;background:#c98243}.month-day.selected .dots i{background:#e5b582}.month-weekday{font-size:10px;text-align:center;color:#879187;padding:5px 0}.day-list{display:grid;gap:8px}.day-list .calendar-event{font-size:13px;padding:12px}.day-list .event-time{font-size:14px}.day-list .event-meta{font-size:11px}@media(max-width:680px){.week-calendar{grid-template-columns:repeat(7,minmax(92px,1fr));overflow-x:auto}.calendar-day{min-height:125px}.month-day{min-height:48px;font-size:11px;padding:6px 2px}.month-calendar{gap:3px}}
+
+/* Phase 3.2 — agenda semanal legível e navegação móvel fixa */
+.week-calendar{grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.calendar-day{padding:9px 6px;min-height:110px}
+.calendar-day-head b{font-size:11px}
+.calendar-event{padding:7px 5px;font-size:10px;overflow-wrap:anywhere}
+.calendar-event .event-time{font-size:11px}
+.calendar-event .event-meta{font-size:9px}
+@media(max-width:680px){
+ body{padding-bottom:86px}
+ #app>.nav{position:fixed;z-index:1000;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));margin:0;padding:8px 6px;gap:3px;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border:1px solid #e1e8df;border-radius:20px;box-shadow:0 8px 28px #153d3224}
+ #app>.nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px 3px;border-radius:13px;background:transparent;color:#718078;font-size:10px;font-weight:600}
+ #app>.nav button i{display:flex;align-items:center;justify-content:center;width:22px;height:22px}
+ #app>.nav button.active{background:#e8f0e5;color:#153d32}
+ .week-calendar{display:flex;overflow-x:auto;gap:9px;padding:2px 1px 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+ .calendar-day{flex:0 0 145px;scroll-snap-align:start;min-height:145px;padding:12px 9px}
+ .calendar-day-head{flex-direction:row;align-items:center;justify-content:space-between}
+ .calendar-day-head b{font-size:12px}
+ .calendar-day-head span{font-size:18px}
+ .calendar-event{font-size:11px;padding:9px 7px}
+ .calendar-event .event-time{font-size:12px}
+ .calendar-event .event-meta{font-size:10px}
+}
+
+/* Phase 4 — perfis individuais e histórico do aluno */
+.student-card{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:15px;margin:9px 0;background:#fbfcf8;cursor:pointer}
+.student-avatar{width:54px;height:54px;flex:0 0 54px;border-radius:16px;background:#e1ebdf;color:var(--green);display:flex;align-items:center;justify-content:center;font-weight:750;font-size:19px;overflow:hidden}
+.student-avatar img{width:100%;height:100%;object-fit:cover}.student-card-main{flex:1;min-width:0}.student-card-main strong{display:block}.student-card-main small{display:block;color:var(--muted);font-size:12px;margin-top:4px}.student-card .open-profile{background:#e8f0e5;color:var(--green);padding:9px 11px;margin:0;font-size:12px}
+.profile-head{display:flex;gap:14px;align-items:center;margin-bottom:16px}.profile-head .student-avatar{width:74px;height:74px;flex-basis:74px;border-radius:20px;font-size:25px}.profile-head h1{margin:0}.profile-head p{margin:5px 0;color:var(--muted);font-size:13px}.profile-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}.profile-metric{background:#eef4eb;border-radius:13px;padding:13px}.profile-metric strong{display:block;font-size:22px}.profile-metric span{font-size:11px;color:#62766a}.profile-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.profile-actions button{margin:0}.profile-history{border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}.profile-history small{display:block;color:var(--muted);margin-top:5px}.profile-back{background:#edf2e9;color:var(--green);margin:0 0 14px}.profile-section-title{margin:18px 0 10px;font-size:16px}
+.photo-action{display:block;width:100%;margin:8px 0;background:#e8f0e5;color:var(--green)}#profilePhotoFile{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.gallery-upload-button{display:inline-flex;align-items:center;justify-content:center;width:auto;padding:9px 16px;margin:8px 0 12px;border:1px solid var(--line);border-radius:10px;background:#e8f0e5;color:var(--green);font-size:14px;font-weight:650;cursor:pointer}
+ .student-search-wrap{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 14px;margin:12px 0 16px;color:var(--muted)}.student-search-wrap span{font-size:22px}.student-search-wrap input{border:0;background:transparent;box-shadow:none;padding:13px 0;margin:0;min-width:0;flex:1}.student-search-wrap input:focus{outline:none;box-shadow:none} /* Fase 6 — Identidade visual premium J.R. Trainer (V5) */
+:root{--green:#123d32;--light:#b9d4bf;--cream:#f7f4eb;--orange:#e7a052;--ink:#20352c;--muted:#758078;--line:#e6e5d9}
+body{background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif}
+header{background:linear-gradient(145deg,#123d32 0%,#174b3a 75%,#2b6049 100%);min-height:205px;border-radius:0 0 30px 30px;box-shadow:0 8px 24px #123d3212}
+.logo{font-weight:780;letter-spacing:-1px}.logo span{color:var(--orange)}main{width:min(1120px,calc(100% - 28px));margin:-12px auto 34px}
+.panel,.info-card{background:#fffefa;border:1px solid #e8e5d9;border-radius:23px;box-shadow:0 5px 18px #123d3209}
+#home .welcome{color:var(--ink);padding:10px 5px 17px!important;position:relative;top:auto;left:auto;right:auto}#home .welcome h1{color:var(--ink);font-size:clamp(24px,3vw,30px)}#home .welcome .muted{color:var(--muted)}
+.metrics-panel{background:#fffefa!important;padding:15px!important;border-radius:25px}.stat{background:#dce9df!important;border:1px solid #d0e0d4!important;border-radius:19px;min-height:126px}.stat:nth-child(2){background:#f8f1e5!important;border-color:#eee3d1!important}.stat:nth-child(3){background:#f6e5d3!important;border-color:#edd7bd!important}.stat:nth-child(4){background:#e8eee4!important;border-color:#dce5d8!important}.stat strong{color:var(--green)}.stat span:last-child{color:#53665a}
+.quick-link{background:#fffefa;border:1px solid #e8e5d9;border-radius:19px;color:var(--green);box-shadow:0 4px 12px #123d3208;transition:transform .15s,box-shadow .15s}.quick-link .qicon{color:var(--green)}.quick-link:active{transform:scale(.97)}.info-card{padding:19px}.info-card h2,.panel-heading h2{color:var(--green)}.primary,button.primary{background:var(--orange);color:#26372d;border-radius:14px}input,select{border:1px solid #e2e4d9;background:#fffefa;border-radius:13px}
+#app>.nav{background:#fffefa;border:1px solid #e8e5d9;border-radius:24px 24px 0 0;box-shadow:0 -5px 20px #123d3210}#app>.nav button{color:#66776d;border-radius:15px}#app>.nav button.active{background:#e5eee5;color:var(--green)}#app>.nav button.active:after{background:var(--orange)}.rowitem{border-color:#ece9df}.time-block{background:#e3eee4;border-left-color:var(--green);color:var(--green)}
+@media(max-width:680px){main{width:calc(100% - 20px)}.panel{padding:16px;border-radius:21px}.stat{min-height:112px}.quick-link{border-radius:16px}}
+
+/* Fase 6 — acabamento premium: paleta 70/20/10, sem alterar funcionalidades */
+:root{--green:#123d32;--light:#b9d4bf;--cream:#f7f4eb;--orange:#e7a052;--ink:#20352c;--muted:#758078;--line:#e6e5d9}
+html{background:var(--cream)}body{background:var(--cream);color:var(--ink)}
+header{min-height:0;padding:24px 18px 30px;border-radius:0 0 26px 26px;box-shadow:0 6px 20px #123d3210}
+main{margin:18px auto 34px}
+.panel,.info-card,.metrics-panel{background:#fffefa;border-color:#ebe8dd;box-shadow:0 5px 20px #123d3208}
+.panel{border-radius:22px}
+button,.btn{font-weight:650;letter-spacing:.1px;border-radius:13px;transition:transform .12s,filter .12s,box-shadow .12s}
+button:active,.btn:active{transform:scale(.98)}
+button:not(.primary):not(.active){border:1px solid #e6e8df}
+.primary,button.primary{background:var(--orange);color:#26372d;border:0;box-shadow:0 3px 8px #e7a05220}
+input,select,textarea{background:#fffefa;border:1px solid #e3e5da;border-radius:13px;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#9bbba4;box-shadow:0 0 0 3px #b9d4bf35}
+.student-card,.profile-history,.rowitem{background:#fffefa;border-color:#e9e7dd;border-radius:16px}
+.student-avatar{background:#e5eee5;color:var(--green)}
+.profile-metric{background:#e8eee4;border:1px solid #dce5d8}
+.profile-metric:nth-child(2){background:#f8f1e5;border-color:#eee3d1}
+.profile-metric:nth-child(3){background:#f6e5d3;border-color:#edd7bd}
+.profile-metric:nth-child(4){background:#e8eee4;border-color:#dce5d8}
+.time-block{border-radius:12px}
+#app>.nav{background:#fffefa;border-color:#ebe8dd;backdrop-filter:blur(12px)}
+#app>.nav button.active{background:#e5eee5;color:var(--green)}
+@media(max-width:680px){header{padding:21px 16px 27px;border-radius:0 0 23px 23px}main{width:calc(100% - 20px);margin:14px auto 28px}.panel{padding:16px}.metrics-panel{padding:13px!important}}
+
+/* FASE 6 — V6 PREMIUM VISUAL REFRESH (preserves V5 features and logic) */
+:root{--green:#174634;--light:#b8d7c2;--cream:#f5f2e8;--orange:#e9a04d;--ink:#24332a;--muted:#758078;--line:#e6e5dc}
+html{background:#fff}body{background:linear-gradient(180deg,#fff 0%,#fff 42%,var(--cream) 100%);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;letter-spacing:-.12px}
+header{background:linear-gradient(135deg,#123b2d 0%,#174634 76%,#245641 100%);border-radius:0 0 28px 28px;padding:22px 22px 28px;box-shadow:0 8px 26px rgba(23,70,52,.10)}
+.logo{font-size:30px;font-weight:750;letter-spacing:-1.1px}.logo span{color:var(--orange)}header p{color:#d9e7dc}
+main{width:min(1120px,calc(100% - 28px));margin:18px auto 36px}
+.panel,.info-card{background:#fff;border:1px solid #e9e7df;border-radius:22px;box-shadow:0 4px 18px rgba(31,53,40,.045);padding:20px;margin-bottom:15px}
+.welcome h1{font-size:28px!important;font-weight:720;letter-spacing:-.85px;color:var(--ink)!important}.welcome .muted{color:var(--muted)!important}
+.stat{background:#f4f6ef!important;border:1px solid #e9eee4!important;border-radius:19px;min-height:120px}.stat:nth-child(2){background:#fbf4e9!important;border-color:#f1e7d5!important}.stat:nth-child(3){background:#f9f0e5!important;border-color:#efe4d5!important}.stat:nth-child(4){background:#edf4ed!important;border-color:#e1ebe0!important}.stat strong{color:#173e2e;font-size:30px;font-weight:730}.stat span{color:#69786c!important}
+.quick-link{background:#fff;border:1px solid #e9e7df;border-radius:18px;box-shadow:0 3px 12px rgba(31,53,40,.035);color:#294637;transition:background .15s}.quick-link .qicon{color:#35634a}.quick-link:active{background:#f2f5ee;transform:scale(.985)}
+.nav{background:#fff;border:1px solid #e8e7df;border-radius:18px;box-shadow:0 4px 15px rgba(31,53,40,.06)}.nav button{color:#617166}.nav button.active{background:#174634;color:#fff;box-shadow:0 3px 10px rgba(23,70,52,.16)}
+@media(max-width:620px){#app>.nav{background:#174634;border:1px solid #285843;border-radius:22px 22px 0 0;box-shadow:0 -4px 18px rgba(23,70,52,.12)}#app>.nav button{color:#e5eee7}#app>.nav button.active{color:#e9a04d;background:rgba(255,255,255,.08)}.panel,.info-card{padding:17px;border-radius:20px}.stat{min-height:108px}}
+input,select,textarea{background:#fff;border-color:#e4e6de;border-radius:12px}input:focus,select:focus,textarea:focus{outline:2px solid #b8d7c2;outline-offset:1px}
+button{border-radius:13px;font-weight:650}button.primary{background:#e9a04d;color:#26382d}.pill{background:#eaf2e9;color:#315b43}
+</style>
+</head>
+<body>
+<header><div class="brandline"><div class="logo">j<span>•</span>r Trainer</div><div class="header-actions"><span class="bell"><i data-icon="bell"></i><b class="bell-dot"></b></span><span class="avatar">JR</span></div></div><p>Gestão de Personal Training · V4</p></header>
+<main>
+<section class="panel" id="login">
+<h1>Bem-vindo</h1><p class="muted">Entra na tua área de treinador.</p>
+<form id="loginForm"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required>
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+<button id="submit" type="submit" style="width:100%">Entrar</button></form>
+<div class="error" id="error" role="alert"></div><div class="status" id="status">J.R. Trainer V4</div>
+</section>
+<section id="app">
+<nav class="nav" aria-label="Navegação principal"><button class="active" data-tab="home"><i data-icon="home"></i><span>Início</span></button><button data-tab="students"><i data-icon="users"></i><span>Alunos</span></button><button data-tab="agenda"><i data-icon="calendar"></i><span>Agenda</span></button><button data-tab="markings"><i data-icon="calendar-clock"></i><span>Marcações</span></button></nav>
+<section class="section active" id="home">
+<div class="panel welcome"><h1 id="greeting">Bom dia, João! 👋</h1><p class="muted" id="todayLabel">Resumo do dia</p></div>
+<div class="panel metrics-panel"><div class="stats">
+<div class="stat"><span class="metric-icon"><i data-icon="users"></i></span><strong id="studentCount">0</strong><span>Alunos ativos</span></div>
+<div class="stat"><span class="metric-icon"><i data-icon="calendar-check"></i></span><strong id="todaySessionCount">0</strong><span>Treinos hoje</span></div>
+<div class="stat"><span class="metric-icon"><i data-icon="list-check"></i></span><strong id="sessionCount">0</strong><span>Sessões registadas</span></div>
+<div class="stat"><span class="metric-icon"><i data-icon="clock"></i></span><strong id="upcomingCount">0</strong><span>Próximas sessões</span></div>
+</div></div>
+<div class="dashboard-grid"><div class="panel"><div class="panel-heading"><h2>Agenda de Hoje</h2><button class="text-link" type="button" data-tab="agenda">Ver agenda →</button></div><div id="todaySessions" class="empty">Ainda não existem sessões para hoje.</div></div><div><div class="info-card"><h2>Próximo treino</h2><div id="nextSessionHighlight" class="big">Sem sessões futuras</div><p id="nextSessionMeta">As próximas marcações aparecem aqui.</p></div><div class="info-card"><h2>Resumo da agenda</h2><div class="big" id="weekSessionCount">0</div><p>sessões esta semana</p><p id="weekRange"></p></div></div></div>
+<div class="panel"><div class="panel-heading"><h2>Acesso Rápido</h2></div><div class="quick-grid">
+<button class="quick-link" type="button" data-tab="students"><span class="qicon"><i data-icon="users"></i></span>Alunos</button>
+<button class="quick-link" type="button" data-tab="agenda"><span class="qicon"><i data-icon="calendar"></i></span>Agenda</button>
+<button class="quick-link" type="button" data-tab="markings"><span class="qicon"><i data-icon="calendar-clock"></i></span>Marcações semanais</button>
+<button class="quick-link" type="button" data-tab="agenda"><span class="qicon"><i data-icon="calendar-plus"></i></span>Marcar sessão</button>
+</div></div>
+<div class="panel"><div class="panel-heading"><h2>Próximas sessões</h2><button class="text-link" type="button" data-tab="agenda">Abrir agenda →</button></div><div id="nextSessions" class="empty">Ainda não existem sessões marcadas.</div></div>
+
+</section><section class="section" id="students">
+<div class="panel"><h1>Alunos</h1><p class="muted">Cria e gere a tua lista de alunos.</p>
+<form id="studentForm"><label>Nome completo</label><input id="studentName" required placeholder="Nome do aluno"><label>Contacto telefónico</label><input id="studentPhone" type="tel" placeholder="9xx xxx xxx"><label>Email (opcional)</label><input id="studentEmail" type="email" placeholder="email@exemplo.pt"><button class="primary" type="submit">＋ Adicionar aluno</button></form></div>
+<div class="panel"><h2>Lista de alunos</h2><div class="student-search-wrap"><span aria-hidden="true">⌕</span><input id="studentSearch" type="search" placeholder="Pesquisar aluno pelo nome…" autocomplete="off"></div><div id="studentList" class="empty">Ainda não adicionaste alunos.</div><p id="studentSearchEmpty" class="empty" style="display:none">Nenhum aluno encontrado.</p></div><div id="studentProfile" class="student-profile" style="display:none"></div>
+</section>
+<section class="section" id="agenda">
+<div class="panel week-calendar-panel">
+<div class="week-toolbar"><div><h1>Agenda semanal</h1><p class="muted" id="calendarRange">Semana atual</p></div><div class="week-arrows"><button type="button" id="weekPrev" aria-label="Semana anterior">‹</button><button type="button" id="weekToday">Hoje</button><button type="button" id="weekNext" aria-label="Semana seguinte">›</button></div></div>
+<div class="calendar-filters"><select id="calendarType"><option value="all">Todos os treinos</option><option value="individual">Individual</option><option value="duo">PT Duo</option></select><select id="calendarLocation"><option value="all">Todos os locais</option><option>VivaGym Parque das Nações</option><option>VivaGym Marquês de Pombal</option><option>Outdoor</option><option>Condomínio</option><option>Outro</option><option>On-line</option></select></div>
+<div class="view-switch" role="group" aria-label="Vista da agenda"><button type="button" data-calendar-view="day">Dia</button><button type="button" data-calendar-view="week" class="active">Semana</button><button type="button" data-calendar-view="month">Mês</button></div><div id="weekCalendar" aria-live="polite"></div>
+<button type="button" class="calendar-add" id="calendarAdd"><span>＋</span> Adicionar sessão</button>
+</div><div class="panel"><h1>Agenda</h1><p class="muted">Marca sessões individuais ou PT Duo.</p>
+<form id="sessionForm"><label>Quantidade de sessões a marcar</label><select id="batchCount"><option value="1">1 sessão</option><option value="2">2 sessões</option><option value="3">3 sessões</option><option value="4">4 sessões</option><option value="5">5 sessões</option></select><p class="note">Seleciona primeiro quantas sessões queres marcar. Depois preenche a data, hora e local da sessão 1 e, se escolheres mais sessões, os dados das sessões seguintes.</p>
+<label>Aluno 1</label><select id="client1" required><option value="">Selecionar aluno</option></select><label>Aluno 2 (opcional · PT Duo)</label><select id="client2"><option value="">Sem segundo aluno</option></select><div class="formgrid"><div><label>Data da sessão 1</label><input id="sessionDate" type="date" required style="width:100%;min-width:0"></div><div><label>Hora da sessão 1</label><input id="sessionTime" type="time" required style="width:100%;min-width:0"></div></div><div id="batchExtra"></div>
+<label>Duração</label><select id="duration"><option>30 minutos</option><option selected>45 minutos</option><option>60 minutos</option><option>90 minutos</option></select>
+<label>Local da sessão 1</label><select id="location"><option>VivaGym Parque das Nações</option><option>VivaGym Marquês de Pombal</option><option>Outdoor</option><option>Condomínio</option><option>Outro</option><option>On-line</option></select>
+<label>Link do grupo WhatsApp (opcional)</label><input id="groupLink" type="url" placeholder="https://chat.whatsapp.com/…"><p class="note">Para sessões Duo, guarda aqui o convite/link do grupo. Ao preparar a mensagem, o link abre o grupo e o texto é copiado para colares no chat.</p>
+<button class="primary" id="sessionSubmit" type="submit">＋ Marcar sessão</button><button type="button" id="cancelEdit" style="display:none;width:100%;background:#e8eee7;color:var(--green)">Cancelar edição</button></form></div>
+<div class="panel"><h2>Sessões marcadas</h2><div id="sessionList" class="empty">Ainda não existem sessões.</div></div>
+</section>
+<section class="section" id="markings">
+<div class="panel"><h1>Marcações semanais</h1><p class="muted">Prepara a proposta de horários para a semana seguinte, em qualquer dia. Escolhe uma data dentro da semana que queres organizar.</p>
+<label>Semana a preparar (escolhe uma data dessa semana)</label><input id="markWeek" type="date">
+<button class="primary" id="loadMarkings" type="button">Ver horários da semana</button><div id="markingResults" class="empty">Escolhe a semana e carrega em “Ver horários da semana”.</div></div>
+<div class="panel"><p class="note">Cada aluno recebe apenas os seus próprios horários numa mensagem personalizada. Para PT Duo, a mensagem é conjunta e podes abrir o link do grupo WhatsApp guardado na sessão. A aplicação prepara o texto; tu confirmas e envias no WhatsApp.</p></div>
+</section>
+<div class="panel"><button class="logout" id="logout">Terminar sessão</button></div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://xfydklqnjvetunhjngff.supabase.co';
+const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhmeWRrbHFuanZldHVuaGpuZ2ZmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1NDMxNzUsImV4cCI6MjExMzExOTE3NX0.dwaAOqZv7kXfrrvETwciyDLJnxK2mX6X_2GupvyBUwc';
+const $=id=>document.getElementById(id);
+let client=null,students=[],sessions=[],editingSessionId=null;
+try{
+ if(!window.supabase||!window.supabase.createClient)throw new Error('A biblioteca de autenticação não carregou. Verifica a ligação à internet e tenta novamente.');
+ client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ try{const rawStudents=JSON.parse(localStorage.getItem('jr_v4_students')||'[]');const rawSessions=JSON.parse(localStorage.getItem('jr_v4_sessions')||'[]');students=Array.isArray(rawStudents)?rawStudents.filter(s=>s&&typeof s==='object'&&s.id&&s.name):[];sessions=Array.isArray(rawSessions)?rawSessions.filter(s=>s&&typeof s==='object'&&s.id&&s.one&&s.date&&s.time):[]}catch(storageError){students=[];sessions=[]}
+}catch(initError){
+ const box=$('error');if(box){box.textContent='Erro ao iniciar a aplicação: '+initError.message;box.style.display='block'}
+}
+const dateInput=$('sessionDate');if(dateInput){dateInput.addEventListener('change',()=>{if(!dateInput.value)return;const d=new Date(dateInput.value+'T12:00:00');if(d.getDay()===0){d.setDate(d.getDate()+1);dateInput.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');alert('A semana na agenda começa à segunda-feira. A data foi ajustada para segunda-feira.')}});}
+const initialStudents=[
+['Ade','932542223'],['Andreia Martins','913432063'],['António Trincão','926997542'],['André Marques','919996034'],['Charlie','964523565'],['Cristiana Fernandes','966599904'],['Cristina Ribeiro','967556295'],['Diogo Sousa','926384073'],['Filipa Chareca','926300886'],['Filipa Costa','932111548'],['Francisco Alves','960003324'],['Inês Lourenço','919128025'],['João Cardoso','966766836'],['João Cardote','914919831'],['João Rodrigues','913933325'],['Jorge Sá','916947095'],['Nuno Silvério','912755733'],['Margarida Fernandes','966047257'],['Pedro Paiva','911125845'],['Ricardo','919827258'],['Ricardo Trindade','911821994'],['Ricardo Sousa','934330478'],['Rita Sena','913223169'],['Rita Martins','913607008'],['Sónia Trindade','962367926']
+];
+try{
+ if(localStorage.getItem('jr_v4_roster_imported')!=='yes'){
+  initialStudents.forEach(([name,phone])=>{if(!students.some(s=>(s.phone||'')===phone||String(s.name||'').toLowerCase()===name.toLowerCase()))students.push({id:crypto.randomUUID(),name,phone,email:''})});
+  localStorage.setItem('jr_v4_students',JSON.stringify(students));localStorage.setItem('jr_v4_roster_imported','yes');
+ }
+}catch(storageInitError){console.warn('Dados locais indisponíveis:',storageInitError)}
+function save(){localStorage.setItem('jr_v4_students',JSON.stringify(students));localStorage.setItem('jr_v4_sessions',JSON.stringify(sessions));render()}
+function showApp(){
+ if(window.lucide)window.lucide.createIcons(); $('login').style.display='none';$('app').style.display='block';$('error').style.display='none';$('status').textContent='Sessão iniciada';try{document.querySelectorAll('#app .section').forEach(x=>x.classList.toggle('active',x.id==='home'));document.querySelectorAll('#app [data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab==='home'));render()}catch(appError){console.error('Painel após login:',appError);let box=$('appStartupError');if(!box){box=document.createElement('div');box.id='appStartupError';box.className='panel error';box.style.display='block';$('app').prepend(box)}box.textContent='Entraste com sucesso, mas o painel teve um erro ao carregar: '+(appError.message||appError)+'. Atualiza a página ou termina sessão e volta a entrar.'}}
+
+
+let calendarView='week',calendarAnchor=new Date(),calendarSelectedDate=new Date();
+function renderWeekCalendar(){const base=new Date(calendarAnchor);base.setHours(12,0,0,0);base.setDate(base.getDate()-((base.getDay()+6)%7));const end=new Date(base);end.setDate(base.getDate()+6);const type=$('calendarType').value,loc=$('calendarLocation').value;const isoToday=dateISO(new Date());let html='';const selected=dateISO(calendarSelectedDate);const fmt=d=>d.toLocaleDateString('pt-PT',{day:'numeric',month:'short',year:'numeric'});if(calendarView==='day'){const d=new Date(calendarSelectedDate);d.setHours(12,0,0,0);$('calendarRange').textContent=fmt(d);let items=[...sessions].filter(s=>s.date===dateISO(d)&&(type==='all'||(type==='duo'?!!s.two:!s.two))&&(loc==='all'||s.location===loc)).sort((a,b)=>a.time.localeCompare(b.time));html='<div class="day-list">';if(!items.length)html='<div class="empty">Sem sessões neste dia.</div>';items.forEach(s=>{let cls=s.location.includes('Parque')?'location-pn':s.location.includes('Marquês')?'location-mp':s.location.includes('Outdoor')?'location-outdoor':s.location.includes('Condomínio')||s.location.includes('Privado')?'location-private':s.location.includes('On-line')?'location-online':'location-other';html+='<button type="button" class="calendar-event '+cls+'" data-calendar-edit="'+s.id+'"><span class="event-time">'+escapeHTML(s.time)+'</span><span class="event-name">'+escapeHTML(nameOf(s.one)+(s.two?' + '+nameOf(s.two):''))+'</span><span class="event-meta">'+escapeHTML(s.duration)+' · '+escapeHTML(s.location)+' · '+(s.two?'PT Duo':'Individual')+'</span></button>'});html+='</div>'}else if(calendarView==='week'){$('calendarRange').textContent=fmt(base)+' – '+fmt(end);const names=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];for(let i=0;i<7;i++){const day=new Date(base);day.setDate(base.getDate()+i);const iso=dateISO(day);let items=[...sessions].filter(s=>s.date===iso&&(type==='all'||(type==='duo'?!!s.two:!s.two))&&(loc==='all'||s.location===loc)).sort((a,b)=>a.time.localeCompare(b.time));html+='<div class="calendar-day '+(iso===isoToday?'today':'')+'"><div class="calendar-day-head"><b>'+names[i]+'</b><span>'+day.getDate()+'</span></div>';if(!items.length)html+='<div class="calendar-empty">—</div>';items.forEach(s=>{let cls=s.location.includes('Parque')?'location-pn':s.location.includes('Marquês')?'location-mp':s.location.includes('Outdoor')?'location-outdoor':s.location.includes('Condomínio')||s.location.includes('Privado')?'location-private':s.location.includes('On-line')?'location-online':'location-other';html+='<button type="button" class="calendar-event '+cls+'" data-calendar-edit="'+s.id+'"><span class="event-time">'+escapeHTML(s.time)+'</span><span class="event-name">'+escapeHTML(nameOf(s.one)+(s.two?' + '+nameOf(s.two):''))+'</span><span class="event-meta">'+escapeHTML(s.duration)+' · '+(s.two?'Duo':'Individual')+'</span></button>'});html+='</div>'}}else{const first=new Date(calendarAnchor.getFullYear(),calendarAnchor.getMonth(),1,12),last=new Date(calendarAnchor.getFullYear(),calendarAnchor.getMonth()+1,0,12);$('calendarRange').textContent=first.toLocaleDateString('pt-PT',{month:'long',year:'numeric'});const names=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];html='<div class="month-calendar">'+names.map(n=>'<div class="month-weekday">'+n+'</div>').join('');const offset=(first.getDay()+6)%7;for(let i=0;i<offset;i++){const d=new Date(first);d.setDate(d.getDate()-offset+i);html+='<button class="month-day outside" data-month-date="'+dateISO(d)+'">'+d.getDate()+'</button>'}for(let n=1;n<=last.getDate();n++){const d=new Date(first);d.setDate(n);const iso=dateISO(d),count=sessions.filter(s=>s.date===iso&&(type==='all'||(type==='duo'?!!s.two:!s.two))&&(loc==='all'||s.location===loc)).length;html+='<button class="month-day '+(iso===isoToday?'today ':'')+(iso===selected?'selected':'')+'" data-month-date="'+iso+'">'+n+(count?'<span class="dots">'+Array(Math.min(count,3)).fill('<i></i>').join('')+'</span>':'')+'</button>'}html+='</div><div class="info-card"><h2>'+fmt(calendarSelectedDate)+'</h2>';const chosen=sessions.filter(s=>s.date===selected&&(type==='all'||(type==='duo'?!!s.two:!s.two))&&(loc==='all'||s.location===loc)).sort((a,b)=>a.time.localeCompare(b.time));html+=chosen.length?chosen.map(s=>'<button type="button" class="calendar-event" data-calendar-edit="'+s.id+'"><span class="event-time">'+escapeHTML(s.time)+'</span><span class="event-name">'+escapeHTML(nameOf(s.one)+(s.two?' + '+nameOf(s.two):''))+'</span><span class="event-meta">'+escapeHTML(s.duration)+' · '+escapeHTML(s.location)+'</span></button>').join(''):'<p class="muted">Sem sessões neste dia.</p>'+'</div>'}$('weekCalendar').className=calendarView==='week'?'week-calendar':calendarView==='month'?'':'day-list';$('weekCalendar').innerHTML=html;document.querySelectorAll('[data-calendar-view]').forEach(b=>b.classList.toggle('active',b.dataset.calendarView===calendarView));}
+document.querySelectorAll('[data-calendar-view]').forEach(b=>{b.onclick=e=>{e.preventDefault();e.stopPropagation();calendarView=b.dataset.calendarView;calendarAnchor=new Date(calendarSelectedDate);renderWeekCalendar()}});$('weekPrev').onclick=e=>{e.preventDefault();const step=calendarView==='day'?-1:calendarView==='month'?-1:-7;if(calendarView==='month')calendarAnchor.setMonth(calendarAnchor.getMonth()+step);else{calendarAnchor.setDate(calendarAnchor.getDate()+step);calendarSelectedDate.setDate(calendarSelectedDate.getDate()+step)}renderWeekCalendar()};$('weekNext').onclick=e=>{e.preventDefault();const step=calendarView==='day'?1:calendarView==='month'?1:7;if(calendarView==='month')calendarAnchor.setMonth(calendarAnchor.getMonth()+step);else{calendarAnchor.setDate(calendarAnchor.getDate()+step);calendarSelectedDate.setDate(calendarSelectedDate.getDate()+step)}renderWeekCalendar()};$('weekToday').addEventListener('click',()=>{calendarAnchor=new Date();calendarSelectedDate=new Date();renderWeekCalendar()});$('calendarType').addEventListener('change',renderWeekCalendar);$('calendarLocation').addEventListener('change',renderWeekCalendar);$('weekCalendar').addEventListener('click',e=>{const b=e.target.closest('[data-calendar-edit]');if(b)editSession(b.dataset.calendarEdit);const d=e.target.closest('[data-month-date]');if(d){calendarSelectedDate=new Date(d.dataset.monthDate+'T12:00:00');calendarAnchor=new Date(calendarSelectedDate);renderWeekCalendar()}});
+function renderCustomIcons(){const icons={"home":"<path d=\"m3 10 9-7 9 7\"/><path d=\"M5 9v11h14V9M9 20v-6h6v6\"/>","users":"<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20v-2a6.5 6.5 0 0 1 13 0v2\"/><path d=\"M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14a5 5 0 0 1 3.5 5v1\"/>","calendar":"<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2.5\"/><path d=\"M7 3v4M17 3v4M3 10h18\"/>","calendar-clock":"<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2.5\"/><path d=\"M7 3v4M17 3v4M3 10h18\"/><circle cx=\"16\" cy=\"16\" r=\"3\"/><path d=\"M16 14.5v1.5l1 1\"/>","calendar-check":"<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2.5\"/><path d=\"M7 3v4M17 3v4M3 10h18\"/><path d=\"m8 15 2 2 4-4\"/>","list-check":"<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2.5\"/><path d=\"m7 9 1.5 1.5L11 8M13 10h4M7 16h2m4 0h4\"/>","clock":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>","calendar-plus":"<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2.5\"/><path d=\"M7 3v4M17 3v4M3 10h18M12 14v4m-2-2h4\"/>","bell":"<path d=\"M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9\"/><path d=\"M10 21h4\"/>","wallet":"<rect x=\"3\" y=\"5\" width=\"18\" height=\"15\" rx=\"2.5\"/><path d=\"M3 9h18M16 15h2\"/>","dumbbell":"<path d=\"m6 6 12 12M4 8l4-4M2 10l4-4M16 20l4-4M18 22l4-4\"/>"};document.querySelectorAll('i[data-icon]').forEach(el=>{const key=el.dataset.icon;if(!icons[key])return;const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('width','24');svg.setAttribute('height','24');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.65');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');svg.setAttribute('aria-hidden','true');svg.innerHTML=icons[key];el.replaceWith(svg)});}
+function renderInlineLucide(){const paths={"layout-dashboard":"<rect x=\"3\" y=\"3\" width=\"7\" height=\"9\" rx=\"1\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"5\" rx=\"1\"/><rect x=\"14\" y=\"12\" width=\"7\" height=\"9\" rx=\"1\"/><rect x=\"3\" y=\"16\" width=\"7\" height=\"5\" rx=\"1\"/>","users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75\"/>","calendar-days":"<rect x=\"3\" y=\"4\" width=\"18\" height=\"17\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01\"/>","calendar-clock":"<rect x=\"3\" y=\"4\" width=\"18\" height=\"17\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/><circle cx=\"16\" cy=\"16\" r=\"3\"/><path d=\"M16 14v2l1 1\"/>","calendar-check":"<rect x=\"3\" y=\"4\" width=\"18\" height=\"17\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18m4 5-2 2-1-1\"/>","clipboard-list":"<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 4V2h6v2M9 10h6M9 14h6M9 18h3\"/>","clock-3":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5h4\"/>","calendar-plus":"<rect x=\"3\" y=\"4\" width=\"18\" height=\"17\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18M12 14v4m-2-2h4\"/>"};document.querySelectorAll('i[data-lucide]').forEach(el=>{const name=el.getAttribute('data-lucide');if(!paths[name])return;const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('width','24');svg.setAttribute('height','24');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.8');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');svg.setAttribute('aria-hidden','true');svg.innerHTML=paths[name];el.replaceWith(svg)});}
+function dateISO(d){const x=new Date(d);x.setHours(12,0,0,0);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ if(window.lucide)window.lucide.createIcons();
+ $('studentCount').textContent=students.length;$('sessionCount').textContent=sessions.length;
+ const now=new Date(),today=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+ const dateLabel=now.toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ $('todayLabel').textContent=dateLabel.charAt(0).toUpperCase()+dateLabel.slice(1);
+ const hour=now.getHours();$('greeting').textContent=(hour<12?'Bom dia':hour<19?'Boa tarde':'Boa noite')+', João! 👋';
+ const sorted=[...sessions].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ const todayItems=sorted.filter(s=>s.date===today);$('todaySessionCount').textContent=todayItems.length;
+ $('todaySessions').innerHTML=todayItems.length?todayItems.map(s=>'<div class="dashboard-session"><div class="time-block">'+escapeHTML(s.time)+'</div><div class="details"><strong>'+escapeHTML(nameOf(s.one)+(s.two?' + '+nameOf(s.two):''))+'</strong><small>'+escapeHTML(s.duration)+' · '+escapeHTML(s.location)+'</small></div><span class="type">'+(s.two?'PT Duo':'Individual')+'</span></div>').join(''):'<div class="empty">Não tens treinos marcados para hoje.</div>';
+ const upcoming=sorted.filter(s=>(s.date+'T'+s.time)>=today+'T'+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0')).slice(0,5);
+ $('upcomingCount').textContent=upcoming.length;
+ const next=upcoming[0];$('nextSessionHighlight').textContent=next?next.time+' · '+nameOf(next.one)+(next.two?' + '+nameOf(next.two):''):'Sem sessões futuras';
+ $('nextSessionMeta').textContent=next?new Date(next.date+'T12:00:00').toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'})+' · '+next.duration+' · '+next.location:'Marca uma sessão na Agenda para veres aqui o próximo treino.';
+ const monday=new Date(now);monday.setHours(0,0,0,0);monday.setDate(monday.getDate()-((monday.getDay()+6)%7));const sunday=new Date(monday);sunday.setDate(monday.getDate()+6);
+ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ const weekItems=sorted.filter(s=>s.date>=iso(monday)&&s.date<=iso(sunday));$('weekSessionCount').textContent=weekItems.length;
+ $('weekRange').textContent=monday.toLocaleDateString('pt-PT',{day:'numeric',month:'short'})+' – '+sunday.toLocaleDateString('pt-PT',{day:'numeric',month:'short'});
+ $('nextSessions').innerHTML=upcoming.length?upcoming.map(s=>'<div class="rowitem"><div><strong>'+escapeHTML(nameOf(s.one)+(s.two?' + '+nameOf(s.two):''))+'</strong><small>'+escapeHTML(new Date(s.date+'T12:00:00').toLocaleDateString('pt-PT',{weekday:'short',day:'numeric',month:'short'}))+' · '+escapeHTML(s.time)+'<br>'+escapeHTML(s.location)+'</small></div><span class="pill">'+escapeHTML(s.duration)+'</span></div>').join(''):'<div class="empty">Ainda não existem sessões futuras.</div>';
+ const opts='<option value="">Selecionar aluno</option>'+students.map(s=>'<option value="'+s.id+'">'+escapeHTML(s.name)+'</option>').join('');
+ $('client1').innerHTML=opts;$('client2').innerHTML='<option value="">Sem segundo aluno</option>'+students.map(s=>'<option value="'+s.id+'">'+escapeHTML(s.name)+'</option>').join('');
+ $('studentList').innerHTML=students.length?students.map(s=>'<div class="student-card" data-open-profile="'+s.id+'"><div class="student-avatar">'+(s.photo?'<img src="'+escapeHTML(s.photo)+'" alt="">':escapeHTML((s.name||'A').split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase()))+'</div><div class="student-card-main"><strong>'+escapeHTML(s.name)+'</strong><small>'+escapeHTML(s.goal||'Objetivo por definir')+' · '+escapeHTML(s.phone||'Sem contacto')+'</small></div><button type="button" class="open-profile">Perfil ›</button><button type="button" data-delete-student="'+s.id+'">Apagar</button></div>').join(''):'<div class="empty">Ainda não adicionaste alunos.</div>';
+ applyStudentSearch();
+ const groups=new Map();sorted.forEach(s=>{const key=s.two?[s.one,s.two].sort().join('|'):'student:'+s.one;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(s)});
+ $('sessionList').innerHTML=sorted.length?[...groups.values()].map(items=>{const first=items[0],label=nameOf(first.one)+(first.two?' + '+nameOf(first.two):'');const detail=items.map(s=>'<div class="rowitem"><div><strong>'+escapeHTML(s.date.split('-').reverse().join('/')+' · '+s.time)+'</strong><small>'+escapeHTML(s.duration)+'<br>'+escapeHTML(s.location)+'</small></div><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end">'+(s.two?'<button type="button" data-send-duo="'+s.id+'">WhatsApp</button>':'')+'<button type="button" data-edit-session="'+s.id+'">Editar</button><button type="button" data-delete-session="'+s.id+'">Apagar</button></div></div>').join('');return '<details class="student-sessions"><summary><strong>'+escapeHTML(label)+'</strong><span class="pill">'+items.length+' '+(items.length===1?'treino':'treinos')+'</span></summary><div class="session-details">'+detail+'</div></details>'}).join(''):'<div class="empty">Ainda não existem sessões.</div>';
+}
+
+function openStudentProfile(id){const s=students.find(x=>x.id===id);if(!s)return;const box=$('studentProfile');const related=sessions.filter(x=>x.one===id||x.two===id).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));const now=new Date(),today=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');const upcoming=related.filter(x=>(x.date+'T'+x.time)>=today+'T'+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0')).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0];const done=related.filter(x=>(x.date+'T'+x.time)<today+'T'+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0')).length;box.style.display='block';box.innerHTML='<div class="panel"><button type="button" class="profile-back" id="profileBack">← Voltar à lista</button><div class="profile-head"><div class="student-avatar">'+(s.photo?'<img src="'+escapeHTML(s.photo)+'" alt="">':escapeHTML((s.name||'A').split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase()))+'</div><div><h1>'+escapeHTML(s.name)+'</h1><p>'+escapeHTML(s.phone||'Sem contacto')+' · '+escapeHTML(s.email||'Sem email')+'</p><span class="pill">Perfil do aluno</span></div></div><div class="profile-metrics"><div class="profile-metric"><strong>'+done+'</strong><span>Sessões realizadas*</span></div><div class="profile-metric"><strong>'+escapeHTML(s.sessionsRemaining==null?'—':s.sessionsRemaining)+'</strong><span>Sessões restantes</span></div><div class="profile-metric"><strong>'+escapeHTML(upcoming?upcoming.date.split('-').reverse().join('/')+' · '+upcoming.time:'—')+'</strong><span>Próximo treino</span></div><div class="profile-metric"><strong>'+escapeHTML(s.paymentStatus||'Por definir')+'</strong><span>Pagamento</span></div></div><div class="profile-actions"><button type="button" id="profileWhatsApp">WhatsApp</button><button type="button" id="profileBook">Marcar treino</button></div><h2 class="profile-section-title">Dados e objetivos</h2><form id="profileForm"><label>Objetivo principal</label><select id="profileGoal"><option>Perda de massa gorda</option><option>Hipertrofia</option><option>Tonificação</option><option>Reabilitação</option><option>Melhoria da condição física</option><option>Saúde e bem-estar</option><option>Outro</option></select><label>Fotografia do aluno</label><label class="gallery-upload-button" for="profilePhotoFile">Escolher da galeria</label><input id="profilePhotoFile" type="file" accept="image/*" style="display:none"><div id="photoPreview" class="photo-preview">'+(s.photo?'<img src="'+escapeHTML(s.photo)+'" alt="Foto atual">':'')+'</div><label>Plano de treino ativo</label><input id="profilePlan" placeholder="Ex.: Plano A/B — hipertrofia" value="'+escapeHTML(s.activePlan||'')+'"><label>Sessões restantes no pacote</label><input id="profileRemaining" type="number" min="0" value="'+escapeHTML(s.sessionsRemaining==null?'':s.sessionsRemaining)+'"><label>Estado do pagamento</label><select id="profilePayment"><option>Por definir</option><option>Pago</option><option>Pendente</option><option>Parcial</option></select><label>Notas do treinador</label><textarea id="profileNotes" rows="3" placeholder="Notas, limitações, observações...">'+escapeHTML(s.notes||'')+'</textarea><button class="primary" type="submit">Guardar perfil</button></form><h2 class="profile-section-title">Histórico de sessões</h2>'+ (related.length?related.map(x=>'<div class="profile-history"><strong>'+escapeHTML(x.date.split('-').reverse().join('/')+' · '+x.time)+'</strong><small>'+escapeHTML(x.duration)+' · '+escapeHTML(x.location)+' · '+(x.two?'PT Duo':'Individual')+'</small><small>Participantes: '+escapeHTML(nameOf(x.one)+(x.two?' + '+nameOf(x.two):''))+'</small></div>').join(''):'<p class="empty">Ainda não existem sessões associadas a este aluno.</p>')+'<p class="note">*Sessões anteriores à data/hora atual, calculadas a partir da agenda.</p></div>'; $('profileGoal').value=s.goal||'Melhoria da condição física';$('profilePayment').value=s.paymentStatus||'Por definir';$('profileBack').onclick=()=>{box.style.display='none';box.innerHTML='';$('studentList').scrollIntoView({behavior:'smooth',block:'start'})};
+const openCameraButton=$('openCameraPhoto');if(openCameraButton)openCameraButton.onclick=()=>{const cameraInput=document.createElement('input');cameraInput.type='file';cameraInput.accept='image/*';cameraInput.setAttribute('capture','environment');cameraInput.style.display='none';document.body.appendChild(cameraInput);cameraInput.onchange=e=>{if(photoInput&&e.target.files&&e.target.files[0]){const dt=new DataTransfer();dt.items.add(e.target.files[0]);photoInput.files=dt.files;photoInput.dispatchEvent(new Event('change',{bubbles:true}))}cameraInput.remove()};cameraInput.click()};
+
+
+const photoField=$('profilePhotoFile');if(photoField)photoField.onchange=e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){alert('Seleciona uma imagem.');return}const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const max=600,scale=Math.min(1,max/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);const data=canvas.toDataURL('image/jpeg',0.65);s.photo=data;localStorage.setItem('jr_v4_students',JSON.stringify(students));openStudentProfile(id)};img.onerror=()=>alert('Não foi possível processar a fotografia.');img.src=reader.result};reader.onerror=()=>alert('Não foi possível carregar o ficheiro.');reader.readAsDataURL(file)};$('profileForm').onsubmit=e=>{e.preventDefault();s.goal=$('profileGoal').value;s.activePlan=$('profilePlan').value.trim();s.sessionsRemaining=$('profileRemaining').value===''?null:Number($('profileRemaining').value);s.paymentStatus=$('profilePayment').value;s.notes=$('profileNotes').value.trim();save();openStudentProfile(id)};$('profileWhatsApp').onclick=()=>{if(!s.phone){alert('Este aluno ainda não tem contacto telefónico.');return}window.open('https://wa.me/'+s.phone.replace(/\\D/g,''),'_blank')};$('profileBook').onclick=()=>{document.querySelector('[data-tab="agenda"]').click();$('client1').value=id;$('sessionForm').scrollIntoView({behavior:'smooth',block:'start'})};box.scrollIntoView({behavior:'smooth',block:'start'})}
+function applyStudentSearch(){const input=$('studentSearch'),list=$('studentList'),empty=$('studentSearchEmpty');if(!input||!list||!empty)return;const query=input.value.trim().toLocaleLowerCase('pt-PT');let visible=0;list.querySelectorAll('[data-open-profile]').forEach(card=>{const name=card.querySelector('.student-card-main strong')?.textContent||'';const match=!query||name.toLocaleLowerCase('pt-PT').includes(query);card.style.display=match?'':'none';if(match)visible++});empty.style.display=students.length&&query&&visible===0?'block':'none';} $('studentSearch').oninput=applyStudentSearch;$('studentList').addEventListener('click',e=>{const card=e.target.closest('[data-open-profile]');if(card&&!e.target.closest('[data-delete-student]'))openStudentProfile(card.dataset.openProfile)});
+function nameOf(id){return students.find(s=>s.id===id)?.name||'Aluno removido'}
+window.deleteStudent=id=>{if(confirm('Apagar este aluno?')){students=students.filter(s=>s.id!==id);sessions=sessions.filter(s=>s.one!==id&&s.two!==id);save()}}
+window.deleteSession=id=>{if(confirm('Apagar esta sessão?')){sessions=sessions.filter(s=>s.id!==id);save()}}
+$('studentList').addEventListener('click',e=>{const b=e.target.closest('[data-delete-student]');if(b)window.deleteStudent(b.dataset.deleteStudent)});
+$('sessionList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.deleteSession)window.deleteSession(b.dataset.deleteSession);if(b.dataset.sendDuo)window.sendDuo(b.dataset.sendDuo);if(b.dataset.editSession)editSession(b.dataset.editSession)});
+
+window.sendDuo=async id=>{const s=sessions.find(x=>x.id===id);if(!s||!s.two)return;const message=`Olá ${nameOf(s.one)} e ${nameOf(s.two)}! 👋
+
+Aqui fica o vosso horário de treino:
+📅 ${s.date} — ${s.time} (${s.duration})
+📍 ${s.location}
+
+Qualquer alteração, avisem-me por favor. Bons treinos! 💪
+J.R. Trainer`;try{await navigator.clipboard.writeText(message)}catch(e){prompt('Copia esta mensagem para enviar no grupo:',message)}if(s.groupLink){window.open(s.groupLink,'_blank');alert('Mensagem copiada. O grupo abriu; cola o texto no chat e envia.')}else{alert('Mensagem copiada. Ainda não foi guardado um link de grupo para esta sessão.');}}
+function weekBounds(dateStr){
+ const d=new Date(dateStr+'T12:00:00');const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);
+ const start=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ d.setDate(d.getDate()+6);const end=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ return {start,end};
+}
+function weekLabel(start,end){return start.split('-').reverse().join('/')+' a '+end.split('-').reverse().join('/')}
+function sessionsForWeek(start,end){return [...sessions].filter(s=>s.date>=start&&s.date<=end).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))}
+function formatSession(s){return `📅 ${s.date.split('-').reverse().join('/')} — ${s.time} (${s.duration})
+📍 ${s.location}`}
+function studentMessage(student,items,start,end){
+ const weekdays=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
+ const ordered=[...items].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ const schedule=ordered.map(s=>{const d=new Date(s.date+'T12:00:00');return '- '+String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+' – '+weekdays[d.getDay()]+' – '+s.time}).join('\n');
+ return `Olá ${student.name}! 😊
+
+Segue a proposta de horários para os nossos treinos da próxima semana:
+
+${schedule}
+
+Obrigado e boa semana! 💪
+
+j•r Trainer`;
+}
+function renderMarkings(){
+ const input=$('markWeek');if(!input.value){$('markingResults').innerHTML='<div class="empty">Escolhe uma data dessa semana para consultar as marcações.</div>';return}
+ const {start,end}=weekBounds(input.value),items=sessionsForWeek(start,end);
+ if(!items.length){$('markingResults').innerHTML='<div class="empty">Não existem sessões marcadas para a semana de '+weekLabel(start,end)+'.</div>';return}
+ let html='<h2>Propostas · '+weekLabel(start,end)+'</h2>';
+ students.forEach(st=>{
+  const own=items.filter(s=>s.one===st.id&&!s.two);
+  if(own.length)html+='<div class="rowitem"><div><strong>'+escapeHTML(st.name)+'</strong><small>'+own.length+' sessão(ões) · proposta semanal pronta para WhatsApp</small></div><button type="button" data-send-student="'+st.id+'">Enviar proposta</button></div>';
+ });
+ const duoGroups=new Map();
+ items.filter(s=>s.two).forEach(s=>{
+  const pair=[s.one,s.two].sort().join('|');
+  if(!duoGroups.has(pair))duoGroups.set(pair,[]);
+  duoGroups.get(pair).push(s);
+ });
+ duoGroups.forEach(group=>{
+  const first=group[0];
+  const label=nameOf(first.one)+' + '+nameOf(first.two);
+  const schedule=group.map(s=>s.date.split('-').reverse().join('/')+' · '+s.time).join(' | ');
+  html+='<div class="rowitem"><div><strong>'+escapeHTML(label)+'</strong><small>'+group.length+' treino(s) · '+escapeHTML(schedule)+' · PT Duo</small></div><button type="button" data-send-duo="'+first.id+'">Enviar proposta Duo</button></div>';
+ });
+ $('markingResults').innerHTML=html;
+}
+window.sendWeeklyStudent=id=>{
+ const input=$('markWeek'),st=students.find(x=>x.id===id);if(!st)return;
+ if(!input.value){alert('Seleciona primeiro a semana e carrega em “Ver horários da semana”.');return}
+ const {start,end}=weekBounds(input.value);
+ const own=sessionsForWeek(start,end).filter(s=>s.one===id&&!s.two);
+ if(!own.length){alert('Não existem sessões individuais deste aluno na semana selecionada.');return}
+ const message=studentMessage(st,own,start,end);
+ if(!st.phone){alert('Este aluno não tem número de telefone guardado.');return}
+ let phone=String(st.phone).replace(/\D/g,'');
+ if(phone.startsWith('00'))phone=phone.slice(2);
+ if(phone.length===9&&phone.startsWith('9'))phone='351'+phone;
+ if(!phone.startsWith('351')&&phone.length<10){alert('O número de telefone parece incompleto. Confirma o contacto do aluno.');return}
+ const url='https://wa.me/'+phone+'?text='+encodeURIComponent(message);
+ const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener';document.body.appendChild(link);link.click();link.remove();
+};
+window.sendWeeklyDuo=async id=>{
+ const s=sessions.find(x=>x.id===id);if(!s||!s.two)return;
+ const input=$('markWeek');
+ const {start,end}=input.value?weekBounds(input.value):weekBounds(s.date);
+ const pair=[s.one,s.two].sort().join('|');
+ const duoItems=sessionsForWeek(start,end).filter(x=>x.two&&[x.one,x.two].sort().join('|')===pair);
+ const weekdays=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
+ const schedule=duoItems.map(x=>{const d=new Date(x.date+'T12:00:00');return '• '+String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+' – '+weekdays[d.getDay()]+' – '+x.time}).join('\n');
+ const message=`Olá ${nameOf(s.one)} e ${nameOf(s.two)}! 😊
+
+Segue a proposta de horários para os nossos treinos da próxima semana:
+
+${schedule}
+
+Obrigado e boa semana! 💪
+
+j•r Trainer`;
+ try{await navigator.clipboard.writeText(message)}catch(e){prompt('Copia esta mensagem para enviar no grupo:',message)}
+ if(s.groupLink)window.open(s.groupLink,'_blank');
+ alert(s.groupLink?'Mensagem copiada. O grupo abriu; cola o texto no chat e confirma o envio.':'Mensagem copiada. Ainda não existe link de grupo WhatsApp guardado nesta sessão.');
+};
+$('loadMarkings').addEventListener('click',renderMarkings);
+$('markingResults').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.sendStudent)window.sendWeeklyStudent(b.dataset.sendStudent);
+ if(b.dataset.sendDuo)window.sendWeeklyDuo(b.dataset.sendDuo);
+});
+$('studentForm').addEventListener('submit',e=>{e.preventDefault();students.push({id:crypto.randomUUID(),name:$('studentName').value.trim(),phone:$('studentPhone').value.trim(),email:$('studentEmail').value.trim()});e.target.reset();save()});
+function editSession(id){const s=sessions.find(x=>x.id===id);if(!s)return;editingSessionId=id;$('batchCount').value='1';renderBatchFields();$('client1').value=s.one;$('client2').value=s.two||'';$('sessionDate').value=s.date;$('sessionTime').value=s.time;$('duration').value=s.duration;$('location').value=s.location;$('groupLink').value=s.groupLink||'';$('sessionSubmit').textContent='Guardar alterações';$('cancelEdit').style.display='block';$('sessionForm').scrollIntoView({behavior:'smooth',block:'start'});}
+function cancelEdit(){editingSessionId=null;$('sessionForm').reset();$('batchCount').value='1';renderBatchFields();$('sessionSubmit').textContent='＋ Marcar sessão';$('cancelEdit').style.display='none';}
+function renderBatchFields(){const n=Number($('batchCount').value||1);let html='';for(let i=2;i<=n;i++){html+='<div class="panel" style="padding:12px;margin:12px 0;background:#f8faf6"><strong style="display:block;color:var(--green);font-size:15px">Sessão '+i+'</strong><div class="formgrid"><div><label>Data</label><input type="date" id="batchDate'+i+'" required></div><div><label>Hora</label><input type="time" id="batchTime'+i+'" required></div></div><label>Local da sessão '+i+'</label><select id="batchLocation'+i+'">'+Array.from($('location').options).map(o=>'<option>'+escapeHTML(o.textContent)+'</option>').join('')+'</select></div>'}$('batchExtra').innerHTML=html;}
+$('batchCount').addEventListener('change',renderBatchFields);renderBatchFields();
+$('cancelEdit').addEventListener('click',cancelEdit);
+$('sessionForm').addEventListener('submit',e=>{e.preventDefault();if($('client1').value===$('client2').value&&$('client2').value){alert('Escolhe dois alunos diferentes para uma sessão Duo.');return}const count=editingSessionId?1:Number($('batchCount').value||1);const times=[{date:$('sessionDate').value,time:$('sessionTime').value}];for(let i=2;i<=count;i++)times.push({date:$('batchDate'+i).value,time:$('batchTime'+i).value,location:$('batchLocation'+i).value});times[0].location=$('location').value;if(times.some(x=>!x.date||!x.time)){alert('Preenche a data e a hora de todas as sessões.');return}const base={one:$('client1').value,two:$('client2').value||null,duration:$('duration').value,groupLink:$('groupLink').value.trim()};if(editingSessionId){const item={...base,...times[0],id:editingSessionId};sessions=sessions.map(s=>s.id===editingSessionId?item:s);cancelEdit()}else{times.forEach(t=>sessions.push({...base,...t,id:crypto.randomUUID()}));e.target.reset();$('batchCount').value='1';renderBatchFields()}save()});
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));if(b.dataset.tab!=='home')window.scrollTo({top:0,behavior:'smooth'});renderCustomIcons()}));
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('error').style.display='none';$('submit').disabled=true;$('submit').textContent='A autenticar…';$('status').textContent='A contactar o servidor…';try{if(!client)throw new Error('A autenticação não foi inicializada. Atualiza a página e tenta novamente.');localStorage.removeItem('jr_v5_manual_logout');const {data,error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;if(!data.session)throw new Error('O servidor não devolveu uma sessão.');showApp()}catch(err){$('error').textContent=err.message||'Falha de autenticação.';$('error').style.display='block';$('status').textContent='Login não concluído'}finally{$('submit').disabled=false;$('submit').textContent='Entrar'}});
+
+function handleLogoutClick(e){
+ if(e){e.preventDefault();e.stopPropagation()}
+ const button=$('logout');
+ if(!button||button.dataset.logoutBusy==='1')return;
+ button.dataset.logoutBusy='1';button.disabled=true;button.textContent='A terminar…';
+ try{localStorage.setItem('jr_v5_manual_logout','1')}catch(storageError){console.warn('Não foi possível guardar estado de logout:',storageError)}
+ // Resposta visual imediata: não fica dependente da rede nem da resposta Supabase.
+ $('app').style.display='none';$('login').style.display='block';
+ if($('email'))$('email').value='';if($('password'))$('password').value='';
+ if($('error'))$('error').style.display='none';
+ if($('status'))$('status').textContent='Clique recebido · a terminar sessão…';
+ button.disabled=false;button.dataset.logoutBusy='0';button.textContent='Terminar sessão';
+ // Termina a sessão remota em segundo plano; nunca bloqueia a mudança para o login.
+ if(client&&client.auth){client.auth.signOut({scope:'global'}).then(({error})=>{if(error){console.warn('Supabase signOut:',error.message);if($('status'))$('status').textContent='Sessão local terminada; erro ao terminar sessão no servidor. Volta a entrar para renovar.'}else if($('status'))$('status').textContent='Sessão terminada com sucesso'}).catch(err=>{console.warn('Erro Supabase ao terminar sessão:',err);if($('status'))$('status').textContent='Sessão local terminada; não foi possível confirmar no servidor.'})}
+ else if($('status'))$('status').textContent='Sessão local terminada; serviço de autenticação indisponível.';
+}
+const logoutButton=$('logout');
+if(logoutButton)logoutButton.addEventListener('click',handleLogoutClick);
+document.addEventListener('click',e=>{const target=e.target&&e.target.closest?e.target.closest('#logout'):null;if(target&&target!==logoutButton)handleLogoutClick(e)} ,true);
+if(client)client.auth.getSession().then(({data,error})=>{if(error)console.warn('Sessão Supabase:',error.message);if(data&&data.session&&!localStorage.getItem('jr_v5_manual_logout'))showApp()}).catch(err=>console.error('Erro ao verificar sessão:',err));
+window.addEventListener('error',e=>{const box=$('error');if(box){box.textContent='Erro interno da página: '+(e.message||'erro JavaScript');box.style.display='block'}});
+</script></body></html>
