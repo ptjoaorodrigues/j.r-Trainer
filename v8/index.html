@@ -17,15 +17,15 @@
   <p class="sub">A tua gestão de Personal Training, num só lugar.</p>
   <label class="field" for="email">Email</label><input class="input" id="email" type="email" placeholder="teu@email.pt" autocomplete="email">
   <label class="field" for="password">Palavra-passe</label><input class="input" id="password" type="password" placeholder="••••••••" autocomplete="current-password">
-  <button class="btn full" onclick="demoLogin()">Entrar na pré-visualização →</button>
+  <button class="btn full" onclick="demoLogin()">Entrar →</button>
   <button type="button" style="width:100%;margin-top:12px;background:transparent;border:0;color:#315d49;font-size:13px;font-weight:650" onclick="passwordHelp()">Esqueci-me da palavra-passe</button>
-  <div class="demo">Protótipo demonstrativo · não valida credenciais reais nem envia emails</div>
+  <div class="demo">Login Supabase real · o dashboard ainda apresenta indicadores de demonstração</div>
  </div>
 </section>
 <section class="app" id="app">
  <header class="top"><div><div class="brand">j<span>•</span>r Trainer <small>V8</small></div><small>Gestão de Personal Training</small></div><button onclick="logout()">↪ Terminar sessão</button></header>
  <style id="jr-v8-global-nav">.jrnav{display:flex;gap:7px;overflow-x:auto;padding:10px 14px;background:#edf1eb;border-bottom:1px solid #dfe5dc;scrollbar-width:thin}.jrnav a{white-space:nowrap;color:#234737;text-decoration:none;font-size:12px;font-weight:650;padding:8px 11px;border:1px solid #d5dfd5;border-radius:10px;background:#fff}.jrnav a.active{background:#183d32;color:#fff;border-color:#183d32}.jrnav a:hover{filter:brightness(.97)}@media(min-width:900px){.jrnav{justify-content:center}}</style><nav class="jrnav" aria-label="Navegação J.R Trainer V8"><a href="index.html" class="active" aria-current="page">Dashboard</a><a href="students.html">Alunos</a><a href="agenda.html">Agenda</a><a href="payments.html">Pagamentos</a><a href="training.html">Treinos</a><a href="bookings.html">Marcações</a><a href="sessions-tracking.html">Sessões</a><a href="assessment.html">Avaliações</a><a href="contracts.html">Contratos</a><a href="reminders.html">Lembretes</a><a href="settings.html">Configurações</a></nav>\n <main class="main">
-  <div class="welcome"><div><h1>Bom dia, João 👋</h1><p>Resumo da tua atividade · dados de demonstração</p></div><span class="tag">● Pré-visualização</span></div>
+  <div class="welcome"><div><h1>Bom dia, João 👋</h1><p>Resumo demonstrativo · indicadores ainda não ligados aos dados reais</p></div><span class="tag">● Dashboard demo</span></div>
   <div class="stats">
    <article class="stat"><div class="ico">♙</div><label>Alunos ativos</label><strong>24</strong></article>
    <article class="stat"><div class="ico">▦</div><label>Treinos hoje</label><strong>6</strong></article>
@@ -48,7 +48,7 @@
     <button onclick="location.href='bookings.html'"><span>✉</span>Marcações</button>
    </div></section>
   </div>
-  <p class="note">Dashboard demonstrativo. O módulo Alunos abre uma ficha local de protótipo; nenhum dado é enviado para servidor. Não introduzas dados reais nem credenciais.</p>
+  <p class="note">Dashboard com indicadores fictícios. O módulo Alunos está preparado para Supabase; não uses dados pessoais sensíveis antes de validar os testes de acesso e gravação.</p>
  </main>
 </section>
 <!-- Supabase JS v2; config example stays in demo mode until configured for a dedicated V8 project. -->
@@ -78,7 +78,7 @@ window.demoLogin=async function(){
    alert(error?.message || "Não foi possível iniciar sessão.");
  } finally {
    button.disabled=false;
-   button.textContent=AUTH_MODE()==="supabase" ? "Entrar →" : "Entrar na pré-visualização →";
+   button.textContent=AUTH_MODE()==="supabase" ? "Entrar →" : "Entrar na demonstração →";
  }
 };
 
@@ -109,7 +109,7 @@ try {
 }
 if(AUTH_MODE()==="supabase"){
  document.querySelector("#login .btn.full").textContent="Entrar →";
- document.querySelector(".demo").textContent="Autenticação Supabase · backend jr-trainer-platform";
+ document.querySelector(".demo").textContent="Autenticação Supabase real · indicadores do dashboard ainda fictícios";
  authRepository.onAuthStateChange((event,session)=>{
    if(event==="SIGNED_IN" && session?.user?.id) showApp();
    if(event==="SIGNED_OUT") showLogin();
