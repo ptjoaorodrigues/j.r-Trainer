@@ -341,7 +341,7 @@ function renderMarkings(){
   const first=group[0];
   const label=nameOf(first.one)+' + '+nameOf(first.two);
   const schedule=group.map(s=>s.date.split('-').reverse().join('/')+' · '+s.time).join(' | ');
-  html+='<div class="rowitem"><div><strong>'+escapeHTML(label)+'</strong><small>'+group.length+' treino(s) · '+escapeHTML(schedule)+' · PT Duo</small></div><button type="button" data-send-duo="'+first.id+'">Preparar mensagem WhatsApp</button></div>';
+  html+='<div class="rowitem"><div><strong>'+escapeHTML(label)+'</strong><small>'+group.length+' treino(s) · '+escapeHTML(schedule)+' · PT Duo</small></div><button type="button" data-send-duo="'+first.id+'">Enviar proposta Duo</button></div>';
  });
  $('markingResults').innerHTML=html;
 }
