@@ -60,6 +60,11 @@ import { authRepository, AUTH_MODE } from "./js/auth-layer.js";
 
 function showApp(){document.getElementById("login").style.display="none";document.getElementById("app").style.display="block";window.scrollTo(0,0)}
 function showLogin(){document.getElementById("app").style.display="none";document.getElementById("login").style.display="grid";document.getElementById("password").value="";window.scrollTo(0,0)}
+function showRecoveryForm(){
+ const next=prompt("Recebeste o link de recuperação. Define uma nova palavra-passe (mínimo 8 caracteres):");
+ if(!next)return;
+ authRepository.updatePassword(next).then(()=>{alert("Palavra-passe atualizada. Já podes continuar.");showApp();}).catch(error=>alert(error?.message||"Não foi possível atualizar a palavra-passe."));
+}
 
 window.demoLogin=async function(){
  const email=document.getElementById("email").value.trim();
