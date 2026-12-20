@@ -216,8 +216,35 @@ button{border-radius:13px;font-weight:650}button.primary{background:#e9a04d;colo
 <div class="panel"><button class="logout" id="logout">Terminar sessão</button></div>
 </section>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+(async function bootJRTrainer(){
+ const diag=(id,msg)=>{const el=document.getElementById('diag'+id);if(el)el.textContent=msg};
+ const diagError=msg=>{const el=document.getElementById('diagError');if(el){el.style.display='block';el.textContent=msg}};
+ diag('Library','… A carregar biblioteca Supabase');
+ async function loadSupabase(){
+  if(window.supabase&&window.supabase.createClient)return 'Biblioteca Supabase já disponível';
+  const urls=[
+   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2',
+   'https://unpkg.com/@supabase/supabase-js@2'
+  ];
+  let lastError='Não foi possível carregar a biblioteca';
+  for(let i=0;i<urls.length;i++){
+   try{
+    await new Promise((resolve,reject)=>{
+     const script=document.createElement('script');script.src=urls[i];script.async=true;
+     const timer=setTimeout(()=>{script.remove();reject(new Error('Tempo limite ao carregar CDN'))},12000);
+     script.onload=()=>{clearTimeout(timer);resolve()};
+     script.onerror=()=>{clearTimeout(timer);script.remove();reject(new Error('Falha de rede no CDN'))};
+     document.head.appendChild(script);
+    });
+    if(window.supabase&&window.supabase.createClient)return 'Biblioteca carregada ('+(i===0?'CDN principal':'CDN alternativo')+')';
+    lastError='O script carregou, mas createClient não está disponível';
+   }catch(e){lastError=e.message||String(e)}
+  }
+  throw new Error(lastError+'; verifica a ligação e tenta atualizar a página.');
+ }
+ try{diag('Library','… A tentar CDN principal e alternativa');const msg=await loadSupabase();diag('Library','✓ '+msg)}
+ catch(e){diag('Library','✕ Biblioteca Supabase indisponível');diagError('Arranque interrompido: '+e.message);const status=document.getElementById('status');if(status)status.textContent='Não foi possível iniciar a autenticação';console.error('Arranque V7 - Supabase CDN:',e);return}
 const SUPABASE_URL='https://ejhxlcaockjxcqjmvbqc.supabase.co';
 const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVqaHhsY2FvY2tqeGNxam12YnFjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3NzE4MTQsImV4cCI6MjExMzM0NzgxNH0.ed2S6xJKQSDCKWJQ9ZkBQvLeKUqxUJWefTluk2ALaoQ';
 const $=id=>document.getElementById(id);
@@ -434,4 +461,6 @@ if(logoutButton)logoutButton.addEventListener('click',handleLogoutClick);
 document.addEventListener('click',e=>{const target=e.target&&e.target.closest?e.target.closest('#logout'):null;if(target&&target!==logoutButton)handleLogoutClick(e)} ,true);
 if(client)client.auth.getSession().then(({data,error})=>{if(error)console.warn('Sessão Supabase:',error.message);if(data&&data.session&&!localStorage.getItem('jr_v5_manual_logout'))showApp()}).catch(err=>console.error('Erro ao verificar sessão:',err));
 window.addEventListener('error',e=>{const box=$('error');if(box){box.textContent='Erro interno da página: '+(e.message||'erro JavaScript');box.style.display='block'}});window.addEventListener('unhandledrejection',e=>{const msg=e.reason&&e.reason.message?e.reason.message:String(e.reason||'Erro assíncrono');diagFail('Erro JavaScript assíncrono: '+msg);console.error('Erro assíncrono V7:',e.reason)});
+
+})().catch(e=>{const box=document.getElementById('diagError');if(box){box.style.display='block';box.textContent='Erro inesperado no arranque: '+String(e&&e.message||e).slice(0,350)}console.error('Arranque inesperado J.R. Trainer V7:',e)});
 </script></body></html>
