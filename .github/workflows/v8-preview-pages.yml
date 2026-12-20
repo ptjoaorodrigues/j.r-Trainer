@@ -2,6 +2,12 @@ name: Publish isolated V8 preview (preserve V7)
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - develop/v8
+    paths:
+      - 'v8/**'
+      - '.github/workflows/v8-preview-pages.yml'
 
 permissions:
   contents: read
