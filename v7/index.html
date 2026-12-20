@@ -167,6 +167,21 @@ button{border-radius:13px;font-weight:650}button.primary{background:#e9a04d;colo
 <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
 <button id="submit" type="submit" style="width:100%">Entrar</button></form>
 <div class="error" id="error" role="alert"></div><div class="status" id="status">J.R. Trainer V4</div><div id="authDiag" style="margin-top:14px;padding:12px;border:1px solid #e1e8df;border-radius:12px;background:#f8faf6;font-size:12px;line-height:1.6;color:#53675a"><strong style="display:block;margin-bottom:5px;color:#24332a">Diagnóstico temporário de acesso</strong><div id="diagLibrary">○ Biblioteca Supabase</div><div id="diagRequest">○ Pedido de login</div><div id="diagAuth">○ Autenticação confirmada</div><div id="diagSession">○ Sessão recebida</div><div id="diagApp">○ Aplicação aberta</div><div id="diagError" style="display:none;color:#9d3e25;overflow-wrap:anywhere;margin-top:6px"></div></div>
+<script>
+/* Diagnóstico autónomo: executa antes do script principal e não depende da biblioteca Supabase. */
+(function(){
+ const set=(id,msg)=>{const e=document.getElementById(id);if(e)e.textContent=msg};
+ set('diagLibrary','○ Diagnóstico autónomo ativo · a aguardar inicialização Supabase');
+ set('diagRequest','○ JavaScript autónomo carregado · formulário por verificar');
+ set('diagAuth','○ Login ainda não iniciado');
+ set('diagSession','○ Sessão ainda não recebida');
+ set('diagApp','○ Aplicação ainda não aberta');
+ const form=document.getElementById('loginForm');
+ if(form)form.addEventListener('submit',function(){set('diagRequest','… Botão Entrar clicado · formulário submetido');set('diagAuth','○ A aguardar resposta do script de login');},true);
+ window.addEventListener('error',function(e){const b=document.getElementById('diagError');if(b){b.style.display='block';b.textContent='Erro JavaScript: '+String(e.message||'erro').slice(0,250)}set('diagLibrary','✕ Erro JavaScript detetado');});
+ window.addEventListener('unhandledrejection',function(e){const b=document.getElementById('diagError');if(b){b.style.display='block';b.textContent='Erro assíncrono: '+String(e.reason&&e.reason.message||e.reason||'erro').slice(0,250)}});
+})();
+</script>
 </section>
 <section id="app">
 <nav class="nav" aria-label="Navegação principal"><button class="active" data-tab="home"><i data-icon="home"></i><span>Início</span></button><button data-tab="students"><i data-icon="users"></i><span>Alunos</span></button><button data-tab="agenda"><i data-icon="calendar"></i><span>Agenda</span></button><button data-tab="markings"><i data-icon="calendar-clock"></i><span>Marcações</span></button></nav>
