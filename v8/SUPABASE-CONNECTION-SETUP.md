@@ -25,6 +25,12 @@
 7. O dashboard `index.html` já chama o repositório Auth para login, restaurar sessão, logout e recuperação de password. O ficheiro de configuração atualmente carregado é o exemplo em modo demo, por isso não autentica contas reais.
 8. Testar com duas contas de treinador: cada conta só pode ver/editar os próprios registos; testar logout, sessão expirada, recuperação de password, erros de rede e exportação/eliminação de dados.
 
+## Adaptador de dados de alunos
+- `js/shared-data.js` seleciona demo local ou Supabase com base em `JRV8Supabase.mode/ready`.
+- A página `students.html` usa chamadas assíncronas ao repositório comum.
+- Em Supabase, as operações usam `v8_students`; obtêm o utilizador via Auth e não aceitam `trainer_id` vindo do browser/formulário.
+- O adaptador está preparado em código, mas não testado com backend real. A configuração permanece demo até validação do SQL e RLS.
+
 ## Limitações atuais
 - O scaffold não liga automaticamente os módulos existentes ao Supabase.
 - O login no dashboard V8 atual continua a ser demonstração de interface, não autenticação real.
