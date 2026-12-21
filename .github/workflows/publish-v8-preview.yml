@@ -8,6 +8,7 @@ on:
     paths:
       - '.github/workflows/publish-v8-preview.yml'
       - 'v8-test/**'
+      - 'v6/**'
 
 permissions:
   contents: read
