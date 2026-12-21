@@ -56,8 +56,15 @@ export const authRepository = {
 
   async signOut() {
     if (AUTH_MODE() === "supabase") {
-      const { error } = await getSupabaseClient().auth.signOut();
+      const client = getSupabaseClient();
+      const { error } = await client.auth.signOut({ scope: "global" });
       if (error) throw error;
+      const { data, error: checkError } = await client.auth.getSession();
+      if (checkError) throw checkError;
+      if (data?.session) {
+        const { error: localError } = await client.auth.signOut({ scope: "local" });
+        if (localError) throw localError;
+      }
       return true;
     }
     sessionStorage.removeItem(DEMO_SESSION_KEY);
