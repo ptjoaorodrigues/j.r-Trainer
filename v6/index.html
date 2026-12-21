@@ -418,4 +418,12 @@ if(logoutButton)logoutButton.addEventListener('click',handleLogoutClick);
 document.addEventListener('click',e=>{const target=e.target&&e.target.closest?e.target.closest('#logout'):null;if(target&&target!==logoutButton)handleLogoutClick(e)} ,true);
 if(client)client.auth.getSession().then(({data,error})=>{if(error)console.warn('Sessão Supabase:',error.message);if(data&&data.session&&!localStorage.getItem('jr_v5_manual_logout'))showApp()}).catch(err=>console.error('Erro ao verificar sessão:',err));
 window.addEventListener('error',e=>{const box=$('error');if(box){box.textContent='Erro interno da página: '+(e.message||'erro JavaScript');box.style.display='block'}});
-</script></body></html>
+</script>
+<script>
+/* Exportação segura para migração V8: apenas lê dados locais, não apaga nem altera a V6. */
+(function(){
+ function addExportButton(){if(document.getElementById('v6MigrationExport'))return;const b=document.createElement('button');b.id='v6MigrationExport';b.type='button';b.textContent='⬇ Exportar histórico para V8';b.style.cssText='position:fixed;z-index:9999;right:14px;bottom:18px;background:#e89b4c;color:#153d32;border:2px solid #153d32;border-radius:14px;padding:12px 15px;font-weight:750;font-size:14px;box-shadow:0 4px 16px #0002';b.onclick=function(){try{const students=JSON.parse(localStorage.getItem('jr_v4_students')||'[]');const sessions=JSON.parse(localStorage.getItem('jr_v4_sessions')||'[]');const payload={source:'J.R Trainer V6',exportedAt:new Date().toISOString(),students,sessions};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='jr-trainer-v6-migration-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);alert('Exportação concluída. Alunos: '+students.length+' | Sessões: '+sessions.length+'\nGuarda o ficheiro JSON para importar na V8.');}catch(e){alert('Não foi possível exportar: '+e.message)}};document.body.appendChild(b)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addExportButton);else addExportButton();
+})();
+</script>
+</body></html>
