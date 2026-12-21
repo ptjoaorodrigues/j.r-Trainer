@@ -31,7 +31,7 @@ jobs:
         with:
           ref: develop/v8
           path: v8-source
-      - name: Add isolated V8 preview path
+      - name: Publish latest V8 branch snapshot into isolated preview path
         run: |
           mkdir -p site/v8-test
           cp -R v8-source/v8/. site/v8-test/
