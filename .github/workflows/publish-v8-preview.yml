@@ -1,4 +1,4 @@
-name: Publish isolated V8 preview (V7 stays at root)
+name: Publish isolated V8 preview (V7 stays at root) # refresh preview after V8 login diagnostic
 
 on:
   workflow_dispatch:
