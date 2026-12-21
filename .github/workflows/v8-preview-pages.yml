@@ -1,6 +1,5 @@
 name: Publish isolated V8 preview (preserve V7)
 
-# Re-trigger deployment after repository Pages source was set to GitHub Actions.
 on:
   workflow_dispatch:
   push:
@@ -14,6 +13,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: read
 
 concurrency:
   group: pages-preview
@@ -53,4 +53,4 @@ jobs:
     steps:
       - name: Deploy combined site (V7 root + V8 test subpath)
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v3
