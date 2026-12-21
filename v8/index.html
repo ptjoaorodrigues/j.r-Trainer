@@ -83,9 +83,17 @@ window.demoLogin=async function(){
 };
 
 window.logout=async function(){
- try { await authRepository.signOut(); }
- catch(error){ alert(error?.message || "Não foi possível terminar sessão."); return; }
- showLogin();
+ const button=document.querySelector(".top button");
+ if(button){button.disabled=true;button.textContent="A terminar…";}
+ try {
+   await authRepository.signOut();
+ } catch(error) {
+   console.error("[J.R Trainer V8] Logout error:",error);
+   alert("A sessão local foi terminada. Se a conta continuar ativa noutros dispositivos, termina sessão também nesses dispositivos.");
+ } finally {
+   showLogin();
+   if(button){button.disabled=false;button.textContent="↪ Terminar sessão";}
+ }
 };
 
 window.passwordHelp=async function(){
@@ -101,12 +109,13 @@ window.passwordHelp=async function(){
 
 window.demoAlert=function(name){alert(name+" — módulo previsto para a próxima fase. Esta é uma pré-visualização com dados fictícios.")};
 
+// Privacidade: cada abertura do Dashboard exige credenciais.
 try {
- const session=await authRepository.getSession();
- if(session?.user?.id) showApp();
+ await authRepository.signOut();
 } catch(error) {
- console.warn("[J.R Trainer V8] Não foi possível restaurar sessão.",error);
+ console.warn("[J.R Trainer V8] Limpeza de sessão anterior:",error);
 }
+showLogin();
 if(AUTH_MODE()==="supabase"){
  document.querySelector("#login .btn.full").textContent="Entrar →";
  document.querySelector(".demo").textContent="Autenticação Supabase real · indicadores do dashboard ainda fictícios";
