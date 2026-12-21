@@ -109,13 +109,15 @@ window.passwordHelp=async function(){
 
 window.demoAlert=function(name){alert(name+" — módulo previsto para a próxima fase. Esta é uma pré-visualização com dados fictícios.")};
 
-// Privacidade: cada abertura do Dashboard exige credenciais.
+// Restaurar sessão existente; pedir credenciais apenas se não houver sessão válida.
 try {
- await authRepository.signOut();
+ const session = await authRepository.getSession();
+ if (session?.user?.id) showApp();
+ else showLogin();
 } catch(error) {
- console.warn("[J.R Trainer V8] Limpeza de sessão anterior:",error);
+ console.warn("[J.R Trainer V8] Não foi possível restaurar sessão:",error);
+ showLogin();
 }
-showLogin();
 if(AUTH_MODE()==="supabase"){
  document.querySelector("#login .btn.full").textContent="Entrar →";
  document.querySelector(".demo").textContent="Autenticação Supabase real · indicadores do dashboard ainda fictícios";
