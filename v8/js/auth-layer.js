@@ -57,14 +57,13 @@ export const authRepository = {
   async signOut() {
     if (AUTH_MODE() === "supabase") {
       const client = getSupabaseClient();
-      const { error } = await client.auth.signOut({ scope: "global" });
+      // Clear this browser/device first; global revoke can fail on network and
+      // must not prevent the local UI from returning to the credential screen.
+      const { error } = await client.auth.signOut({ scope: "local" });
       if (error) throw error;
       const { data, error: checkError } = await client.auth.getSession();
       if (checkError) throw checkError;
-      if (data?.session) {
-        const { error: localError } = await client.auth.signOut({ scope: "local" });
-        if (localError) throw localError;
-      }
+      if (data?.session) throw new Error("A sessão local ainda está ativa. Atualiza a página e tenta novamente.");
       return true;
     }
     sessionStorage.removeItem(DEMO_SESSION_KEY);
