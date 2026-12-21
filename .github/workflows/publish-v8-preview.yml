@@ -9,6 +9,7 @@ on:
       - '.github/workflows/publish-v8-preview.yml'
       - 'v8-test/**'
       - 'v6/**'
+      - 'v8/**'
 
 permissions:
   contents: read
