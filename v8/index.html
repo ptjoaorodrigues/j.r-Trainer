@@ -84,11 +84,13 @@ window.logout=async function(){
  if(button){button.disabled=true;button.textContent="A terminar…";}
  try {
    await authRepository.signOut();
+   showLogin();
  } catch(error) {
    console.error("[J.R Trainer V8] Logout error:",error);
-   alert("A sessão local foi terminada. Se a conta continuar ativa noutros dispositivos, termina sessão também nesses dispositivos.");
- } finally {
+   try { await window.JRV8Supabase?.client?.auth?.signOut({scope:"local"}); } catch(cleanupError) { console.warn("Limpeza local secundária:",cleanupError); }
    showLogin();
+   alert("A sessão foi encerrada neste navegador. Se ainda vires a plataforma aberta, atualiza a página.");
+ } finally {
    if(button){button.disabled=false;button.textContent="↪ Terminar sessão";}
  }
 };
