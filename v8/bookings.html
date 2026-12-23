@@ -19,5 +19,5 @@ function compose(){const start=weekStart(document.getElementById("week").value),
 document.getElementById("generate").onclick=()=>{const chosen=[...document.querySelectorAll("#students input:checked")];if(chosen.length!==1){alert("Para gerar uma mensagem personalizada, seleciona um aluno de cada vez.");return}compose()};
 document.getElementById("copy").onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById("message").value);alert("Mensagem copiada. Confirma o conteúdo antes de enviar.")}catch{alert("Não foi possível copiar automaticamente. Seleciona o texto e copia manualmente.")}};
 document.getElementById("whatsapp").onclick=()=>{const selected=[...document.querySelectorAll("#students input:checked")];if(selected.length!==1){alert("Seleciona um aluno de cada vez para abrir o WhatsApp.");return}const student=studentRecords.find(x=>x.id===selected[0].value);const phone=(student?.phone||"").replace(/[^0-9]/g,"");window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(document.getElementById("message").value),"_blank")};
-document.getElementById("clear").onclick=()=>{if(confirm("Apagar todos os horários demo?")){write([]);draw()}};draw();
+document.getElementById("clear").onclick=()=>{if(confirm("Apagar todos os horários demo?")){write([]);draw()}};draw();loadStudents();
 </script></body></html>
