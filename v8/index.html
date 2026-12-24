@@ -56,7 +56,7 @@
 <script type="module">
 import { authRepository, AUTH_MODE } from "./js/auth-layer.js";
 
-function showApp(){document.getElementById("login").style.display="none";document.getElementById("app").style.display="block";window.scrollTo(0,0);loadDashboardData()}
+function showApp(){document.getElementById("login").style.display="none";document.getElementById("app").style.display="block";window.scrollTo(0,0);const back=new URLSearchParams(location.search).get("return");if(back==="bookings.html"){location.replace("bookings.html");return}loadDashboardData()}
 function showLogin(){document.getElementById("app").style.display="none";document.getElementById("login").style.display="grid";document.getElementById("password").value="";window.scrollTo(0,0)}
 function showRecoveryForm(){
  const next=prompt("Recebeste o link de recuperação. Define uma nova palavra-passe (mínimo 8 caracteres):");
