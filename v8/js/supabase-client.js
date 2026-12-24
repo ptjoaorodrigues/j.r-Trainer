@@ -34,11 +34,16 @@
   }
 
   try {
+    // Storage key explícita e igual em todas as páginas V8 do mesmo site.
+    // Evita que páginas com bootstraps diferentes procurem a sessão em chaves distintas.
     const client = window.supabase.createClient(config.url, config.anonKey, {
       auth: {
+        storage: window.localStorage,
+        storageKey: "jr-v8-auth-xfydklqnjvetunhjngff",
         persistSession: true,
         autoRefreshToken: true,
-        detectSessionInUrl: true
+        detectSessionInUrl: true,
+        flowType: "pkce"
       }
     });
     window.JRV8Supabase = Object.freeze({
