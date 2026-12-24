@@ -62,13 +62,16 @@ async function generateMessage(){
  }catch(e){alert("Não consegui consultar a agenda real: "+e.message);return}
  const days=["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado"];
  const times=rows.map(x=>{const d=new Date(x.session_date||x.date+"T12:00:00");return "📅 "+days[d.getDay()]+" – "+String(x.start_time||x.time||"").slice(0,5)+(x.location?" · "+x.location:"")}).filter(x=>!x.endsWith("– "));
- const firstName=(s.name||s.full_name||"Aluno").trim().split(/\\s+/)[0];\n const msg="Olá, "+firstName+"! 😊\n\nSegue a proposta de horários para os nossos treinos da próxima semana:\n\n"+(times.length?times.join("\n"):"Ainda não encontrei sessões agendadas para esta semana. Confirma os horários na agenda.")+"\n\nBons treinos e uma ótima semana! 💪\n\nj•r Trainer";
+ const firstName=(s.name||s.full_name||"Aluno").trim().split(/\s+/)[0];
+ const msg="Olá, "+firstName+"! 😊\n\nSegue a proposta de horários para os nossos treinos da próxima semana:\n\n"+(times.length?times.join("\n"):"Ainda não encontrei sessões agendadas para esta semana. Confirma os horários na agenda.")+"\n\nBons treinos e uma ótima semana! 💪\n\nj•r Trainer";
  el("message").value=msg;
  if(!times.length)alert("Mensagem criada, mas não encontrei sessões na agenda para o aluno e semana selecionados.");
 }
 el("week").value=key(new Date());el("date").value=key(new Date());
 el("form").onsubmit=e=>{e.preventDefault();const id=getSelected(),s=studentRecords.find(x=>String(x.id)===String(id));if(!s){alert("Seleciona um aluno primeiro.");return}write([...read(),{id:Date.now().toString(),student:s.name||s.full_name,student_id:id,phone:s.phone||"",date:el("date").value,time:el("time").value,location:el("location").value}]);e.target.reset();el("date").value=key(new Date());draw();alert("Horário demo guardado nesta página. Para horários reais, usa a Agenda V8.")};
-el("selectAll").onclick=()=>document.querySelectorAll("#students input[type=checkbox]").forEach(cb=>cb.checked=true);\nel("selectNone").onclick=()=>document.querySelectorAll("#students input[type=checkbox]").forEach(cb=>cb.checked=false);\nel("generate").onclick=()=>generateMessage();
+el("selectAll").onclick=()=>document.querySelectorAll("#students input[type=checkbox]").forEach(cb=>cb.checked=true);
+el("selectNone").onclick=()=>document.querySelectorAll("#students input[type=checkbox]").forEach(cb=>cb.checked=false);
+el("generate").onclick=()=>generateMessage();
 el("copy").onclick=async()=>{try{await navigator.clipboard.writeText(el("message").value);alert("Mensagem copiada. Confirma o conteúdo antes de enviar.")}catch{alert("Não foi possível copiar automaticamente. Seleciona o texto e copia manualmente.")}};
 el("whatsapp").onclick=()=>{const id=getSelected(),s=studentRecords.find(x=>String(x.id)===String(id));if(!s){alert("Seleciona primeiro um aluno.");return}const phone=(s.phone||"").replace(/[^0-9]/g,"");if(!phone){alert("A ficha deste aluno não tem número de telefone.");return}window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(el("message").value),"_blank")};
 el("clear").onclick=()=>{if(confirm("Apagar todos os horários demo?")){write([]);draw()}};
