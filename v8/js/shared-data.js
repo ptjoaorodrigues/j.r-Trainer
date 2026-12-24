@@ -16,21 +16,25 @@
  function toDb(input){const out={};Object.entries(input||{}).forEach(([k,v])=>{if(k==="status"){out.status=v||"Ativo";out.active=v!=="Inativo";return}const key=mapToDb[k]||k;if(v===""||v===undefined)out[key]=null;else if(k==="session_duration")out[key]=parseInt(v,10)||null;else if(numericFields.includes(key))out[key]=Number(v);else out[key]=v});return out}
  function fromDb(row){if(!row)return null;const out={...row};Object.entries(mapToDb).forEach(([k,v])=>{out[k]=row[v]});out.status=row.status||(row.active?"Ativo":"Inativo");return out}
  async function getTrainerId(client){
-  // Todas as páginas V8 usam o mesmo cliente/configuração Supabase e a sessão persistida.
-  // Não chamar refreshSession() quando getSession() não devolve sessão: o SDK responde
-  // "Auth session missing" e esse refresh não pode criar uma sessão sem credenciais.
-  const {data:sessionData,error:sessionError}=await client.auth.getSession();
-  if(sessionError)throw new Error("Não foi possível ler a sessão Supabase: "+sessionError.message);
-  const session=sessionData?.session||null;
-  if(!session?.user?.id){
-    throw new Error("Sessão do treinador não disponível neste separador. Volta ao Dashboard, inicia sessão e abre novamente o módulo. Os dados não foram alterados.");
+  // Supabase v2 pode ainda estar a hidratar a sessão persistida ao abrir uma página.
+  // Esperar brevemente evita declarar "session missing" durante o arranque do Safari.
+  let session=null,sessionError=null;
+  for(let attempt=0;attempt<6;attempt++){
+    const result=await client.auth.getSession();
+    sessionError=result.error;
+    session=result.data?.session||null;
+    if(session?.user?.id)break;
+    if(sessionError)throw new Error("Não foi possível ler a sessão Supabase: "+sessionError.message);
+    await new Promise(resolve=>setTimeout(resolve,300));
   }
-  // Confirmar o utilizador e token da sessão ativa; getUser valida no servidor.
-  const {data,error}=await client.auth.getUser();
-  if(error)throw new Error("A sessão existe, mas não foi validada pelo Supabase: "+error.message);
-  if(!data?.user?.id)throw new Error("O Supabase não confirmou o treinador autenticado.");
-  if(data.user.id!==session.user.id)throw new Error("A sessão mudou de utilizador. Atualiza a página e volta a autenticar.");
-  return data.user.id;
+  if(!sessionError&&session?.user?.id){
+    const {data,error}=await client.auth.getUser();
+    if(error)throw new Error("A sessão existe, mas não foi validada pelo Supabase: "+error.message);
+    if(!data?.user?.id)throw new Error("O Supabase não confirmou o treinador autenticado.");
+    if(data.user.id!==session.user.id)throw new Error("A sessão mudou de utilizador. Atualiza a página e volta a autenticar.");
+    return data.user.id;
+  }
+  throw new Error("Sessão do treinador não disponível neste separador. A recuperação automática foi tentada; volta ao Dashboard, inicia sessão e abre novamente o módulo. Os dados não foram alterados.");
 }
  const studentsRepository={
   async list(){if(mode()==="demo")return students();const client=window.JRV8Supabase.client;const trainerId=await getTrainerId(client);/* A RLS deve limitar os registos ao treinador autenticado. Não acrescentar filtro trainer_id no cliente: fichas antigas/importadas podem ter owner field diferente, e esse filtro extra escondia alunos autorizados pela própria policy. */const {data,error}=await client.from("students").select("*").order("full_name",{ascending:true});if(error)throw error;return (data||[]).map(fromDb)},
