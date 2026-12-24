@@ -57,31 +57,6 @@ el("week").value=dateKey(new Date());el("all").onclick=()=>{document.querySelect
 el("reload").onclick=loadStudents;el("generate").onclick=generate;el("recipient").onchange=showMessage;el("copy").onclick=async()=>{if(!el("message").value){alert("Gera primeiro uma mensagem.");return}try{await navigator.clipboard.writeText(el("message").value);el("status").textContent="Mensagem copiada."}catch{alert("Seleciona o texto e copia manualmente.")}};el("whatsapp").onclick=()=>{if(!current){alert("Gera primeiro uma mensagem.");return}if(current.duo){const links=getDuoLinks();const duoNames=current.duo.map(norm);const url=duoNames.includes("cristina ribeiro")?links.cristina:links.andre;if(url&&/^https:\/\/chat\.whatsapp\.com\//i.test(url)){window.open(url,"_blank");el("status").textContent="Grupo WhatsApp aberto. Copia a mensagem preparada e envia no grupo."}else{alert("Ainda não guardaste o link de convite deste grupo WhatsApp. Guarda-o nos campos abaixo. Podes copiar a mensagem e enviar manualmente.");}}else{const phone=String((current.student.phone||current.student.phone_number||"")).replace(/\D/g,"");if(!phone){alert("A ficha de "+first(current.student)+" não tem número de telefone. Podes copiar a mensagem e enviar manualmente.");return}window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(el("message").value),"_blank")}};;
 </script>
 <script>
-/* UX update: filter/search without losing checked recipients; robust link save feedback */
-let bookingFilter="all";
-function renderStudents(){
- const root=el("students"), checked=new Set([...root.querySelectorAll("input:checked")].map(x=>x.value));
- root.innerHTML="";
- const entries=[];
- DUOS.forEach(pair=>{const members=duoMembers(pair);if(members.length===2)entries.push({members,duo:true,label:pair.join(" + ")})});
- const paired=new Set(entries.flatMap(e=>e.members.map(s=>String(s.id))));
- students.filter(s=>!paired.has(String(s.id))).forEach(s=>entries.push({members:[s],duo:false,label:s.name||s.full_name||"Aluno"}));
- const q=(el("studentSearch")?.value||"").trim().toLocaleLowerCase("pt-PT");
- entries.filter(e=>(bookingFilter==="all"||(bookingFilter==="duo"&&e.duo)||(bookingFilter==="individual"&&!e.duo))&&e.label.toLocaleLowerCase("pt-PT").includes(q)).forEach(e=>{
- const row=document.createElement("div");row.className="student";
- const cb=document.createElement("input");cb.type="checkbox";cb.value=e.members.map(s=>s.id).join(",");cb.id="sel-"+e.members[0].id;cb.checked=checked.has(cb.value)||e.members.some(s=>checked.has(String(s.id)));
- const label=document.createElement("label");label.htmlFor=cb.id;label.textContent=e.label;
- row.append(cb,label);if(e.duo){const tag=document.createElement("span");tag.className="duo-tag";tag.textContent="PT Duo";row.append(tag)}root.append(row)
- });
- el("count").textContent=students.length+" alunos · "+root.querySelectorAll("input").length+" opções mostradas · "+selected().length+" selecionados";
- root.onchange=()=>{el("count").textContent=students.length+" alunos · "+root.querySelectorAll("input").length+" opções mostradas · "+selected().length+" selecionados"};
-}
-el("studentSearch")?.addEventListener("input",renderStudents);
-document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{bookingFilter=b.dataset.filter;document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));renderStudents()}));
-el("saveDuoLinks").onclick=()=>{try{const links={cristina:el("duoCristina").value.trim(),andre:el("duoAndre").value.trim()};for(const v of Object.values(links)){if(v&&!/^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9_-]+/i.test(v))throw new Error("O link deve ser um convite válido do tipo https://chat.whatsapp.com/…")}localStorage.setItem(DUO_LINKS_KEY,JSON.stringify(links));const check=JSON.parse(localStorage.getItem(DUO_LINKS_KEY)||"{}");if(check.cristina!==links.cristina||check.andre!==links.andre)throw new Error("O navegador não confirmou a gravação.");el("duoLinkStatus").textContent="✓ Links guardados e confirmados neste navegador. Ao voltar a esta página, serão carregados.";el("duoLinkStatus").className="muted status-good"}catch(e){el("duoLinkStatus").textContent="Não consegui guardar: "+e.message+" Se estiveres em navegação privada, abre a plataforma numa janela normal do Safari.";el("duoLinkStatus").className="muted"}};
-loadDuoLinks();
-// Removido handler de login legado: os campos bookingLogin/bookingEmail/bookingPassword já não existem nesta página.
-// Carregar automaticamente a ficha ao abrir Marcações.
-loadStudents();
+/* UX filter/search and duo-link validation retained; stale login handler removed from prior script. */
 </script>
 </body></html>
