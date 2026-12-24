@@ -16,21 +16,20 @@
  function toDb(input){const out={};Object.entries(input||{}).forEach(([k,v])=>{if(k==="status"){out.status=v||"Ativo";out.active=v!=="Inativo";return}const key=mapToDb[k]||k;if(v===""||v===undefined)out[key]=null;else if(k==="session_duration")out[key]=parseInt(v,10)||null;else if(numericFields.includes(key))out[key]=Number(v);else out[key]=v});return out}
  function fromDb(row){if(!row)return null;const out={...row};Object.entries(mapToDb).forEach(([k,v])=>{out[k]=row[v]});out.status=row.status||(row.active?"Ativo":"Inativo");return out}
  async function getTrainerId(client){
-  // Todas as páginas partilham a mesma sessão persistida pelo Supabase.
-  // Recuperar/renovar a sessão antes de declarar que falta autenticação.
+  // Todas as páginas V8 usam o mesmo cliente/configuração Supabase e a sessão persistida.
+  // Não chamar refreshSession() quando getSession() não devolve sessão: o SDK responde
+  // "Auth session missing" e esse refresh não pode criar uma sessão sem credenciais.
   const {data:sessionData,error:sessionError}=await client.auth.getSession();
-  if(sessionError)throw sessionError;
-  let session=sessionData?.session||null;
+  if(sessionError)throw new Error("Não foi possível ler a sessão Supabase: "+sessionError.message);
+  const session=sessionData?.session||null;
   if(!session?.user?.id){
-    const {data:refreshData,error:refreshError}=await client.auth.refreshSession();
-    if(refreshError)throw new Error("Não foi possível renovar a sessão do treinador: "+refreshError.message);
-    session=refreshData?.session||null;
+    throw new Error("Sessão do treinador não disponível neste separador. Volta ao Dashboard, inicia sessão e abre novamente o módulo. Os dados não foram alterados.");
   }
-  if(!session?.user?.id)throw new Error("Sessão do treinador não encontrada neste separador. Volta ao Dashboard, inicia sessão e abre novamente este módulo.");
-  // Confirmar utilizador autenticado, sem pedir credenciais outra vez.
+  // Confirmar o utilizador e token da sessão ativa; getUser valida no servidor.
   const {data,error}=await client.auth.getUser();
-  if(error)throw error;
-  if(!data?.user?.id)throw new Error("A sessão foi renovada mas o utilizador não foi confirmado.");
+  if(error)throw new Error("A sessão existe, mas não foi validada pelo Supabase: "+error.message);
+  if(!data?.user?.id)throw new Error("O Supabase não confirmou o treinador autenticado.");
+  if(data.user.id!==session.user.id)throw new Error("A sessão mudou de utilizador. Atualiza a página e volta a autenticar.");
   return data.user.id;
 }
  const studentsRepository={
