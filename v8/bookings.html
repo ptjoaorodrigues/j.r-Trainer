@@ -44,8 +44,7 @@ function showMessage(){const m=messages[Number(el("recipient").value)];if(!m){el
 
 Segue a proposta de horários para "+(plural?"os nossos treinos":"o nosso treino")+" da próxima semana:
 
-"+(times.length?times.join("
-"):"Ainda não encontrei sessões agendadas para esta semana. Confirma os horários na agenda.")+"
+"+(times.length?times.join("\\n"):"Ainda não encontrei sessões agendadas para esta semana. Confirma os horários na agenda.")+"
 
 Bons treinos e uma ótima semana! 💪
 
