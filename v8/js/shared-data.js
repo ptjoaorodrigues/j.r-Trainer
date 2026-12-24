@@ -15,7 +15,24 @@
  const numericFields=["height_cm","weight_kg","weekly_frequency","monthly_fee","sessions_per_week","session_duration"];
  function toDb(input){const out={};Object.entries(input||{}).forEach(([k,v])=>{if(k==="status"){out.status=v||"Ativo";out.active=v!=="Inativo";return}const key=mapToDb[k]||k;if(v===""||v===undefined)out[key]=null;else if(k==="session_duration")out[key]=parseInt(v,10)||null;else if(numericFields.includes(key))out[key]=Number(v);else out[key]=v});return out}
  function fromDb(row){if(!row)return null;const out={...row};Object.entries(mapToDb).forEach(([k,v])=>{out[k]=row[v]});out.status=row.status||(row.active?"Ativo":"Inativo");return out}
- async function getTrainerId(client){const {data,error}=await client.auth.getUser();if(error)throw error;if(!data?.user?.id)throw new Error("Sessão Supabase não autenticada. Inicia sessão antes de aceder aos alunos.");return data.user.id}
+ async function getTrainerId(client){
+  // Todas as páginas partilham a mesma sessão persistida pelo Supabase.
+  // Recuperar/renovar a sessão antes de declarar que falta autenticação.
+  const {data:sessionData,error:sessionError}=await client.auth.getSession();
+  if(sessionError)throw sessionError;
+  let session=sessionData?.session||null;
+  if(!session?.user?.id){
+    const {data:refreshData,error:refreshError}=await client.auth.refreshSession();
+    if(refreshError)throw new Error("Não foi possível renovar a sessão do treinador: "+refreshError.message);
+    session=refreshData?.session||null;
+  }
+  if(!session?.user?.id)throw new Error("Sessão do treinador não encontrada neste separador. Volta ao Dashboard, inicia sessão e abre novamente este módulo.");
+  // Confirmar utilizador autenticado, sem pedir credenciais outra vez.
+  const {data,error}=await client.auth.getUser();
+  if(error)throw error;
+  if(!data?.user?.id)throw new Error("A sessão foi renovada mas o utilizador não foi confirmado.");
+  return data.user.id;
+}
  const studentsRepository={
   async list(){if(mode()==="demo")return students();const client=window.JRV8Supabase.client;const trainerId=await getTrainerId(client);/* A RLS deve limitar os registos ao treinador autenticado. Não acrescentar filtro trainer_id no cliente: fichas antigas/importadas podem ter owner field diferente, e esse filtro extra escondia alunos autorizados pela própria policy. */const {data,error}=await client.from("students").select("*").order("full_name",{ascending:true});if(error)throw error;return (data||[]).map(fromDb)},
   async get(id){if(mode()==="demo")return findStudentById(id);const client=window.JRV8Supabase.client;await getTrainerId(client);const {data,error}=await client.from("students").select("*").eq("id",id).maybeSingle();if(error)throw error;return fromDb(data)},
