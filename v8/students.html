@@ -49,5 +49,6 @@ function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt
 // Timeout visível: não deixar o diagnóstico preso sem opção de recuperação.
 function diagnosticTimeout(){const summary=document.getElementById("diagSummary");if(summary&&/A verificar|Teste em curso/.test(summary.textContent)){setDiag("A ligação está a demorar mais do que o esperado.","A consulta ao Supabase não respondeu no tempo previsto. Pode ser sessão expirada, rede ou backend/RLS. Os dados não foram apagados. Autentica abaixo e repete o teste.");document.getElementById("authRecovery").classList.remove("hide");}}
 setTimeout(()=>{const summary=document.getElementById("diagSummary");if(summary&&/A verificar|Teste em curso/.test(summary.textContent)){setDiag("Diagnóstico lento — a página continua disponível.","A consulta ao backend está a demorar. Podes abrir Adicionar aluno e preencher a ficha; guardar requer ligação e sessão válidas.");}},8000);
-document.getElementById("performanceStudent").addEventListener("change",loadPerformance);runDiagnostic();\n
+document.getElementById("performanceStudent").addEventListener("change",loadPerformance);runDiagnostic();
+
 </script></body></html>
