@@ -34,12 +34,23 @@
   }
 
   try {
-    // Storage key explícita e igual em todas as páginas V8 do mesmo site.
-    // Evita que páginas com bootstraps diferentes procurem a sessão em chaves distintas.
+    // Chave de sessão comum entre as páginas V8.
+    const storageKey = "jr-v8-auth-xfydklqnjvetunhjngff";
+    // Migra a sessão existente do storageKey padrão do Supabase sem a apagar.
+    // A mudança anterior para uma chave explícita podia deixar a sessão antiga invisível.
+    const legacyKey = "sb-xfydklqnjvetunhjngff-auth-token";
+    try {
+      if (!window.localStorage.getItem(storageKey)) {
+        const legacySession = window.localStorage.getItem(legacyKey);
+        if (legacySession) window.localStorage.setItem(storageKey, legacySession);
+      }
+    } catch (storageError) {
+      console.warn("[J.R Trainer V8] Não foi possível migrar a sessão local:", storageError);
+    }
     const client = window.supabase.createClient(config.url, config.anonKey, {
       auth: {
         storage: window.localStorage,
-        storageKey: "jr-v8-auth-xfydklqnjvetunhjngff",
+        storageKey,
         persistSession: true,
         autoRefreshToken: true,
         detectSessionInUrl: true,
