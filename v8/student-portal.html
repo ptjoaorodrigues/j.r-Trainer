@@ -106,9 +106,10 @@ async function loadPortal(){
   if(sessionResult.error)throw new Error("Carregamento da agenda: "+sessionResult.error.message);
   const plans=Array.isArray(planResult.data)?planResult.data:(planResult.data&&Array.isArray(planResult.data.plans)?planResult.data.plans:[]);
   const sessions=Array.isArray(sessionResult.data)?sessionResult.data:(sessionResult.data&&Array.isArray(sessionResult.data.sessions)?sessionResult.data.sessions:[]);
-  await loadStudentExerciseCatalog();
   document.getElementById("auth").classList.add("hide");
   document.getElementById("dashboard").classList.remove("hide");
+  msg("Login concluído. A carregar os dados do aluno…");
+  loadStudentExerciseCatalog().catch(e=>console.warn("Biblioteca de exercícios não carregada:",e));
   document.getElementById("logoutBtn").classList.remove("hide");
   document.getElementById("welcome").textContent="Olá, "+(link.student_name||"aluno")+"! 👋";
   document.getElementById("planCount").textContent=plans.length;
