@@ -25,7 +25,7 @@ window.el=el;
 function monday(v){const d=new Date(v+"T12:00:00");d.setDate(d.getDate()-((d.getDay()+6)%7));return d}
 let students=[],messages=[],current=null;
 function selected(){return [...document.querySelectorAll("#students input:checked")].flatMap(x=>x.value.includes(",")?x.value.split(",").map(id=>students.find(s=>String(s.id)===id)).filter(Boolean):[students.find(s=>String(s.id)===x.value)].filter(Boolean))}
-function first(s){return String(s.name||s.full_name||"Aluno").trim().split(/\s+/)[0]}
+function first(s){return String(s.name||s.full_name||"Aluno").trim().split(" ").filter(Boolean)[0]}
 const DUOS=[["Cristina Ribeiro","Rita Sena"],["André Marques","Nuno Silvério"]];
 const DUO_LINKS_KEY="jr-v8-booking-duo-whatsapp-links";
 function duoKey(m){return m.duo?.map(norm).sort().join("|")||""}
