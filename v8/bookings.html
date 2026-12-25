@@ -10,7 +10,7 @@ window.addEventListener("error",function(e){const s=document.getElementById("sta
 window.addEventListener("unhandledrejection",function(e){const s=document.getElementById("status");if(s)s.textContent="ERRO DE PROMISE: "+String(e.reason?.message||e.reason||"erro").replace(/[<>]/g,"");});
 window.addEventListener("DOMContentLoaded",function(){setTimeout(function(){const s=document.getElementById("status"),l=document.getElementById("students");if(s&&s.textContent.includes("A iniciar carregamento")){s.textContent="DIAGNÓSTICO: o script principal não iniciou. SDK="+!!window.supabase+"; Config="+!!window.JRV8Config+"; cliente="+!!window.JRV8Supabase+"; dados="+!!window.JRV8Data+"; pronto="+(window.JRV8Supabase?.ready??"n/a")+"; modo="+(window.JRV8Supabase?.mode??"n/a");if(l)l.innerHTML='<p style="padding:12px">Diagnóstico técnico: o carregador não iniciou. Consulta os detalhes abaixo.</p>';}} ,2500);});
 </script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/supabase-config.js?v=bookings-diagnostic-20261224-4"></script><script src="js/supabase-client.js?v=bookings-20261224-3"></script><script src="js/shared-data.js?v=bookings-20261224-3"></script>
-</head><body><header class="top"><div><div class="brand">j<span>•</span>r Trainer <small>V8</small></div><small>Marcações semanais · diagnóstico 24/12/2026 15:05</small></div><a href="index.html">← Dashboard</a></header>
+</head><body><header class="top"><div><div class="brand">j<span>•</span>r Trainer <small>V8</small></div><small>Marcações semanais · diagnóstico 24/12/2026 15:05</small></div><div class="top-actions" style="display:flex;gap:8px;align-items:center"><a href="index.html">← Dashboard</a><button id="bookingLogout" type="button" aria-label="Terminar sessão" title="Terminar sessão" style="background:#ffffff1a;border:1px solid #ffffff40;color:#fff;border-radius:10px;padding:9px 12px;cursor:pointer;font-size:18px">⏻ Sair</button></div></header>
 <nav class="nav"><a href="index.html">Dashboard</a><a href="students.html">Alunos</a><a href="agenda.html">Agenda</a><a href="payments.html">Pagamentos</a><a href="training.html">Treinos</a><a class="active" href="bookings.html">Marcações</a><a href="sessions-tracking.html">Sessões</a><a href="workout-history.html">Histórico</a><a href="assessment.html">Avaliações</a><a href="contracts.html">Contratos</a><a href="reminders.html">Lembretes</a></nav>
 <main class="main"><section class="panel"><h1>Mensagens semanais</h1><p class="muted">Escolhe a semana e os alunos. A plataforma prepara automaticamente uma mensagem personalizada com o primeiro nome e os horários da agenda. Depois revês e envias pelo WhatsApp.</p>
 <label class="field" for="week">Semana a partir de</label><input class="input" type="date" id="week">
@@ -46,4 +46,17 @@ window.loadDuoLinks=loadDuoLinks;window.saveDuoLinks=saveDuoLinks;window.loadStu
 </script>
 
 </body>
+
+<script>
+(async function bookingAuthGuard(){
+ const client=window.JRV8Supabase?.client;
+ const mode=window.JRV8Supabase?.mode;
+ const btn=document.getElementById("bookingLogout");
+ if(btn)btn.addEventListener("click",async()=>{btn.disabled=true;btn.textContent="A sair…";try{if(client?.auth)await client.auth.signOut({scope:"global"});}catch(e){console.error("Logout Marcações",e);try{await client?.auth?.signOut({scope:"local"});}catch{}}location.replace("index.html");});
+ if(mode==="supabase"){
+  try{const {data,error}=await client.auth.getSession();if(error||!data?.session){location.replace("index.html?return=bookings.html");return;}}
+  catch{location.replace("index.html?return=bookings.html");return;}
+ }
+})();
+</script>
 </body></html>
