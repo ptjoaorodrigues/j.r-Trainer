@@ -51,7 +51,7 @@ el("reload").onclick=loadStudents;el("generate").onclick=generate;el("recipient"
 </script>
 <script>
 (function(){
-const el=window.el;
+const el=id=>document.getElementById(id);
 el("studentSearch").addEventListener("input",filterStudents);
 el("studentFilters").addEventListener("click",e=>{const b=e.target.closest("button[data-filter]");if(!b)return;document.querySelectorAll("#studentFilters button").forEach(x=>x.classList.toggle("active",x===b));filterStudents()});
 function filterStudents(){const q=el("studentSearch").value.trim().toLocaleLowerCase("pt-PT"),f=document.querySelector("#studentFilters button.active")?.dataset.filter||"all";document.querySelectorAll("#students .student").forEach(row=>{const label=row.querySelector("label")?.textContent.toLocaleLowerCase("pt-PT")||"",isDuo=label.includes("· pt duo");row.classList.toggle("hidden",(!label.includes(q))||(f==="duo"&&!isDuo)||(f==="individual"&&isDuo))})}
