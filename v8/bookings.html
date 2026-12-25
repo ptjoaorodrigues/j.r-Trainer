@@ -50,20 +50,18 @@ function showMessage(){const m=messages[Number(el("recipient").value)];if(!m){el
 el("reload").onclick=loadStudents;el("generate").onclick=generate;el("recipient").onchange=showMessage;el("copy").onclick=async()=>{if(!el("message").value){alert("Gera primeiro uma mensagem.");return}try{await navigator.clipboard.writeText(el("message").value);el("status").textContent="Mensagem copiada."}catch{alert("Seleciona o texto e copia manualmente.")}};el("whatsapp").onclick=()=>{if(!current){alert("Gera primeiro uma mensagem.");return}if(current.duo){const links=getDuoLinks();const duoNames=current.duo.map(norm);const url=duoNames.includes("cristina ribeiro")?links.cristina:links.andre;if(url&&url.toLowerCase().startsWith("https://chat.whatsapp.com/")){window.open(url,"_blank");el("status").textContent="Grupo WhatsApp aberto. Copia a mensagem preparada e envia no grupo."}else{alert("Ainda não guardaste o link de convite deste grupo WhatsApp. Guarda-o nos campos abaixo. Podes copiar a mensagem e enviar manualmente.");}}else{const phone=String((current.student.phone||current.student.phone_number||"")).replace(/\D/g,"");if(!phone){alert("A ficha de "+first(current.student)+" não tem número de telefone. Podes copiar a mensagem e enviar manualmente.");return}window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(el("message").value),"_blank")}};;
 </script>
 <script>
-/* Inicialização explícita e filtros de lista.
 (function(){
 const el=window.el;
- Sem isto, a página ficava eternamente em "A iniciar carregamento". */
 el("studentSearch").addEventListener("input",filterStudents);
 el("studentFilters").addEventListener("click",e=>{const b=e.target.closest("button[data-filter]");if(!b)return;document.querySelectorAll("#studentFilters button").forEach(x=>x.classList.toggle("active",x===b));filterStudents()});
 function filterStudents(){const q=el("studentSearch").value.trim().toLocaleLowerCase("pt-PT"),f=document.querySelector("#studentFilters button.active")?.dataset.filter||"all";document.querySelectorAll("#students .student").forEach(row=>{const label=row.querySelector("label")?.textContent.toLocaleLowerCase("pt-PT")||"",isDuo=label.includes("· pt duo");row.classList.toggle("hidden",(!label.includes(q))||(f==="duo"&&!isDuo)||(f==="individual"&&isDuo))})}
 el("saveDuoLinks").onclick=saveDuoLinks;
 el("shareChristmas").onclick=()=>{el("christmasStatus").textContent="Usa Guardar imagem e partilha-a pelo WhatsApp no iPhone."};
 el("downloadChristmas").onclick=()=>{const svg=el("christmasSvg"),blob=new Blob([new XMLSerializer().serializeToString(svg)],{type:"image/svg+xml"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="jr-trainer-feliz-natal.svg";a.click();URL.revokeObjectURL(url)};
-el("copyChristmas").onclick=()=>navigator.clipboard.writeText("Feliz Natal e Boas Festas! 🎄\nQue esta época seja repleta de saúde, felicidade e energia.\n\nj•r Trainer");
+el("copyChristmas").onclick=()=>navigator.clipboard.writeText("Feliz Natal e Boas Festas! 🎄\\nQue esta época seja repleta de saúde, felicidade e energia.\\n\\nj•r Trainer");
 loadDuoLinks();
 loadStudents();
-
 })();
 </script>
+</body>
 </body></html>
