@@ -26,6 +26,8 @@ window.addEventListener("DOMContentLoaded",function(){setTimeout(function(){cons
 </section></main>
 <script>
 const el=id=>document.getElementById(id), pad=n=>String(n).padStart(2,"0"), dateKey=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+/* Partilhar o helper DOM com o script de inicialização/filtros que vem abaixo. */
+window.el=el;
 function monday(v){const d=new Date(v+"T12:00:00");d.setDate(d.getDate()-((d.getDay()+6)%7));return d}
 let students=[],messages=[],current=null;
 function selected(){return [...document.querySelectorAll("#students input:checked")].flatMap(x=>x.value.includes(",")?x.value.split(",").map(id=>students.find(s=>String(s.id)===id)).filter(Boolean):[students.find(s=>String(s.id)===x.value)].filter(Boolean))}
