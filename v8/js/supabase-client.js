@@ -34,15 +34,15 @@
   }
 
   try {
-    // Chave de sessão comum entre as páginas V8.
-    const storageKey = "jr-v8-auth-xfydklqnjvetunhjngff";
-    // Migra a sessão existente do storageKey padrão do Supabase sem a apagar.
-    // A mudança anterior para uma chave explícita podia deixar a sessão antiga invisível.
-    const legacyKey = "sb-xfydklqnjvetunhjngff-auth-token";
+    // Usar a chave padrão do Supabase v2 em todas as páginas V8.
+    // Versões anteriores guardaram a sessão numa chave personalizada; migrá-la
+    // para a chave padrão evita que o Dashboard e os módulos vejam sessões distintas.
+    const storageKey = "sb-xfydklqnjvetunhjngff-auth-token";
+    const previousKey = "jr-v8-auth-xfydklqnjvetunhjngff";
     try {
       if (!window.localStorage.getItem(storageKey)) {
-        const legacySession = window.localStorage.getItem(legacyKey);
-        if (legacySession) window.localStorage.setItem(storageKey, legacySession);
+        const previousSession = window.localStorage.getItem(previousKey);
+        if (previousSession) window.localStorage.setItem(storageKey, previousSession);
       }
     } catch (storageError) {
       console.warn("[J.R Trainer V8] Não foi possível migrar a sessão local:", storageError);
