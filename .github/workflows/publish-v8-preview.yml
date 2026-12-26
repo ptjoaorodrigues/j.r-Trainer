@@ -1,4 +1,4 @@
-name: Publish isolated V8 preview (V7 stays at root) # publish V8 bookings student list fix 8928ef22711c451489fcf329050e21aeb1d28048
+name: Publish isolated V8 preview (V7 stays at root) # publish V8 bookings auto-load fix 912b1fd690758fa37256196209d204370ccd3d5b
 
 on:
   workflow_dispatch:
