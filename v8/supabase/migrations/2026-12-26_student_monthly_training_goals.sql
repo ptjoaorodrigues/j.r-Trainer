@@ -38,5 +38,20 @@ create policy "Trainer manages own student monthly goals"
     )
   );
 
+drop policy if exists "Student reads own monthly training goal"
+  on public.student_monthly_training_goals;
+
+create policy "Student reads own monthly training goal"
+  on public.student_monthly_training_goals
+  for select
+  to authenticated
+  using (
+    exists (
+      select 1 from public.student_portal_accounts a
+      where a.student_id = student_monthly_training_goals.student_id
+        and a.auth_user_id = auth.uid()
+    )
+  );
+
 comment on table public.student_monthly_training_goals is
-  'J.R Trainer V8: monthly workout target per student, scoped to the owning trainer via RLS.';
+  'J.R Trainer V8: monthly workout target per student, scoped to trainer RLS and student portal read access.';
