@@ -1,4 +1,4 @@
-name: Publish isolated V8 preview (V7 stays at root) # redeploy preview with latest V8 bookings parser fix
+name: Publish isolated V8 preview (V7 stays at root) # redeploy preview with fresh cache-busted V8 bookings page 2026-12-26
 
 on:
   workflow_dispatch:
