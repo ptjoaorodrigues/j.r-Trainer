@@ -7,18 +7,37 @@ const labels={Agendada:"Agendada",Realizada:"Realizada",Falta:"Falta",Cancelada:
 const pad=n=>String(n).padStart(2,"0"),today=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
 async function init(){
  const status=document.getElementById("studentStatus");
+ status.textContent="A recuperar sessão e a carregar fichas…";
  try{
-  client=window.JRV8Supabase?.client;if(!client)throw new Error("Cliente Supabase indisponível. Atualiza a página.");
-  const {data:auth,error:authError}=await client.auth.getSession();if(authError)throw authError;
-  if(!auth?.session?.user?.id)throw new Error("Sessão em falta. Inicia sessão no Dashboard e abre novamente este módulo.");
-  trainerId=auth.session.user.id;students=await window.JRV8Data.studentsRepository.list();
+  client=window.JRV8Supabase?.client;if(!client)throw new Error("Cliente Supabase indisponível. Confirma a configuração V8.");
+  // Safari/iOS pode abrir o módulo antes de o SDK hidratar a sessão guardada.
+  // Tentar recuperar sessão de forma assíncrona antes de mostrar falha ou consultar RLS.
+  let auth=null,lastAuthError=null;
+  for(let attempt=0;attempt<14;attempt++){
+    const result=await client.auth.getSession();lastAuthError=result.error;
+    auth=result.data?.session||null;
+    if(auth?.user?.id)break;
+    if(lastAuthError)throw new Error("Falha ao recuperar sessão: "+lastAuthError.message);
+    await new Promise(resolve=>setTimeout(resolve,400));
+  }
+  if(!auth?.user?.id)throw new Error("A sessão não foi restaurada neste separador. Volta ao Dashboard, confirma que está autenticado e toca novamente em Sessões.");
+  const verified=await client.auth.getUser();
+  if(verified.error)throw new Error("Sessão expirada ou não validada: "+verified.error.message);
+  if(!verified.data?.user?.id)throw new Error("O Supabase não confirmou a conta do treinador.");
+  trainerId=verified.data.user.id;
+  // Usar o repositório partilhado (inclui recuperação e validação da sessão)
+  students=await window.JRV8Data.studentsRepository.list();
   const valid=students.filter(s=>s.id&&(s.name||s.full_name)&&s.status!=="Inativo"&&s.active!==false);
   const sel=document.getElementById("student"),filter=document.getElementById("filter");
   sel.innerHTML='<option value="">Seleciona um aluno…</option>';filter.innerHTML='<option value="">Todos os alunos</option>';
   valid.forEach(s=>{const o=document.createElement("option");o.value=s.id;o.textContent=s.name||s.full_name;sel.append(o);const f=document.createElement("option");f.value=s.id;f.textContent=s.name||s.full_name;filter.append(f)});
-  status.textContent=valid.length+" alunos carregados do Supabase.";
+  status.textContent=valid.length+" alunos ativos carregados da ficha Supabase.";
   await loadRows();
- }catch(e){status.textContent="Erro: "+(e.message||String(e));document.getElementById("history").textContent=status.textContent;document.querySelector(".badge").textContent="Falha de ligação";}
+ }catch(e){
+  const msg=e.message||String(e);status.textContent="Não foi possível carregar alunos: "+msg;
+  document.getElementById("history").textContent=msg;document.querySelector(".badge").textContent="Falha de sessão/ligação";
+  const retry=document.createElement("button");retry.className="btn alt";retry.type="button";retry.textContent="↻ Tentar carregar alunos novamente";retry.onclick=()=>init();status.append(" ",retry);
+ }
 }
 async function loadRows(){
  const {data,error}=await client.from("sessions").select("id,student_id,session_date,start_time,duration_minutes,status,notes,location").eq("trainer_id",trainerId).order("session_date",{ascending:false}).order("start_time",{ascending:false});
