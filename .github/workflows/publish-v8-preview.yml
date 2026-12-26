@@ -1,4 +1,4 @@
-name: Publish isolated V8 preview (V7 stays at root) # publish V8 mobile-visible session controls c40746c386bed9b97fb6e98ee0737c017799f723
+name: Publish isolated V8 preview (V7 stays at root) # publish V8 force-visible session controls 4dfa083c5b437de735b6074faecfb16a3d8cce11
 
 on:
   workflow_dispatch:
