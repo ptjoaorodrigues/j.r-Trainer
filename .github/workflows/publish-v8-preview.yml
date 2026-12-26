@@ -1,4 +1,4 @@
-name: Publish isolated V8 preview (V7 stays at root) # publish V8 bookings auto-load fix 912b1fd690758fa37256196209d204370ccd3d5b
+name: Publish isolated V8 preview (V7 stays at root) # publish V8 agenda/session edit-delete 22f3efb22e7c5e4f5d36b9fa6e3a767deeaed6e8 a8d79cb1cdfabb09b6f81dd2bbc96aa05b22d730
 
 on:
   workflow_dispatch:
