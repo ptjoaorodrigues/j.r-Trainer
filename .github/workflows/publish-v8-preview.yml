@@ -1,4 +1,4 @@
-name: Publish isolated V8 preview (V7 stays at root) # redeploy preview with fresh cache-busted V8 bookings page 2026-12-26
+name: Publish isolated V8 preview (V7 stays at root) # deploy complete Marcações DOM safeguards from develop/v8 commit b430eb762473ea020701735e0bc3529930c1e444
 
 on:
   workflow_dispatch:
