@@ -126,11 +126,14 @@ async function loadStudentMonthlyGoal(){const count=document.getElementById("stu
   renderWorkoutStarts(plans);await loadWorkoutHistory();await loadStudentMonthlyGoal();
  }catch(e){
   const detail=e?.message||String(e);
-  msg("Não foi possível abrir a área do aluno: "+detail,true);
+  // Não terminar sessão quando o login Supabase já foi aceite e falha apenas
+  // a associação/carregamento dos dados do aluno. Isso criava um ciclo:
+  // credenciais válidas -> RPC falha -> signOut -> formulário reaparece.
   document.getElementById("auth").classList.remove("hide");
   document.getElementById("dashboard").classList.add("hide");
   document.getElementById("logoutBtn").classList.add("hide");
-  try{await client?.auth.signOut({scope:"local"})}catch(_){}
+  msg("As credenciais foram aceites, mas falhou o carregamento da área do aluno: "+detail+" — a sessão foi mantida. Tenta novamente ou contacta o treinador para confirmar a associação da conta.",true);
+  console.error("[J.R Trainer] Login válido, falha ao carregar portal:",e);
  }
 }
 
