@@ -1,4 +1,4 @@
-name: Publish isolated V8 preview (V7 stays at root) # publish V8 force-visible session controls 4dfa083c5b437de735b6074faecfb16a3d8cce11
+name: Publish isolated V8 preview (V7 stays at root) # publish V8 session auth/student loading fix 1aedd78938f7fc446cf613d57855deebc98f25b2
 
 on:
   workflow_dispatch:
