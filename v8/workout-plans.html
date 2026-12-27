@@ -68,7 +68,7 @@ function init(){
   $("exerciseList").querySelectorAll("[data-remove]").forEach(b=>b.addEventListener("click",()=>{arr.splice(Number(b.dataset.remove),1);renderExercises()}));
   $("exerciseList").querySelectorAll("[data-param]").forEach(el=>el.addEventListener("change",()=>{const [i,k]=el.dataset.param.split(":");arr[Number(i)][k]=el.value}));
  }
- function param(i,label,key,value){return '<label>'+label+'<input type="text" inputmode="decimal" data-param="'+i+':'+key+'" value="'+esc(value??({sets:"3",reps:"10-12",load:"",rest:"60-90 s",cadence:"2.2.1.0",method:"Tradicional",intensity:"RIR 2",notes:""}[key]))+'"></label>'}
+ function param(i,label,key,value){const mode=key==="cadence"?"text":"decimal";return '<label>'+label+'<input type="text" inputmode="'+mode+'" autocapitalize="off" spellcheck="false" data-param="'+i+':'+key+'" value="'+esc(value??({sets:"3",reps:"10-12",load:"",rest:"60-90 s",cadence:"2.2.1.0",method:"Tradicional",intensity:"RIR 2",notes:""}[key]))+'"></label>'}
  function addExercise(x){active().exercises.push({id:x.id,name:x.name,muscles:muscleNames(x),equipment:x.equipmentLabel||((x.equipment||[]).join(", ")),sets:"3",reps:"10-12",load:"",rest:"60-90 s",cadence:"3-1-1-0",method:"Tradicional",intensity:"RIR 2",notes:""});renderExercises();msg("Adicionado: "+x.name+" à "+active().name);window.scrollTo({top:0,behavior:"smooth"})}
  function muscleNames(x){const m=x.muscles||{};const arr=[...(m.primary||[]),...(m.secondary||[])];return arr.map(a=>pt[a]||a).join(", ")||"Grupo geral"}
  function renderLibrary(){
