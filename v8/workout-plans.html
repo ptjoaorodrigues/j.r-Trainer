@@ -202,6 +202,33 @@
  .exercise .btn,.exercise-thumb,.saved-plan-card,#savedPlans,.status{display:none!important}
  .exercise:nth-child(9n){break-after:page!important;page-break-after:always!important}
 }
+
+/* FINAL PDF card layout: image centered above, all exercise details underneath */
+@media print{
+ @page{size:A4 landscape;margin:5mm}
+ #exerciseList{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(3,52mm)!important;grid-auto-rows:52mm!important;gap:2mm!important;align-items:stretch!important}
+ .exercise{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:1mm!important;width:100%!important;height:52mm!important;max-height:52mm!important;min-width:0!important;overflow:hidden!important;padding:2mm!important;margin:0!important;border:.3mm solid #dfe5dc!important;border-radius:3mm!important;background:#fff!important;break-inside:avoid!important;page-break-inside:avoid!important;box-sizing:border-box!important}
+ .exercise-heading{display:flex!important;align-items:center!important;gap:1.5mm!important;margin:0!important;min-height:5mm!important;order:1!important}
+ .exercise h3{font-size:7pt!important;line-height:1.1!important;margin:0!important;color:#183d32!important}
+ .pdf-exercise-number{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:4.5mm!important;height:4.5mm!important;padding:0!important;border-radius:50%!important;background:#183d32!important;color:#fff!important;font-size:6pt!important}
+ .meta{order:2!important;font-size:4.8pt!important;line-height:1.1!important;max-height:4mm!important;overflow:hidden!important;margin:0!important;color:#758278!important}
+ .print-exercise-image{order:3!important;display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:17mm!important;max-height:17mm!important;min-height:0!important;margin:0!important;overflow:hidden!important;border-radius:2mm!important;background:#f3f2eb!important}
+ .print-exercise-image img{display:block!important;width:100%!important;height:17mm!important;max-width:100%!important;max-height:17mm!important;object-fit:contain!important;object-position:center!important;margin:0!important;border-radius:2mm!important;background:#f3f2eb!important}
+ .params{order:4!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:1mm!important;margin:0!important;align-content:start!important;min-width:0!important}
+ .params label{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:.5mm!important;min-width:0!important;overflow:hidden!important;padding:1mm!important;border-radius:1.5mm!important;background:#edf3ed!important;color:#20352b!important;font-size:0!important;line-height:1!important}
+ .params label:before{display:block!important;font-size:5pt!important;font-weight:800!important;line-height:1.1!important;color:#a18b4d!important;margin:0!important;white-space:nowrap!important}
+ .params label:nth-child(1):before{content:'▤ Séries'}
+ .params label:nth-child(2):before{content:'↻ Reps'}
+ .params label:nth-child(3):before{content:'⚖ Carga'}
+ .params label:nth-child(4):before{content:'◷ Pausa'}
+ .params label:nth-child(5):before{content:'≋ Cadência'}
+ .params label:nth-child(6):before{content:'◇ Método'}
+ .params label:nth-child(7):before{content:'◎ RIR'}
+ .params label:nth-child(8):before{content:'✎ Notas'}
+ .params input{font-size:5.7pt!important;font-weight:800!important;line-height:1.1!important;padding:0!important;margin:0!important;height:auto!important;min-height:0!important;min-width:0!important;border:0!important;background:transparent!important;color:#20352b!important}
+ .exercise .btn,.exercise-thumb,.saved-plan-card,#savedPlans,.status{display:none!important}
+ .exercise:nth-child(9n){break-after:page!important;page-break-after:always!important}
+}
 </style></head><body>
 <nav class="nav"><a href="./index.html">⌂ Dashboard</a><a href="./students.html">Alunos</a><a href="./agenda.html">Agenda</a><a href="./payments.html">Pagamentos</a><a href="./bookings.html">Marcações</a><a href="./sessions-tracking.html">Registo treino</a><a class="active" href="./workout-plans.html">Plano de treino</a><a href="./assessment.html">Avaliações</a><a href="./settings.html">Configurações</a></nav>
 <main><section class="pdf-header"><div class="pdf-brand">j<span>•</span>r Trainer<small>PERSONAL TRAINER</small></div><div class="pdf-title"><h1>Plano de Treino</h1><p id="pdfSession">Programa personalizado</p></div><div class="pdf-summary"><strong id="pdfStudent">Aluno</strong><span>Objetivo: <b id="pdfGoal">—</b></span><span id="pdfPlan">Plano: —</span><span id="pdfLevel">Nível: —</span><span id="pdfDuration">Duração: —</span><span id="pdfGuidance">Orientações: —</span></div></section><header class="hero"><span class="eyebrow">J.R TRAINER · WORKOUT STUDIO</span><h1>Plano de treino</h1><p>Cria sessões A, B, C… adiciona exercícios da biblioteca e ajusta séries, repetições, carga e descanso. Interface reconstruída de forma isolada para evitar conflitos com scripts antigos.</p></header>
