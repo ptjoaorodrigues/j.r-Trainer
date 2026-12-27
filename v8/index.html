@@ -71,6 +71,36 @@ body{background:#f3f2eb}
  .lower-head{margin-top:24px}.premium-content .panel{padding:16px;border-radius:15px}.panel-heading h2{font-size:18px}.quick button{padding:11px}
 }
 @media(max-width:360px){.hero-mark{width:56px}.dash-hero{padding:22px 16px}.dash-hero h1{font-size:27px}.live-label{display:none}}
+
+/* Phase 4: premium desktop sidebar + compact touch navigation */
+@media(min-width:1000px){
+ #app{min-height:100vh}
+ #app>.jrnav{position:fixed;left:0;top:76px;bottom:0;width:224px;z-index:30;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:6px;padding:24px 16px;background:#102e23;border-right:1px solid #ffffff12;border-bottom:0;overflow-y:auto;overflow-x:hidden;box-shadow:8px 0 24px #102e2308}
+ #app>.jrnav:before{content:"MENU PRINCIPAL";display:block;color:#8da795;font-size:9px;font-weight:800;letter-spacing:1.8px;padding:4px 12px 12px}
+ #app>.jrnav a{display:flex;align-items:center;min-height:43px;padding:12px 14px;border:1px solid transparent;border-radius:12px;color:#c6d6c9;font-size:12px;letter-spacing:.1px}
+ #app>.jrnav a.active{background:#d7bd8c;color:#163627;border-color:#d7bd8c}
+ #app>.jrnav a:hover{background:#ffffff10;color:#fff}
+ #app>.jrnav a.active:hover{background:#d7bd8c;color:#163627}
+ #app>.main{margin-left:224px;max-width:none;padding:30px clamp(24px,3vw,48px) 48px}
+ #app>.main.dashboard{max-width:none}
+}
+@media(min-width:1000px) and (max-width:1200px){
+ #app>.jrnav{width:195px;padding:20px 12px}
+ #app>.main{margin-left:195px;padding-left:24px;padding-right:24px}
+}
+@media(max-width:999px){
+ #app>.jrnav{position:sticky;top:0;z-index:30;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:6px;padding:8px 10px;background:#102e23;border-bottom:1px solid #ffffff12;overflow-x:auto;scrollbar-width:none}
+ #app>.jrnav::-webkit-scrollbar{display:none}
+ #app>.jrnav a{flex:0 0 auto;min-height:36px;padding:9px 12px;border:1px solid #ffffff14;border-radius:20px;background:#ffffff08;color:#c8d8cc;font-size:10px;font-weight:750}
+ #app>.jrnav a.active{background:#d7bd8c;border-color:#d7bd8c;color:#163627}
+ #app>.main{margin-left:0}
+}
+@media(max-width:430px){
+ #app>.jrnav{gap:5px;padding:7px 8px}
+ #app>.jrnav a{font-size:9px;min-height:33px;padding:8px 10px;letter-spacing:-.1px}
+ .top{gap:8px}
+ .top button{white-space:nowrap;font-size:9px;padding:8px 10px}
+}
 </style>
 </head>
 <body>
