@@ -147,6 +147,34 @@
  .exercise .btn,.exercise-thumb{display:none!important}
  .saved-plan-card,#savedPlans,.status{display:none!important}
 }
+
+/* FINAL PDF layout override: smaller proportional exercise images + clean modern icon chips */
+@media print{
+ @page{size:A4 landscape;margin:5mm}
+ #exerciseList{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(3,55mm)!important;grid-auto-rows:55mm!important;gap:2mm!important}
+ .exercise{height:55mm!important;max-height:55mm!important;display:flex!important;flex-direction:column!important;gap:1mm!important;padding:2mm!important;overflow:hidden!important;break-inside:avoid!important;page-break-inside:avoid!important}
+ .exercise-heading{display:flex!important;align-items:center!important;gap:1mm!important;margin:0!important;min-height:5mm!important}
+ .exercise h3{font-size:7pt!important;line-height:1.1!important;margin:0!important}
+ .pdf-exercise-number{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:5mm!important;height:5mm!important;background:#183d32!important;color:#fff!important;border-radius:50%!important;padding:0!important;font-size:6pt!important}
+ .meta{font-size:5pt!important;line-height:1.1!important;max-height:4mm!important;overflow:hidden!important;margin:0!important}
+ .print-exercise-image{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:14mm!important;min-height:14mm!important;max-width:100%!important;overflow:hidden!important;margin:0!important;background:#f3f2eb!important;border-radius:2mm!important}
+ .print-exercise-image img{display:block!important;width:100%!important;height:14mm!important;max-width:100%!important;max-height:14mm!important;object-fit:contain!important;object-position:center!important;margin:0!important;border-radius:2mm!important;background:#f3f2eb!important}
+ .params{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:1mm!important;margin:0!important;align-content:start!important;min-width:0!important}
+ .params label{display:flex!important;flex-direction:row!important;align-items:center!important;gap:1mm!important;min-width:0!important;overflow:hidden!important;padding:1mm!important;background:#e8f0e7!important;border-radius:1.5mm!important;font-size:5pt!important;line-height:1.1!important;color:#20352b!important;font-weight:750!important}
+ .params label:before{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 3mm!important;width:3mm!important;font-size:6pt!important;line-height:1!important;font-weight:900!important;margin:0!important;color:#9a8752!important}
+ .params label:nth-child(1):before{content:'▦'}
+ .params label:nth-child(2):before{content:'↻'}
+ .params label:nth-child(3):before{content:'⚖'}
+ .params label:nth-child(4):before{content:'◷'}
+ .params label:nth-child(5):before{content:'≋'}
+ .params label:nth-child(6):before{content:'◆'}
+ .params label:nth-child(7):before{content:'◎'}
+ .params label:nth-child(8):before{content:'✎'}
+ .params input{font-size:5.5pt!important;font-weight:800!important;line-height:1.1!important;padding:0!important;margin:0!important;height:auto!important;min-height:0!important;min-width:0!important;border:0!important;background:transparent!important;color:#20352b!important}
+ .exercise .btn,.exercise-thumb{display:none!important}
+ .saved-plan-card,#savedPlans,.status{display:none!important}
+}
+
 </style></head><body>
 <nav class="nav"><a href="./index.html">⌂ Dashboard</a><a href="./students.html">Alunos</a><a href="./agenda.html">Agenda</a><a href="./payments.html">Pagamentos</a><a href="./bookings.html">Marcações</a><a href="./sessions-tracking.html">Registo treino</a><a class="active" href="./workout-plans.html">Plano de treino</a><a href="./assessment.html">Avaliações</a><a href="./settings.html">Configurações</a></nav>
 <main><section class="pdf-header"><div class="pdf-brand">j<span>•</span>r Trainer<small>PERSONAL TRAINER</small></div><div class="pdf-title"><h1>Plano de Treino</h1><p id="pdfSession">Programa personalizado</p></div><div class="pdf-summary"><strong id="pdfStudent">Aluno</strong><span>Objetivo: <b id="pdfGoal">—</b></span><span id="pdfPlan">Plano: —</span><span id="pdfLevel">Nível: —</span><span id="pdfDuration">Duração: —</span><span id="pdfGuidance">Orientações: —</span></div></section><header class="hero"><span class="eyebrow">J.R TRAINER · WORKOUT STUDIO</span><h1>Plano de treino</h1><p>Cria sessões A, B, C… adiciona exercícios da biblioteca e ajusta séries, repetições, carga e descanso. Interface reconstruída de forma isolada para evitar conflitos com scripts antigos.</p></header>
