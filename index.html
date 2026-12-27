@@ -236,7 +236,7 @@ const jrOriginalExercises=exercises;function jrEscape(v){return String(v||'').re
   hint.textContent='A iniciar autenticação segura…';
   try{
    if(!window.supabase?.createClient)throw Error('A biblioteca Supabase não carregou. Verifica a ligação à internet e tenta novamente.');
-   const client=window.supabase.createClient('https://vohpgedzntdstjnvmmli.supabase.co','sb_publishable_q79J04Q459xb7hv6j6SINQQ_wVYwVLEe',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+   const client=window.supabase.createClient('https://vohpgedzntdstjnvmmli.supabase.co','sb_publishable_q79J04Q459xb7hv6j6SINQ_wVYwVLEe',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
    const {data,error}=await client.auth.signInWithPassword({email,password});
    if(error)throw error;
    if(!data?.user)throw Error('O servidor não devolveu um utilizador autenticado.');
