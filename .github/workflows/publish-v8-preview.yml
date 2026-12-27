@@ -38,6 +38,23 @@ jobs:
         run: |
           mkdir -p site/v8-test
           cp -R v8-source/v8/. site/v8-test/
+      - name: Validate V8 preview files and internal module links
+        run: |
+          test -f site/index.html
+          test -f v8-source/v8/index.html
+          test -f v8-source/v8/js/supabase-config.js
+          test -f v8-source/v8/js/supabase-client.js
+          test -f v8-source/v8/js/auth-layer.js
+          test -f v8-source/v8/js/shared-data.js
+          for page in students.html agenda.html payments.html bookings.html sessions-tracking.html workout-plans.html exercise-library.html assessment.html settings.html student-portal.html; do
+            test -f "v8-source/v8/$page" || { echo "Missing V8 module: $page"; exit 1; }
+          done
+          test -f site/v8-test/index.html
+          test -f site/v8-test/js/supabase-config.js
+          test -f site/v8-test/js/supabase-client.js
+          test -f site/v8-test/js/auth-layer.js
+          test -f site/v8-test/workout-plans.html
+          echo "V8 preview static file validation passed."
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
