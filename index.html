@@ -104,7 +104,7 @@ loginForm.addEventListener('submit',async e=>{
  window.__JR_LOGIN_HANDLER_READY=true;
  e.preventDefault();
  e.stopImmediatePropagation();
- const email=emailInput.value.trim(),password=passwordInput.value;
+ const email=emailInput.value.trim(),password=passwordInput.value;\n let authStage='validar formulário';
  const btn=loginForm.querySelector('button.primary');
  if(!email||!password){msg('Preenche o e-mail e a password.');return;}
  if(btn){btn.disabled=true;btn.textContent='A autenticar…';}
@@ -115,16 +115,16 @@ loginForm.addEventListener('submit',async e=>{
    body:JSON.stringify({email,password})
   });
   let data={};try{data=await response.json()}catch(_){}
-  if(!response.ok)throw Error(data.msg||data.message||data.error_description||data.error||('Erro de autenticação HTTP '+response.status));
+  if(!response.ok){const detail=data.msg||data.message||data.error_description||data.error||data.error_code||('HTTP '+response.status);throw Error('Supabase respondeu '+response.status+': '+detail);}\n  authStage='validar sessão recebida';
   if(!data.access_token||!data.refresh_token||!data.user)throw Error('O servidor não devolveu uma sessão completa.');
-  const {error:setError}=await passkeyClient.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});
+  authStage='guardar sessão no navegador';\n  const {error:setError}=await passkeyClient.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});
   if(setError)throw setError;
-  await jrShowApp({user:data.user,session:data});
+  authStage='abrir dashboard após login';\n  await jrShowApp({user:data.user,session:data});
   passwordInput.value='';
  }catch(err){
   console.error('Login j.r Trainer:',err);
   // Preserve the typed email/password on failure; expose server response.
-  msg('Erro ao entrar: '+(err.message||'Falha de ligação')+' — credenciais mantidas, tenta novamente.');
+  msg('Falha na etapa «'+authStage+'»: '+(err.message||err.name||'erro desconhecido')+'. Campos mantidos.');
  }finally{
   if(btn){btn.disabled=false;btn.textContent='Entrar';}
  }
