@@ -65,4 +65,18 @@ $("saveDraft").onclick=()=>{let p={student:$("student").value,planName:$("planNa
 $("exportPrint").onclick=()=>window.print();
 renderAll();loadFullLibrary();renderSaved();
 })();
+</script><!-- library-failsafe-v1 --><script>
+(function(){
+const box=document.getElementById('libraryResults'),search=document.getElementById('librarySearch'),muscle=document.getElementById('libraryMuscle');
+if(!box)return;
+const URL='https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/exercises.json';
+const IMG='https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/';
+const extras=[['Supino inclinado com halteres','Peito','Halteres'],['Agachamento goblet','Quadríceps','Kettlebell'],['Remada unilateral apoiada','Costas','Halter'],['Flexão diamante','Tríceps','Peso corporal'],['Hip thrust','Glúteos','Barra'],['Prancha','Core','Peso corporal'],['Face pull','Ombros','Polia'],['Curl martelo','Bíceps','Halteres'],['Peso morto romeno','Posterior da coxa','Barra'],['Elevação de gémeos','Gémeos','Peso corporal'],['Pallof press','Core','Polia'],['Battle rope','Cardio','Cordas']];
+let catalog=extras.map((x,i)=>({name:x[0],equipmentLabel:x[2],muscles:{primary:[x[1]]},images:{start:''},local:true}));
+const safe=s=>String(s||'').replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]));
+function show(){const q=(search?.value||'').toLowerCase(),m=muscle?.value||'';const arr=catalog.filter(x=>(!q||(x.name+' '+x.equipmentLabel+' '+x.muscles.primary.join(' ')).toLowerCase().includes(q))&&(!m||x.muscles.primary.includes(m)||m==='Todos os músculos'));box.innerHTML=arr.slice(0,100).map((x,i)=>{const src=x.images.start?IMG+x.images.start:'';return '<article class="library-item library-card"><div class="exercise-thumb">'+(src?'<img loading="lazy" src="'+src+'" alt="Imagem '+safe(x.name)+'">':'<div class="exercise-placeholder">J.R<br>TRAINER</div>')+'</div><div class="library-card-info"><b>'+safe(x.name)+'</b><small>'+safe(x.equipmentLabel)+' · '+safe(x.muscles.primary.join(', '))+'</small></div><button class="btn small" type="button" data-fixadd="'+i+'">＋ Adicionar</button></article>'}).join('')||'<p class="empty">Sem resultados.</p>';box.querySelectorAll('[data-fixadd]').forEach(btn=>btn.onclick=()=>{const x=arr[+btn.dataset.fixadd];const add=document.querySelector('[data-add-exercise],#addExercise,.add-exercise');if(add){add.click();}else alert('Exercício selecionado: '+x.name+' — usa “Adicionar exercício manual” no editor para inserir.');});}
+box.innerHTML='<p class="empty">A carregar biblioteca de exercícios…</p>';
+fetch(URL).then(r=>r.ok?r.json():Promise.reject()).then(d=>{const remote=Array.isArray(d)?d:(d.exercises||[]);if(remote.length)catalog=remote.concat(catalog);show();}).catch(()=>show());
+search?.addEventListener('input',show);muscle?.addEventListener('change',show);
+})();
 </script></body></html>
