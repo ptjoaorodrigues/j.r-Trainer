@@ -226,7 +226,8 @@ const jrOriginalExercises=exercises;function jrEscape(v){return String(v||'').re
  const form=document.getElementById('loginForm'),hint=document.getElementById('hint');
  if(!form)return;
  form.addEventListener('submit',async function(ev){
-  if(window.__JR_LOGIN_HANDLER_READY)return;
+  // Este listener em captura é a rota de login de recuperação. Interceta sempre
+  // antes do handler principal, mesmo que este tenha marcado READY mas falhe.
   ev.preventDefault();ev.stopImmediatePropagation();
   const email=document.getElementById('email').value.trim().toLowerCase();
   const password=document.getElementById('password').value;
@@ -236,13 +237,18 @@ const jrOriginalExercises=exercises;function jrEscape(v){return String(v||'').re
   hint.textContent='A iniciar autenticação segura…';
   try{
    if(!window.supabase?.createClient)throw Error('A biblioteca Supabase não carregou. Verifica a ligação à internet e tenta novamente.');
-   const client=window.supabase.createClient('https://vohpgedzntdstjnvmmli.supabase.co','sb_publishable_q79J04Q459xb7hv6j6SINQ_wVYwVLEe',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+   const client=window.passkeyClient||window.supabase.createClient('https://vohpgedzntdstjnvmmli.supabase.co','sb_publishable_q79J04Q459xb7hv6j6SINQ_wVYwVLEe',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
    const {data,error}=await client.auth.signInWithPassword({email,password});
    if(error)throw error;
    if(!data?.user)throw Error('O servidor não devolveu um utilizador autenticado.');
    hint.textContent='Login concluído. A abrir a plataforma…';
    if(typeof window.jrShowApp==='function')await window.jrShowApp({user:data.user,session:data.session});
    else{document.getElementById('login').style.display='none';document.getElementById('app').style.display='block';}
+   // Garante que a sessão também fica sincronizada no cliente global já criado.
+   if(window.passkeyClient && window.passkeyClient!==client){
+     const {error:syncError}=await window.passkeyClient.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});
+     if(syncError)console.warn('[J.R Trainer] Sessão não sincronizada no cliente principal:',syncError);
+   }
    document.getElementById('password').value='';
   }catch(err){console.error('[J.R Trainer login fallback]',err);hint.textContent='Login falhou: '+(err.message||'erro de autenticação')+'. Os campos foram mantidos.';}
   finally{if(btn){btn.disabled=false;btn.textContent='Entrar';}}
