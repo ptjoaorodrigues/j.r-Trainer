@@ -83,16 +83,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  const form=document.getElementById('loginForm');
  const hint=document.getElementById('hint');
  if(!form)return;
- form.addEventListener('submit',function(e){
-   // O handler de proteção corre antes do handler principal. Verificar no tick
-   // seguinte evita mostrar falsamente "não iniciou" antes do login real começar.
-   e.preventDefault();
-   setTimeout(function(){
-     if(!window.__JR_LOGIN_HANDLER_READY && hint){
-       hint.textContent='O módulo de autenticação não iniciou corretamente. Os campos foram mantidos; atualiza a página e tenta novamente.';
-     }
-   },0);
- });
+ // Não interceptar o submit aqui: este monitor antigo bloqueava o formulário
+ // e mostrava uma mensagem genérica antes do handler de recuperação conseguir
+ // apresentar o erro real. O login é tratado pelos handlers de autenticação.
+ // Mantemos apenas o listener global de erros para diagnóstico no ecrã.
  window.addEventListener('error',function(e){
    if(!window.__JR_LOGIN_HANDLER_READY && hint && e && e.message){
      hint.textContent='Erro ao iniciar JavaScript: '+e.message+' (linha '+(e.lineno||'?')+').';
