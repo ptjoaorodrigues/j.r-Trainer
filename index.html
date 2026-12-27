@@ -31,7 +31,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .booking-card{padding:15px 0}.booking-time{border-radius:15px}
 @media(max-width:480px){.content{padding:15px}.grid{gap:10px}.tile{min-height:78px;border-radius:17px}.ico{width:40px;height:40px;border-radius:13px}.panel{padding:15px}.hero-stats{gap:8px}.stat{border-radius:14px}.nav{justify-content:space-around;gap:4px;padding-left:4px;padding-right:4px}.nav button{min-width:44px;font-size:10px}.nav b{width:30px;height:30px}}
 @media(min-width:700px){.nav{border-radius:18px;margin:12px 28px 0}.content{padding:26px 30px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-/* Formulário de criação de plano — destaque e hierarquia */\n.plan-editor-panel{border:1px solid #cbd8c5;box-shadow:0 12px 30px #173d2514;padding:20px}.plan-form-section{display:flex;flex-direction:column;gap:4px;background:#eaf0e5;border-left:4px solid var(--orange);border-radius:12px;padding:13px 15px;margin:18px 0 12px;color:var(--green)}.plan-form-section strong{font-size:15px}.plan-form-section span{font-size:12px;color:var(--muted)}#planForm .booking-label{font-weight:700;color:#354b37;margin-top:14px}#planForm .searchbox{min-height:44px;background:#fff}\n/* Identidade visual oficial: verde floresta + creme + dourado do logótipo */
+/* Formulário de criação de plano — destaque e hierarquia */
+.plan-editor-panel{border:1px solid #cbd8c5;box-shadow:0 12px 30px #173d2514;padding:20px}.plan-form-section{display:flex;flex-direction:column;gap:4px;background:#eaf0e5;border-left:4px solid var(--orange);border-radius:12px;padding:13px 15px;margin:18px 0 12px;color:var(--green)}.plan-form-section strong{font-size:15px}.plan-form-section span{font-size:12px;color:var(--muted)}#planForm .booking-label{font-weight:700;color:#354b37;margin-top:14px}#planForm .searchbox{min-height:44px;background:#fff}
+/* Identidade visual oficial: verde floresta + creme + dourado do logótipo */
 :root{--green:#06291b;--green2:#123b29;--cream:#f7f0df;--paper:#fffaf0;--orange:#c5a36b;--sage:#a9b78c;--ink:#172018;--muted:#77766c;--line:#e6dfd1}
 .brand,.mini-brand{color:#f7e8c5}
 .primary,.start,.exercise-card button{background:var(--orange);color:#082a19}
@@ -93,7 +95,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <script>
 const URL='https://vohpgedzntdstjnvmmli.supabase.co';const KEY='sb_publishable_q79J04Q459xb7hv6j6SINQ_wVYwVLEe';
 const login=document.getElementById('login'),app=document.getElementById('app'),hint=document.getElementById('hint'),emailInput=document.getElementById('email'),passwordInput=document.getElementById('password');
-let passkeyClient=null;\ntry{if(window.supabase&&typeof window.supabase.createClient==='function'){passkeyClient=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});}else{console.error('Supabase JS CDN indisponível: window.supabase não existe.');}}catch(initError){console.error('Erro ao iniciar cliente Supabase:',initError);}\n
+let passkeyClient=null;
+try{if(window.supabase&&typeof window.supabase.createClient==='function'){passkeyClient=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});}else{console.error('Supabase JS CDN indisponível: window.supabase não existe.');}}catch(initError){console.error('Erro ao iniciar cliente Supabase:',initError);}
+
 function msg(t){hint.textContent=t}
 async function auth(path,body){const r=await fetch(URL+'/auth/v1/'+path,{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw Error(d.msg||d.message||d.error_description||'Não foi possível autenticar');return d}
 function showApp(u){jrShowApp(u);return;login.style.display='none';app.style.display='block';const userEmail=(u.user?.email||'').toLowerCase();const isTrainer=userEmail==='joaorodriguesptraining@gmail.com';document.body.dataset.role=isTrainer?'trainer':'student';document.getElementById('newBooking').style.display=isTrainer?'inline-block':'none';document.getElementById('bookingFormPanel').style.display='none';document.getElementById('bookingHint').textContent=isTrainer?'Só o treinador pode criar e gerir marcações.':'A tua agenda é apenas de consulta. As aulas são marcadas pelo teu Personal Trainer.';document.getElementById('welcome').textContent='Olá, '+(u.user?.user_metadata?.full_name||u.user?.email?.split('@')[0]||'João')+' 👋';document.getElementById('avatar').textContent=(u.user?.email||'JR').slice(0,2).toUpperCase()}
@@ -111,7 +115,8 @@ loginForm.addEventListener('submit',async e=>{
  if(btn){btn.disabled=true;btn.textContent='A autenticar…';}
  msg('A autenticar no servidor…');
  try{
-  if(!passkeyClient)throw Error('O cliente Supabase não carregou. Verifica a ligação/CDN e atualiza a página.');\n  const response=await fetch(URL+'/auth/v1/token?grant_type=password',{
+  if(!passkeyClient)throw Error('O cliente Supabase não carregou. Verifica a ligação/CDN e atualiza a página.');
+  const response=await fetch(URL+'/auth/v1/token?grant_type=password',{
    method:'POST',headers:{'Content-Type':'application/json','apikey':KEY},
    body:JSON.stringify({email,password})
   });
@@ -162,7 +167,8 @@ const exercises=[
 ];
 function renderExercises(){const q=document.getElementById('exerciseSearch').value.toLowerCase(),m=document.getElementById('muscleFilter').value,e=document.getElementById('equipmentFilter').value;const filtered=exercises.filter(x=>(x.name+' '+x.muscle+' '+x.equipment+' '+x.type).toLowerCase().includes(q)&&(!m||x.muscle===m)&&(!e||x.equipment===e));document.getElementById('exerciseList').innerHTML=filtered.map(x=>'<article class="exercise-card"><div class="exercise-visual">'+x.icon+'</div><div class="exercise-body"><h3>'+x.name+'</h3><div class="meta">'+x.desc+'</div><div class="exercise-tags"><span>'+x.muscle+'</span><span>'+x.equipment+'</span><span>'+x.type+'</span></div><button onclick="addExercise(\''+x.name.replace(/'/g,"\\'")+'\')">+ Adicionar ao plano</button></div></article>').join('')||'<div class="empty">Não foram encontrados exercícios. Experimenta outra pesquisa ou filtro.</div>'}
 window.addEventListener('DOMContentLoaded',()=>{renderExercises();['exerciseSearch','muscleFilter','equipmentFilter'].forEach(id=>document.getElementById(id).addEventListener('input',renderExercises))});
-function addExercise(name){msg('Exercício selecionado: '+name+'. A associação ao plano será ativada na próxima etapa de gestão de planos.');alert('Selecionaste: '+name+'\\nA biblioteca já permite pesquisar e filtrar. A função de guardar diretamente nos planos ainda está em desenvolvimento.');}
+function addExercise(name){msg('Exercício selecionado: '+name+'. A associação ao plano será ativada na próxima etapa de gestão de planos.');alert('Selecionaste: '+name+'\
+A biblioteca já permite pesquisar e filtrar. A função de guardar diretamente nos planos ainda está em desenvolvimento.');}
 const finishButton=document.getElementById('finish');if(finishButton){finishButton.onclick=()=>{finishButton.textContent='✓ Treino concluído!';finishButton.style.background='#82976a'}};
 
 let bookings=[];const dateNow=new Date();const dateStr=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};document.getElementById('agendaDate').value=dateStr(dateNow);document.getElementById('bookingDay').value=dateStr(dateNow);
