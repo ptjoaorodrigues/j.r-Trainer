@@ -74,6 +74,21 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div class="module" id="mensagens"><div class="section-title">Mensagens</div><div class="panel"><p>Comunicação e avisos para os teus alunos.</p></div></div>
 <div class="module" id="avaliacoes"><div class="section-title">Avaliações</div><div class="panel"><p>Avaliações físicas, questionários e documentos dos alunos.</p></div></div>
 </div><nav class="nav"><button class="active" data-module="home"><b><svg viewBox='0 0 24 24' aria-hidden='true'><path d='m3 10 9-7 9 7v10h-6v-6H9v6H3Z' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linejoin='round'/></svg></b>Início</button><button data-module="treino"><b><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M12 3 20 7.5 12 12 4 7.5 12 3Z M4 12l8 4.5 8-4.5 M4 16.5 12 21l8-4.5' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg></b>Treino</button><button data-module="biblioteca"><b>🏋️</b>Exercícios</button><button data-module="agenda"><b><svg viewBox='0 0 24 24' aria-hidden='true'><rect x='3' y='4' width='18' height='17' rx='3' fill='none' stroke='currentColor' stroke-width='1.8'/><path d='M8 2v4 M16 2v4 M3 9h18 M8 13h3 M8 17h3 M15 13h2' stroke='currentColor' stroke-width='1.8' stroke-linecap='round'/></svg></b>Agenda</button><button data-module="alunos"><b>👥</b>Alunos</button><button data-module="mensagens"><b>💬</b>Chat</button><button data-module="evolucao"><b><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M4 20V10h4v10 M10 20V4h4v16 M16 20v-7h4v7' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linejoin='round'/></svg></b>Evolução</button><button data-module="mensagens"><b><svg viewBox='0 0 24 24' aria-hidden='true'><circle cx='5' cy='12' r='1.8' fill='currentColor'/><circle cx='12' cy='12' r='1.8' fill='currentColor'/><circle cx='19' cy='12' r='1.8' fill='currentColor'/></svg></b>Mais</button></nav></section></div>
+<script>
+/* Guardião do formulário: se algum script principal falhar, Safari não recarrega
+   a página nem limpa os campos. O handler de autenticação marca READY ao iniciar. */
+(function(){
+ const form=document.getElementById('loginForm');
+ const hint=document.getElementById('hint');
+ if(!form)return;
+ form.addEventListener('submit',function(e){
+   e.preventDefault();
+   if(!window.__JR_LOGIN_HANDLER_READY && hint){
+     hint.textContent='O módulo de autenticação não iniciou corretamente. Os campos foram mantidos; atualiza a página e tenta novamente.';
+   }
+ });
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.105.0"></script>
 <script>
 const URL='https://vohpgedzntdstjnvmmli.supabase.co';const KEY='sb_publishable_q79J04Q459xb7hv6j6SINQ_wVYwVLEe';
@@ -86,6 +101,7 @@ const savedEmail=localStorage.getItem('jr_remember_email');if(savedEmail){emailI
 document.getElementById('registerPasskey').onclick=async()=>{try{msg('A preparar Face ID / Passkey…');const {data,error}=await passkeyClient.auth.registerPasskey();if(error)throw error;msg('Passkey registada! Da próxima vez podes entrar com Face ID.')}catch(e){msg(e.message||'Não foi possível registar a passkey.')}};
 const loginForm=document.getElementById('loginForm');
 loginForm.addEventListener('submit',async e=>{
+ window.__JR_LOGIN_HANDLER_READY=true;
  e.preventDefault();
  e.stopImmediatePropagation();
  const email=emailInput.value.trim(),password=passwordInput.value;
