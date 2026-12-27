@@ -269,6 +269,26 @@
  .params .param-label{display:block!important;grid-row:2!important;font-size:5pt!important;line-height:3mm!important;font-weight:750!important;color:#758278!important}
  .params input{display:block!important;grid-row:3!important;width:100%!important;text-align:center!important;font-size:6.5pt!important;font-weight:900!important;line-height:5mm!important;height:5mm!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;color:#20352b!important}
 }
+
+/* PDF layout rebuilt to match reference: exercise title, full-width photo, then parameter tiles with icon / label / value */
+@media print{
+ @page{size:A4 landscape;margin:6mm}
+ #exerciseList{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(3,91mm)!important;grid-auto-rows:91mm!important;gap:3mm!important;align-items:stretch!important}
+ .exercise{height:91mm!important;max-height:91mm!important;display:flex!important;flex-direction:column!important;gap:1.5mm!important;padding:3mm!important;overflow:hidden!important;break-inside:avoid!important;page-break-inside:avoid!important;border:.35mm solid #dfe5dc!important;border-radius:4mm!important}
+ .exercise-heading{display:flex!important;align-items:center!important;gap:2mm!important;margin:0!important;min-height:7mm!important}
+ .exercise h3{font-size:10pt!important;line-height:1.15!important;margin:0!important;color:#183d32!important}
+ .pdf-exercise-number{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:7mm!important;height:7mm!important;border-radius:50%!important;background:#dcefe3!important;color:#247746!important;padding:0!important;margin-right:1.5mm!important}
+ .meta{font-size:6pt!important;line-height:1.1!important;max-height:5mm!important;overflow:hidden!important;margin:0!important}
+ .print-exercise-image{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:30mm!important;max-height:30mm!important;margin:0!important;overflow:hidden!important;background:#f3f2eb!important;border-radius:4mm!important}
+ .print-exercise-image img{display:block!important;width:100%!important;height:30mm!important;max-width:100%!important;max-height:30mm!important;object-fit:contain!important;object-position:center!important;border-radius:4mm!important;margin:0!important;background:transparent!important}
+ .params{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-rows:11mm!important;gap:1.5mm!important;margin:0!important;align-content:start!important;min-width:0!important}
+ .params label{display:grid!important;grid-template-columns:1fr!important;grid-template-rows:3mm 3mm 4mm!important;justify-items:center!important;align-content:center!important;text-align:center!important;min-width:0!important;min-height:11mm!important;padding:1mm!important;border-radius:2.5mm!important;background:#e8f0e7!important;overflow:hidden!important;font-size:0!important;line-height:1!important}
+ .params .param-icon{display:block!important;grid-row:1!important;font-size:7pt!important;line-height:3mm!important;font-weight:900!important;color:#183d32!important}
+ .params .param-label{display:block!important;grid-row:2!important;font-size:5.5pt!important;line-height:3mm!important;font-weight:750!important;color:#758278!important;white-space:normal!important}
+ .params input{display:block!important;grid-row:3!important;width:100%!important;text-align:center!important;font-size:7pt!important;font-weight:900!important;line-height:4mm!important;height:4mm!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;color:#20352b!important;white-space:normal!important}
+ .exercise .btn{display:none!important}
+ .exercise:nth-child(6n){break-after:page!important;page-break-after:always!important}
+}
 </style></head><body>
 <nav class="nav"><a href="./index.html">⌂ Dashboard</a><a href="./students.html">Alunos</a><a href="./agenda.html">Agenda</a><a href="./payments.html">Pagamentos</a><a href="./bookings.html">Marcações</a><a href="./sessions-tracking.html">Registo treino</a><a class="active" href="./workout-plans.html">Plano de treino</a><a href="./assessment.html">Avaliações</a><a href="./settings.html">Configurações</a></nav>
 <main><section class="pdf-header"><div class="pdf-brand">j<span>•</span>r Trainer<small>PERSONAL TRAINER</small></div><div class="pdf-title"><h1>Plano de Treino</h1><p id="pdfSession">Programa personalizado</p></div><div class="pdf-summary"><strong id="pdfStudent">Aluno</strong><span>Objetivo: <b id="pdfGoal">—</b></span><span id="pdfPlan">Plano: —</span><span id="pdfLevel">Nível: —</span><span id="pdfDuration">Duração: —</span><span id="pdfGuidance">Orientações: —</span></div></section><header class="hero"><span class="eyebrow">J.R TRAINER · WORKOUT STUDIO</span><h1>Plano de treino</h1><p>Cria sessões A, B, C… adiciona exercícios da biblioteca e ajusta séries, repetições, carga e descanso. Interface reconstruída de forma isolada para evitar conflitos com scripts antigos.</p></header>
