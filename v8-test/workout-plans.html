@@ -88,25 +88,17 @@ renderAll();loadFullLibrary();renderSaved();document.getElementById("importLibra
 </script><script id="library-and-logout-recovery">
 (function(){
  const box=document.getElementById("libraryResults"),detail=document.getElementById("libraryDetail"),search=document.getElementById("librarySearch"),filter=document.getElementById("libraryMuscle");
- if(box&&typeof extraRows!=="undefined"&&typeof makeExtra==="function"){
-  let local=extraRows.map(makeExtra);
-  const map={chest:"Peito",back:"Costas",shoulders:"Ombros",biceps:"Bíceps",triceps:"Tríceps",quads:"Quadríceps",hamstrings:"Posterior da coxa",glutes:"Glúteos",core:"Core",calves:"Gémeos",forearms:"Antebraços",mobility:"Mobilidade",cardio:"Cardio",conditioning:"Cardio"};
-  function show(){
-   let q=(search?.value||"").toLowerCase(),m=filter?.value||"";
-   let arr=local.filter(x=>(!q||(x.name+" "+x.equipmentLabel+" "+(x.muscles.primary||[]).join(" ")).toLowerCase().includes(q))&&(!m||m==="Todos os músculos"||(x.muscles.primary||[]).some(z=>(map[z]||z)===m||z===m)));
-   box.innerHTML=arr.map((x,i)=>'<button type="button" class="library-row" data-local-ex="'+i+'"><span class="library-row-name">'+x.name+'</span><span class="library-row-meta">'+x.equipmentLabel+' · '+((x.muscles.primary||[]).map(z=>map[z]||z).join(", "))+'</span></button>').join("")||'<p class="empty">Sem resultados.</p>';
-   box.querySelectorAll("[data-local-ex]").forEach(btn=>btn.onclick=()=>{let x=arr[+btn.dataset.localEx],img=x.images?.start||"";detail.innerHTML='<div class="exercise-detail"><div class="detail-visual"><img src="'+img+'" alt="Ilustração de '+x.name+'"></div><div class="detail-copy"><span class="eyebrow">EXERCÍCIO</span><h3>'+x.name+'</h3><p>'+x.equipmentLabel+' · '+((x.muscles.primary||[]).map(z=>map[z]||z).join(", "))+'</p><button class="btn primary" type="button" id="recoveryAddExercise">＋ Adicionar à sessão '+(typeof sessions!=="undefined"?sessions[active].name:"ativa")+'</button></div></div>';document.getElementById("recoveryAddExercise").onclick=()=>{if(typeof addExercise==="function")addExercise(x.name,x.equipmentLabel,(x.muscles.primary||[]).map(z=>map[z]||z).join(", "));let f=document.getElementById("feedback");if(f)f.textContent=x.name+" adicionado ao plano.";};});
-  }
-  show();search?.addEventListener("input",show);filter?.addEventListener("change",show);
+ const map={chest:"Peito",back:"Costas",shoulders:"Ombros",biceps:"Bíceps",triceps:"Tríceps",quads:"Quadríceps",hamstrings:"Posterior da coxa",glutes:"Glúteos",core:"Core",calves:"Gémeos",forearms:"Antebraços",mobility:"Mobilidade",cardio:"Cardio",conditioning:"Condicionamento",obliques:"Oblíquos"};
+ let catalog=[];
+ function render(){
+  const q=(search?.value||"").toLowerCase(),m=filter?.value||"";
+  const list=catalog.filter(x=>(!q||[x.name,x.equipmentLabel,...(x.aliases||[]),...(x.muscles?.primary||[]),...(x.muscles?.secondary||[])].join(" ").toLowerCase().includes(q))&&(!m||m==="Todos os músculos"||[...(x.muscles?.primary||[]),...(x.muscles?.secondary||[])].some(z=>(map[z]||z)===m||z===m)));
+  box.innerHTML=list.slice(0,200).map((x,i)=>'<button type="button" class="library-row" data-ex="'+i+'"><span class="library-row-name">'+x.name+'</span><span class="library-row-meta">'+(x.equipmentLabel||"Peso corporal")+' · '+((x.muscles?.primary||[]).map(z=>map[z]||z).join(", "))+'</span></button>').join("")||'<p class="empty">Sem resultados para estes filtros.</p>';
+  box.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{const x=list[+b.dataset.ex],frame=x.images?.start||x.images?.hold||Object.values(x.images||{})[0]||"",src=frame.startsWith("data:")?frame:"https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/"+frame;detail.innerHTML='<div class="exercise-detail"><div class="detail-visual"><img loading="lazy" src="'+src+'" alt="Demonstração de '+x.name+'"></div><div class="detail-copy"><span class="eyebrow">EXERCÍCIO</span><h3>'+x.name+'</h3><p>'+(x.equipmentLabel||"Peso corporal")+' · '+((x.muscles?.primary||[]).map(z=>map[z]||z).join(", "))+'</p><button class="btn primary" type="button" id="selectCatalogExercise">＋ Selecionar para '+(typeof sessions!=="undefined"?sessions[active].name:"sessão ativa")+'</button></div></div>';document.getElementById("selectCatalogExercise").onclick=()=>{let picked=[];try{picked=JSON.parse(localStorage.getItem("jr-v8-library-selected")||"[]")}catch(e){}if(!picked.some(z=>z.id===x.id))picked.push({id:x.id,name:x.name,equipment:x.equipmentLabel||"Peso corporal",muscles:x.muscles?.primary||[],image:src});localStorage.setItem("jr-v8-library-selected",JSON.stringify(picked));const f=document.getElementById("feedback");if(f)f.textContent=x.name+" selecionado. Usa «Importar selecionados da Biblioteca de Exercícios» acima para o adicionar à sessão.";};});
+  const count=document.getElementById("libraryCatalogCount");if(count)count.textContent=list.length+" exercícios encontrados (catálogo de 415)";
  }
- const out=document.getElementById("workoutLogout");
- if(out)out.onclick=e=>{
-  e.preventDefault();
-  try{sessionStorage.clear();}catch(_){}
-  try{localStorage.removeItem("jrTrainerSession");localStorage.removeItem("supabase.auth.token");}catch(_){}
-  // This static preview has no separate login.html or index.html inside /v8-test/.
-  // Return to the site's root entry instead of a missing relative URL.
-  window.location.assign("/j.r-Trainer/");
- };
+ fetch("data/exercises-cc0.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).then(d=>{catalog=Array.isArray(d.exercises)?d.exercises:[];if(!catalog.length)throw Error("Catálogo vazio");render();const f=document.getElementById("feedback");if(f)f.textContent="Biblioteca CC0 carregada: "+catalog.length+" exercícios. Pesquisa e seleção disponíveis.";}).catch(e=>{box.innerHTML='<div class="empty">Não foi possível carregar o catálogo ('+e.message+'). Atualiza a página e tenta novamente.</div>';console.error("Catalog load failed",e);});
+ search?.addEventListener("input",render);filter?.addEventListener("change",render);
+ const out=document.getElementById("workoutLogout");if(out)out.onclick=e=>{e.preventDefault();try{sessionStorage.clear()}catch(_){}try{localStorage.removeItem("jrTrainerSession");localStorage.removeItem("supabase.auth.token")}catch(_){}window.location.assign("/j.r-Trainer/");};
 })();
 </script></body></html>
