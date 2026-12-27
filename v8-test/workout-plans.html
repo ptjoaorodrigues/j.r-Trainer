@@ -24,8 +24,10 @@
 <script>
 (function(){
 "use strict";
-document.addEventListener("DOMContentLoaded",init);
+if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",init,{once:true});}else{init();}
+window.addEventListener("error",function(e){var box=document.getElementById("feedback");if(box)box.textContent="Erro JavaScript: "+(e.message||"erro inesperado")+" (linha "+(e.lineno||"?")+")";});
 function init(){
+ try{
  const $=id=>document.getElementById(id);
  const state={sessions:[{name:"Sessão A",exercises:[]}],active:0,library:[]};window.__JRWorkoutPageReady=true;
  const muscles=["core","chest","back","shoulders","biceps","triceps","quadriceps","hamstrings","glutes","calves","full body","obliques","forearms"];
@@ -69,6 +71,7 @@ function init(){
  $("addManual").addEventListener("click",()=>{const name=prompt("Nome do exercício:");if(name&&name.trim())addExercise({name:name.trim(),muscles:{primary:[]},equipmentLabel:"Personalizado"})});
  $("librarySearch").addEventListener("input",renderLibrary);$("libraryMuscle").addEventListener("change",renderLibrary);$("saveDraft").addEventListener("click",save);$("exportPrint").addEventListener("click",()=>window.print());
  renderSessions();renderExercises();renderSaved();loadLibrary();
+ }catch(e){var box=document.getElementById("feedback");if(box)box.textContent="Falha ao iniciar o módulo: "+(e.message||e);console.error("JR Workout Plans init error",e);}
 }
 })();
 </script></body></html>
