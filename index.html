@@ -93,7 +93,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <script>
 const URL='https://vohpgedzntdstjnvmmli.supabase.co';const KEY='sb_publishable_q79J04Q459xb7hv6j6SINQ_wVYwVLEe';
 const login=document.getElementById('login'),app=document.getElementById('app'),hint=document.getElementById('hint'),emailInput=document.getElementById('email'),passwordInput=document.getElementById('password');
-const passkeyClient=window.supabase.createClient(URL,KEY,{auth:{experimental:{passkey:true},persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+let passkeyClient=null;\ntry{if(window.supabase&&typeof window.supabase.createClient==='function'){passkeyClient=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});}else{console.error('Supabase JS CDN indisponível: window.supabase não existe.');}}catch(initError){console.error('Erro ao iniciar cliente Supabase:',initError);}\n
 function msg(t){hint.textContent=t}
 async function auth(path,body){const r=await fetch(URL+'/auth/v1/'+path,{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw Error(d.msg||d.message||d.error_description||'Não foi possível autenticar');return d}
 function showApp(u){jrShowApp(u);return;login.style.display='none';app.style.display='block';const userEmail=(u.user?.email||'').toLowerCase();const isTrainer=userEmail==='joaorodriguesptraining@gmail.com';document.body.dataset.role=isTrainer?'trainer':'student';document.getElementById('newBooking').style.display=isTrainer?'inline-block':'none';document.getElementById('bookingFormPanel').style.display='none';document.getElementById('bookingHint').textContent=isTrainer?'Só o treinador pode criar e gerir marcações.':'A tua agenda é apenas de consulta. As aulas são marcadas pelo teu Personal Trainer.';document.getElementById('welcome').textContent='Olá, '+(u.user?.user_metadata?.full_name||u.user?.email?.split('@')[0]||'João')+' 👋';document.getElementById('avatar').textContent=(u.user?.email||'JR').slice(0,2).toUpperCase()}
@@ -111,7 +111,7 @@ loginForm.addEventListener('submit',async e=>{
  if(btn){btn.disabled=true;btn.textContent='A autenticar…';}
  msg('A autenticar no servidor…');
  try{
-  const response=await fetch(URL+'/auth/v1/token?grant_type=password',{
+  if(!passkeyClient)throw Error('O cliente Supabase não carregou. Verifica a ligação/CDN e atualiza a página.');\n  const response=await fetch(URL+'/auth/v1/token?grant_type=password',{
    method:'POST',headers:{'Content-Type':'application/json','apikey':KEY},
    body:JSON.stringify({email,password})
   });
