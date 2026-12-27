@@ -241,14 +241,14 @@ const jrOriginalExercises=exercises;function jrEscape(v){return String(v||'').re
    const {data,error}=await client.auth.signInWithPassword({email,password});
    if(error)throw error;
    if(!data?.user)throw Error('O servidor não devolveu um utilizador autenticado.');
+   // Sincroniza primeiro a sessão com o cliente que os módulos usam.
+   if(window.passkeyClient && window.passkeyClient!==client){
+     const {error:syncError}=await window.passkeyClient.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});
+     if(syncError)throw syncError;
+   }
    hint.textContent='Login concluído. A abrir a plataforma…';
    if(typeof window.jrShowApp==='function')await window.jrShowApp({user:data.user,session:data.session});
    else{document.getElementById('login').style.display='none';document.getElementById('app').style.display='block';}
-   // Garante que a sessão também fica sincronizada no cliente global já criado.
-   if(window.passkeyClient && window.passkeyClient!==client){
-     const {error:syncError}=await window.passkeyClient.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});
-     if(syncError)console.warn('[J.R Trainer] Sessão não sincronizada no cliente principal:',syncError);
-   }
    document.getElementById('password').value='';
   }catch(err){console.error('[J.R Trainer login fallback]',err);hint.textContent='Login falhou: '+(err.message||'erro de autenticação')+'. Os campos foram mantidos.';}
   finally{if(btn){btn.disabled=false;btn.textContent='Entrar';}}
