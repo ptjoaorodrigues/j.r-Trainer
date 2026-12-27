@@ -84,9 +84,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  const hint=document.getElementById('hint');
  if(!form)return;
  form.addEventListener('submit',function(e){
+   // O handler de proteção corre antes do handler principal. Verificar no tick
+   // seguinte evita mostrar falsamente "não iniciou" antes do login real começar.
    e.preventDefault();
-   if(!window.__JR_LOGIN_HANDLER_READY && hint){
-     hint.textContent='O módulo de autenticação não iniciou corretamente. Os campos foram mantidos; atualiza a página e tenta novamente.';
+   setTimeout(function(){
+     if(!window.__JR_LOGIN_HANDLER_READY && hint){
+       hint.textContent='O módulo de autenticação não iniciou corretamente. Os campos foram mantidos; atualiza a página e tenta novamente.';
+     }
+   },0);
+ });
+ window.addEventListener('error',function(e){
+   if(!window.__JR_LOGIN_HANDLER_READY && hint && e && e.message){
+     hint.textContent='Erro ao iniciar JavaScript: '+e.message+' (linha '+(e.lineno||'?')+').';
    }
  });
 })();
@@ -104,6 +113,7 @@ function showApp(u){jrShowApp(u);return;login.style.display='none';app.style.dis
 const savedEmail=localStorage.getItem('jr_remember_email');if(savedEmail){emailInput.value=savedEmail;document.getElementById('rememberEmail').checked=true;}document.getElementById('rememberEmail').onchange=e=>{if(e.target.checked&&emailInput.value.trim())localStorage.setItem('jr_remember_email',emailInput.value.trim());else if(!e.target.checked)localStorage.removeItem('jr_remember_email')};document.getElementById('email').addEventListener('change',()=>{if(document.getElementById('rememberEmail').checked)localStorage.setItem('jr_remember_email',emailInput.value.trim())});document.getElementById('passkeyLogin').onclick=async()=>{try{msg('A iniciar Face ID / Passkey…');const {data,error}=await passkeyClient.auth.signInWithPasskey();if(error)throw error;showApp(data);msg('')}catch(e){msg(e.message||'Face ID não disponível. Entra com e-mail e password e configura a passkey.')}};
 document.getElementById('registerPasskey').onclick=async()=>{try{msg('A preparar Face ID / Passkey…');const {data,error}=await passkeyClient.auth.registerPasskey();if(error)throw error;msg('Passkey registada! Da próxima vez podes entrar com Face ID.')}catch(e){msg(e.message||'Não foi possível registar a passkey.')}};
 const loginForm=document.getElementById('loginForm');
+window.__JR_LOGIN_HANDLER_READY=true; // O handler principal foi instalado com sucesso.
 loginForm.addEventListener('submit',async e=>{
  window.__JR_LOGIN_HANDLER_READY=true;
  e.preventDefault();
