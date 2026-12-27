@@ -27,279 +27,37 @@
 .exercise-detail img,.exercise-detail .exercise-detail-images img{display:block!important;width:auto!important;height:auto!important;max-width:min(100%,480px)!important;max-height: min(45vh,380px)!important;object-fit:contain!important;position:static!important;transform:none!important}
 .exercise-detail .exercise-detail-images{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:12px!important}
 @media(max-width:600px){.exercise-detail{width:calc(100% - 20px)!important;max-width:calc(100vw - 20px)!important;margin:10px auto!important;padding:12px!important}.exercise-detail img,.exercise-detail .exercise-detail-images img{max-width:100%!important;max-height:35vh!important}.exercise-detail .exercise-detail-images{display:flex!important;flex-direction:column!important;align-items:center!important;gap:8px!important}.exercise-detail .exercise-detail-images img{width:auto!important}}
-/* Compact single-page workout PDF */
-.pdf-header{display:none}
-@media print{
- @page{size:A4 portrait;margin:7mm}
- html,body{background:#fff!important;color:#20352b!important;font-size:7.5pt!important;margin:0!important;padding:0!important}
- main{max-width:none!important;width:100%!important;padding:0!important;margin:0!important}
- .pdf-header{display:block!important;margin:0 0 8px!important;padding:10px 12px!important;border:0!important;border-radius:10px!important;background:#183d32!important;color:#fff!important;box-shadow:0 2px 5px #183d3220!important}
- .pdf-header .pdf-brand{font-size:14pt!important;font-weight:850!important;color:#fff!important;display:inline-block!important;margin-right:12px!important}
- .pdf-brand span{color:#d9c99b!important}.pdf-brand small{display:none!important}
- .pdf-title{display:inline-block!important;background:transparent!important;color:#fff!important;padding:0!important;margin:0!important;border-radius:0!important;vertical-align:middle!important}
- .pdf-title h1{font-size:13pt!important;margin:0!important;color:#fff!important}.pdf-title p{font-size:8pt!important;color:#e5eee7!important;margin:2px 0 0!important}
- .pdf-summary{display:flex!important;flex-wrap:wrap!important;gap:4px 8px!important;background:#f3f2eb!important;color:#183d32!important;padding:6px 9px!important;border-radius:7px!important;margin:0!important;font-size:8pt!important}
- .pdf-summary>*{padding-right:7px!important;border-right:1px solid #cbd5c8!important}.pdf-summary>*:last-child{border:0!important}
- .nav,.hero,.library,.no-print,#planSetupForm,#savedPlans,.head,#addSession,.session-controls,.session-actions{display:none!important}
- .head{margin:0 0 5px!important;display:block!important}.head .eyebrow{display:none!important}.head h2{font-size:10pt!important;margin:0!important}
- .panel{border:0!important;padding:0!important;margin:0!important;background:#fff!important}
- #sessionTabs{display:none!important}.session-title{display:none!important}
- #exerciseList{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(3,78mm)!important;grid-auto-rows:78mm!important;gap:2mm!important;align-items:stretch!important}
- .exercise{border:1px solid #dfe5dc!important;border-radius:5px!important;padding:2mm!important;margin:0!important;background:#fff!important;break-inside:avoid!important;page-break-inside:avoid!important;min-width:0!important;height:78mm!important;max-height:78mm!important;overflow:hidden!important;box-sizing:border-box!important}
- .saved-plan-card{break-inside:avoid!important}.saved-plan-card [data-load]{display:inline-flex!important;min-width:100px!important;justify-content:center!important;cursor:pointer!important;pointer-events:auto!important}
- .exercise-heading{gap:2px!important;margin:0 0 1mm!important}.exercise-thumb{display:none!important}
- .exercise h3{font-size:6.5pt!important;margin:0!important;line-height:1.05!important}.meta{font-size:5pt!important;line-height:1.05!important;max-height:7mm!important;overflow:hidden!important}
- .params{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.8mm 1mm!important;margin-top:1mm!important}
- .params label{font-size:4.7pt!important;color:#183d32!important;line-height:1.05!important}.params input{border:0!important;border-bottom:1px solid #e1e7df!important;border-radius:0!important;background:transparent!important;padding:.5mm 0!important;margin-top:.5mm!important;font-size:5.2pt!important;min-height:0!important;height:auto!important;color:#20352b!important}
- .print-exercise-image{display:block!important;margin:1mm 0 1.5mm!important;width:100%!important;max-width:100%!important;overflow:hidden!important}.print-exercise-image img{display:block!important;width:100%!important;height:25mm!important;max-width:100%!important;max-height:25mm!important;object-fit:contain!important;object-position:center!important;border-radius:4px!important;background:#f3f2eb!important}.status,.exercise .btn{display:none!important}
- .exercise:nth-child(9n){break-after:page!important;page-break-after:always!important}
-}
-
-.pdf-exercise-number{display:inline-block!important;color:#b4a36a!important;font-weight:900!important;margin-right:3px!important}
-
-/* PDF workout sheet: compact icon-led fields, balanced 3x3 cards, keep each exercise together */
-@media print{
- @page{size:A4 portrait;margin:6mm}
- #exerciseList{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(3,86mm)!important;grid-auto-rows:86mm!important;gap:2mm!important}
- .exercise{height:86mm!important;max-height:86mm!important;padding:2mm!important;display:flex!important;flex-direction:column!important;break-inside:avoid!important;page-break-inside:avoid!important}
- .exercise-heading{align-items:center!important;gap:1.5mm!important}
- .exercise h3{font-size:7pt!important;line-height:1.15!important}
- .meta{font-size:5.2pt!important;line-height:1.15!important;max-height:8mm!important}
- .print-exercise-image{margin:1mm 0!important;flex:0 0 auto!important}
- .print-exercise-image img{height:27mm!important;max-height:27mm!important;width:100%!important;object-fit:contain!important;background:#f3f2eb!important}
- .params{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:1mm!important;margin-top:1mm!important}
- .params label{font-size:0!important;display:block!important;line-height:1!important;min-width:0!important}
- 
- 
- 
- 
- 
- 
- 
- 
- 
- .params input{font-size:6pt!important;line-height:1.1!important;padding:1mm!important;min-height:0!important;height:7mm!important}
- .exercise .btn{display:none!important}
- .saved-plan-card,#savedPlans,.status{display:none!important}
- .exercise:nth-child(9n){break-after:page!important;page-break-after:always!important}
-}
-
-/* Approved modern PDF layout: one landscape sheet, 3×3 compact exercise cards */
-@media print{
- @page{size:A4 landscape;margin:5mm}
- html,body{margin:0!important;padding:0!important;background:#fff!important;font-size:7pt!important}
- main{width:100%!important;max-width:none!important;padding:0!important;margin:0!important}
- .nav,.hero,.library,.no-print,#planSetupForm,#savedPlans,.head,#addSession,.session-controls,.session-actions,.status{display:none!important}
- .pdf-header{display:grid!important;grid-template-columns:30mm 1fr!important;grid-template-rows:auto auto!important;gap:2mm 4mm!important;padding:5mm 6mm!important;margin:0 0 3mm!important;border-radius:4mm!important;background:#183d32!important;color:#fff!important}
- .pdf-brand{grid-column:1!important;grid-row:1!important;font-size:14pt!important;font-weight:900!important;color:#fff!important;align-self:center!important;margin:0!important}
- .pdf-brand span{color:#c9b779!important}.pdf-brand small{display:none!important}
- .pdf-title{grid-column:2!important;grid-row:1!important;display:block!important;background:none!important;color:#fff!important;padding:0!important;margin:0!important}
- .pdf-title h1{font-size:13pt!important;color:#fff!important;margin:0!important}.pdf-title p{font-size:7.5pt!important;color:#e3eee5!important;margin:1mm 0 0!important}
- .pdf-summary{grid-column:1/3!important;grid-row:2!important;display:flex!important;gap:2mm 6mm!important;flex-wrap:wrap!important;background:#f3f2eb!important;color:#183d32!important;border-radius:2mm!important;padding:2mm 3mm!important;font-size:7pt!important}
- .pdf-summary>*{border:0!important;padding:0!important}
- #sessionTabs,.session-title{display:none!important}
- #exerciseList{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(3,53mm)!important;grid-auto-rows:53mm!important;gap:2mm!important;align-items:stretch!important}
- .exercise{height:53mm!important;max-height:53mm!important;min-width:0!important;overflow:hidden!important;display:grid!important;grid-template-columns:31mm 1fr!important;grid-template-rows:auto auto 1fr!important;gap:1mm 2mm!important;padding:2mm!important;margin:0!important;border:0.3mm solid #dfe5dc!important;border-radius:3mm!important;background:#fff!important;break-inside:avoid!important;page-break-inside:avoid!important}
- .exercise-heading{grid-column:1/3!important;grid-row:1!important;display:flex!important;gap:1.5mm!important;margin:0!important;align-items:center!important}
- .exercise h3{font-size:7.5pt!important;line-height:1.1!important;margin:0!important;color:#183d32!important}
- .pdf-exercise-number{display:inline-block!important;background:#183d32!important;color:#fff!important;border-radius:2mm!important;padding:1mm 1.5mm!important;margin-right:1mm!important}
- .meta{grid-column:1/3!important;grid-row:2!important;font-size:5.5pt!important;line-height:1.1!important;max-height:5mm!important;overflow:hidden!important;color:#758278!important}
- .print-exercise-image{grid-column:1!important;grid-row:3!important;display:flex!important;align-items:center!important;justify-content:center!important;margin:0!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow:hidden!important}
- .print-exercise-image img{width:100%!important;height:30mm!important;max-width:100%!important;max-height:30mm!important;object-fit:contain!important;object-position:center!important;background:#f3f2eb!important;border-radius:2mm!important;margin:0!important}
- .params{grid-column:2!important;grid-row:3!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:1mm!important;margin:0!important;align-content:start!important;min-width:0!important}
- .params label{font-size:0!important;display:block!important;min-width:0!important;line-height:1!important;border-radius:2mm!important;background:#e8f0e7!important;padding:1mm!important;color:#183d32!important;overflow:hidden!important}
- 
- 
- 
- 
- 
- 
- 
- 
- 
- .params input{font-size:6.5pt!important;font-weight:750!important;line-height:1.1!important;padding:0!important;margin:0!important;height:auto!important;min-height:0!important;border:0!important;background:transparent!important;color:#20352b!important}
- .exercise .btn{display:none!important}
-}
-
-/* PDF refinement: keep image centered above compact exercise data; never squeeze fields beside it */
-@media print{
- @page{size:A4 landscape;margin:5mm}
- #exerciseList{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(3,56mm)!important;grid-auto-rows:56mm!important;gap:2mm!important;align-items:stretch!important}
- .exercise{height:56mm!important;max-height:56mm!important;min-width:0!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;gap:1mm!important;padding:2mm!important;margin:0!important;border:.3mm solid #dfe5dc!important;border-radius:3mm!important;background:#fff!important;break-inside:avoid!important;page-break-inside:avoid!important}
- .exercise-heading{display:flex!important;align-items:center!important;gap:1.5mm!important;margin:0!important;min-height:5mm!important}
- .exercise h3{font-size:7pt!important;line-height:1.1!important;margin:0!important;color:#183d32!important}
- .pdf-exercise-number{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:5mm!important;height:5mm!important;background:#183d32!important;color:#fff!important;border-radius:50%!important;padding:0!important;margin-right:1mm!important;font-size:6pt!important}
- .meta{font-size:5pt!important;line-height:1.1!important;max-height:5mm!important;overflow:hidden!important;color:#758278!important;margin:0!important}
- .print-exercise-image{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:17mm!important;min-height:17mm!important;max-width:100%!important;overflow:hidden!important;margin:0!important;background:#f3f2eb!important;border-radius:2mm!important}
- .print-exercise-image img{display:block!important;width:100%!important;height:17mm!important;max-width:100%!important;max-height:17mm!important;object-fit:contain!important;object-position:center!important;border-radius:2mm!important;background:#f3f2eb!important;margin:0!important}
- .params{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:repeat(2,auto)!important;gap:1mm!important;margin:0!important;align-content:start!important;min-width:0!important}
- .params label{display:flex!important;flex-direction:column!important;gap:.5mm!important;min-width:0!important;overflow:hidden!important;padding:1mm!important;background:#f5f7f3!important;border:0!important;border-radius:1.5mm!important;font-size:5.2pt!important;line-height:1.1!important;color:#64766a!important;font-weight:700!important}
- 
- 
- 
- 
- 
- 
- 
- 
- 
- .params input{font-size:6pt!important;font-weight:800!important;line-height:1.1!important;padding:0!important;margin:0!important;height:auto!important;min-height:0!important;border:0!important;border-bottom:.2mm solid #e1e7df!important;background:transparent!important;color:#20352b!important}
- .exercise .btn,.exercise-thumb{display:none!important}
- .saved-plan-card,#savedPlans,.status{display:none!important}
-}
-
-/* FINAL PDF layout override: smaller proportional exercise images + clean modern icon chips */
-@media print{
- @page{size:A4 landscape;margin:5mm}
- #exerciseList{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(3,55mm)!important;grid-auto-rows:55mm!important;gap:2mm!important}
- .exercise{height:55mm!important;max-height:55mm!important;display:flex!important;flex-direction:column!important;gap:1mm!important;padding:2mm!important;overflow:hidden!important;break-inside:avoid!important;page-break-inside:avoid!important}
- .exercise-heading{display:flex!important;align-items:center!important;gap:1mm!important;margin:0!important;min-height:5mm!important}
- .exercise h3{font-size:7pt!important;line-height:1.1!important;margin:0!important}
- .pdf-exercise-number{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:5mm!important;height:5mm!important;background:#183d32!important;color:#fff!important;border-radius:50%!important;padding:0!important;font-size:6pt!important}
- .meta{font-size:5pt!important;line-height:1.1!important;max-height:4mm!important;overflow:hidden!important;margin:0!important}
- .print-exercise-image{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:14mm!important;min-height:14mm!important;max-width:100%!important;overflow:hidden!important;margin:0!important;background:#f3f2eb!important;border-radius:2mm!important}
- .print-exercise-image img{display:block!important;width:100%!important;height:14mm!important;max-width:100%!important;max-height:14mm!important;object-fit:contain!important;object-position:center!important;margin:0!important;border-radius:2mm!important;background:#f3f2eb!important}
- .params{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:1mm!important;margin:0!important;align-content:start!important;min-width:0!important}
- .params label{display:flex!important;flex-direction:row!important;align-items:center!important;gap:1mm!important;min-width:0!important;overflow:hidden!important;padding:1mm!important;background:#e8f0e7!important;border-radius:1.5mm!important;font-size:5pt!important;line-height:1.1!important;color:#20352b!important;font-weight:750!important}
- 
- 
- 
- 
- 
- 
- 
- 
- 
- .params input{font-size:5.5pt!important;font-weight:800!important;line-height:1.1!important;padding:0!important;margin:0!important;height:auto!important;min-height:0!important;min-width:0!important;border:0!important;background:transparent!important;color:#20352b!important}
- .exercise .btn,.exercise-thumb{display:none!important}
- .saved-plan-card,#savedPlans,.status{display:none!important}
-}
-
-
-/* Definitive print layout: A4 landscape, 3x3 compact cards, proportional images and clean typographic labels */
+/* Clean, single-source PDF styles — no generated duplicate pseudo-icons or labels */
 @media print{
  @page{size:A4 landscape;margin:6mm}
- html,body{width:100%!important;margin:0!important;padding:0!important;background:#fff!important;font-size:7pt!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+ html,body{background:#fff!important;color:#20352b!important;font-family:Arial,sans-serif!important;margin:0!important;padding:0!important;font-size:7pt!important}
  main{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
- .nav,.hero,.library,.no-print,#planSetupForm,#savedPlans,.head,#addSession,.session-controls,.session-actions,.status{display:none!important}
- .pdf-header{display:grid!important;grid-template-columns:26mm 1fr!important;grid-template-rows:auto auto!important;gap:2mm 4mm!important;padding:4mm 5mm!important;margin:0 0 3mm!important;border-radius:3mm!important;background:#183d32!important;color:#fff!important;box-shadow:none!important}
- .pdf-brand{grid-column:1!important;grid-row:1!important;display:block!important;font-size:12pt!important;font-weight:850!important;color:#fff!important;margin:0!important;align-self:center!important}.pdf-brand span{color:#c9b779!important}.pdf-brand small{display:none!important}
- .pdf-title{grid-column:2!important;grid-row:1!important;display:block!important;padding:0!important;margin:0!important;background:none!important;color:#fff!important}.pdf-title h1{font-size:12pt!important;color:#fff!important;margin:0!important}.pdf-title p{font-size:7pt!important;color:#e5eee7!important;margin:1mm 0 0!important}
- .pdf-summary{grid-column:1/3!important;grid-row:2!important;display:flex!important;flex-wrap:wrap!important;gap:1mm 5mm!important;padding:2mm 3mm!important;margin:0!important;border-radius:2mm!important;background:#f3f2eb!important;color:#183d32!important;font-size:6.5pt!important}.pdf-summary>*{border:0!important;padding:0!important}
- #sessionTabs,.session-title{display:none!important}.panel{padding:0!important;margin:0!important;border:0!important;background:#fff!important}
- #exerciseList{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(3,52mm)!important;grid-auto-rows:52mm!important;gap:2mm!important;align-items:stretch!important}
- .exercise{display:grid!important;grid-template-columns:24mm 1fr!important;grid-template-rows:5mm 4mm 1fr!important;gap:1mm 2mm!important;width:100%!important;height:52mm!important;max-height:52mm!important;min-width:0!important;overflow:hidden!important;padding:2mm!important;margin:0!important;border:.3mm solid #dfe5dc!important;border-radius:2.5mm!important;background:#fff!important;break-inside:avoid!important;page-break-inside:avoid!important;box-sizing:border-box!important}
- .exercise-heading{grid-column:1/3!important;grid-row:1!important;display:flex!important;align-items:center!important;gap:1mm!important;margin:0!important;min-height:0!important}.exercise h3{font-size:7pt!important;line-height:1.1!important;margin:0!important;color:#183d32!important}
- .pdf-exercise-number{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:4.5mm!important;height:4.5mm!important;padding:0!important;border-radius:50%!important;background:#183d32!important;color:#fff!important;font-size:6pt!important}
- .meta{grid-column:1/3!important;grid-row:2!important;font-size:4.8pt!important;line-height:1.1!important;max-height:4mm!important;overflow:hidden!important;margin:0!important;color:#758278!important}
- .print-exercise-image{grid-column:1!important;grid-row:3!important;display:flex!important;align-items:center!important;justify-content:center!important;width:24mm!important;height:19mm!important;max-height:19mm!important;min-height:0!important;margin:0!important;overflow:hidden!important;border-radius:2mm!important;background:#f3f2eb!important}
- .print-exercise-image img{display:block!important;width:100%!important;height:19mm!important;max-width:100%!important;max-height:19mm!important;object-fit:contain!important;object-position:center!important;margin:0!important;border-radius:2mm!important;background:#f3f2eb!important}
- .params{grid-column:2!important;grid-row:3!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:1mm!important;margin:0!important;align-content:start!important;min-width:0!important}
- .params label{display:grid!important;grid-template-columns:3mm 1fr!important;grid-template-rows:auto auto!important;align-items:center!important;gap:.4mm 1mm!important;min-width:0!important;overflow:hidden!important;padding:1mm!important;border-radius:1.5mm!important;background:#edf3ed!important;color:#20352b!important;font-size:0!important;line-height:1!important}
- 
- 
- .params input{grid-column:2!important;grid-row:1/3!important;font-size:5.7pt!important;font-weight:800!important;line-height:1.1!important;padding:0!important;margin:0!important;height:auto!important;min-height:0!important;min-width:0!important;border:0!important;background:transparent!important;color:#20352b!important}
- .exercise .btn,.exercise-thumb,.saved-plan-card,#savedPlans,.status{display:none!important}
- .exercise:nth-child(9n){break-after:page!important;page-break-after:always!important}
-}
-
-/* FINAL PDF card layout: image centered above, all exercise details underneath */
-@media print{
- @page{size:A4 landscape;margin:5mm}
- #exerciseList{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(3,52mm)!important;grid-auto-rows:52mm!important;gap:2mm!important;align-items:stretch!important}
- .exercise{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:1mm!important;width:100%!important;height:52mm!important;max-height:52mm!important;min-width:0!important;overflow:hidden!important;padding:2mm!important;margin:0!important;border:.3mm solid #dfe5dc!important;border-radius:3mm!important;background:#fff!important;break-inside:avoid!important;page-break-inside:avoid!important;box-sizing:border-box!important}
- .exercise-heading{display:flex!important;align-items:center!important;gap:1.5mm!important;margin:0!important;min-height:5mm!important;order:1!important}
- .exercise h3{font-size:7pt!important;line-height:1.1!important;margin:0!important;color:#183d32!important}
- .pdf-exercise-number{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:4.5mm!important;height:4.5mm!important;padding:0!important;border-radius:50%!important;background:#183d32!important;color:#fff!important;font-size:6pt!important}
- .meta{order:2!important;font-size:4.8pt!important;line-height:1.1!important;max-height:4mm!important;overflow:hidden!important;margin:0!important;color:#758278!important}
- .print-exercise-image{order:3!important;display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:17mm!important;max-height:17mm!important;min-height:0!important;margin:0!important;overflow:hidden!important;border-radius:2mm!important;background:#f3f2eb!important}
- .print-exercise-image img{display:block!important;width:100%!important;height:17mm!important;max-width:100%!important;max-height:17mm!important;object-fit:contain!important;object-position:center!important;margin:0!important;border-radius:2mm!important;background:#f3f2eb!important}
- .params{order:4!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:1mm!important;margin:0!important;align-content:start!important;min-width:0!important}
- .params label{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:.5mm!important;min-width:0!important;overflow:hidden!important;padding:1mm!important;border-radius:1.5mm!important;background:#edf3ed!important;color:#20352b!important;font-size:0!important;line-height:1!important}
- 
- 
- 
- 
- 
- 
- 
- 
- 
- .params input{font-size:5.7pt!important;font-weight:800!important;line-height:1.1!important;padding:0!important;margin:0!important;height:auto!important;min-height:0!important;min-width:0!important;border:0!important;background:transparent!important;color:#20352b!important}
- .exercise .btn,.exercise-thumb,.saved-plan-card,#savedPlans,.status{display:none!important}
- .exercise:nth-child(9n){break-after:page!important;page-break-after:always!important}
-}
-
-/* Modern clean PDF parameter icons + safe text wrapping/alignment */
-@media print{
- .params{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:1.2mm!important;align-content:start!important}
- .params label{display:grid!important;grid-template-columns:4mm minmax(0,1fr)!important;grid-template-rows:auto auto!important;column-gap:1mm!important;row-gap:.4mm!important;padding:1mm!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;font-size:0!important;min-height:9mm!important;align-items:center!important}
- 
- .params label:after{grid-column:2!important;grid-row:1!important;display:block!important;font-size:5.2pt!important;line-height:1.05!important;font-weight:750!important;color:#758278!important;white-space:normal!important}
- 
- 
- 
- 
- 
- 
- 
- 
- .params label:nth-child(1):after{content:'Séries'!important}.params label:nth-child(2):after{content:'Reps'!important}.params label:nth-child(3):after{content:'Carga'!important}.params label:nth-child(4):after{content:'Descanso'!important}.params label:nth-child(5):after{content:'Cadência'!important}.params label:nth-child(6):after{content:'Método'!important}.params label:nth-child(7):after{content:'RIR'!important}.params label:nth-child(8):after{content:'Notas'!important}
- .params input{grid-column:2!important;grid-row:2!important;font-size:6pt!important;line-height:1.1!important;font-weight:800!important;white-space:normal!important;overflow-wrap:anywhere!important;min-width:0!important;width:100%!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;color:#20352b!important}
-}
-
-/* PDF parameter tiles: icon, label, value stacked vertically; unique symbol per field */
-@media print{
- .params{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:1.2mm!important;align-items:stretch!important}
- .params label{display:grid!important;grid-template-columns:1fr!important;grid-template-rows:5mm auto auto!important;justify-items:center!important;align-content:start!important;text-align:center!important;padding:1mm!important;min-height:15mm!important;white-space:normal!important;overflow:hidden!important;font-size:0!important;line-height:1!important}
- 
- .params label:after{grid-column:1!important;grid-row:2!important;display:block!important;font-size:5.1pt!important;line-height:1.1!important;font-weight:750!important;color:#758278!important;margin-bottom:.6mm!important;content:''!important}
- .params input{grid-column:1!important;grid-row:3!important;text-align:center!important;width:100%!important;font-size:6.5pt!important;font-weight:850!important;line-height:1.1!important;padding:0!important;margin:0!important;height:auto!important;min-height:0!important;border:0!important;background:transparent!important;color:#20352b!important;white-space:normal!important}
- .params label:nth-child(1):after{content:'Séries'!important}.params label:nth-child(2):after{content:'Reps'!important}.params label:nth-child(3):after{content:'Carga'!important}.params label:nth-child(4):after{content:'Descanso'!important}.params label:nth-child(5):after{content:'Cadência'!important}.params label:nth-child(6):after{content:'Método'!important}.params label:nth-child(7):after{content:'RIR'!important}.params label:nth-child(8):after{content:'Notas'!important}
- /* reps uses a distinct repeat/rep-count icon, not the same dumbbell as sets/load */
- 
- 
-}
-
-/* Real HTML structure for PDF parameter tiles: icon / label / value, vertically stacked */
-@media print{
- .params{grid-column:2!important;grid-row:3!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:1mm!important;align-content:start!important}
- .params label{display:grid!important;grid-template-columns:1fr!important;grid-template-rows:4mm 3mm 5mm!important;justify-items:center!important;align-content:start!important;text-align:center!important;padding:1mm!important;min-height:12mm!important;font-size:0!important;line-height:1!important;overflow:hidden!important}
- .params .param-icon{display:block!important;grid-row:1!important;font-size:8pt!important;line-height:4mm!important;font-weight:900!important;color:#183d32!important}
- .params .param-label{display:block!important;grid-row:2!important;font-size:5pt!important;line-height:3mm!important;font-weight:750!important;color:#758278!important}
- .params input{display:block!important;grid-row:3!important;width:100%!important;text-align:center!important;font-size:6.5pt!important;font-weight:900!important;line-height:5mm!important;height:5mm!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;color:#20352b!important}
-}
-
-/* PDF layout rebuilt to match reference: exercise title, full-width photo, then parameter tiles with icon / label / value */
-@media print{
- @page{size:A4 landscape;margin:6mm}
- #exerciseList{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(3,91mm)!important;grid-auto-rows:91mm!important;gap:3mm!important;align-items:stretch!important}
- .exercise{height:91mm!important;max-height:91mm!important;display:flex!important;flex-direction:column!important;gap:1.5mm!important;padding:3mm!important;overflow:hidden!important;break-inside:avoid!important;page-break-inside:avoid!important;border:.35mm solid #dfe5dc!important;border-radius:4mm!important}
- .exercise-heading{display:flex!important;align-items:center!important;gap:2mm!important;margin:0!important;min-height:7mm!important}
- .exercise h3{font-size:10pt!important;line-height:1.15!important;margin:0!important;color:#183d32!important}
- .pdf-exercise-number{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:7mm!important;height:7mm!important;border-radius:50%!important;background:#dcefe3!important;color:#247746!important;padding:0!important;margin-right:1.5mm!important}
- .meta{font-size:6pt!important;line-height:1.1!important;max-height:5mm!important;overflow:hidden!important;margin:0!important}
- .print-exercise-image{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:30mm!important;max-height:30mm!important;margin:0!important;overflow:hidden!important;background:#f3f2eb!important;border-radius:4mm!important}
- .print-exercise-image img{display:block!important;width:100%!important;height:30mm!important;max-width:100%!important;max-height:30mm!important;object-fit:contain!important;object-position:center!important;border-radius:4mm!important;margin:0!important;background:transparent!important}
- .params{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-rows:11mm!important;gap:1.5mm!important;margin:0!important;align-content:start!important;min-width:0!important}
- .params label{display:grid!important;grid-template-columns:1fr!important;grid-template-rows:3mm 3mm 4mm!important;justify-items:center!important;align-content:center!important;text-align:center!important;min-width:0!important;min-height:11mm!important;padding:1mm!important;border-radius:2.5mm!important;background:#e8f0e7!important;overflow:hidden!important;font-size:0!important;line-height:1!important}
- .params .param-icon{display:block!important;grid-row:1!important;font-size:7pt!important;line-height:3mm!important;font-weight:900!important;color:#183d32!important}
- .params .param-label{display:block!important;grid-row:2!important;font-size:5.5pt!important;line-height:3mm!important;font-weight:750!important;color:#758278!important;white-space:normal!important}
- .params input{display:block!important;grid-row:3!important;width:100%!important;text-align:center!important;font-size:7pt!important;font-weight:900!important;line-height:4mm!important;height:4mm!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;color:#20352b!important;white-space:normal!important}
- .exercise .btn{display:none!important}
- .exercise:nth-child(6n){break-after:page!important;page-break-after:always!important}
-}
-
-/* Remove legacy pseudo-icons/labels; render exactly one icon + label from param() markup */
-@media print{
+ .nav,.hero,.library,.no-print,#planSetupForm,#savedPlans,.head,#addSession,.session-controls,.session-actions,.status,.exercise .btn{display:none!important}
+ .pdf-header{display:block!important;margin:0 0 2mm!important;padding:2mm 3mm!important;background:#183d32!important;color:#fff!important;border-radius:3mm!important}
+ .pdf-header .pdf-brand{font-size:10pt!important;font-weight:850!important;color:#fff!important}
+ .pdf-brand span{color:#d9c99b!important}.pdf-brand small{display:none!important}
+ .pdf-title{display:inline-block!important;color:#fff!important;padding:0!important;margin:0!important}
+ .pdf-title h1{font-size:9pt!important;margin:0!important;color:#fff!important}.pdf-title p{font-size:6pt!important;color:#e5eee7!important;margin:1mm 0 0!important}
+ .pdf-summary{display:flex!important;gap:2mm!important;background:#f3f2eb!important;color:#183d32!important;padding:1.5mm 2mm!important;border-radius:2mm!important;margin:0 0 2mm!important;font-size:6pt!important}
+ .panel{border:0!important;padding:0!important;margin:0!important;background:#fff!important}
+ #sessionTabs,.session-title{display:none!important}
+ #exerciseList{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(3,62mm)!important;grid-auto-rows:62mm!important;gap:2mm!important;align-items:stretch!important}
+ .exercise{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:1mm!important;box-sizing:border-box!important;width:100%!important;height:62mm!important;max-height:62mm!important;min-width:0!important;overflow:hidden!important;padding:2mm!important;margin:0!important;border:.35mm solid #dfe5dc!important;border-radius:3mm!important;background:#fff!important;break-inside:avoid!important;page-break-inside:avoid!important}
+ .exercise-heading{display:flex!important;align-items:center!important;gap:1mm!important;margin:0!important;min-height:5mm!important}
+ .exercise h3{font-size:7.5pt!important;line-height:1.1!important;margin:0!important;color:#183d32!important}
+ .pdf-exercise-number{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:5mm!important;height:5mm!important;padding:0!important;border-radius:50%!important;background:#dcefe3!important;color:#247746!important;font-size:6pt!important;font-weight:900!important}
+ .meta{font-size:5pt!important;line-height:1.1!important;max-height:4mm!important;overflow:hidden!important;margin:0!important;color:#758278!important}
+ .exercise-thumb{display:none!important}
+ .print-exercise-image{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:19mm!important;max-height:19mm!important;min-height:19mm!important;margin:0!important;overflow:hidden!important;border-radius:2mm!important;background:#f3f2eb!important}
+ .print-exercise-image img{display:block!important;width:100%!important;height:19mm!important;max-width:100%!important;max-height:19mm!important;object-fit:contain!important;object-position:center!important;margin:0!important;border-radius:2mm!important;background:transparent!important}
+ .params{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:repeat(2,15mm)!important;grid-auto-rows:15mm!important;gap:1mm!important;margin:0!important;align-content:start!important;min-width:0!important}
+ .params label{display:grid!important;grid-template-columns:1fr!important;grid-template-rows:5mm 4mm 4mm!important;justify-items:center!important;align-content:center!important;text-align:center!important;gap:0!important;box-sizing:border-box!important;min-width:0!important;width:100%!important;height:15mm!important;min-height:15mm!important;padding:1mm!important;border-radius:2mm!important;background:#e8f0e7!important;color:#20352b!important;overflow:hidden!important;font-size:0!important;line-height:1!important}
  .params label:before,.params label:after{content:none!important;display:none!important;background:none!important}
- .params .param-icon,.params .param-label{position:static!important;visibility:visible!important;opacity:1!important}
- .params .param-icon{font-family:Arial,sans-serif!important;font-size:7pt!important}
- .params .param-label{font-size:5.5pt!important}
+ .params .param-icon{display:block!important;grid-column:1!important;grid-row:1!important;font-family:Arial,sans-serif!important;font-size:8pt!important;line-height:5mm!important;font-weight:900!important;color:#183d32!important;visibility:visible!important;opacity:1!important}
+ .params .param-label{display:block!important;grid-column:1!important;grid-row:2!important;font-size:5.5pt!important;line-height:4mm!important;font-weight:750!important;color:#758278!important;white-space:normal!important;overflow-wrap:anywhere!important;visibility:visible!important;opacity:1!important}
+ .params input{display:block!important;grid-column:1!important;grid-row:3!important;width:100%!important;min-width:0!important;text-align:center!important;font-size:7pt!important;font-weight:900!important;line-height:4mm!important;height:4mm!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;color:#20352b!important;white-space:normal!important;overflow:hidden!important}
+ .exercise:nth-child(9n){break-after:page!important;page-break-after:always!important}
 }
-
-/* Final PDF tile cleanup: no CSS-generated duplicate icons/text; only real spans render */
-@media print{.params label:before,.params label:after{content:none!important;display:none!important}.params label{font-size:0!important}.params .param-icon{display:block!important}.params .param-label{display:block!important}}
 </style></head><body>
 <nav class="nav"><a href="./index.html">⌂ Dashboard</a><a href="./students.html">Alunos</a><a href="./agenda.html">Agenda</a><a href="./payments.html">Pagamentos</a><a href="./bookings.html">Marcações</a><a href="./sessions-tracking.html">Registo treino</a><a class="active" href="./workout-plans.html">Plano de treino</a><a href="./assessment.html">Avaliações</a><a href="./settings.html">Configurações</a></nav>
 <main><section class="pdf-header"><div class="pdf-brand">j<span>•</span>r Trainer<small>PERSONAL TRAINER</small></div><div class="pdf-title"><h1>Plano de Treino</h1><p id="pdfSession">Programa personalizado</p></div><div class="pdf-summary"><strong id="pdfStudent">Aluno</strong><span>Objetivo: <b id="pdfGoal">—</b></span><span id="pdfPlan">Plano: —</span><span id="pdfLevel">Nível: —</span><span id="pdfDuration">Duração: —</span><span id="pdfGuidance">Orientações: —</span></div></section><header class="hero"><span class="eyebrow">J.R TRAINER · WORKOUT STUDIO</span><h1>Plano de treino</h1><p>Cria sessões A, B, C… adiciona exercícios da biblioteca e ajusta séries, repetições, carga e descanso. Interface reconstruída de forma isolada para evitar conflitos com scripts antigos.</p></header>
