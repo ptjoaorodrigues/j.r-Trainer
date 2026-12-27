@@ -38,6 +38,27 @@ jobs:
           ! grep -q '.from("v8_students")' v8/js/shared-data.js
           grep -q 'out.status=v||"Ativo"' v8/js/shared-data.js
           grep -q 'out.status=row.status' v8/js/shared-data.js
+      - name: Parse-check workout plan inline JavaScript first
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          import subprocess, tempfile
+          from pathlib import Path
+          class Scripts(HTMLParser):
+              def __init__(self): super().__init__(); self.current=None; self.scripts=[]
+              def handle_starttag(self, tag, attrs):
+                  if tag.lower()=='script' and 'src' not in dict(attrs): self.current=[]
+              def handle_data(self, data):
+                  if self.current is not None: self.current.append(data)
+              def handle_endtag(self, tag):
+                  if tag.lower()=='script' and self.current is not None: self.scripts.append(''.join(self.current)); self.current=None
+          p=Scripts(); p.feed(Path('v8/workout-plans.html').read_text(encoding='utf-8'))
+          for src in p.scripts:
+              if not src.strip(): continue
+              with tempfile.NamedTemporaryFile('w',suffix='.js',delete=False) as f: f.write(src); name=f.name
+              subprocess.run(['node','--check',name],check=True)
+          print('Workout plan inline JavaScript syntax OK.')
+          PY
       - name: Verify dashboard links point to existing modules
         run: |
           for page in students agenda payments training bookings sessions-tracking assessment contracts reminders settings; do
