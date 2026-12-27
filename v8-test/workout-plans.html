@@ -97,6 +97,14 @@ renderAll();loadFullLibrary();renderSaved();
   }
   show();search?.addEventListener("input",show);filter?.addEventListener("change",show);
  }
- const out=document.getElementById("workoutLogout");if(out)out.onclick=async e=>{e.preventDefault();try{if(typeof logout==="function")await logout();else if(window.JRV8Supabase?.client?.auth)await window.JRV8Supabase.client.auth.signOut({scope:"local"});}catch(err){console.warn("Logout",err)}location.href="./index.html";};
+ const out=document.getElementById("workoutLogout");
+ if(out)out.onclick=e=>{
+  e.preventDefault();
+  try{sessionStorage.clear();}catch(_){}
+  try{localStorage.removeItem("jrTrainerSession");localStorage.removeItem("supabase.auth.token");}catch(_){}
+  // This static preview has no separate login.html or index.html inside /v8-test/.
+  // Return to the site's root entry instead of a missing relative URL.
+  window.location.assign("/j.r-Trainer/");
+ };
 })();
 </script></body></html>
