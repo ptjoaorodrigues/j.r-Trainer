@@ -111,7 +111,7 @@ body{background:#f3f2eb}
   <p class="sub">A tua gestão de Personal Training, num só lugar.</p>
   <label class="field" for="email">Email</label><input class="input" id="email" type="email" placeholder="teu@email.pt" autocomplete="email">
   <label class="field" for="password">Palavra-passe</label><input class="input" id="password" type="password" placeholder="••••••••" autocomplete="current-password">
-  <button class="btn full" onclick="demoLogin()">Entrar →</button>
+  <button class="btn full" onclick="demoLogin()">Entrar →</button><p id="loginFeedback" role="status" style="min-height:20px;margin:12px 0 0;color:#f2a45c;font-size:13px;text-align:center"></p>
   <button type="button" style="width:100%;margin-top:12px;background:transparent;border:0;color:#315d49;font-size:13px;font-weight:650" onclick="passwordHelp()">Esqueci-me da palavra-passe</button>
   <a href="student-portal.html" style="display:block;text-align:center;margin-top:18px;color:#315d49;font-size:13px;font-weight:750;text-decoration:none">🎓 Área do Aluno →</a><div class="demo">Acede à tua plataforma de gestão</div>
  </div>
@@ -156,21 +156,26 @@ function showRecoveryForm(){
 }
 
 window.demoLogin=async function(){
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
+ const email=document.getElementById("email")?.value?.trim();
+ const password=document.getElementById("password")?.value;
  const button=document.querySelector("#login .btn.full");
- button.disabled=true;button.textContent="A entrar…";
+ const feedback=document.getElementById("loginFeedback");
+ if(!email||!password){if(feedback)feedback.textContent="Preenche o email e a palavra-passe.";else alert("Preenche o email e a palavra-passe.");return;}
+ if(button){button.disabled=true;button.textContent="A autenticar…";}
+ if(feedback)feedback.textContent="";
  try {
-   await authRepository.signIn(email,password);
+   if(AUTH_MODE()!=="supabase") throw new Error("Autenticação Supabase não inicializada. Confirma a publicação dos ficheiros js/supabase-config.js e js/supabase-client.js.");
+   const session=await authRepository.signIn(email,password);
+   if(!session?.user?.id)throw new Error("O Supabase não devolveu uma sessão válida.");
    showApp();
  } catch(error) {
-   alert(error?.message || "Não foi possível iniciar sessão.");
+   console.error("[J.R Trainer V8] Login failed:",error);
+   const msg=error?.message||"Falha ao iniciar sessão.";
+   if(feedback)feedback.textContent=msg;else alert(msg);
  } finally {
-   button.disabled=false;
-   button.textContent=AUTH_MODE()==="supabase" ? "Entrar →" : "Entrar na demonstração →";
+   if(button){button.disabled=false;button.textContent=AUTH_MODE()==="supabase"?"Entrar →":"Entrar na demonstração →";}
  }
 };
-
 window.logout=async function(){
  const button=document.querySelector(".top button");
  if(button){button.disabled=true;button.textContent="A terminar…";}
