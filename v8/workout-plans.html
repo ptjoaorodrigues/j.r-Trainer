@@ -156,6 +156,7 @@ function init(){
  const esc=v=>String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
  function active(){return state.sessions[state.active]}
  function msg(t){$("feedback").textContent=t}
+ function param(i,label,key,value){const icons={sets:"▤",reps:"↻",load:"🏋",rest:"◷",cadence:"≋",method:"▦",intensity:"◎",notes:"✎"};return '<label><span class="param-icon">' + icons[key] + '</span><span class="param-label">' + esc(label) + '</span><input type="text" data-param="' + i + ':' + key + '" value="' + esc(value||"") + '" placeholder="' + esc(label) + '" /><span class="param-print-value">' + esc(value||"—") + '</span></label>';}
  function renderSessions(){
   $("sessionTabs").innerHTML=state.sessions.map((s,i)=>'<button type="button" class="tab '+(i===state.active?'active':'')+'" data-tab="'+i+'">'+esc(s.name)+'</button>').join("");
   $("activeTitle").textContent=active().name;
