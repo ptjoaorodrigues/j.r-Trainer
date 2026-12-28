@@ -233,3 +233,22 @@ function init(){
 <style>
 .saved-plan-card{display:grid!important;grid-template-columns:58px minmax(0,1fr) auto!important;align-items:center!important;gap:12px!important;flex-direction:row!important}.saved-plan-actions{display:flex!important;flex-wrap:nowrap!important;gap:7px!important;align-items:center!important}.saved-plan-actions .plan-icon-btn{width:42px!important;height:42px!important;min-width:42px!important;padding:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;font-size:20px!important;line-height:1!important;white-space:nowrap!important;border-radius:12px!important}.saved-plan-content{min-width:0!important}.saved-plan-content strong{overflow-wrap:anywhere!important}@media(max-width:600px){.saved-plan-card{grid-template-columns:44px minmax(0,1fr)!important}.saved-plan-symbol{grid-row:1!important}.saved-plan-actions{grid-column:1/-1!important;justify-content:flex-end!important;width:100%!important}.saved-plan-actions .plan-icon-btn{width:44px!important;height:44px!important}}
 </style>
+/* Final PDF pagination/layout correction: exclude manager UI, prevent forced blank page, fit 9 exercise cards on A4 landscape */
+@media print{
+ @page{size:A4 landscape;margin:5mm}
+ html,body{height:auto!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important}
+ .plans-manager,.plans-manager-head,.plans-tabs,#plansSearch,#savedPlans,#libraryMore{display:none!important}
+ #exerciseList{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(3,53mm)!important;grid-auto-rows:53mm!important;gap:2mm!important;align-items:stretch!important;break-after:auto!important;page-break-after:auto!important}
+ #exerciseList .exercise{height:53mm!important;max-height:53mm!important;min-height:53mm!important;padding:1.5mm!important;gap:.7mm!important;overflow:hidden!important;break-inside:avoid!important;page-break-inside:avoid!important;break-after:auto!important;page-break-after:auto!important}
+ #exerciseList .exercise-heading{min-height:4mm!important}
+ #exerciseList .exercise h3{font-size:7pt!important}
+ #exerciseList .meta{font-size:4.7pt!important;max-height:3.5mm!important}
+ #exerciseList .print-exercise-image{height:15mm!important;max-height:15mm!important;min-height:15mm!important}
+ #exerciseList .print-exercise-image img{height:15mm!important;max-height:15mm!important;object-fit:contain!important}
+ #exerciseList .params{grid-template-rows:repeat(2,12mm)!important;grid-auto-rows:12mm!important;gap:.7mm!important}
+ #exerciseList .params label{height:12mm!important;min-height:12mm!important;grid-template-rows:4mm 3.5mm 3.5mm!important;padding:.5mm!important}
+ #exerciseList .params .param-icon{line-height:4mm!important;height:4mm!important}
+ #exerciseList .params .param-label{font-size:5.2pt!important;line-height:3.5mm!important}
+ #exerciseList .params .param-print-value{font-size:6.5pt!important;line-height:3.5mm!important;height:3.5mm!important}
+ #exerciseList .exercise:nth-child(9n){break-after:auto!important;page-break-after:auto!important}
+}
