@@ -146,7 +146,7 @@
 (function(){
 "use strict";
 if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",init,{once:true});}else{init();}
-window.addEventListener("error",function(e){var box=document.getElementById("feedback");if(box)box.textContent="Erro JavaScript: "+(e.message||"erro inesperado")+" (linha "+(e.lineno||"?")+")";});
+window.addEventListener("error",function(e){var box=document.getElementById("feedback");if(box)box.textContent="Erro JavaScript: "+(e.message||"erro inesperado")+" (linha "+(e.lineno||"?")+")";console.error("JR Workout runtime error",e.error||e.message,e.filename,e.lineno,e.colno);});window.addEventListener("unhandledrejection",function(e){var box=document.getElementById("feedback");if(box)box.textContent="Erro ao executar uma ação: "+(e.reason&&e.reason.message||e.reason||"falha inesperada");console.error("JR Workout unhandled rejection",e.reason);});
 function init(){
  try{
  const $=id=>document.getElementById(id);
