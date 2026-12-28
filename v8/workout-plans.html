@@ -252,3 +252,18 @@ function init(){
  #exerciseList .params .param-print-value{font-size:6.5pt!important;line-height:3.5mm!important;height:3.5mm!important}
  #exerciseList .exercise:nth-child(9n){break-after:auto!important;page-break-after:auto!important}
 }
+
+/* PDF fix 2026-12-28: always include exercise prescription fields in print/export */
+@media print{
+ #exerciseList .exercise-details,
+ #exerciseList .exercise-details[hidden]{display:flex!important;flex-direction:column!important;gap:.7mm!important;visibility:visible!important;height:auto!important;max-height:none!important;overflow:visible!important}
+ #exerciseList .exercise-demo{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:15mm!important;min-height:15mm!important;max-height:15mm!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#f3f2eb!important}
+ #exerciseList .exercise-demo img{display:block!important;width:100%!important;height:15mm!important;max-width:100%!important;max-height:15mm!important;object-fit:contain!important;margin:0!important}
+ #exerciseList .params{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:repeat(2,12mm)!important;grid-auto-rows:12mm!important;gap:.7mm!important;margin:0!important;visibility:visible!important}
+ #exerciseList .params label{display:grid!important;grid-template-columns:1fr!important;grid-template-rows:4mm 3.5mm 3.5mm!important;height:12mm!important;min-height:12mm!important;visibility:visible!important;overflow:hidden!important}
+ #exerciseList .params .param-icon,#exerciseList .params .param-label,#exerciseList .params .param-print-value{display:block!important;visibility:visible!important;opacity:1!important;position:static!important}
+ #exerciseList .params .param-icon{grid-row:1!important;font-size:8pt!important;line-height:4mm!important;height:4mm!important;text-align:center!important}
+ #exerciseList .params .param-label{grid-row:2!important;font-size:5.2pt!important;line-height:3.5mm!important;text-align:center!important;white-space:nowrap!important}
+ #exerciseList .params input{display:none!important}
+ #exerciseList .params .param-print-value{grid-row:3!important;font-size:6.5pt!important;line-height:3.5mm!important;height:3.5mm!important;text-align:center!important;font-weight:900!important;color:#20352b!important;white-space:nowrap!important}
+}
