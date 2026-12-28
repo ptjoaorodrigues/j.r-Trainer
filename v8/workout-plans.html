@@ -185,7 +185,19 @@ function init(){
   try{const all=JSON.parse(localStorage.getItem("jrWorkoutDrafts")||"[]");if(state.loadedDraftIndex!==null&&all[state.loadedDraftIndex]){all[state.loadedDraftIndex]=p;msg("Plano atualizado e guardado neste browser.")}else{all.unshift(p);state.loadedDraftIndex=0;msg("Novo plano guardado neste browser.")}localStorage.setItem("jrWorkoutDrafts",JSON.stringify(all.slice(0,30)));renderSaved()}catch(e){msg("Não foi possível guardar localmente: "+e.message)}
  }
  function renderSaved(){
-  try{const all=JSON.parse(localStorage.getItem("jrWorkoutDrafts")||"[]");$("savedPlans").innerHTML=Array.isArray(all)&&all.length?all.map((p,i)=>'<div class="exercise saved-plan-card"><strong>'+esc(p.planName||"Plano sem nome")+'</strong><div class="meta">'+esc(p.student||"Aluno por definir")+' · '+esc(p.updated?new Date(p.updated).toLocaleDateString("pt-PT"):"Guardado")+' · '+(Array.isArray(p.sessions)?p.sessions.reduce((n,s)=>n+(Array.isArray(s.exercises)?s.exercises.length:0),0):0)+' exercícios</div><button type="button" class="btn primary" data-load="'+i+'" onclick="return window.JROpenSavedPlan('+i+');">Abrir e editar plano</button></div>').join(""):'<p class="notice">Ainda não há rascunhos guardados neste browser.</p>'}catch(e){$("savedPlans").textContent="Não foi possível ler os planos guardados.";console.error(e)}
+  try{
+   const all=JSON.parse(localStorage.getItem("jrWorkoutDrafts")||"[]");
+   const host=$("savedPlans");
+   host.innerHTML=Array.isArray(all)&&all.length?all.map((p,i)=>'<div class="exercise saved-plan-card"><strong>'+esc(p.planName||"Plano sem nome")+'</strong><div class="meta">'+esc(p.student||"Aluno por definir")+' · '+esc(p.updated?new Date(p.updated).toLocaleDateString("pt-PT"):"Guardado")+' · '+(Array.isArray(p.sessions)?p.sessions.reduce((n,s)=>n+(Array.isArray(s.exercises)?s.exercises.length:0),0):0)+' exercícios</div><button type="button" class="btn primary saved-open-btn" data-load="'+i+'">Abrir e editar plano</button></div>').join(""):'<p class="notice">Ainda não há rascunhos guardados neste browser.</p>';
+   host.querySelectorAll(".saved-open-btn").forEach(function(button){
+    button.addEventListener("click",function(event){
+     event.preventDefault();event.stopPropagation();
+     button.disabled=true;button.textContent="A abrir plano…";
+     try{const result=window.JROpenSavedPlan(Number(button.getAttribute("data-load")));if(result===false){button.disabled=false;button.textContent="Abrir e editar plano";}}
+     catch(error){button.disabled=false;button.textContent="Abrir e editar plano";msg("Não foi possível abrir o plano: "+(error.message||error));}
+    });
+   });
+  }catch(e){$("savedPlans").textContent="Não foi possível ler os planos guardados.";console.error(e)}
  }
  window.JROpenSavedPlan=function(index){try{const all=JSON.parse(localStorage.getItem("jrWorkoutDrafts")||"[]"),p=all[Number(index)];if(!p)throw Error("Plano guardado não encontrado neste browser.");$("student").value=p.student||"";$("planName").value=p.planName||"";$("goal").value=p.goal||"Hipertrofia";$("level").value=p.level||"Intermédio";$("duration").value=p.duration||"";$("guidance").value=p.guidance||"";state.sessions=(Array.isArray(p.sessions)&&p.sessions.length)?p.sessions.map((s,i)=>({name:s.name||("Sessão "+String.fromCharCode(65+i)),exercises:Array.isArray(s.exercises)?s.exercises.map(x=>({...x})):[]})):[{name:"Sessão A",exercises:[]}];state.active=0;state.loadedDraftIndex=Number(index);renderSessions();renderExercises();msg("Plano carregado. Edita e guarda para atualizar este rascunho.");$("planSetupForm").scrollIntoView({behavior:"smooth",block:"start"});$("planSetupForm").style.outline="2px solid #d9c99b";setTimeout(()=>{if($("planSetupForm"))$("planSetupForm").style.outline=""},1800);return false}catch(err){msg("Erro ao abrir plano: "+(err.message||err));console.error("JR plan load error",err);return false}}
  document.addEventListener("click",function(event){const button=event.target.closest("#savedPlans [data-load]");if(!button)return;event.preventDefault();event.stopImmediatePropagation();window.JROpenSavedPlan(Number(button.getAttribute("data-load")));},true);
