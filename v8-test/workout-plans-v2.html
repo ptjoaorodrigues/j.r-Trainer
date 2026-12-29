@@ -226,7 +226,7 @@ window.addEventListener("unhandledrejection",function(e){var box=document.getEle
 if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",init,{once:true});}else{window.setTimeout(init,0);}
 function init(){
  try{
- const $=id=>document.getElementById(id);
+ const $=id=>document.getElementById(id);$("feedback").textContent="";
  const state={sessions:[{name:"Sessão A",exercises:[]}],active:0,library:[],libraryLimit:3,loadedDraftIndex:null};window.__JRWorkoutPageReady=true;
  const muscles=["core","chest","back","shoulders","biceps","triceps","quadriceps","hamstrings","glutes","calves","full body","obliques","forearms"];
  const pt={"core":"Abdómen / Core","chest":"Peito","back":"Costas","shoulders":"Ombros","biceps":"Bíceps","triceps":"Tríceps","quadriceps":"Quadríceps","hamstrings":"Isquiotibiais","glutes":"Glúteos","calves":"Gémeos","full body":"Corpo inteiro","obliques":"Oblíquos","forearms":"Antebraços"};
