@@ -64,13 +64,14 @@ async function saveStudent(e){
  }finally{if(submit){submit.disabled=false;submit.textContent="Guardar ficha"}}
 }
 async function editStudent(id){try{let o=await repo.get(id);if(!o)return;fields.forEach(f=>document.getElementById(f).value=o[f]||'');document.getElementById('studentId').value=id;showTab('form')}catch(error){showError(error)}}
+async function toggleStudentStatus(id){try{const student=await repo.get(id);if(!student)return;const inactive=student.status==="Inativo"||student.active===false;await repo.update(id,{status:inactive?"Ativo":"Inativo",active:inactive});await loadRecords();}catch(error){showError(error)}}
 async function deleteStudent(id){if(!confirm('Eliminar esta ficha?'))return;try{await repo.remove(id);await loadRecords()}catch(error){showError(error)}}
 function renderList(){
  const host=document.getElementById("students");
  if(!host)return;
  const q=(document.getElementById("search")?.value||"").toLowerCase();
  const arr=records.filter(x=>[x.name,x.email,x.phone].join(" ").toLowerCase().includes(q));
- host.innerHTML=arr.length?arr.map(x=>'<article class="student"><div class="student-info"><b>'+esc(x.name||"Aluno")+'</b><small>'+esc(x.phone||"Sem telefone")+' · '+esc(x.email||"Sem email")+'</small><div class="student-meta"><span class="badge">'+esc(x.status||"Estado não indicado")+'</span></div></div><div class="student-actions"><button class="btn light" type="button" onclick="editStudent(\''+esc(x.id)+'\')">Editar</button><button class="btn delete" type="button" aria-label="Eliminar aluno" onclick="deleteStudent(\''+esc(x.id)+'\')">×</button></div></article>').join(""):'<div class="empty">Não existem alunos para mostrar nesta lista.</div>';
+ host.innerHTML=arr.length?arr.map(x=>{const inactive=x.status==="Inativo"||x.active===false;return '<article class="student"><div class="student-info"><b>'+esc(x.name||"Aluno")+'</b><small>'+esc(x.phone||"Sem telefone")+' · '+esc(x.email||"Sem email")+'</small><div class="student-meta"><span class="badge">'+(inactive?'Inativo':'Ativo')+'</span></div></div><div class="student-actions"><button class="btn light" type="button" onclick="editStudent(\''+esc(x.id)+'\')">Editar</button><button class="btn light" type="button" onclick="toggleStudentStatus(\''+esc(x.id)+'\')">'+(inactive?'Ativar':'Inativar')+'</button><button class="btn delete" type="button" aria-label="Eliminar aluno" onclick="deleteStudent(\''+esc(x.id)+'\')">Eliminar</button></div></article>'}).join(""):'<div class="empty">Não existem alunos para mostrar nesta lista.</div>';
  const count=document.getElementById("searchCount");if(count)count.textContent=q?(arr.length+" resultado(s) para pesquisa"):"A mostrar todos os alunos";
  const summary=document.getElementById("portalSummary");
  if(summary){const missing=records.filter(x=>!String(x.email||"").trim()).length;summary.innerHTML='<span>Alunos: '+records.length+'</span><span class="warn">Email em falta: '+missing+'</span><span>Email registado: '+(records.length-missing)+'</span>'}
