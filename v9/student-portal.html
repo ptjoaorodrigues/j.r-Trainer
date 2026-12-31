@@ -144,7 +144,13 @@ async function loadStudentMonthlyGoal(){const count=document.getElementById("stu
   document.getElementById("auth").classList.remove("hide");
   document.getElementById("dashboard").classList.add("hide");
   document.getElementById("logoutBtn").classList.add("hide");
-  msg("As credenciais foram aceites, mas falhou o carregamento da área do aluno: "+detail+" — a sessão foi mantida. Tenta novamente ou contacta o treinador para confirmar a associação da conta.",true);
+  let guidance="As credenciais foram aceites, mas a área do aluno não conseguiu carregar: "+detail;
+  if(/não existe um aluno ativo com este email/i.test(detail)) guidance="A conta foi autenticada, mas este email ainda não está associado a uma ficha de aluno ativa. Pede ao treinador para colocar este email na ficha correta e confirmar que a ficha está ativa. Depois volta a entrar.";
+  else if(/já tem uma conta ligada/i.test(detail)) guidance="Esta ficha já está ligada a outra conta de acesso. Não cries outra conta: pede ao treinador para recuperar ou corrigir a associação existente.";
+  else if(/confirma o email/i.test(detail)) guidance="A conta ainda não tem o email confirmado. Confirma o email recebido e tenta novamente.";
+  msg(guidance+" A sessão foi mantida.",true);
+  const status=document.getElementById("status");
+  if(status){status.style.cssText="margin:16px 0;padding:14px 16px;border:1px solid #d88b79;border-radius:12px;background:#fff0eb;color:#762d1d;font-size:14px;font-weight:650;line-height:1.55;white-space:normal";status.scrollIntoView({behavior:"smooth",block:"center"})}
   console.error("[J.R Trainer] Login válido, falha ao carregar portal:",e);
  }
 }
