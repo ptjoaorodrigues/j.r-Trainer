@@ -54,3 +54,5 @@ jobs:
       - name: Deploy combined site (V8 preview + V9 preview)
         id: deployment
         uses: actions/deploy-pages@v4
+
+# Publish V9 student portal layout polish (V8 remains untouched).
