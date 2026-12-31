@@ -2,7 +2,7 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#183d32"><title>J.R Trainer V8</title>
+<meta name="theme-color" content="#183d32"><title>J.R Trainer V9</title>
 <style>
 :root{--green:#183d32;--green2:#2e604c;--mint:#e4eee6;--cream:#f7f5ee;--orange:#f2a45c;--ink:#20352b;--muted:#758278;--line:#e4e9e1;--white:#fff}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}button,input{font:inherit}button{cursor:pointer}
@@ -107,7 +107,7 @@ body{background:#f3f2eb}
 <body>
 <section class="login" id="login">
  <div class="loginbox">
-  <div class="brand">j<span>•</span>r Trainer <span>V8</span></div>
+  <div class="brand">j<span>•</span>r Trainer <span>V9</span></div>
   <p class="sub">A tua gestão de Personal Training, num só lugar.</p>
   <label class="field" for="email">Email</label><input class="input" id="email" type="email" placeholder="teu@email.pt" autocomplete="email">
   <label class="field" for="password">Palavra-passe</label><input class="input" id="password" type="password" placeholder="••••••••" autocomplete="current-password">
@@ -117,8 +117,8 @@ body{background:#f3f2eb}
  </div>
 </section>
 <section class="app" id="app">
- <header class="top"><div><div class="brand">j<span>•</span>r Trainer <small>V8</small></div><small>Gestão de Personal Training</small></div><button onclick="logout()">↪ Terminar sessão</button></header>
- <style id="jr-v8-global-nav">.jrnav{display:flex;gap:7px;overflow-x:auto;padding:10px 14px;background:#edf1eb;border-bottom:1px solid #dfe5dc;scrollbar-width:thin}.jrnav a{white-space:nowrap;color:#234737;text-decoration:none;font-size:12px;font-weight:650;padding:8px 11px;border:1px solid #d5dfd5;border-radius:10px;background:#fff}.jrnav a.active{background:#183d32;color:#fff;border-color:#183d32}.jrnav a:hover{filter:brightness(.97)}@media(min-width:900px){.jrnav{justify-content:center}}</style><nav class="jrnav" aria-label="Navegação J.R Trainer V8"><a href="index.html" class="active" aria-current="page">Dashboard</a><a href="students.html">Alunos</a><a href="agenda.html">Agenda</a><a href="payments.html">Pagamentos</a><a href="bookings.html">Marcações</a><a href="sessions-tracking.html">Sessões</a><a href="workout-plans.html">Planos de Treino</a><a href="assessment.html">Avaliações</a><a href="settings.html">Configurações</a><a href="student-portal.html">Área do Aluno</a></nav>
+ <header class="top"><div><div class="brand">j<span>•</span>r Trainer <small>V9</small></div><small>Gestão de Personal Training</small></div><button onclick="logout()">↪ Terminar sessão</button></header>
+ <style id="jr-v8-global-nav">.jrnav{display:flex;gap:7px;overflow-x:auto;padding:10px 14px;background:#edf1eb;border-bottom:1px solid #dfe5dc;scrollbar-width:thin}.jrnav a{white-space:nowrap;color:#234737;text-decoration:none;font-size:12px;font-weight:650;padding:8px 11px;border:1px solid #d5dfd5;border-radius:10px;background:#fff}.jrnav a.active{background:#183d32;color:#fff;border-color:#183d32}.jrnav a:hover{filter:brightness(.97)}@media(min-width:900px){.jrnav{justify-content:center}}</style><nav class="jrnav" aria-label="Navegação J.R Trainer V9"><a href="index.html" class="active" aria-current="page">Dashboard</a><a href="students.html">Alunos</a><a href="agenda.html">Agenda</a><a href="payments.html">Pagamentos</a><a href="bookings.html">Marcações</a><a href="sessions-tracking.html">Sessões</a><a href="workout-plans.html">Planos de Treino</a><a href="assessment.html">Avaliações</a><a href="settings.html">Configurações</a><a href="student-portal.html">Área do Aluno</a></nav>
  <main class="main dashboard">
   <section class="dash-hero"><div class="hero-copy"><span class="eyebrow">J.R TRAINER · PERSONAL TRAINING</span><h1>O teu negócio.<br><em>Em movimento.</em></h1><p id="dashSummary">Visão geral da tua atividade e do dia.</p><div class="hero-status" id="dashMode">● A verificar dados</div></div><div class="hero-mark" aria-hidden="true"><div class="mark-ring"><span>j<span class="gold">•</span>r</span><small>TRAINER</small></div><div class="hero-spark">✦</div></div></section>
   <div class="dash-section-head"><div><span class="eyebrow">VISÃO GERAL</span><h2>O teu painel</h2></div><span class="live-label">● Atualizado em tempo real</span></div>
@@ -140,7 +140,7 @@ body{background:#f3f2eb}
   <p class="note" id="dashNote">Os indicadores são carregados apenas com uma sessão autenticada e dados permitidos pelas políticas RLS.</p>
  </main>
 </section>
-<!-- Supabase JS v2; config example stays in demo mode until configured for a dedicated V8 project. -->
+<!-- Supabase JS v2; config example stays in demo mode until configured for a existing J.R Trainer backend (shared with V8). -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase-config.js"></script>
 <script src="js/supabase-client.js"></script>
@@ -169,7 +169,7 @@ window.demoLogin=async function(){
    if(!session?.user?.id)throw new Error("O Supabase não devolveu uma sessão válida.");
    showApp();
  } catch(error) {
-   console.error("[J.R Trainer V8] Login failed:",error);
+   console.error("[J.R Trainer V9] Login failed:",error);
    const msg=error?.message||"Falha ao iniciar sessão.";
    if(feedback)feedback.textContent=msg;else alert(msg);
  } finally {
