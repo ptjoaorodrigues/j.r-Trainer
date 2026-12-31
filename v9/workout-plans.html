@@ -263,12 +263,12 @@ function init(){
   if(error)throw error;state.cloudPlans=data||[];
  }
  function save(){
-  const p={student:$("student").value,planName:$("planName").value,goal:$("goal").value,level:$("level").value,duration:$("duration").value,guidance:$("guidance").value,sessions:state.sessions.map(s=>({name:s.name,exercises:s.exercises.map(x=>({...x}))})),updated:new Date().toISOString()};
+  const p={student:$("student").selectedOptions[0]?.textContent||"",studentId:$("student").value,planName:$("planName").value,goal:$("goal").value,level:$("level").value,duration:$("duration").value,guidance:$("guidance").value,sessions:state.sessions.map(s=>({name:s.name,exercises:s.exercises.map(x=>({...x}))})),updated:new Date().toISOString()};
   try{const all=JSON.parse(localStorage.getItem("jrWorkoutDrafts")||"[]");if(state.loadedDraftIndex!==null&&all[state.loadedDraftIndex]){all[state.loadedDraftIndex]=p;msg("Plano atualizado e guardado neste browser.")}else{all.unshift(p);state.loadedDraftIndex=0;msg("Novo plano guardado neste browser.")}localStorage.setItem("jrWorkoutDrafts",JSON.stringify(all.slice(0,30)));renderSaved()}catch(e){msg("Não foi possível guardar localmente: "+e.message)}
  }
   function openSavedPlan(index){
    const all=JSON.parse(localStorage.getItem("jrWorkoutDrafts")||"[]");const p=all[index];if(!p){msg("Não encontrei este plano guardado.");return;}
-   $("student").value=p.student||"";$("planName").value=p.planName||"";$("goal").value=p.goal||"";$("level").value=p.level||"";$("duration").value=p.duration||"";$("guidance").value=p.guidance||"";
+   $("student").value=p.studentId||([...state.students].find(x=>x.full_name===p.student)?.id||"");$("planName").value=p.planName||"";$("goal").value=p.goal||"";$("level").value=p.level||"";$("duration").value=p.duration||"";$("guidance").value=p.guidance||"";
    state.sessions=(Array.isArray(p.sessions)&&p.sessions.length)?p.sessions.map(s=>({name:s.name||"Sessão",exercises:Array.isArray(s.exercises)?s.exercises.map(x=>({...x})):[]})):[{name:"Sessão A",exercises:[]}];state.active=0;state.loadedDraftIndex=index;renderSessions();renderExercises();$("planSetupForm").scrollIntoView({behavior:"smooth",block:"start"});msg("Plano carregado para edição. Faz as alterações e carrega em Guardar plano.");
   }
   window.JROpenSavedPlan=openSavedPlan;
@@ -301,7 +301,7 @@ function init(){
   const session=active();
   const exerciseRows=Array.isArray(session.exercises)?session.exercises.filter(x=>x&&typeof x==="object"&&String(x.name||"").trim()):[];
   if(!exerciseRows.length){msg("Esta sessão não tem exercícios para exportar.");return;}
-  const student=$("student").value||"Aluno",goal=$("goal").value||"—",plan=$("planName").value||"Plano personalizado",level=$("level").value||"—",duration=$("duration").value||"—";
+  const student=(state.assignMode==="group"?selectedStudentIds().length+" alunos":$("student").selectedOptions[0]?.textContent)||"Aluno",goal=$("goal").value||"—",plan=$("planName").value||"Plano personalizado",level=$("level").value||"—",duration=$("duration").value||"—";
   const safe=(v)=>esc(v===undefined||v===null||v===""?"—":v);
   const win=window.open("about:blank","_blank");
   if(!win){alert("O Safari bloqueou a janela de exportação. Permite pop-ups para este site e tenta novamente.");return;}
