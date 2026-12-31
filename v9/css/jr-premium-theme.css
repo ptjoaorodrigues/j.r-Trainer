@@ -30,3 +30,5 @@ button:hover,.btn:hover,.tab:hover{transform:translateY(-1px);box-shadow:0 5px 1
 svg,.icon{stroke-width:1.8}
 hr{border:0;border-top:1px solid var(--jr-line)}
 @media(max-width:700px){header,.top{padding:15px 16px!important}.main,main,.wrap{padding:18px 13px!important}.card,.panel{padding:16px!important}h1{font-size:23px!important}}
+
+/* V9 preview build trigger — visual identity palette applied. */
