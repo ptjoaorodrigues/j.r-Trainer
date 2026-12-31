@@ -1,24 +1,29 @@
-# J.R Trainer V8 — Desenvolvimento independente
+# J.R Trainer V9
 
-## Objetivo
-Construir a V8 como aplicação nova, sem dependência do código, autenticação, tabelas ou dados da V7. A V7 permanece estável e não deve ser alterada durante o desenvolvimento.
+## Estado
+V9 é publicada em pré-visualização separada em `/v9-test/`. A V8 continua disponível em `/v8-test/` e não é alterada por este workflow.
 
-## Regras de isolamento
-- Desenvolver apenas nesta branch `develop/v8` e no diretório `v8/`.
-- Não publicar V8 nem alterar o workflow/URL da V7 antes de revisão e testes explícitos.
-- Não reutilizar credenciais, tokens ou chaves secretas da V7 no código.
-- A futura V8 deve ter configuração própria de backend e autenticação. Até existir backend separado, usar apenas dados fictícios e protótipos locais.
-- Não copiar a aplicação V7 como base funcional; definir arquitetura e código novos.
+## Backend e dados
+- A V9 usa, nesta fase, o mesmo projeto Supabase da V8: `xfydklqnjvetunhjngff`.
+- Portanto, V8 e V9 podem consultar e alterar os mesmos registos, sujeitos às políticas RLS da conta autenticada.
+- Não foram criadas tabelas nem executadas migrações nesta preparação.
+- Não introduzir dados de produção na V9 até confirmar os fluxos principais e a compatibilidade dos módulos com o schema atual.
+- A chave publishable/anon existente está no ficheiro público de configuração; nunca colocar uma chave `service_role` no browser.
 
-## Referências de preservação V7
-- Código de segurança V7: branch `backup/v7-stable-google-calendar-2026-12-20`.
-- Dados de tabelas exportados em 20/12/2026: arquivo JSON de backup guardado fora do repositório.
-- Supabase V7 e respetiva configuração/auth não estão integralmente incluídos no backup de dados JSON. Antes de qualquer migração ou alteração de produção, documentar/exportar schema SQL, políticas RLS, funções, triggers, Edge Functions e configuração necessária sem expor segredos.
+## Regras de desenvolvimento
+- Desenvolver apenas na branch `develop/v9` e dentro de `v9/`.
+- Não alterar `develop/v8`, o backup da V8 ou a publicação `/v8-test/`.
+- Publicar V9 em `/v9-test/` através do workflow `.github/workflows/v9-preview-pages.yml`.
+- Manter o backend partilhado até existir autorização explícita e um plano de migração/isolamento de dados.
 
-## Fases propostas
-1. Inventário e backup técnico V7.
-2. Definir arquitetura e modelo de dados V8.
-3. Criar UI e módulos novos com dados de teste.
-4. Preparar backend V8 independente quando houver projeto/ambiente disponível.
-5. Testes, revisão de segurança e validação do utilizador.
-6. Publicação separada, sem substituir V7 até aprovação.
+## Verificação antes de utilização diária
+1. Confirmar login e logout com a conta do treinador.
+2. Confirmar carregamento de alunos e agenda.
+3. Criar e editar um registo de teste, verificar persistência e confirmar que não duplica.
+4. Verificar pagamentos, marcações e sessões.
+5. Validar criação/edição de plano e exportação PDF em Safari iPhone e Android.
+6. Só depois usar V9 como interface diária; manter V8 disponível como alternativa.
+
+## Endereços
+- V9: https://ptjoaorodrigues.github.io/j.r-Trainer/v9-test/
+- V8: https://ptjoaorodrigues.github.io/j.r-Trainer/v8-test/
