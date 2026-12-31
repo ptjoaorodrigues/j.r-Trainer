@@ -1,4 +1,5 @@
 name: Publish isolated V9 preview (preserve V8)
+# V9 authentication repair deployment trigger
 
 on:
   workflow_dispatch:
