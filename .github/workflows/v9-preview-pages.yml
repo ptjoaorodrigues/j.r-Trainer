@@ -1,0 +1,55 @@
+name: Publish isolated V9 preview (preserve V8)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - develop/v9
+    paths:
+      - 'v9/**'
+      - '.github/workflows/v9-preview-pages.yml'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-preview
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout current live site (keep V8 preview intact)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: site
+      - name: Checkout V9 development branch
+        uses: actions/checkout@v4
+        with:
+          ref: develop/v9
+          path: v9-source
+      - name: Add V9 under a separate preview path
+        run: |
+          mkdir -p site/v9-test
+          cp -R v9-source/v9/. site/v9-test/
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    environment:
+      name: v9-preview-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy combined site (V8 preview + V9 preview)
+        id: deployment
+        uses: actions/deploy-pages@v4
