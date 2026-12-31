@@ -37,6 +37,40 @@ jobs:
         run: |
           mkdir -p site/v9-test
           cp -R v9-source/v9/. site/v9-test/
+      - name: Validate V9 student portal JavaScript syntax
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class Scripts(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.active = False
+                  self.external = False
+                  self.parts = []
+                  self.scripts = []
+              def handle_starttag(self, tag, attrs):
+                  if tag == "script":
+                      self.active = True
+                      self.external = any(k == "src" for k, _ in attrs)
+                      self.parts = []
+              def handle_data(self, data):
+                  if self.active and not self.external:
+                      self.parts.append(data)
+              def handle_endtag(self, tag):
+                  if tag == "script" and self.active:
+                      if not self.external and "".join(self.parts).strip():
+                          self.scripts.append("".join(self.parts))
+                      self.active = False
+          parser = Scripts()
+          parser.feed(Path("site/v9-test/student-portal.html").read_text(encoding="utf-8"))
+          if not parser.scripts:
+              raise SystemExit("No inline JavaScript found")
+          for i, script in enumerate(parser.scripts):
+              Path(f"/tmp/v9-inline-{i}.js").write_text(script, encoding="utf-8")
+          print(f"Extracted {len(parser.scripts)} inline script(s)")
+          PY
+          for file in /tmp/v9-inline-*.js; do node --check "$file"; done
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
