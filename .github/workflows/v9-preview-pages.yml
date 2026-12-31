@@ -56,3 +56,5 @@ jobs:
         uses: actions/deploy-pages@v4
 
 # Publish V9 student portal layout polish (V8 remains untouched).
+
+# Rebuild V9 after student plan interaction fix.
