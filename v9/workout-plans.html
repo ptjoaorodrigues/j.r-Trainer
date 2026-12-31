@@ -215,12 +215,24 @@ function init(){
    const options=[...new Set(state.library.flatMap(x=>[...(x.muscles?.primary||[]),...(x.muscles?.secondary||[])]))].sort();$("libraryMuscle").innerHTML='<option value="">Todos os músculos</option>'+options.map(m=>'<option value="'+esc(m)+'">'+esc(pt[m]||m)+'</option>').join("");const equipment=[...new Set(state.library.flatMap(x=>x.equipment||[]))].sort();$("libraryEquipment").innerHTML='<option value="">Todos os equipamentos</option>'+equipment.map(e=>'<option value="'+esc(e)+'">'+esc(e.replace(/-/g," "))+'</option>').join("");$("libraryStatus").textContent="Biblioteca carregada: "+state.library.length+" exercícios.";renderLibrary();
   }catch(e){$("libraryStatus").textContent="Erro ao carregar biblioteca: "+e.message+" — confirma que o ficheiro data/exercises-cc0.json está publicado junto desta página."}
  }
+ async function getTrainerSessionUser(client){
+  // Read the persisted browser session first. getUser() alone can throw
+  // "Auth session missing!" during Safari's page-to-page auth restoration.
+  const {data:sessionData,error:sessionError}=await client.auth.getSession();
+  if(sessionError)throw sessionError;
+  let user=sessionData?.session?.user||null;
+  if(!user){
+   await new Promise(resolve=>setTimeout(resolve,350));
+   const retry=await client.auth.getSession();if(retry.error)throw retry.error;user=retry.data?.session?.user||null;
+  }
+  if(!user)throw new Error("Não foi encontrada uma sessão ativa do treinador neste separador. Volta ao Dashboard, confirma que estás com sessão iniciada e abre novamente Planos de treino.");
+  return user;
+ }
  async function loadStudentsForAssignment(){
   const status=$("studentLoadStatus"),client=window.JRV8Supabase?.client;
   if(!client){status.textContent="Ligação à cloud indisponível. Confirma a ligação e atualiza a página.";return}
   try{
-   const {data:userData,error:userError}=await client.auth.getUser();if(userError)throw userError;
-   const user=userData?.user;if(!user)throw new Error("Inicia sessão na plataforma do treinador para carregar os alunos.");
+   const user=await getTrainerSessionUser(client);
    const {data,error}=await client.from("students").select("id,full_name,objective,goal,level,active").eq("trainer_id",user.id).eq("active",true).order("full_name",{ascending:true});
    if(error)throw error;state.students=data||[];
    $("student").innerHTML='<option value="">Selecionar aluno…</option>'+state.students.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.full_name)+'</option>').join("");
@@ -244,9 +256,9 @@ function init(){
   if(!$("planName").value.trim()){msg("Dá um nome ao plano antes de o atribuir.");return}
   const exercises=state.sessions.flatMap(session=>session.exercises.map(x=>({exercise:x.name,name:x.name,sets:x.sets||"3",reps:x.reps||"10-12",load:x.load||"",rest:x.rest||"",cadence:x.cadence||"",method:x.method||"",intensity:x.intensity||"",notes:x.notes||"",session:session.name})));
   if(!exercises.length){msg("Adiciona pelo menos um exercício antes de atribuir o plano.");return}
-  const userResult=await client.auth.getUser();if(userResult.error||!userResult.data?.user){msg("A sessão do treinador expirou. Entra novamente na plataforma.");return}
+  let trainerUser;try{trainerUser=await getTrainerSessionUser(client)}catch(e){msg(e.message);return}
   const durationText=$("duration").value.trim(),durationMatch=durationText.match(/\d+/),durationWeeks=durationMatch?Math.max(1,Math.min(104,Number(durationMatch[0]))):8;
-  const payload=ids.map(studentId=>({trainer_id:userResult.data.user.id,student_id:studentId,title:$("planName").value.trim(),objective:$("goal").value,level:$("level").value,frequency:3,duration_weeks:durationWeeks,plan_type:"personalizado",split_type:state.sessions.map(x=>x.name).join(" / "),restrictions:$("guidance").value.trim()||null,plan_data:exercises,active:true,start_date:new Date().toISOString().slice(0,10)}));
+  const payload=ids.map(studentId=>({trainer_id:trainerUser.id,student_id:studentId,title:$("planName").value.trim(),objective:$("goal").value,level:$("level").value,frequency:3,duration_weeks:durationWeeks,plan_type:"personalizado",split_type:state.sessions.map(x=>x.name).join(" / "),restrictions:$("guidance").value.trim()||null,plan_data:exercises,active:true,start_date:new Date().toISOString().slice(0,10)}));
   btn.disabled=true;const original=btn.textContent;btn.textContent="A atribuir…";
   try{
    const {data,error}=await client.from("training_plans").insert(payload).select("id,student_id,title,created_at");
@@ -258,8 +270,8 @@ function init(){
  }
  async function loadCloudPlans(){
   const client=window.JRV8Supabase?.client;if(!client)return;
-  const {data:userData,error:userError}=await client.auth.getUser();if(userError||!userData?.user)return;
-  const {data,error}=await client.from("training_plans").select("id,student_id,title,objective,level,duration_weeks,active,created_at,students(full_name)").eq("trainer_id",userData.user.id).order("created_at",{ascending:false}).limit(150);
+  let trainerUser;try{trainerUser=await getTrainerSessionUser(client)}catch(e){console.warn("JR cloud plans: sessão indisponível",e.message);return}
+  const {data,error}=await client.from("training_plans").select("id,student_id,title,objective,level,duration_weeks,active,created_at,students(full_name)").eq("trainer_id",trainerUser.id).order("created_at",{ascending:false}).limit(150);
   if(error)throw error;state.cloudPlans=data||[];
  }
  function save(){
