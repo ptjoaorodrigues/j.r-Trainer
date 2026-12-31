@@ -93,3 +93,4 @@ jobs:
 
 # Rebuild V9 after student plan interaction fix.
 # Student portal login syntax fix
+# Run syntax validation for V9 student portal
