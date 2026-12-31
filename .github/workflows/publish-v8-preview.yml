@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - develop/v8
     paths:
       - '.github/workflows/publish-v8-preview.yml'
       - 'v8-test/**'
