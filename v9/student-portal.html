@@ -49,6 +49,61 @@
 
 .module-view{display:none!important}.module-view.active{display:block!important}
 .guided-workout-overlay{position:fixed!important;inset:0!important;z-index:99999!important;display:block!important;overflow-y:auto!important;background:var(--bg,#f4f5ee)!important;padding:calc(18px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))!important;box-sizing:border-box!important}.guided-workout-overlay.hide{display:none!important}.guided-workout{max-width:720px;margin:0 auto}.guided-head{margin-bottom:16px}.guided-head h2{margin:14px 0 5px}.guided-progress{height:8px;background:var(--mint);border-radius:20px;overflow:hidden;margin:12px 0 20px}.guided-progress span{display:block;height:100%;width:0;background:var(--orange);transition:width .2s}.guided-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 7px 24px rgba(24,61,50,.05)}.guided-title h2{margin:12px 0}.guided-image{margin:16px 0;background:#f7f9f5;border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}.guided-image img{width:100%;max-height:360px;object-fit:contain;display:block}.guided-actions{display:flex;gap:10px;margin-top:14px}.guided-actions button{flex:1}.plan-exercise-details{margin-top:12px}.plan-exercise-details .exercise{padding:10px 0}.plan-exercise-details.hide{display:none!important}.plan-exercise-accordion{padding:10px 0}.exercise-name-btn{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);font-weight:800;font-size:17px;padding:5px 0;cursor:pointer}.exercise-name-btn span{float:right;color:var(--g2)}.plan-exercise-accordion small{margin-top:8px}.plan-exercise-accordion small.hide{display:none!important}@media(max-width:520px){.guided-card{padding:14px}.guided-image img{max-height:260px}.guided-actions{flex-direction:column}}.guided-rest{margin:14px 0;padding:14px;background:#e8f0e8;border:1px solid #d5e2d5;border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.guided-rest strong{font-size:24px;color:var(--g);font-variant-numeric:tabular-nums}.guided-rest .rest-actions{display:flex;gap:7px}.guided-rest .rest-actions button{padding:9px 12px;font-size:12px}
+
+/* V9 — normalização final da área do aluno: sem alterar estrutura ou dados */
+:root{color-scheme:light}
+html{min-width:320px;scroll-padding-top:18px}
+body:has(#studentModuleNav){min-width:320px;overflow-x:hidden}
+body:has(#studentModuleNav) *,body:has(#studentModuleNav) *::before,body:has(#studentModuleNav) *::after{box-sizing:border-box}
+body:has(#studentModuleNav) button,
+body:has(#studentModuleNav) a,
+body:has(#studentModuleNav) input,
+body:has(#studentModuleNav) select,
+body:has(#studentModuleNav) textarea{-webkit-tap-highlight-color:transparent}
+body:has(#studentModuleNav) :focus-visible{outline:3px solid #d88a4e!important;outline-offset:3px!important}
+body:has(#studentModuleNav) .module-grid{max-width:100%;overscroll-behavior-x:contain;scrollbar-width:none}
+body:has(#studentModuleNav) .module-grid::-webkit-scrollbar{display:none}
+body:has(#studentModuleNav) .module-card{min-width:0;text-decoration:none}
+body:has(#studentModuleNav) .module-card b{overflow-wrap:anywhere}
+body:has(#studentModuleNav) .module-card.active{transform:none}
+body:has(#studentModuleNav) .module-view{min-width:0;max-width:100%;overflow-wrap:anywhere}
+body:has(#studentModuleNav) .module-view.active{display:block!important}
+body:has(#studentModuleNav) .module-view .card,
+body:has(#studentModuleNav) .module-view .plan,
+body:has(#studentModuleNav) .module-view .workout-box{min-width:0}
+body:has(#studentModuleNav) input,
+body:has(#studentModuleNav) select,
+body:has(#studentModuleNav) textarea{max-width:100%;font-size:16px!important}
+body:has(#studentModuleNav) button{touch-action:manipulation}
+body:has(#studentModuleNav) .btn:disabled,
+body:has(#studentModuleNav) button:disabled{opacity:.58;cursor:not-allowed;transform:none;box-shadow:none}
+body:has(#studentModuleNav) .exercise{min-width:0}
+body:has(#studentModuleNav) .exercise .exercise-info{overflow-wrap:anywhere}
+body:has(#studentModuleNav) .set-grid{align-items:end}
+body:has(#studentModuleNav) .set-grid label{min-width:0}
+body:has(#studentModuleNav) .set-grid input{min-width:0;font-size:16px}
+body:has(#studentModuleNav) .guided-workout-overlay{overscroll-behavior:contain}
+body:has(#studentModuleNav) .guided-actions{flex-wrap:wrap}
+body:has(#studentModuleNav) .guided-actions button{min-width:0}
+body:has(#studentModuleNav) .empty{border:1px solid var(--student-line,#e5e8de);border-radius:16px;line-height:1.55}
+body:has(#studentModuleNav) .status{overflow-wrap:anywhere}
+@media(max-width:650px){
+ body:has(#studentModuleNav) .wrap{width:100%;max-width:100%;padding-left:12px!important;padding-right:12px!important}
+ body:has(#studentModuleNav) #studentModuleNav{justify-content:flex-start;scrollbar-width:none}
+ body:has(#studentModuleNav) #studentModuleNav .module-card{flex:0 0 76px!important}
+ body:has(#studentModuleNav) .module-view.active{padding:15px!important}
+ body:has(#studentModuleNav) .module-view .section-heading{align-items:center}
+ body:has(#studentModuleNav) .exercise{gap:9px}
+ body:has(#studentModuleNav) .exercise .exercise-photo{object-fit:cover}
+ body:has(#studentModuleNav) .guided-actions{flex-direction:column}
+ body:has(#studentModuleNav) .guided-actions button{width:100%}
+}
+@media(min-width:651px){
+ body:has(#studentModuleNav) #studentModuleNav .module-card{flex:1 1 0!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body:has(#studentModuleNav) .module-view.active{animation:none!important}
+}
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/supabase-config.js"></script><script src="js/supabase-client.js"></script><link rel="stylesheet" href="css/jr-premium-theme.css">
 </head><body>
 <header class="top"><div><div class="brand">j<span>•</span>r Trainer</div><small>Área do Aluno</small></div><button id="logoutBtn" class="btn light hide" onclick="logout()">Terminar sessão</button></header>
