@@ -233,3 +233,32 @@ body:has(.booking-hero) .booking-hero .hero-pills{display:none}
 .booking-template .booking-icon svg{display:block;width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .booking-template.active .booking-icon{color:#c97922}
 @media(max-width:560px){.booking-template .booking-icon{width:26px;height:26px}.booking-template .booking-icon svg{width:25px;height:25px}}
+
+
+/* Harmonização V9 — Marcações: navegação com ícone e legenda independentes */
+.jrnav a{
+  display:inline-flex!important;flex:0 0 auto!important;flex-direction:row!important;
+  align-items:center!important;justify-content:center!important;gap:8px!important;
+  min-height:42px!important;white-space:nowrap!important;
+}
+.jrnav a>span.jrnav-icon{
+  display:inline-grid!important;flex:0 0 22px!important;width:22px!important;height:22px!important;
+  place-items:center!important;border-radius:8px!important;background:#ffffff16!important;
+  color:#e5d1a5!important;font-size:14px!important;line-height:1!important;
+}
+.jrnav a>span:not(.jrnav-icon){
+  display:inline!important;flex:0 0 auto!important;width:auto!important;height:auto!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;color:inherit!important;font-size:11px!important;
+  line-height:1.2!important;white-space:nowrap!important;
+}
+.jrnav a.active>span:not(.jrnav-icon){color:#173b2b!important}
+@media(max-width:700px){
+ .jrnav{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none!important}
+ .jrnav::-webkit-scrollbar{display:none!important}
+ .jrnav a{min-height:39px!important;padding:8px 11px!important}
+ .jrnav a>span.jrnav-icon{flex-basis:20px!important;width:20px!important;height:20px!important;font-size:13px!important}
+ .jrnav a>span:not(.jrnav-icon){font-size:10px!important}
+ body:has(.booking-hero) .booking-main-panel,
+ body:has(.booking-hero) #messageComposer{min-width:0!important}
+}
