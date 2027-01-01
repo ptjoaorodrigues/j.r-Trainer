@@ -317,3 +317,61 @@
  #form .input{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box}
  .row{min-width:0}
 }
+
+/* Mobile header layout: preserve the brand and move actions to a second row */
+@media(max-width:600px){
+ .top{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"brand theme" "actions actions";
+  align-items:center!important;
+  column-gap:12px!important;
+  row-gap:12px!important;
+  min-height:0!important;
+  padding:15px 16px!important;
+ }
+ .top>div:first-child{
+  grid-area:brand;
+  min-width:0!important;
+  width:100%;
+ }
+ .top .brand{
+  display:block!important;
+  width:max-content!important;
+  max-width:100%!important;
+  white-space:nowrap!important;
+  overflow:visible!important;
+  font-size:clamp(20px,6vw,23px)!important;
+  letter-spacing:-1.1px!important;
+  line-height:1.15!important;
+ }
+ .top .brand small{
+  display:inline!important;
+  white-space:nowrap!important;
+  font-size:9px!important;
+  letter-spacing:1.6px!important;
+ }
+ .top>div:first-child>small{
+  white-space:nowrap!important;
+  font-size:11px!important;
+  line-height:1.35!important;
+ }
+ .payments-header-actions{
+  grid-area:actions;
+  display:flex!important;
+  width:100%;
+  justify-content:flex-start!important;
+  flex-wrap:wrap!important;
+  gap:8px!important;
+ }
+ .payments-dashboard-link,.payments-logout{
+  min-height:37px!important;
+  padding:8px 12px!important;
+  font-size:10px!important;
+ }
+ .top>.theme-toggle{
+  grid-area:theme;
+  justify-self:end;
+  align-self:center;
+ }
+}
