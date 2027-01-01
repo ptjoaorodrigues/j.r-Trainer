@@ -20,7 +20,7 @@
 .jr-agenda-hero h1{margin:13px 0 10px!important;font-size:clamp(30px,3.5vw,42px)!important;letter-spacing:-1.7px!important;color:#fff!important}
 .jr-agenda-hero p{font-size:14px!important;line-height:1.55;color:#d0dfd2!important}
 .jr-agenda-status{position:relative;z-index:1;background:#ffffff12!important;border:1px solid #ffffff30!important;color:#f1f5ef!important;border-radius:28px!important;padding:11px 15px!important}
-.jr-status-dot{display:block!important;flex:0 0 8px!important;width:8px!important;min-width:8px!important;height:8px!important;min-height:8px!important;aspect-ratio:1/1;border-radius:50%!important;background:#d7bd8c!important;box-shadow:0 0 0 4px #d7bd8c25!important}
+.jr-agenda-status>.jr-status-dot{all:unset!important;display:inline-block!important;box-sizing:border-box!important;flex:none!important;width:9px!important;min-width:9px!important;max-width:9px!important;height:9px!important;min-height:9px!important;max-height:9px!important;border-radius:50%!important;background:#d7bd8c!important;box-shadow:0 0 0 4px #d7bd8c25!important;vertical-align:middle!important}
 .grid{grid-template-columns:minmax(290px,.9fr) minmax(0,1.1fr)!important;gap:18px!important;align-items:start}
 .grid>.panel{padding:24px!important;border-radius:var(--agenda-radius)!important;background:var(--jr-surface)!important;border:1px solid var(--jr-border)!important;box-shadow:0 8px 26px #173b2b0b!important}
 .grid>.panel h2{display:flex;align-items:center;gap:10px;margin:0 0 20px!important;font-size:20px!important;letter-spacing:-.6px!important;color:var(--jr-text)!important}
