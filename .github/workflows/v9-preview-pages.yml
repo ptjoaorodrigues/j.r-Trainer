@@ -71,6 +71,34 @@ jobs:
           print(f"Extracted {len(parser.scripts)} inline script(s)")
           PY
           for file in /tmp/v9-inline-*.js; do node --check "$file"; done
+      - name: Validate V9 bookings and shared data JavaScript
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class Scripts(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.active=False; self.external=False; self.parts=[]; self.scripts=[]
+              def handle_starttag(self, tag, attrs):
+                  if tag == "script":
+                      self.active=True; self.external=any(k=="src" for k,_ in attrs); self.parts=[]
+                      src=next((v.split("?")[0] for k,v in attrs if k=="src"),None)
+                      if src: self.scripts.append(("external",src))
+              def handle_data(self,data):
+                  if self.active and not self.external: self.parts.append(data)
+              def handle_endtag(self,tag):
+                  if tag=="script" and self.active:
+                      if not self.external and "".join(self.parts).strip(): self.scripts.append(("inline","".join(self.parts)))
+                      self.active=False
+          html=Path("site/v9-test/bookings.html").read_text(encoding="utf-8")
+          parser=Scripts(); parser.feed(html)
+          for i,(kind,value) in enumerate(parser.scripts):
+              path=Path(f"/tmp/v9-bookings-{i}.js")
+              path.write_text(Path("site/v9-test").joinpath(value).read_text(encoding="utf-8") if kind=="external" else value,encoding="utf-8")
+              print(f"Checking {kind} script: {value if kind=='external' else i}")
+              import subprocess; subprocess.run(["node","--check",str(path)],check=True)
+          print(f"Validated {len(parser.scripts)} script(s) in bookings module")
+          PY
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
