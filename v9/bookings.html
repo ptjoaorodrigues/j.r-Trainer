@@ -76,49 +76,8 @@ async function generate(){const chosen=selected();if(!chosen.length){alert("Sele
 const sel=el("recipient");sel.innerHTML="";messages.forEach((m,i)=>{const o=document.createElement("option");o.value=i;o.textContent=m.duo?first(m.duo[0])+" + "+first(m.duo[1])+" (PT Duo)":first(m.student);sel.append(o)});sel.value="0";showMessage();el("status").textContent="Preparadas "+messages.length+" mensagem(ns). Revê o texto antes de enviar."}catch(e){el("status").textContent="Erro ao consultar agenda: "+e.message;alert("Não consegui gerar as mensagens: "+e.message)}finally{el("generate").disabled=false}}
 async function showMessage(){const m=messages[Number(el("recipient").value)];if(!m){el("message").value="";current=null;return}current=m;const rows=m.rows||[],days=["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado"];const times=rows.map(x=>{const d=new Date((x.session_date||x.date)+"T12:00:00");return "• Dia "+pad(d.getDate())+"/"+pad(d.getMonth()+1)+" - "+days[d.getDay()]+" - "+String(x.start_time||x.time||"").slice(0,5)}).filter(x=>!x.endsWith("- "));const plural=times.length>1;const name=m.duo?m.duo.map(first).join(" e "):first(m.student);const weekly=["Olá, "+name+"! 😊","","Segue a proposta de horários para "+(plural?"os nossos treinos":"o nosso treino")+" da próxima semana:","",times.length?times.join(String.fromCharCode(10)):"Ainda não encontrei sessões agendadas para esta semana. Confirma os horários na agenda.","","Bons treinos e uma ótima semana! 💪","","j•r Trainer"].join(String.fromCharCode(10));const quick={confirm:["Olá, "+name+"! 😊","","Só para confirmar o nosso próximo treino. Mantemos o horário combinado?","","Obrigado e até já! 💪","","j•r Trainer"].join(String.fromCharCode(10)),motivation:["Olá, "+name+"! 😊","","Como está a correr a semana e o plano de treino? Se precisares de algum ajuste ou apoio, diz-me.","","Continua com consistência — cada treino conta! 💪","","j•r Trainer"].join(String.fromCharCode(10)),payment:["Olá, "+name+"! 😊","","Só para relembrar o pagamento da mensalidade dos treinos, referente ao [mês].","","Valor: [valor] • [nº de sessões] sessões","","Obrigado! 💪","","j•r Trainer"].join(String.fromCharCode(10))};el("message").value=el("messageType").value==="weekly"?weekly:quick[el("messageType").value]||weekly;
 if(el("messageType").value==="payment"){
-el("status").textContent="A preparar o lembrete de pagamento…";
-const base=["Olá, "+name+"! 😊","","Só para relembrar o pagamento da mensalidade dos treinos, referente ao [mês].","","Valor: [valor] • [nº de sessões] sessões","","Obrigado! 💪","","j•r Trainer"];
-el("message").value=base.join(String.fromCharCode(10));
-try{
-const client=window.JRV8Supabase?.client;
-const mode=window.JRV8Data?.mode?.();
-if(!client||mode!=="supabase"){
-el("status").textContent="Mensagem pronta. Preenche [mês], [valor] e [nº de sessões] com os dados do pagamento.";
-}else{
-const {data:auth,error:authError}=await client.auth.getSession();
-if(authError)throw authError;
-const trainerId=auth?.session?.user?.id;
-if(!trainerId)throw Error("Sessão do treinador não disponível. Volta ao Dashboard e inicia sessão.");
-const people=m.duo||[m.student];
-const paymentLines=[];
-for(const person of people){
-const {data,error}=await client.from("payments").select("amount,sessions_count,period,due_date,status").eq("trainer_id",trainerId).eq("student_id",person.id).in("status",["owed","pending","received"]).order("period",{ascending:false}).order("due_date",{ascending:false}).limit(10);
-if(error)throw error;
-const candidates=data||[];
-const pay=candidates.find(p=>p.status==="owed"||p.status==="pending")||candidates[0];
-if(pay){
-const rawMonth=String(pay.period||pay.due_date||"").slice(0,7);
-let monthLabel=rawMonth||"[mês]";
-if(/^\\d{4}-\\d{2}$/.test(rawMonth)){const [year,month]=rawMonth.split("-");monthLabel=new Date(Number(year),Number(month)-1,1).toLocaleDateString("pt-PT",{month:"long",year:"numeric"});}
-const value=Number(pay.amount).toLocaleString("pt-PT",{style:"currency",currency:"EUR"});
-paymentLines.push({name:first(person),month:monthLabel,value,sessions:pay.sessions_count==null?"[nº de sessões]":String(pay.sessions_count)});
-}
-}
-if(paymentLines.length===1){
-const p=paymentLines[0];
-el("message").value=["Olá, "+name+"! 😊","","Só para relembrar o pagamento da mensalidade dos treinos, referente ao "+p.month+".","","Valor: "+p.value+" • "+p.sessions+" sessões","","Obrigado! 💪","","j•r Trainer"].join(String.fromCharCode(10));
-el("status").textContent="Lembrete atualizado com os dados do pagamento em falta.";
-}else if(paymentLines.length>1){
-const details=paymentLines.map(p=>p.name+" — "+p.month+" · "+p.value+" · "+p.sessions+" sessões").join(String.fromCharCode(10));
-el("message").value=["Olá, "+name+"! 😊","","Só para relembrar os pagamentos das mensalidades dos treinos:","",details,"","Obrigado! 💪","","j•r Trainer"].join(String.fromCharCode(10));
-el("status").textContent="Lembrete atualizado com os pagamentos dos elementos do PT Duo.";
-}else{
-el("status").textContent="Não encontrei pagamentos deste aluno. A mensagem mantém os campos [mês], [valor] e [nº de sessões] para preencheres.";
-}
-}
-}catch(e){
-el("status").textContent="Não foi possível preencher automaticamente os dados: "+e.message+" A mensagem continua disponível para edição.";
-}
+el("message").value=["Olá, "+name+"! 😊","","Só para relembrar o pagamento da mensalidade referente aos treinos de [mês].","","Valor: 320,00 € • 8 sessões","","Obrigado! 💪","","j•r Trainer"].join(String.fromCharCode(10));
+el("status").textContent="Lembrete de pagamento pronto. Usa apenas o primeiro nome do aluno.";
 }
 }
 // Bind events defensively: missing or delayed DOM elements must never stop the page.
