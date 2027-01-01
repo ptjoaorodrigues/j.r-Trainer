@@ -389,7 +389,7 @@ function init(){
   setTimeout(printNow,1800);
  });
 
- // Mantém apenas o exportador PDF principal. Um bloco duplicado introduzido nesta revisão
+ // Mantém apenas o exportador PDF principal; o HTML do popup não carrega scripts externos. Um bloco duplicado introduzido nesta revisão
  // continha uma string HTML/CSS multilinha delimitada por aspas simples, provocando
  // SyntaxError no script inteiro e impedindo a inicialização de todos os botões e planos guardados.
  document.querySelectorAll('input[name="assignMode"]').forEach(r=>r.addEventListener("change",()=>{state.assignMode=r.value;$("groupStudents").hidden=state.assignMode!=="group";$("student").closest(".field").querySelector("select").disabled=state.assignMode==="group"}));$("groupSearch").addEventListener("input",renderGroupStudents);$("selectAllStudents").addEventListener("click",()=>{$("groupStudentOptions").querySelectorAll("[data-group-student]").forEach(c=>c.checked=true)});$("assignPlan").addEventListener("click",assignPlanToCloud);loadStudentsForAssignment();loadCloudPlans().then(renderSaved).catch(e=>console.warn("JR cloud plans unavailable",e));
