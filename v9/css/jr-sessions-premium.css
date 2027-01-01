@@ -11,3 +11,73 @@
 #history .session-controls .session-edit{background:#edf3ee!important;color:#315640!important}
 #history .session-controls .session-delete{background:#f8eeeb!important;color:#965548!important}
 @media(max-width:480px){#history .session-name-toggle{min-height:48px!important;padding:9px 11px!important;font-size:13px!important}#history .expand-hint{font-size:10px!important}#history .expand-hint b{width:21px!important;height:21px!important;font-size:13px!important}#history .session-controls button{font-size:10px!important;padding:7px 9px!important;min-height:31px!important}}
+
+
+/* J.R Trainer V9 — Sessions Premium visual refresh */
+:root{--jr-session-forest:#103b2c;--jr-session-sage:#e9efe7;--jr-session-cream:#f4f2eb;--jr-session-paper:#fffefa;--jr-session-line:#e2e8df;--jr-session-muted:#78877c;--jr-session-accent:#c56a32}
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body{background:var(--jr-bg,var(--jr-session-cream))!important;color:var(--jr-text,var(--jr-session-forest))!important}
+body>.top{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:14px!important;flex-wrap:wrap!important;width:100%!important;min-height:0!important;
+ padding:17px clamp(15px,3vw,34px)!important;border:0!important;
+ background:linear-gradient(112deg,#0b2f22,#194b37)!important;
+}
+body>.top>div{min-width:0!important}
+body>.top .brand{font-size:clamp(20px,3vw,24px)!important;line-height:1.2!important}
+body>.top>div>small{display:block!important;margin-top:4px!important;font-size:12px!important;letter-spacing:0!important;text-transform:none!important}
+body>.top>a{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:40px!important;padding:9px 13px!important;border:1px solid #ffffff38!important;border-radius:12px!important;background:#ffffff0b!important;color:#fff!important;text-decoration:none!important;white-space:nowrap!important}
+body>.jrnav{
+ display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;
+ justify-content:flex-start!important;gap:7px!important;width:100%!important;max-width:none!important;
+ margin:0!important;padding:9px clamp(10px,2vw,20px)!important;overflow-x:auto!important;overflow-y:hidden!important;
+ white-space:nowrap!important;background:#103b2c!important;border:0!important;border-bottom:1px solid #ffffff18!important;
+ scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important;
+}
+body>.jrnav::-webkit-scrollbar{display:none!important}
+body>.jrnav>a,body>.jrnav>a:link,body>.jrnav>a:visited{
+ display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;
+ min-height:36px!important;margin:0!important;padding:9px 12px!important;border:1px solid #ffffff20!important;
+ border-radius:22px!important;background:transparent!important;color:#e5eee7!important;
+ font-size:11px!important;font-weight:700!important;line-height:1.2!important;text-decoration:none!important;white-space:nowrap!important;
+}
+body>.jrnav>a.active,body>.jrnav>a.active:link,body>.jrnav>a.active:visited{
+ background:#e5bd8b!important;border-color:#e5bd8b!important;color:#173627!important;
+}
+body>main.main{
+ width:min(1180px,100%)!important;max-width:1180px!important;margin:0 auto!important;
+ padding:clamp(14px,2.5vw,28px)!important;
+}
+body>.main>.sessions-hero{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;gap:22px!important;
+ min-width:0!important;padding:clamp(20px,3vw,32px)!important;border-radius:22px!important;
+ background:linear-gradient(115deg,#0d3326,#20543d)!important;box-shadow:0 12px 30px rgba(13,51,38,.12)!important;
+}
+body>.main>.sessions-hero h1{font-size:clamp(25px,3.5vw,36px)!important;line-height:1.12!important}
+body>.main>.sessions-hero p{font-size:14px!important;line-height:1.55!important}
+body>.main>.session-status-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;padding:14px 18px!important;border-radius:16px!important;background:var(--jr-surface,#fffefa)!important;border:1px solid var(--jr-border,#e2e8df)!important}
+body>.main>.grid{display:grid!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;gap:16px!important}
+body>.main>.grid>.panel{min-width:0!important;padding:clamp(16px,2vw,23px)!important;border-radius:19px!important;background:var(--jr-surface,#fffefa)!important;border:1px solid var(--jr-border,#e2e8df)!important;box-shadow:0 5px 18px rgba(25,48,37,.045)!important}
+body>.main>.grid>.panel h2{font-size:18px!important;line-height:1.25!important}
+body>.main .input{width:100%!important;max-width:100%!important;min-height:44px!important;padding:11px 12px!important;border:1px solid var(--jr-border,#e2e8df)!important;border-radius:11px!important;background:var(--jr-control,#fafbf7)!important;color:var(--jr-text,#19372b)!important;font-size:13px!important}
+body>.main .field{font-size:11px!important;font-weight:750!important;color:var(--jr-text,#35533f)!important}
+body>.main .btn{min-height:41px!important;padding:10px 14px!important;border-radius:11px!important;font-size:12px!important}
+body>.main .stat{border:1px solid var(--jr-border,#e2e8df)!important;background:var(--jr-surface-2,#edf2eb)!important;border-radius:11px!important}
+body>.main #history .session-name-toggle{width:100%!important;min-width:0!important;text-align:left!important}
+body>.main .notice{font-size:11px!important;line-height:1.5!important}
+@media(max-width:760px){
+ body>.top{display:flex!important;flex-wrap:wrap!important;gap:10px!important;padding:14px 15px!important}
+ body>.top>div{flex:1 1 100%!important}
+ body>.top>a{align-self:flex-start!important}
+ body>.jrnav{gap:5px!important;padding:8px 9px!important}
+ body>.jrnav>a,body>.jrnav>a:link,body>.jrnav>a:visited{font-size:10px!important;padding:8px 10px!important}
+ body>main.main{width:100%!important;max-width:100%!important;padding:13px 11px 24px!important}
+ body>.main>.sessions-hero{min-height:0!important;padding:21px 18px!important;border-radius:18px!important}
+ body>.main>.sessions-hero h1{font-size:27px!important}
+ body>.main>.session-status-head{padding:12px 14px!important}
+ body>.main>.grid{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ body>.main>.grid>.panel{padding:16px!important;border-radius:16px!important}
+ body>.main>.grid>.panel h2{font-size:17px!important}
+ body>.main .session-controls button{min-height:36px!important}
+}
+@media(max-width:390px){body>.main>.sessions-hero h1{font-size:24px!important}body>.main>.grid>.panel{padding:14px!important}}
