@@ -1,0 +1,37 @@
+/* J.R Trainer V9 — Dashboard foundation: consistent horizontal navigation */
+#app>.jrnav{
+ position:sticky!important;top:0!important;left:auto!important;bottom:auto!important;
+ z-index:30!important;width:100%!important;max-width:none!important;margin:0!important;
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ justify-content:center!important;gap:6px!important;padding:10px 18px!important;
+ overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important;
+ background:var(--jr-header)!important;border:0!important;
+ border-bottom:1px solid rgba(255,255,255,.1)!important;
+ box-shadow:0 6px 18px rgba(8,43,32,.08)!important;
+}
+#app>.jrnav::-webkit-scrollbar{display:none!important}
+#app>.jrnav a{
+ flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;
+ justify-content:center!important;min-height:38px!important;padding:9px 13px!important;
+ border:1px solid transparent!important;border-radius:22px!important;
+ background:transparent!important;color:#d4e0d5!important;
+ font-size:11px!important;font-weight:700!important;letter-spacing:.1px!important;
+ text-decoration:none!important;white-space:nowrap!important;
+}
+#app>.jrnav a.active,#app>.jrnav a[aria-current="page"]{
+ background:#d7bd8c!important;border-color:#d7bd8c!important;color:#173b2b!important;
+ box-shadow:none!important;
+}
+#app>.jrnav a:hover{background:rgba(255,255,255,.1)!important;color:#fff!important}
+#app>.jrnav a.active:hover{background:#d7bd8c!important;color:#173b2b!important}
+#app>.main{margin-left:auto!important;margin-right:auto!important;max-width:1280px!important;padding:28px 30px 48px!important}
+#app>.main.dashboard{max-width:1280px!important}
+@media(max-width:999px){
+ #app>.jrnav{justify-content:flex-start!important;gap:5px!important;padding:8px 10px!important}
+ #app>.jrnav a{min-height:35px!important;padding:8px 11px!important;font-size:10px!important}
+ #app>.main{margin-left:0!important;margin-right:0!important;padding:20px 14px 34px!important}
+}
+@media(max-width:430px){
+ #app>.jrnav{gap:4px!important;padding:7px 8px!important}
+ #app>.jrnav a{min-height:33px!important;padding:8px 10px!important;font-size:9px!important}
+}
