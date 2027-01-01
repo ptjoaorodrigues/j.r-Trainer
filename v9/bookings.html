@@ -120,12 +120,12 @@ async function paymentDetailsFor(student){
   if(error)throw error;
   const rows=data||[],p=rows.find(x=>["owed","pending"].includes(String(x.status||"").toLowerCase()))||rows[0];
   const raw=p?.period||String(p?.due_date||"").slice(0,7);let monthLabel="";
-  if(/^\\d{4}-\\d{2}/.test(raw)){const [year,month]=raw.slice(0,7).split("-").map(Number);monthLabel=new Date(year,month-1,1).toLocaleDateString("pt-PT",{month:"long",year:"numeric"});}
+  if(/^\d{4}-\d{2}/.test(raw)){const [year,month]=raw.slice(0,7).split("-").map(Number);monthLabel=new Date(year,month-1,1).toLocaleDateString("pt-PT",{month:"long",year:"numeric"});}
   return {monthLabel,amount:p?.amount,sessions:p?.sessions_count};
  }
  const rows=(window.JRV8Data?.repository("payments")?.list?.()||[]).filter(x=>String(x.student_id||"")===String(student.id)).sort((a,b)=>String(b.month||b.period||b.due_date||"").localeCompare(String(a.month||a.period||a.due_date||"")));
  const p=rows.find(x=>["owed","pending"].includes(String(x.status||"").toLowerCase()))||rows[0];const raw=p?.month||p?.period||String(p?.due_date||"").slice(0,7);let monthLabel="";
- if(/^\\d{4}-\\d{2}/.test(raw)){const [year,month]=raw.slice(0,7).split("-").map(Number);monthLabel=new Date(year,month-1,1).toLocaleDateString("pt-PT",{month:"long",year:"numeric"});}
+ if(/^\d{4}-\d{2}/.test(raw)){const [year,month]=raw.slice(0,7).split("-").map(Number);monthLabel=new Date(year,month-1,1).toLocaleDateString("pt-PT",{month:"long",year:"numeric"});}
  return {monthLabel,amount:p?.amount,sessions:p?.sessions_count};
 }
 async function showMessage(){
