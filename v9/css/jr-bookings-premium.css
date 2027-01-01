@@ -226,3 +226,10 @@ body:has(.booking-hero) .booking-hero .hero-pills{display:none}
 .booking-main-panel .section-heading h2{font-size:20px}
 @media(max-width:900px){.booking-template-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.booking-template{min-height:82px;padding:8px 4px;border-radius:12px}.booking-template span{font-size:20px}.booking-template b{font-size:11px}.booking-template small{font-size:10px}.booking-compose-heading h2{font-size:18px!important}#messageComposer .booking-message-bubble .preview{min-height:210px;font-size:13px}}
+
+
+/* Ícones lineares SVG — correspondentes à proposta visual aprovada. */
+.booking-template .booking-icon{display:grid;width:29px;height:29px;place-items:center;margin-bottom:3px;color:var(--jr-header-2)}
+.booking-template .booking-icon svg{display:block;width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.booking-template.active .booking-icon{color:#c97922}
+@media(max-width:560px){.booking-template .booking-icon{width:26px;height:26px}.booking-template .booking-icon svg{width:25px;height:25px}}
