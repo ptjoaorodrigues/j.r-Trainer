@@ -199,3 +199,30 @@ body:has(.booking-hero) > nav.nav a.active:visited{color:#173627!important}
   }
   body > main.main{width:100%!important;max-width:100%!important;margin:0!important;padding:14px 11px 26px!important}
 }
+
+
+/* Marcações — visual match aprovado: cartões, seleção e composição de mensagem. */
+body:has(.booking-hero) .booking-hero{min-height:132px;padding:22px 26px;border-radius:20px}
+body:has(.booking-hero) .booking-hero h1{font-size:clamp(27px,3vw,34px)}
+body:has(.booking-hero) .booking-hero .hero-pills{display:none}
+.booking-template-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0 17px}
+.booking-template{display:flex;min-width:0;min-height:92px;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 6px;border:1px solid var(--jr-border);border-radius:14px;background:var(--jr-surface-2);color:var(--jr-text);cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.booking-template span{font-size:22px;line-height:1.2;color:var(--jr-header-2)}
+.booking-template b{font-size:12px;font-weight:750;line-height:1.2}
+.booking-template small{font-size:11px;line-height:1.2}
+.booking-template.active{border:1.5px solid #d88a35;background:#fff0df;color:#193b2b;box-shadow:0 3px 12px #9b6b3218}
+.booking-template.active span{color:#c97922}
+.booking-type-native{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.booking-compose-heading{display:flex;align-items:center;gap:12px;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid var(--jr-border)}
+.booking-compose-heading h2{margin:0!important;padding:0!important;border:0!important;font-size:19px!important}
+.booking-compose-heading h2:before{display:none!important}
+.booking-compose-heading p{margin:4px 0 0;color:var(--jr-muted);font-size:11px}
+.booking-step{display:grid;width:38px;height:38px;flex:none;place-items:center;border-radius:50%;background:var(--jr-header-2);color:white;font-size:16px;font-weight:800}
+.booking-message-bubble{padding:14px;border-radius:16px 16px 5px 16px;background:#e8efd9}
+#messageComposer .booking-message-bubble .preview{min-height:220px;padding:0;border:0;background:transparent;box-shadow:none!important;color:#18291f;font-size:14px;line-height:1.6;resize:vertical}
+.booking-signature{display:block;margin-top:3px;color:#294a37;font-size:11px;font-weight:800;text-align:right}
+.booking-gender-note{margin:12px 0 18px;padding:12px;border-radius:12px;background:var(--jr-surface-2);color:var(--jr-muted);font-size:11px;line-height:1.5}
+.booking-main-panel .section-heading{align-items:flex-start}
+.booking-main-panel .section-heading h2{font-size:20px}
+@media(max-width:900px){.booking-template-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.booking-template{min-height:82px;padding:8px 4px;border-radius:12px}.booking-template span{font-size:20px}.booking-template b{font-size:11px}.booking-template small{font-size:10px}.booking-compose-heading h2{font-size:18px!important}#messageComposer .booking-message-bubble .preview{min-height:210px;font-size:13px}}
