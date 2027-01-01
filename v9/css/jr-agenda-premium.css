@@ -1,28 +1,58 @@
-/* J.R TRAINER V8 — Agenda premium module / visual-only */
-.jr-agenda-hero{display:flex;align-items:center;justify-content:space-between;gap:22px;margin:0 0 25px;padding:27px 30px;border-radius:22px;background:linear-gradient(115deg,#e7eee4 0%,#f8f6ee 70%,#f4eadb 100%);border:1px solid #dfe7dc}
-.jr-agenda-copy{max-width:680px}.jr-eyebrow{display:inline-block;font-size:10px;font-weight:850;letter-spacing:1.8px;color:#718a76;margin-bottom:10px}
-.jr-agenda-hero h1{margin:0 0 9px!important;font-size:clamp(28px,3vw,39px)!important;color:#173b2b!important}
-.jr-agenda-hero p{margin:0;color:#6b7b6e;font-size:14px;max-width:560px;line-height:1.65}
-.jr-agenda-status{display:flex;align-items:center;gap:9px;white-space:nowrap;background:#fffefa;border:1px solid #e1e7dc;border-radius:30px;padding:11px 15px;color:#496450;font-size:11px;font-weight:800;box-shadow:0 4px 12px #163a2808}
-.jr-status-dot{width:8px;height:8px;border-radius:50%;background:#c9ad76;box-shadow:0 0 0 4px #f4eadb}
-.grid{grid-template-columns:minmax(290px,.85fr) minmax(0,1.15fr)!important;gap:20px!important;align-items:start}
-.grid>.panel{padding:24px!important;border-radius:20px!important}
-.grid>.panel h2{display:flex;align-items:center;gap:10px;margin-bottom:20px!important;font-size:20px!important}
-.grid>.panel h2:before{content:"";width:4px;height:21px;border-radius:5px;background:#c99a61;display:inline-block}
-.field{margin:16px 0 7px!important;color:#526758!important;font-size:12px!important}
-.input{min-height:45px!important}
-.actions{gap:9px!important;margin-top:20px!important}
-.actions .btn{min-height:44px!important}
-.days{gap:8px!important;padding-bottom:5px}
-.days button{min-width:49px!important;border-radius:12px!important;padding:12px 9px!important;font-size:11px!important;font-weight:750!important;background:#f8f9f5!important;border-color:#e4e9e0!important}
-.days button.active{background:#183d32!important;color:#fff!important;border-color:#183d32!important;box-shadow:0 5px 12px #183d3220}
-.session{border-bottom:1px solid #edf0e9!important;padding:15px 0!important}
-.session-info{gap:13px!important}
-.time{min-width:57px;text-align:center;border-radius:11px!important;background:#e8efe5!important;color:#234a35!important;font-size:12px!important}
-.session b{font-size:14px!important;font-weight:800!important;color:#263d2e}
-.session small{font-size:11px!important;color:#78877b!important}
-.session-actions button{font-size:11px!important;min-height:38px!important;padding:9px 13px!important}
-.empty{padding:24px 12px!important;text-align:center!important;background:#f8f9f5;border:1px dashed #dfe6dc;border-radius:14px;color:#7a887c}
-.notice{background:#e8eee5;border-radius:12px;padding:12px 15px;color:#637667!important;line-height:1.5}
-@media(max-width:800px){.jr-agenda-hero{align-items:flex-start;flex-direction:column;padding:22px 20px;gap:16px}.grid{grid-template-columns:1fr!important}.grid>.panel{padding:18px!important}.jr-agenda-hero p{font-size:13px}}
-@media(max-width:420px){.jr-agenda-status{font-size:10px;padding:9px 12px}.days button{min-width:44px!important;padding:10px 6px!important}.session-actions{gap:7px!important}.session-actions button{flex:1}}
+/* J.R TRAINER V9 PREMIUM — Agenda visual system */
+.jr-agenda-hero{
+ display:flex;align-items:center;justify-content:space-between;gap:22px;
+ margin:0 0 22px;padding:26px 28px;border-radius:22px;
+ background:linear-gradient(115deg,var(--jr-surface-2),var(--jr-surface));
+ border:1px solid var(--jr-border);box-shadow:var(--jr-shadow)
+}
+.jr-agenda-copy{max-width:680px}
+.jr-eyebrow{display:inline-block;font-size:10px;font-weight:850;letter-spacing:1.7px;color:var(--jr-muted);margin-bottom:9px}
+.jr-agenda-hero h1{margin:0 0 8px!important;font-size:clamp(27px,3vw,36px)!important;line-height:1.12;color:var(--jr-text)!important;letter-spacing:-.7px}
+.jr-agenda-hero p{margin:0;color:var(--jr-muted);font-size:13px;max-width:560px;line-height:1.6}
+.jr-agenda-status{display:flex;align-items:center;gap:9px;white-space:nowrap;background:var(--jr-surface);border:1px solid var(--jr-border);border-radius:30px;padding:10px 14px;color:var(--jr-text);font-size:11px;font-weight:750}
+.jr-status-dot{width:8px;height:8px;border-radius:50%;background:var(--jr-accent);box-shadow:0 0 0 4px var(--jr-accent-soft)}
+.grid{grid-template-columns:minmax(285px,.86fr) minmax(0,1.14fr)!important;gap:18px!important;align-items:start}
+.grid>.panel{padding:22px!important;border-radius:19px!important;background:var(--jr-surface)!important;border-color:var(--jr-border)!important;box-shadow:var(--jr-shadow)!important}
+.grid>.panel h2{display:flex;align-items:center;gap:10px;margin-bottom:18px!important;font-size:18px!important;color:var(--jr-text)!important;letter-spacing:-.2px}
+.grid>.panel h2:before{content:"";width:4px;height:19px;border-radius:5px;background:var(--jr-accent);display:inline-block}
+.field{margin:15px 0 7px!important;color:var(--jr-text)!important;font-size:12px!important;font-weight:700!important}
+.input{min-height:44px!important;border-radius:11px!important;background:var(--jr-control)!important;color:var(--jr-text)!important;border-color:var(--jr-border)!important}
+#studentStatus{color:var(--jr-muted)!important;line-height:1.45}
+.actions{gap:9px!important;margin-top:18px!important}
+.actions .btn{min-height:43px!important;border-radius:11px!important;background:var(--jr-header-2)!important;color:#fff!important}
+.actions .btn.secondary{background:var(--jr-surface-2)!important;color:var(--jr-text)!important;border:1px solid var(--jr-border)!important}
+.days{gap:7px!important;padding:2px 1px 7px;margin-bottom:12px!important;scrollbar-width:thin}
+.days button{min-width:47px!important;border-radius:11px!important;padding:11px 8px!important;font-size:11px!important;font-weight:750!important;background:var(--jr-surface-2)!important;color:var(--jr-text)!important;border:1px solid var(--jr-border)!important}
+.days button.active{background:var(--jr-header-2)!important;color:#fff!important;border-color:var(--jr-header-2)!important;box-shadow:0 4px 10px rgba(0,0,0,.09)}
+.session{border-bottom:1px solid var(--jr-border)!important;padding:14px 0!important}
+.session-info{gap:12px!important}
+.time{min-width:56px;text-align:center;border-radius:10px!important;background:var(--jr-surface-2)!important;color:var(--jr-text)!important;font-size:12px!important}
+.session b{font-size:13px!important;font-weight:800!important;color:var(--jr-text)!important}
+.session small{font-size:11px!important;color:var(--jr-muted)!important;line-height:1.45}
+.session-actions{gap:8px!important;margin-top:11px!important}
+.session-actions button{font-size:11px!important;min-height:37px!important;padding:8px 12px!important;border-radius:10px!important}
+.session-actions .edit-session{background:var(--jr-surface-2)!important;color:var(--jr-text)!important;border:1px solid var(--jr-border)!important}
+.session-actions .delete-session{background:var(--jr-accent-soft)!important;color:var(--jr-text)!important;border:1px solid transparent!important}
+.empty{padding:23px 12px!important;text-align:center!important;background:var(--jr-surface-2)!important;border:1px dashed var(--jr-border)!important;border-radius:13px;color:var(--jr-muted)!important}
+.notice{background:var(--jr-surface-2)!important;border:1px solid var(--jr-border);border-radius:12px;padding:12px 15px;color:var(--jr-muted)!important;line-height:1.5}
+.jrnav{background:var(--jr-surface-2)!important;border-color:var(--jr-border)!important}
+.jrnav a{background:var(--jr-surface)!important;color:var(--jr-text)!important;border-color:var(--jr-border)!important}
+.jrnav a.active{background:var(--jr-header-2)!important;color:#fff!important;border-color:var(--jr-header-2)!important}
+@media(max-width:800px){
+ .jr-agenda-hero{align-items:flex-start;flex-direction:column;padding:21px 20px;gap:14px}
+ .grid{grid-template-columns:1fr!important}
+ .grid>.panel{padding:18px!important}
+ .jr-agenda-hero p{font-size:13px}
+}
+@media(max-width:520px){
+ .main{padding:16px 12px}
+ .jr-agenda-hero{margin-bottom:16px;padding:19px 17px;border-radius:17px}
+ .jr-agenda-hero h1{font-size:27px!important}
+ .grid{gap:13px!important}
+ .grid>.panel{padding:16px!important;border-radius:16px!important}
+ .jr-agenda-status{font-size:10px;padding:9px 12px}
+ .days button{min-width:43px!important;padding:10px 6px!important}
+ .session-actions{gap:7px!important}
+ .session-actions button{flex:1}
+}
+@media(prefers-reduced-motion:reduce){.jr-agenda-hero,.session,.days button{transition:none!important}}
