@@ -128,6 +128,15 @@ async function paymentDetailsFor(student){
  if(/^\d{4}-\d{2}/.test(raw)){const [year,month]=raw.slice(0,7).split("-").map(Number);monthLabel=new Date(year,month-1,1).toLocaleDateString("pt-PT",{month:"long",year:"numeric"});}
  return {monthLabel,amount:p?.amount,sessions:p?.sessions_count};
 }
+function birthdaySignoff(m){
+ const recipients=m.duo||[m.student];
+ const sexes=recipients.map(s=>String(s.sex||"").trim().toLocaleLowerCase("pt-PT"));
+ if(sexes.length===1)return sexes[0]==="feminino"?"Aproveita muito o teu dia! Muitos beijinhos! 😊":"Aproveita muito o teu dia! Um grande abraço! 😊";
+ if(sexes.every(x=>x==="feminino"))return "Aproveitem muito o vosso dia! Muitos beijinhos para as duas! 😊";
+ if(sexes.every(x=>x==="masculino"))return "Aproveitem muito o vosso dia! Um grande abraço para os dois! 😊";
+ if(sexes.includes("feminino")&&sexes.includes("masculino"))return "Aproveitem muito o vosso dia! Um beijinho e um abraço para os dois! 😊";
+ return "Aproveitem muito o vosso dia! Um grande abraço! 😊";
+}
 async function showMessage(){
  const m=messages[Number(el("recipient").value)];if(!m){el("message").value="";current=null;return}
  current=m;const rows=m.rows||[],days=["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado"];
@@ -138,7 +147,7 @@ async function showMessage(){
  const weekly=["Olá, "+name+"! 😊","",plural?"Seguem os horários dos nossos treinos para a próxima semana:":"Segue o horário do nosso treino para a próxima semana:","",times.length?times.join(String.fromCharCode(10)):(isDuo?"Ainda não encontrei sessões agendadas para vocês esta semana. Confirmem os horários na agenda.":"Ainda não encontrei sessões agendadas para esta semana. Confirma o horário na agenda."),"",plural?"Bons treinos e uma ótima semana para vocês! 💪":"Bons treinos e uma ótima semana! 💪","","j•r Trainer"].join(String.fromCharCode(10));
  const quick={
   newyear:["Olá, "+name+"! 🎉","",isDuo?"Desejo-vos um Feliz Ano Novo, cheio de saúde, felicidade e conquistas! Que seja um ano de muitos objetivos alcançados, dentro e fora dos treinos. 💪":"Desejo-te um Feliz Ano Novo, cheio de saúde, felicidade e conquistas! Que seja um ano de muitos objetivos alcançados, dentro e fora dos treinos. 💪","","j•r Trainer"].join(String.fromCharCode(10)),
-  birthday:["Olá, "+name+"! 🎂","","Muitos parabéns! "+(isDuo?"Desejo-vos":"Desejo-te")+" um dia muito feliz, cheio de alegria, saúde e bons momentos. Que este novo ano traga muitas conquistas!","",""+(isDuo?"Um grande abraço para os dois!":"Um grande abraço!"),"","j•r Trainer"].join(String.fromCharCode(10)),
+  birthday:["Olá, "+name+"! 🎂","","Muitos parabéns! "+(isDuo?"Desejo-vos":"Desejo-te")+" um dia muito feliz, cheio de alegria, saúde, sorrisos e bons momentos junto de "+(isDuo?"quem mais gostam!":"quem mais gostas!"),"",birthdaySignoff(m),"j•r Trainer"].join(String.fromCharCode(10)),
   confirm:["Olá, "+name+"! 😊","",isDuo?"Só para confirmar os nossos próximos treinos. Mantemos os horários combinados?":"Só para confirmar o nosso próximo treino. Mantemos o horário combinado?","",isDuo?"Obrigado e até breve! 💪":"Obrigado e até já! 💪","","j•r Trainer"].join(String.fromCharCode(10)),
   motivation:["Olá, "+name+"! 😊","",isDuo?"Como está a correr a vossa semana e o plano de treino? Se precisarem de algum ajuste ou apoio, digam-me.":"Como está a correr a semana e o plano de treino? Se precisares de algum ajuste ou apoio, diz-me.","",isDuo?"Continuem com consistência — cada treino conta! 💪":"Continua com consistência — cada treino conta! 💪","","j•r Trainer"].join(String.fromCharCode(10)),
   payment:["Olá, "+name+"! 😊","",isDuo?"Só para relembrar o pagamento da mensalidade referente aos vossos treinos de "+(details.monthLabel||"mês por confirmar")+".":"Só para relembrar o pagamento da mensalidade referente aos teus treinos de "+(details.monthLabel||"mês por confirmar")+".","","Valor: "+(details.amount==null?"[valor por confirmar]":Number(details.amount).toLocaleString("pt-PT",{style:"currency",currency:"EUR"}))+" • "+(details.sessions==null?"[nº de sessões]":details.sessions)+" sessões","","Obrigado! 💪","","j•r Trainer"].join(String.fromCharCode(10))
