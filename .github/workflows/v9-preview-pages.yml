@@ -127,6 +127,66 @@ jobs:
               import subprocess; subprocess.run(["node","--check",str(path)],check=True)
           print(f"Validated {len(parser.scripts)} script(s) in workout-plans module")
           PY
+      - name: Audit all V9 modules and local assets
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import subprocess
+          root=Path("site/v9-test")
+          pages=["index.html","students.html","agenda.html","payments.html","bookings.html","sessions-tracking.html","workout-plans.html","workout-history.html","assessment.html","settings.html","student-portal.html"]
+          expected=["index.html","students.html","agenda.html","payments.html","bookings.html","sessions-tracking.html","workout-plans.html","assessment.html","workout-history.html","settings.html"]
+          class Audit(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.ids=[]; self.refs=[]; self.nav=False; self.navlinks=[]; self.script=None; self.scripts=[]
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if "id" in a:self.ids.append(a["id"])
+                  for key in ("src","href"):
+                      value=a.get(key,"")
+                      if value and not value.startswith(("http://","https://","//","data:","mailto:","tel:","#","javascript:")):
+                          self.refs.append(value.split("?")[0].split("#")[0])
+                  if tag=="nav":self.nav=True
+                  if self.nav and tag=="a" and a.get("href"):self.navlinks.append(a["href"].split("?")[0])
+                  if tag=="script":self.script={"external":bool(a.get("src")),"src":a.get("src"),"parts":[],"module":a.get("type")=="module"}
+              def handle_data(self,data):
+                  if self.script and not self.script["external"]:self.script["parts"].append(data)
+              def handle_endtag(self,tag):
+                  if tag=="script" and self.script:
+                      if not self.script["external"] and "".join(self.script["parts"]).strip():self.scripts.append(("inline","".join(self.script["parts"]),self.script["module"]))
+                      elif self.script["external"] and self.script["src"] and not self.script["src"].startswith(("http://","https://","//")):self.scripts.append(("external",self.script["src"],self.script["module"]))
+                      self.script=None
+                  if tag=="nav":self.nav=False
+          failures=[]
+          for page in pages:
+              file=root/page
+              if not file.exists():failures.append(f"Missing page: {page}");continue
+              a=Audit();a.feed(file.read_text(encoding="utf-8"))
+              dup=sorted({x for x in a.ids if a.ids.count(x)>1})
+              if dup:failures.append(f"{page}: duplicate IDs {dup}")
+              for ref in a.refs:
+                  if not ref or ref.startswith(("https://","http://")):continue
+                  target=(root/ref).resolve()
+                  if (ref.endswith((".css",".js",".html",".json",".svg",".png",".jpg",".webp")) and not target.exists()):
+                      failures.append(f"{page}: missing local asset {ref}")
+              if page!="student-portal.html" and a.navlinks!=expected:
+                  failures.append(f"{page}: navigation order/links differ: {a.navlinks}")
+              for i,(kind,source,module) in enumerate(a.scripts):
+                  if kind=="external":
+                      source=source.split("?")[0]
+                      target=(root/source).resolve()
+                      if not target.exists():failures.append(f"{page}: missing script {source}");continue
+                      code=target.read_text(encoding="utf-8")
+                  else:code=source
+                  suffix="mjs" if module else "js"
+                  tmp=Path(f"/tmp/audit-{page.replace('.html','')}-{i}.{suffix}")
+                  tmp.write_text(code,encoding="utf-8")
+                  result=subprocess.run(["node","--check",str(tmp)],capture_output=True,text=True)
+                  if result.returncode:failures.append(f"{page}: JS syntax error in {kind} script #{i}: {result.stderr.strip()[:500]}")
+          if failures:
+              print("\n".join(failures));raise SystemExit(1)
+          print(f"Passed: {len(pages)} pages, unique IDs, canonical module navigation, local assets and JavaScript syntax.")
+          PY
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
