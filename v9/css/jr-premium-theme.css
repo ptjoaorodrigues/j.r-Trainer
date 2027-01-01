@@ -247,3 +247,34 @@ body:has(#studentModuleNav) .guided-rest strong{color:#123b2b}
 @media(prefers-reduced-motion:reduce){
   body:has(#studentModuleNav) .module-view.active{animation:none}
 }
+
+
+/* J.R TRAINER V9 — fase 2: sistema visual e navegação compacta */
+body:has(#studentModuleNav){--student-bg:#f4f2e9;--student-paper:#fffefa;--student-forest:#103b2d;--student-sage:#e8eee6;--student-accent:#d99a60;background:var(--student-bg)!important;color:#20382c!important}
+body:has(#studentModuleNav) .wrap{max-width:1120px!important;padding:clamp(14px,3vw,30px)!important;padding-bottom:calc(118px + env(safe-area-inset-bottom))!important}
+body:has(#studentModuleNav) .hero{min-height:132px!important;padding:clamp(20px,3vw,28px)!important;border-radius:24px!important;background:linear-gradient(125deg,#0d3326 0%,#20543d 100%)!important;box-shadow:0 12px 30px rgba(13,51,38,.12)!important}
+body:has(#studentModuleNav) .hero h1{font-size:clamp(24px,3vw,31px)!important;letter-spacing:-.04em!important}
+body:has(#studentModuleNav) .hero p{font-size:14px!important;line-height:1.45!important}
+body:has(#studentModuleNav) #studentHome{margin-top:16px!important}
+body:has(#studentModuleNav) #studentHome .cards{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important;margin:0 0 12px!important}
+body:has(#studentModuleNav) #studentHome .card{min-width:0!important;min-height:102px!important;padding:15px!important;border-radius:18px!important;background:var(--student-paper)!important;border:1px solid #e5e8df!important;box-shadow:0 5px 18px rgba(16,59,45,.035)!important}
+body:has(#studentModuleNav) #studentHome .card:last-child{grid-column:1/-1!important;min-height:88px!important}
+body:has(#studentModuleNav) #studentHome .card .ico{font-size:19px!important}
+body:has(#studentModuleNav) #studentHome .card small{font-size:10px!important;letter-spacing:.07em!important;margin:5px 0!important}
+body:has(#studentModuleNav) #studentHome .card strong{display:block;font-size:clamp(18px,3vw,23px)!important;line-height:1.2!important;overflow-wrap:anywhere!important}
+body:has(#studentModuleNav) #studentMonthlyGoalCard{margin:0!important;padding:17px!important;border-radius:18px!important;background:var(--student-paper)!important;border:1px solid #e5e8df!important;box-shadow:0 5px 18px rgba(16,59,45,.035)!important}
+body:has(#studentModuleNav) #studentMonthlyGoalCard>small{display:block;font-size:10px!important;letter-spacing:.07em;text-transform:uppercase;font-weight:750;color:#78877c}
+body:has(#studentModuleNav) #studentMonthlyGoalCard>strong{display:block;margin-top:6px;font-size:23px!important;color:#123b2b}
+body:has(#studentModuleNav) #studentModuleNav{position:fixed!important;z-index:5000!important;left:50%!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;width:min(960px,calc(100% - 20px))!important;max-width:960px!important;min-height:76px!important;margin:0!important;padding:8px 7px!important;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-auto-flow:column!important;gap:3px!important;overflow:visible!important;align-items:stretch!important;background:rgba(12,48,35,.97)!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:21px!important;box-shadow:0 12px 34px rgba(5,25,18,.22)!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important}
+body:has(#studentModuleNav) #studentModuleNav>.module-card{display:flex!important;flex:initial!important;width:auto!important;min-width:0!important;max-width:none!important;min-height:58px!important;height:auto!important;padding:6px 2px!important;margin:0!important;gap:4px!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;border:1px solid transparent!important;border-radius:14px!important;background:transparent!important;color:#f1f3ec!important;box-shadow:none!important;text-align:center!important;white-space:normal!important;overflow:visible!important}
+body:has(#studentModuleNav) #studentModuleNav>.module-card .module-ico{display:flex!important;flex:0 0 29px!important;width:29px!important;height:29px!important;align-items:center!important;justify-content:center!important;margin:0!important;border-radius:10px!important;background:rgba(255,255,255,.1)!important;color:#edc69c!important}
+body:has(#studentModuleNav) #studentModuleNav>.module-card svg{display:block!important;width:17px!important;height:17px!important;stroke:currentColor!important}
+body:has(#studentModuleNav) #studentModuleNav>.module-card>div{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;flex:0 1 auto!important;white-space:normal!important}
+body:has(#studentModuleNav) #studentModuleNav>.module-card b{display:block!important;width:100%!important;margin:0!important;color:inherit!important;font-size:9px!important;font-weight:700!important;line-height:1.15!important;letter-spacing:-.01em!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere!important;word-break:normal!important;text-align:center!important}
+body:has(#studentModuleNav) #studentModuleNav>.module-card small{display:none!important}
+body:has(#studentModuleNav) #studentModuleNav>.module-card.active{background:#f4e8d0!important;color:#123b2b!important;border-color:#f4e8d0!important;box-shadow:0 3px 10px rgba(0,0,0,.1)!important}
+body:has(#studentModuleNav) #studentModuleNav>.module-card.active .module-ico{background:#e8d6b7!important;color:#123b2b!important}
+body:has(#studentModuleNav) .module-view{scroll-margin-top:16px!important}
+@media(min-width:700px){body:has(#studentModuleNav) #studentModuleNav{min-height:82px!important;padding:9px 14px!important;gap:8px!important}body:has(#studentModuleNav) #studentModuleNav>.module-card b{font-size:11px!important}}
+@media(max-width:390px){body:has(#studentModuleNav) #studentModuleNav{width:calc(100% - 12px)!important;padding:6px 4px!important;gap:1px!important;min-height:72px!important}body:has(#studentModuleNav) #studentModuleNav>.module-card b{font-size:8px!important}body:has(#studentModuleNav) #studentModuleNav>.module-card .module-ico{width:27px!important;height:27px!important;flex-basis:27px!important}}
+@media(prefers-reduced-motion:reduce){body:has(#studentModuleNav) #studentModuleNav,body:has(#studentModuleNav) #studentModuleNav *{scroll-behavior:auto!important;transition:none!important}}
