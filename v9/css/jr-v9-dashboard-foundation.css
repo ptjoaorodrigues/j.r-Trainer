@@ -46,3 +46,38 @@
  #app>.jrnav a{min-height:40px!important;padding:8px 12px!important;font-size:10px!important}
  #app>.jrnav a>span.jrnav-icon{width:20px!important;min-width:20px!important;height:20px!important;font-size:13px!important}
 }
+
+
+/* Robust mobile navigation layout: a two-column grid prevents label shrink/overflow in iOS Safari. */
+#app>.jrnav>a{
+ display:grid!important;
+ grid-template-columns:22px max-content!important;
+ grid-auto-flow:column!important;
+ align-items:center!important;
+ justify-content:start!important;
+ column-gap:8px!important;
+ width:max-content!important;
+ min-width:max-content!important;
+ max-width:none!important;
+ flex:0 0 auto!important;
+ overflow:visible!important;
+ white-space:nowrap!important;
+}
+#app>.jrnav>a>.jrnav-icon{
+ display:flex!important;
+ grid-column:1!important;
+ width:22px!important;min-width:22px!important;height:22px!important;
+ align-items:center!important;justify-content:center!important;
+}
+#app>.jrnav>a>span:not(.jrnav-icon){
+ display:block!important;
+ grid-column:2!important;
+ width:max-content!important;min-width:max-content!important;max-width:none!important;
+ padding:0!important;margin:0!important;
+ background:transparent!important;border:0!important;border-radius:0!important;
+ white-space:nowrap!important;overflow:visible!important;
+}
+@media(max-width:999px){
+ #app>.jrnav{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x proximity!important}
+ #app>.jrnav>a{scroll-snap-align:start!important}
+}
