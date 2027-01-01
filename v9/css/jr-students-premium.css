@@ -1,24 +1,41 @@
-/* J.R TRAINER V8 — Students premium module / visual-only */
-.jr-students-hero{display:flex;align-items:center;justify-content:space-between;gap:22px;margin:0 0 25px;padding:27px 30px;border-radius:22px;background:linear-gradient(115deg,#e7eee4 0%,#f8f6ee 70%,#f4eadb 100%);border:1px solid #dfe7dc}
-.jr-students-copy{max-width:680px}.jr-eyebrow{display:inline-block;font-size:10px;font-weight:850;letter-spacing:1.8px;color:#718a76;margin-bottom:10px}
-.jr-students-hero h1{margin:0 0 9px!important;font-size:clamp(28px,3vw,39px)!important;color:#173b2b!important}
-.jr-students-hero p{margin:0;color:#6b7b6e;font-size:14px;max-width:560px;line-height:1.65}
-.jr-add-student{min-height:47px!important;padding:13px 20px!important;white-space:nowrap;box-shadow:0 6px 15px #183d3218}
-.tabs{gap:8px!important;margin-bottom:19px!important;padding-bottom:4px}
-.tab{border-radius:24px!important;padding:11px 17px!important;font-size:11px!important;font-weight:800!important;background:#f8f9f5!important;color:#6d7d70!important;border-color:#e1e7de!important}
-.tab.active{background:#183d32!important;color:#fff!important;border-color:#183d32!important;box-shadow:0 5px 13px #183d321a}
-.card{border-radius:20px!important;padding:clamp(18px,2.4vw,27px)!important;margin-bottom:17px!important}
-.card h2{display:flex;align-items:center;gap:10px;margin-bottom:21px!important;font-size:19px!important}
-.card h2:before{content:"";width:4px;height:20px;border-radius:5px;background:#c99a61;display:inline-block}
-.grid{gap:15px!important}
-.field label{color:#53695a!important;font-size:11px!important;letter-spacing:.1px}
-.field input,.field select,.field textarea{min-height:44px!important;border-radius:11px!important;background:#fbfcf8!important;border-color:#e1e7dd!important;padding:11px 13px!important}
-.field textarea{min-height:95px!important}
-.info{background:#f8f1e5!important;border:1px solid #eadbc1!important;border-radius:13px!important;color:#80613a!important;padding:14px 16px!important;line-height:1.55}
-#diagnostic{border-left:0!important;background:#f5f8f2!important;border-color:#e0e8dd!important;box-shadow:none!important}
-#diagnostic h2{font-size:16px!important}
-#diagSummary{color:#526a59!important;font-weight:650}
-.actions{gap:10px!important;margin-top:22px!important}
-.actions .btn{min-height:44px!important}
-@media(max-width:680px){.jr-students-hero{align-items:flex-start;flex-direction:column;padding:22px 20px;gap:17px}.jr-add-student{width:100%}.card{padding:17px!important}.grid{gap:12px!important}}
-@media(max-width:420px){.jr-students-hero p{font-size:13px}.tab{padding:10px 14px!important}}
+/* J.R Trainer V9 Premium — Alunos: visual refinado, sem alterar fluxos de dados */
+.jr-students-hero{
+  margin-bottom:20px;padding:24px 26px;border-radius:18px;
+  background:linear-gradient(115deg,var(--jr-surface-2),var(--jr-surface));
+  border:1px solid var(--jr-border);box-shadow:var(--jr-shadow)
+}
+.jr-eyebrow{color:var(--jr-muted);letter-spacing:1.5px}
+.jr-students-hero h1{color:var(--jr-text)!important}
+.jr-students-hero p{color:var(--jr-muted)}
+.jr-add-student{background:var(--jr-header-2)!important;color:#fff!important;box-shadow:none!important;border-radius:11px!important}
+.tabs{gap:7px!important;margin-bottom:15px!important;padding-bottom:2px}
+.tab,.tab:not(.active){background:var(--jr-surface)!important;color:var(--jr-muted)!important;border-color:var(--jr-border)!important;border-radius:10px!important;box-shadow:none!important}
+.tab.active{background:var(--jr-header-2)!important;color:#fff!important;border-color:var(--jr-header-2)!important}
+.card{border-radius:15px!important;padding:clamp(17px,2vw,23px)!important;margin-bottom:13px!important;box-shadow:var(--jr-shadow)!important}
+.card h2{font-size:16px!important;margin-bottom:17px!important;color:var(--jr-text)!important}
+.card h2:before{background:var(--jr-accent)!important;height:17px;width:3px}
+.field label{color:var(--jr-muted)!important}
+.field input,.field select,.field textarea{background:var(--jr-control)!important;color:var(--jr-text)!important;border-color:var(--jr-border)!important;border-radius:10px!important;min-height:44px!important}
+.info{background:var(--jr-accent-soft)!important;border-color:var(--jr-border)!important;color:var(--jr-text)!important}
+.student{background:var(--jr-surface)!important;color:var(--jr-text)!important;border-color:var(--jr-border)!important;border-radius:13px!important;padding:14px 16px;box-shadow:0 3px 12px rgba(0,0,0,.035)}
+.student b{color:var(--jr-text)!important;font-size:15px}
+.student small{color:var(--jr-muted)!important}
+.student .badge{background:var(--jr-surface-2)!important;color:var(--jr-header-2)!important}
+html[data-theme="dark"] .student .badge{color:#d8eadb!important}
+.student .btn.light{background:var(--jr-surface-2)!important;color:var(--jr-text)!important;border:1px solid var(--jr-border)!important}
+.student .btn.delete{background:var(--jr-accent-soft)!important;color:var(--jr-text)!important}
+#search{background:var(--jr-control)!important;color:var(--jr-text)!important;border-color:var(--jr-border)!important}
+#searchCount{color:var(--jr-muted)!important}
+.portal-summary span{background:var(--jr-surface-2)!important;color:var(--jr-text)!important}
+.actions .btn{border-radius:10px!important}
+@media(max-width:680px){
+ .jr-students-hero{padding:19px 17px;gap:14px}
+ .jr-add-student{width:100%;min-height:44px!important}
+ .student{padding:13px}
+ .student-actions{gap:7px}
+}
+@media(max-width:420px){
+ .jr-students-hero h1{font-size:25px!important}
+ .card{padding:15px!important}
+ .student-actions .btn{min-height:38px}
+}
