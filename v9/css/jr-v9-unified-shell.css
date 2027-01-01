@@ -135,3 +135,42 @@ body>header.top{min-height:70px!important}
  .jrnav{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x proximity!important}
  .jrnav>a{scroll-snap-align:start!important}
 }
+
+
+/* V9 shell baseline v7 — final authority for shared header and navigation geometry. */
+#app>.jrnav{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important}
+#app>.jrnav>a{
+ display:grid!important;grid-template-columns:22px max-content!important;grid-auto-flow:column!important;
+ align-items:center!important;justify-content:start!important;column-gap:8px!important;
+ flex:0 0 auto!important;width:max-content!important;min-width:max-content!important;max-width:none!important;
+ min-height:40px!important;padding:8px 12px!important;white-space:nowrap!important;overflow:visible!important;
+}
+#app>.jrnav>a>.jrnav-icon{
+ display:flex!important;grid-column:1!important;flex:0 0 22px!important;width:22px!important;min-width:22px!important;
+ height:22px!important;align-items:center!important;justify-content:center!important;position:static!important;
+}
+#app>.jrnav>a>span:not(.jrnav-icon){
+ display:block!important;grid-column:2!important;flex:0 0 auto!important;
+ width:max-content!important;min-width:max-content!important;max-width:none!important;height:auto!important;
+ padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;
+ color:inherit!important;font-size:inherit!important;font-weight:inherit!important;line-height:1.2!important;
+ white-space:nowrap!important;overflow:visible!important;position:static!important;transform:none!important;
+}
+#app>header.top,#app>header.hero{
+ box-sizing:border-box!important;width:100%!important;max-width:none!important;
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:14px!important;min-height:70px!important;padding:15px clamp(15px,3vw,34px)!important;
+}
+#app>header.top .brand{font-size:24px!important;font-weight:820!important;letter-spacing:-.045em!important;white-space:nowrap!important}
+#app>header.top>div>small{display:block!important;line-height:1.35!important}
+#app>.main,#app>.wrap,#app>main{
+ box-sizing:border-box!important;width:100%!important;max-width:1280px!important;margin-left:auto!important;margin-right:auto!important;
+ padding:clamp(18px,3vw,34px)!important;
+}
+@media(max-width:700px){
+ #app>.jrnav{justify-content:flex-start!important;gap:5px!important;padding:8px 9px!important;scroll-snap-type:x proximity!important}
+ #app>.jrnav>a{min-height:37px!important;padding:8px 10px!important;font-size:10px!important;scroll-snap-align:start!important}
+ #app>header.top,#app>header.hero{min-height:62px!important;padding:12px 14px!important;gap:8px!important}
+ #app>header.top .brand{font-size:21px!important}
+ #app>.main,#app>.wrap,#app>main{padding:18px 14px 34px!important}
+}
