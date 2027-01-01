@@ -1,32 +1,285 @@
-/* J.R Trainer V9 Premium — Pagamentos | camada visual, sem alterar operações ou dados */
-.jr-payments-hero{display:flex;align-items:center;justify-content:space-between;gap:22px;margin:0 0 22px;padding:26px 28px;border:1px solid var(--jr-border);border-radius:20px;background:linear-gradient(115deg,var(--jr-surface-2),var(--jr-surface));}
-.jr-eyebrow{display:inline-block;margin-bottom:9px;color:var(--jr-muted);font-size:10px;font-weight:800;letter-spacing:1.7px}
-.jr-payments-hero h1{margin:0 0 8px!important;color:var(--jr-text)!important;font-size:clamp(27px,3vw,36px)!important}
-.jr-payments-hero p{margin:0;max-width:560px;color:var(--jr-muted)!important;font-size:14px;line-height:1.6}
-.jr-payments-hero .badge{white-space:nowrap;background:var(--jr-surface)!important;color:var(--jr-text)!important;border:1px solid var(--jr-border);padding:10px 14px!important}
-.cards{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;margin:0 0 20px!important}
-.jr-finance-card{position:relative;display:flex;min-height:145px;flex-direction:column;align-items:flex-start;justify-content:center;overflow:hidden;padding:21px!important;border-radius:18px!important;background:var(--jr-surface)!important;border:1px solid var(--jr-border)!important;box-shadow:var(--jr-shadow)}
-.jr-finance-card small{color:var(--jr-muted)!important;font-size:11px!important;font-weight:750}
-.jr-finance-card strong{margin-top:8px!important;color:var(--jr-text)!important;font-size:clamp(23px,2.4vw,30px)!important;letter-spacing:-.8px!important}
-.jr-finance-icon{position:absolute;top:16px;right:17px;display:grid;width:34px;height:34px;place-items:center;border:1px solid var(--jr-border);border-radius:11px;background:var(--jr-surface-2);color:var(--jr-accent);font-size:18px;font-weight:800}
-.jr-finance-foot{margin-top:7px;color:var(--jr-muted)!important;font-size:10px}
-.jr-received{background:linear-gradient(135deg,var(--jr-surface-2),var(--jr-surface))!important}
-.jr-owed{background:linear-gradient(135deg,var(--jr-accent-soft),var(--jr-surface))!important}
-.jr-count{background:var(--jr-surface)!important}
-.grid{grid-template-columns:minmax(290px,.85fr) minmax(0,1.15fr)!important;gap:18px!important;align-items:start}
-.grid>.panel{min-width:0;padding:23px!important;border:1px solid var(--jr-border)!important;border-radius:18px!important;background:var(--jr-surface)!important;box-shadow:var(--jr-shadow)!important}
-.panel h2{display:flex;align-items:center;gap:10px;margin:0 0 18px!important;color:var(--jr-text)!important;font-size:18px!important}
-.panel h2:before{display:inline-block;width:4px;height:19px;border-radius:5px;background:var(--jr-accent);content:""}
-.field{margin:15px 0 7px!important;color:var(--jr-muted)!important;font-size:12px!important}
-.input{min-height:44px!important;border-radius:11px!important}
-.btn{min-height:43px!important;border-radius:11px!important;padding:11px 15px!important}
-.btn.alt{background:var(--jr-surface-2)!important;color:var(--jr-text)!important;border:1px solid var(--jr-border)!important}
-.row{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto auto!important;align-items:center!important;gap:9px!important;padding:13px 0!important;border-bottom:1px solid var(--jr-border)!important;color:var(--jr-text)!important}
-.row>div:first-child{min-width:0}.row b{color:var(--jr-text)!important;font-size:13px}.row small{color:var(--jr-muted)!important;font-size:10px!important;line-height:1.5}
-.row>div:nth-child(2){color:var(--jr-text)!important;font-weight:800;white-space:nowrap}
-.row button{border:1px solid var(--jr-border)!important;border-radius:9px!important;padding:8px 10px!important;font-size:10px!important;font-weight:750!important}
+/* J.R Trainer V9 Premium — Pagamentos | redesign visual v2
+   Apenas apresentação. Não altera dados, IDs, eventos, autenticação ou operações Supabase. */
+.main{
+  width:min(1180px,100%);
+  max-width:1180px;
+  padding:30px 24px 42px;
+}
+.jr-payments-hero{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  min-height:176px;
+  margin:0 0 22px;
+  padding:30px 34px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:22px;
+  background:linear-gradient(112deg,#0d3024 0%,#194b38 64%,#245b43 100%);
+  box-shadow:0 14px 34px rgba(13,48,36,.12);
+}
+.jr-payments-hero:after{
+  position:absolute;
+  right:8%;
+  bottom:-105px;
+  width:260px;
+  height:260px;
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:50%;
+  box-shadow:0 0 0 32px rgba(255,255,255,.025),0 0 0 66px rgba(255,255,255,.02);
+  content:"";
+  pointer-events:none;
+}
+.jr-payments-hero>div,.jr-payments-hero>.badge{position:relative;z-index:1}
+.jr-eyebrow{
+  display:inline-block;
+  margin-bottom:11px;
+  color:#e7b17e!important;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.9px;
+}
+.jr-payments-hero h1{
+  margin:0 0 8px!important;
+  color:#fff!important;
+  font-size:clamp(29px,3.2vw,38px)!important;
+  font-weight:760;
+  letter-spacing:-1.1px;
+}
+.jr-payments-hero p{
+  max-width:560px;
+  margin:0;
+  color:rgba(255,255,255,.76)!important;
+  font-size:14px;
+  line-height:1.6;
+}
+.jr-payments-hero .badge{
+  flex:0 0 auto;
+  padding:10px 14px!important;
+  border:1px solid rgba(255,255,255,.2)!important;
+  border-radius:999px!important;
+  background:rgba(255,255,255,.1)!important;
+  color:#fff!important;
+  font-size:11px;
+  backdrop-filter:blur(8px);
+}
+.cards{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:14px!important;
+  margin:0 0 22px!important;
+}
+.jr-finance-card{
+  position:relative;
+  display:grid!important;
+  grid-template-columns:1fr auto;
+  align-content:center;
+  min-height:142px;
+  padding:22px 23px!important;
+  overflow:hidden;
+  border:1px solid var(--jr-border)!important;
+  border-radius:18px!important;
+  background:var(--jr-surface)!important;
+  box-shadow:0 5px 18px rgba(25,48,37,.045)!important;
+}
+.jr-finance-card:after{
+  position:absolute;
+  right:-28px;
+  bottom:-45px;
+  width:115px;
+  height:115px;
+  border-radius:50%;
+  background:var(--jr-surface-2);
+  content:"";
+  opacity:.8;
+}
+.jr-finance-card>*{position:relative;z-index:1}
+.jr-finance-card small{
+  grid-column:1;
+  color:var(--jr-muted)!important;
+  font-size:11px!important;
+  font-weight:750;
+  letter-spacing:.25px;
+  text-transform:uppercase;
+}
+.jr-finance-card strong{
+  grid-column:1;
+  margin-top:9px!important;
+  color:var(--jr-text)!important;
+  font-size:clamp(24px,2.4vw,31px)!important;
+  font-weight:780;
+  letter-spacing:-1px!important;
+  font-variant-numeric:tabular-nums;
+}
+.jr-finance-icon{
+  position:absolute!important;
+  top:18px;
+  right:18px;
+  display:grid;
+  width:38px;
+  height:38px;
+  place-items:center;
+  border:1px solid var(--jr-border);
+  border-radius:12px;
+  background:var(--jr-surface-2);
+  color:var(--jr-accent);
+  font-size:18px;
+  font-weight:800;
+}
+.jr-finance-foot{
+  grid-column:1;
+  margin-top:7px;
+  color:var(--jr-muted)!important;
+  font-size:10px;
+}
+.jr-received{border-top:3px solid #477d5c!important}
+.jr-owed{border-top:3px solid var(--jr-accent)!important}
+.jr-count{border-top:3px solid #a5b5a6!important}
+.grid{
+  display:grid!important;
+  grid-template-columns:minmax(310px,.82fr) minmax(0,1.18fr)!important;
+  align-items:start;
+  gap:18px!important;
+}
+.grid>.panel{
+  min-width:0;
+  padding:25px!important;
+  border:1px solid var(--jr-border)!important;
+  border-radius:19px!important;
+  background:var(--jr-surface)!important;
+  box-shadow:0 5px 18px rgba(25,48,37,.045)!important;
+}
+.panel h2{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  margin:0 0 20px!important;
+  padding-bottom:15px;
+  border-bottom:1px solid var(--jr-border);
+  color:var(--jr-text)!important;
+  font-size:17px!important;
+  font-weight:760;
+  letter-spacing:-.2px;
+}
+.panel h2:before{
+  display:inline-block;
+  width:4px;
+  height:20px;
+  border-radius:5px;
+  background:var(--jr-accent);
+  content:"";
+}
+.field{
+  margin:15px 0 7px!important;
+  color:var(--jr-text)!important;
+  font-size:12px!important;
+  font-weight:700!important;
+}
+.input{
+  min-height:45px!important;
+  padding:11px 13px!important;
+  border:1px solid var(--jr-border)!important;
+  border-radius:11px!important;
+  background:var(--jr-control)!important;
+  color:var(--jr-text)!important;
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+.input:focus{
+  border-color:var(--jr-accent)!important;
+  outline:none;
+  box-shadow:0 0 0 3px var(--jr-accent-soft)!important;
+}
+#studentLoadStatus{font-size:10px;line-height:1.5}
+.btn{
+  min-height:44px!important;
+  padding:12px 17px!important;
+  border:1px solid transparent!important;
+  border-radius:11px!important;
+  background:var(--jr-header-2)!important;
+  color:#fff!important;
+  font-size:12px!important;
+  font-weight:750!important;
+  transition:transform .15s ease,filter .15s ease;
+}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+#form>.btn{width:100%;margin-top:20px!important}
+.btn.alt{
+  border:1px solid var(--jr-border)!important;
+  background:var(--jr-surface-2)!important;
+  color:var(--jr-text)!important;
+}
+#list{min-height:120px}
+.row{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto auto auto!important;
+  align-items:center!important;
+  gap:9px!important;
+  padding:14px 0!important;
+  border-bottom:1px solid var(--jr-border)!important;
+  color:var(--jr-text)!important;
+}
+.row:last-child{border-bottom:0!important}
+.row>div:first-child{min-width:0}
+.row b{color:var(--jr-text)!important;font-size:13px;font-weight:750}
+.row small{color:var(--jr-muted)!important;font-size:10px!important;line-height:1.55}
+.row>div:nth-child(2){
+  color:var(--jr-text)!important;
+  font-size:13px;
+  font-weight:800;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.row button{
+  min-height:31px;
+  padding:7px 10px!important;
+  border:1px solid var(--jr-border)!important;
+  border-radius:9px!important;
+  font-size:10px!important;
+  font-weight:750!important;
+}
 .row button:first-of-type{background:var(--jr-surface-2)!important;color:var(--jr-text)!important}
 .row button:last-of-type{background:var(--jr-accent-soft)!important;color:var(--jr-text)!important}
-.notice{margin:18px 0!important;padding:12px 14px;border:1px solid var(--jr-border);border-radius:12px;background:var(--jr-surface-2);color:var(--jr-muted)!important;line-height:1.5}
-@media(max-width:800px){.jr-payments-hero{align-items:flex-start;flex-direction:column;padding:21px 19px;gap:14px}.grid{grid-template-columns:1fr!important}.cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.jr-finance-card{min-height:125px;padding:17px!important}.grid>.panel{padding:18px!important}}
-@media(max-width:480px){.cards{grid-template-columns:1fr!important}.jr-payments-hero p{font-size:13px}.row{grid-template-columns:minmax(0,1fr) auto!important}.row>div:nth-child(2){grid-column:2;grid-row:1}.row button{grid-row:2}.row button:first-of-type{grid-column:1}.row button:last-of-type{grid-column:2}}
+.notice{
+  margin:20px 0 0!important;
+  padding:12px 15px;
+  border:1px solid var(--jr-border);
+  border-radius:12px;
+  background:var(--jr-surface-2);
+  color:var(--jr-muted)!important;
+  font-size:11px;
+  line-height:1.55;
+}
+@media(max-width:850px){
+  .main{padding:22px 17px 34px}
+  .grid{grid-template-columns:1fr!important}
+  .jr-payments-hero{min-height:155px;padding:25px}
+}
+@media(max-width:600px){
+  .main{padding:17px 13px 28px}
+  .jr-payments-hero{align-items:flex-start;flex-direction:column;gap:14px;margin-bottom:15px;padding:22px 19px;border-radius:18px}
+  .jr-payments-hero:after{right:-70px}
+  .jr-payments-hero h1{font-size:29px!important}
+  .jr-payments-hero p{font-size:12px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;margin-bottom:15px!important}
+  .jr-finance-card{min-height:116px;padding:15px!important;border-radius:14px!important}
+  .jr-finance-card:last-child{grid-column:1/-1;min-height:88px}
+  .jr-finance-card:last-child strong{font-size:23px!important}
+  .jr-finance-icon{top:12px;right:12px;width:30px;height:30px;font-size:15px}
+  .jr-finance-card small{max-width:calc(100% - 25px);font-size:9px!important}
+  .jr-finance-card strong{font-size:22px!important}
+  .grid>.panel{padding:18px 15px!important;border-radius:16px!important}
+  .panel h2{margin-bottom:15px!important;font-size:16px!important}
+  .row{grid-template-columns:minmax(0,1fr) auto!important;gap:8px!important}
+  .row>div:nth-child(2){grid-column:2;grid-row:1;font-size:12px}
+  .row button{grid-row:2}
+  .row button:first-of-type{grid-column:1}
+  .row button:last-of-type{grid-column:2}
+}
+@media(max-width:360px){
+  .cards{gap:7px!important}
+  .jr-finance-card{padding:12px!important}
+  .jr-finance-card strong{font-size:19px!important}
+  .row button{padding:7px 8px!important}
+}
