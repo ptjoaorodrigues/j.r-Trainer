@@ -30,7 +30,7 @@ async function init(){
   trainerId=verified.data.user.id;
   // Usar o repositório partilhado (inclui recuperação e validação da sessão)
   students=await window.JRV8Data.studentsRepository.list();
-  const valid=students.filter(s=>s.id&&(s.name||s.full_name)&&s.status!=="Inativo"&&s.active!==false);
+  const valid=students.filter(s=>s.id&&(s.name||s.full_name)&&s.status!=="Inativo"&&s.active!==false).sort((a,b)=>String(a.name||a.full_name||"").localeCompare(String(b.name||b.full_name||""),"pt-PT",{sensitivity:"base"}));
   const sel=document.getElementById("student"),filter=document.getElementById("filter");
   sel.innerHTML='<option value="">Seleciona um aluno…</option>';filter.innerHTML='<option value="">Todos os alunos</option>';
   valid.forEach(s=>{const o=document.createElement("option");o.value=s.id;o.textContent=s.name||s.full_name;sel.append(o);const f=document.createElement("option");f.value=s.id;f.textContent=s.name||s.full_name;filter.append(f)});
@@ -49,7 +49,7 @@ async function loadRows(){
  document.querySelector(".badge").textContent="Supabase · sessões reais";render();
 }
 function render(){
- const filter=document.getElementById("filter").value,chosen=rows.filter(x=>!filter||x.student_id===filter);
+ const filter=document.getElementById("filter").value,chosen=rows.filter(x=>!filter||x.student_id===filter).slice().sort((a,b)=>String(a.student||"").localeCompare(String(b.student||""),"pt-PT",{sensitivity:"base"})||String(b.date||"").localeCompare(String(a.date||""))||String(b.time||"").localeCompare(String(a.time||"")));
  const done=chosen.filter(x=>x.status==="Realizada").length,miss=chosen.filter(x=>x.status==="Falta").length,planned=chosen.filter(x=>x.status==="Agendada").length,cancel=chosen.filter(x=>x.status==="Cancelada").length;
  document.getElementById("summary").innerHTML='<span class="stat">Realizadas: <b>'+done+'</b></span><span class="stat">Faltas: <b>'+miss+'</b></span><span class="stat">Agendadas: <b>'+planned+'</b></span><span class="stat">Canceladas: <b>'+cancel+'</b></span><p class="empty">Resumo calculado a partir das sessões guardadas no Supabase.</p>';
  const hist=document.getElementById("history");hist.innerHTML="";
