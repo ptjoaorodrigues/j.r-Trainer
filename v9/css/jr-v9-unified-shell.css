@@ -26,3 +26,19 @@ button,.btn{font-family:inherit}
 }
 @media(prefers-reduced-motion:reduce){.jrnav a,.nav a,button,.btn{transition:none!important}}
 html[data-theme="dark"] body>header.top,html[data-theme="dark"] body>header.hero{background:linear-gradient(110deg,var(--jr-header),var(--jr-header-2))!important}
+
+
+/* V9 unified navigation — identical labels, icon sizing and active state on every module. */
+.jrnav .jrnav-icon{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:17px!important;min-width:17px!important;height:17px!important;font-size:15px!important;line-height:1!important;font-weight:600!important}
+.jrnav a>span:last-child{display:inline-block!important}
+.jrnav a{min-width:max-content!important}
+@media(max-width:700px){
+ .jrnav .jrnav-icon{width:16px!important;min-width:16px!important;height:16px!important;font-size:14px!important}
+}
+
+/* Shared top shell sizing. Module content remains module-specific. */
+body>header.top,body>header.hero{
+ box-sizing:border-box!important;width:100%!important;max-width:none!important;
+}
+body>header.top{min-height:70px!important}
+@media(max-width:700px){body>header.top{min-height:62px!important}}
