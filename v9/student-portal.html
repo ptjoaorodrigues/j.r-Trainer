@@ -119,6 +119,14 @@ body:has(#studentModuleNav) .student-exercise-prescription b{display:block;margi
 body:has(#studentModuleNav) .exercise-name-btn{display:flex;align-items:center;justify-content:space-between;gap:10px}
 body:has(#studentModuleNav) .exercise-name-btn span{flex:0 0 auto;float:none;color:#164633;font-size:19px}
 @media(max-width:520px){body:has(#studentModuleNav) .student-plan-head{gap:8px}body:has(#studentModuleNav) .student-plan-count{font-size:10px;padding:6px 8px}body:has(#studentModuleNav) .student-exercise-prescription{gap:6px}body:has(#studentModuleNav) .student-exercise-prescription span{padding:8px;font-size:11px}}
+
+/* FIX definitivo — navegação do aluno: nomes completos sem corte */
+@media(max-width:900px){
+ body:has(#studentModuleNav) #studentModuleNav{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;align-items:stretch!important;overflow-x:auto!important;overflow-y:hidden!important;width:100%!important;max-width:100%!important;gap:8px!important;padding:8px 4px 12px!important;scroll-snap-type:x proximity!important;-webkit-overflow-scrolling:touch!important}
+ body:has(#studentModuleNav) #studentModuleNav>.module-card{display:flex!important;flex:0 0 132px!important;width:132px!important;min-width:132px!important;max-width:132px!important;min-height:88px!important;height:auto!important;white-space:normal!important;overflow:visible!important;align-items:center!important;justify-content:center!important;text-align:center!important;padding:10px 8px!important}
+ body:has(#studentModuleNav) #studentModuleNav>.module-card>div{display:block!important;flex:1 1 auto!important;width:100%!important;min-width:0!important;max-width:100%!important;white-space:normal!important}
+ body:has(#studentModuleNav) #studentModuleNav>.module-card b{display:block!important;width:100%!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;word-break:normal!important;overflow-wrap:break-word!important;hyphens:none!important;text-align:center!important;font-size:12px!important;line-height:1.25!important}
+}
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/supabase-config.js"></script><script src="js/supabase-client.js"></script><link rel="stylesheet" href="css/jr-premium-theme.css">
 </head><body>
 <header class="top"><div><div class="brand">j<span>•</span>r Trainer</div><small>Área do Aluno</small></div><button id="logoutBtn" class="btn light hide" onclick="logout()">Terminar sessão</button></header>
