@@ -9,7 +9,47 @@ window.addEventListener("DOMContentLoaded",function(){setTimeout(function(){cons
 <link rel="stylesheet" href="css/jr-premium-theme.css">
 <link rel="stylesheet" href="css/jr-premium-system.css?v=1">
 <link rel="stylesheet" href="css/jr-v9-premium-tokens.css?v=1">
-<link rel="stylesheet" href="css/jr-bookings-premium.css?v=6">
+<link rel="stylesheet" href="css/jr-bookings-premium.css?v=7">
+
+<style id="jr-bookings-mobile-final-override">
+html,body{width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;overflow-x:hidden!important}
+@media(max-width:700px){
+ html body>header.top{
+  box-sizing:border-box!important;display:grid!important;
+  grid-template-columns:minmax(0,1fr) 46px!important;
+  grid-template-areas:"identity identity" "actions theme"!important;
+  align-items:center!important;justify-content:stretch!important;
+  gap:10px 12px!important;width:100%!important;max-width:none!important;
+  min-height:0!important;height:auto!important;margin:0!important;padding:14px 16px!important;
+ }
+ html body>header.top>div:first-child{grid-area:identity!important;display:block!important;width:100%!important;min-width:0!important}
+ html body>header.top .brand{display:block!important;font-size:21px!important;line-height:1.2!important}
+ html body>header.top>div:first-child>small{display:block!important;margin-top:4px!important;font-size:13px!important;line-height:1.35!important;white-space:normal!important;letter-spacing:0!important;text-transform:none!important}
+ html body>header.top>.top-actions{grid-area:actions!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;width:auto!important;min-width:0!important;margin:0!important}
+ html body>header.top>.top-actions>a,html body>header.top>.top-actions>button{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:auto!important;min-height:40px!important;margin:0!important;padding:9px 12px!important;color:#fff!important;text-decoration:none!important;font-size:13px!important;line-height:1.2!important;white-space:nowrap!important}
+ html body>header.top>.theme-toggle{grid-area:theme!important;display:inline-flex!important;justify-self:end!important;align-self:center!important;width:44px!important;height:42px!important;min-width:44px!important;min-height:42px!important;margin:0!important;padding:8px!important}
+ html body>nav.nav{
+  box-sizing:border-box!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+  align-items:center!important;justify-content:flex-start!important;gap:6px!important;
+  width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;
+  margin:0!important;padding:9px 10px!important;overflow-x:auto!important;overflow-y:hidden!important;
+  white-space:nowrap!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important;
+ }
+ html body>nav.nav::-webkit-scrollbar{display:none!important}
+ html body>nav.nav>a,html body>nav.nav>a:link,html body>nav.nav>a:visited{
+  box-sizing:border-box!important;display:inline-flex!important;flex:0 0 auto!important;float:none!important;
+  align-items:center!important;justify-content:center!important;width:auto!important;min-width:0!important;
+  height:auto!important;min-height:36px!important;margin:0!important;padding:9px 12px!important;
+  border:1px solid rgba(255,255,255,.16)!important;border-radius:22px!important;
+  background:transparent!important;color:#e7efe8!important;text-decoration:none!important;
+  font-size:11px!important;font-weight:700!important;line-height:1.2!important;white-space:nowrap!important;
+ }
+ html body>nav.nav>a.active,html body>nav.nav>a.active:link,html body>nav.nav>a.active:visited{background:#e5bd8b!important;border-color:#e5bd8b!important;color:#173627!important}
+ html body>main.main{box-sizing:border-box!important;width:100%!important;max-width:100%!important;margin:0!important;padding:14px 11px 26px!important}
+ html body>main.main>.booking-hero,html body>main.main>.booking-main-panel,html body>main.main>#messageComposer{min-width:0!important;width:100%!important;max-width:100%!important}
+}
+</style>
+
 </head><body><header class="top"><div><div class="brand">j<span>•</span>r Trainer <small>V9</small></div><small>Marcações · comunicação e organização semanal</small></div><div class="top-actions" style="display:flex;gap:8px;align-items:center"><a href="index.html">← Dashboard</a><button id="bookingLogout" type="button" aria-label="Terminar sessão" title="Terminar sessão" style="background:#ffffff1a;border:1px solid #ffffff40;color:#fff;border-radius:10px;padding:9px 12px;cursor:pointer;font-size:18px">⏻ Sair</button></div></header>
 <nav class="nav"><a href="index.html">Dashboard</a><a href="students.html">Alunos</a><a href="agenda.html">Agenda</a><a href="payments.html">Pagamentos</a><a class="active" href="bookings.html">Marcações</a><a href="sessions-tracking.html">Sessões</a><a href="assessment.html">Avaliações</a></nav>
 <main class="main"><section class="booking-hero"><div class="hero-copy"><span class="hero-kicker">COMUNICAÇÃO · J.R TRAINER</span><h1>Marcações <span>& mensagens</span></h1><p>Organiza a semana dos teus alunos e prepara mensagens personalizadas para enviar com um toque.</p><div class="hero-pills"><span>◷ Agenda semanal</span><span>↗ WhatsApp</span><span>✦ PT Duo</span></div></div><div class="hero-art" aria-hidden="true"><div class="hero-orbit"></div><div class="hero-chat">✉<small>Semana organizada</small><b>Treinos confirmados</b><i>j•r Trainer</i></div></div></section><section class="panel booking-main-panel"><div class="section-heading"><div><span class="section-kicker">PLANEAMENTO</span><h2>Mensagens semanais</h2><p class="muted">Escolhe a semana e os alunos. A plataforma prepara automaticamente uma mensagem personalizada com o primeiro nome e os horários da agenda. Depois revês e envias pelo WhatsApp.</p></div><div class="heading-mark">✦</div></div>
