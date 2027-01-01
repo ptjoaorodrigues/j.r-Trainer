@@ -354,3 +354,36 @@ body:has(#studentModuleNav) #workoutHistory>.plan,body:has(#studentModuleNav) #w
 body:has(#studentModuleNav) #workoutHistory .empty{padding:18px!important;text-align:center!important}
 @media(min-width:760px){body:has(#studentModuleNav) #sessions{grid-template-columns:repeat(2,minmax(0,1fr))!important}body:has(#studentModuleNav) #perfil-aluno,body:has(#studentModuleNav) #evolucao-aluno,body:has(#studentModuleNav) #historico-aluno{max-width:900px!important;margin-left:auto!important;margin-right:auto!important}}
 @media(max-width:390px){body:has(#studentModuleNav) #evolucao-aluno .set-grid{gap:7px!important}body:has(#studentModuleNav) #evolucao-aluno .set-grid label{padding:9px!important}body:has(#studentModuleNav) #sessions>.plan{padding:15px 13px 15px 17px!important}}
+
+
+/* V9 — acabamento final: acessibilidade e espaço seguro no mobile */
+body:has(#studentModuleNav) :focus-visible{
+ outline:3px solid #c56a32!important;
+ outline-offset:3px!important;
+}
+body:has(#studentModuleNav) button:focus-visible,
+body:has(#studentModuleNav) a:focus-visible,
+body:has(#studentModuleNav) input:focus-visible,
+body:has(#studentModuleNav) select:focus-visible,
+body:has(#studentModuleNav) textarea:focus-visible{
+ position:relative;
+ z-index:2;
+}
+@media(max-width:650px){
+ body:has(#studentModuleNav) main.wrap{
+  padding-bottom:calc(118px + env(safe-area-inset-bottom))!important;
+ }
+ body:has(#studentModuleNav) #studentModuleNav{
+  padding-bottom:max(8px,env(safe-area-inset-bottom))!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ body:has(#studentModuleNav) *,
+ body:has(#studentModuleNav) *::before,
+ body:has(#studentModuleNav) *::after{
+  scroll-behavior:auto!important;
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  transition-duration:.01ms!important;
+ }
+}
