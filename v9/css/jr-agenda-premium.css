@@ -1,58 +1,52 @@
-/* J.R TRAINER V9 PREMIUM — Agenda visual system */
-.jr-agenda-hero{
- display:flex;align-items:center;justify-content:space-between;gap:22px;
- margin:0 0 22px;padding:26px 28px;border-radius:22px;
- background:linear-gradient(115deg,var(--jr-surface-2),var(--jr-surface));
- border:1px solid var(--jr-border);box-shadow:var(--jr-shadow)
-}
-.jr-agenda-copy{max-width:680px}
-.jr-eyebrow{display:inline-block;font-size:10px;font-weight:850;letter-spacing:1.7px;color:var(--jr-muted);margin-bottom:9px}
-.jr-agenda-hero h1{margin:0 0 8px!important;font-size:clamp(27px,3vw,36px)!important;line-height:1.12;color:var(--jr-text)!important;letter-spacing:-.7px}
-.jr-agenda-hero p{margin:0;color:var(--jr-muted);font-size:13px;max-width:560px;line-height:1.6}
-.jr-agenda-status{display:flex;align-items:center;gap:9px;white-space:nowrap;background:var(--jr-surface);border:1px solid var(--jr-border);border-radius:30px;padding:10px 14px;color:var(--jr-text);font-size:11px;font-weight:750}
-.jr-status-dot{width:8px;height:8px;border-radius:50%;background:var(--jr-accent);box-shadow:0 0 0 4px var(--jr-accent-soft)}
-.grid{grid-template-columns:minmax(285px,.86fr) minmax(0,1.14fr)!important;gap:18px!important;align-items:start}
-.grid>.panel{padding:22px!important;border-radius:19px!important;background:var(--jr-surface)!important;border-color:var(--jr-border)!important;box-shadow:var(--jr-shadow)!important}
-.grid>.panel h2{display:flex;align-items:center;gap:10px;margin-bottom:18px!important;font-size:18px!important;color:var(--jr-text)!important;letter-spacing:-.2px}
-.grid>.panel h2:before{content:"";width:4px;height:19px;border-radius:5px;background:var(--jr-accent);display:inline-block}
-.field{margin:15px 0 7px!important;color:var(--jr-text)!important;font-size:12px!important;font-weight:700!important}
-.input{min-height:44px!important;border-radius:11px!important;background:var(--jr-control)!important;color:var(--jr-text)!important;border-color:var(--jr-border)!important}
-#studentStatus{color:var(--jr-muted)!important;line-height:1.45}
-.actions{gap:9px!important;margin-top:18px!important}
-.actions .btn{min-height:43px!important;border-radius:11px!important;background:var(--jr-header-2)!important;color:#fff!important}
+/* J.R TRAINER V9 — Agenda Premium refresh */
+:root{--agenda-radius:20px}
+.top{min-height:78px!important;padding:17px clamp(18px,4vw,48px)!important;display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(112deg,var(--jr-header),var(--jr-header-2))!important}
+.top .brand{font-size:25px!important;letter-spacing:-1.3px!important}
+.top .brand small{font-size:10px!important;letter-spacing:2px!important;margin-left:4px}
+.top>div>small{display:block;margin-top:3px;font-size:13px!important;color:#c5d6c9!important}
+.agenda-dashboard-link{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 16px!important;border:1px solid #ffffff2b!important;border-radius:24px!important;background:#ffffff0b!important;color:#fff!important;font-size:12px!important;font-weight:750;text-decoration:none}
+.jrnav{display:flex;align-items:center;gap:7px;padding:10px 18px!important;background:#102f24!important;border:0!important;border-bottom:1px solid #ffffff12!important;overflow-x:auto;scrollbar-width:none}
+.jrnav::-webkit-scrollbar{display:none}
+.jrnav a{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;min-height:42px;padding:9px 14px!important;border:1px solid #ffffff18!important;border-radius:14px!important;background:#ffffff08!important;color:#cbd9ce!important;font-size:11px!important;font-weight:750!important;text-decoration:none;white-space:nowrap}
+.jrnav a>span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:8px;background:#ffffff16;color:#e5d1a5;font-size:14px}
+.jrnav a.active{background:#e8dfcb!important;border-color:#e8dfcb!important;color:#173b2b!important;box-shadow:0 4px 12px #0002}
+.jrnav a.active>span{background:#d5c29b;color:#173b2b}
+.jrnav a:hover{background:#ffffff16!important;color:#fff!important}.jrnav a.active:hover{background:#e8dfcb!important;color:#173b2b!important}
+.main{max-width:1280px!important;padding:30px clamp(18px,3vw,38px) 48px!important}
+.jr-agenda-hero{position:relative;overflow:hidden;min-height:190px;align-items:center;margin:0 0 24px!important;padding:30px 34px!important;border:0!important;border-radius:23px!important;background:linear-gradient(115deg,#102f23 0%,#1c4735 68%,#315b44 100%)!important;box-shadow:0 18px 42px #173b2b18!important;color:#fff}
+.jr-agenda-hero:after{content:"";position:absolute;width:330px;height:330px;right:-100px;top:-180px;border:1px solid #d7bd8c35;border-radius:50%;box-shadow:0 0 0 36px #ffffff08,0 0 0 72px #ffffff05;pointer-events:none}
+.jr-agenda-copy{position:relative;z-index:1;max-width:720px}
+.jr-eyebrow{font-size:10px!important;letter-spacing:2px!important;color:#a8c0ad!important}
+.jr-agenda-hero h1{margin:13px 0 10px!important;font-size:clamp(30px,3.5vw,42px)!important;letter-spacing:-1.7px!important;color:#fff!important}
+.jr-agenda-hero p{font-size:14px!important;line-height:1.55;color:#d0dfd2!important}
+.jr-agenda-status{position:relative;z-index:1;background:#ffffff12!important;border:1px solid #ffffff30!important;color:#f1f5ef!important;border-radius:28px!important;padding:11px 15px!important}
+.jr-status-dot{background:#d7bd8c!important;box-shadow:0 0 0 4px #d7bd8c25!important}
+.grid{grid-template-columns:minmax(290px,.9fr) minmax(0,1.1fr)!important;gap:18px!important;align-items:start}
+.grid>.panel{padding:24px!important;border-radius:var(--agenda-radius)!important;background:var(--jr-surface)!important;border:1px solid var(--jr-border)!important;box-shadow:0 8px 26px #173b2b0b!important}
+.grid>.panel h2{display:flex;align-items:center;gap:10px;margin:0 0 20px!important;font-size:20px!important;letter-spacing:-.6px!important;color:var(--jr-text)!important}
+.grid>.panel h2:before{content:"";width:4px;height:21px;border-radius:5px;background:var(--jr-accent);display:inline-block}
+.field{margin:16px 0 7px!important;color:var(--jr-text)!important;font-size:12px!important;font-weight:750!important}
+.input{min-height:47px!important;padding:12px 14px!important;border-radius:12px!important;background:var(--jr-control)!important;color:var(--jr-text)!important;border:1px solid var(--jr-border)!important;font-size:14px!important}
+.input:focus{outline:0!important;border-color:#7b9b80!important;box-shadow:0 0 0 3px #8eaa8c25!important}
+#studentStatus{font-size:11px!important;line-height:1.5;color:var(--jr-muted)!important}
+.actions{display:flex;gap:9px!important;margin-top:20px!important}
+.actions .btn{min-height:44px!important;padding:11px 17px!important;border-radius:12px!important;background:var(--jr-header-2)!important;color:#fff!important}
 .actions .btn.secondary{background:var(--jr-surface-2)!important;color:var(--jr-text)!important;border:1px solid var(--jr-border)!important}
-.days{gap:7px!important;padding:2px 1px 7px;margin-bottom:12px!important;scrollbar-width:thin}
-.days button{min-width:47px!important;border-radius:11px!important;padding:11px 8px!important;font-size:11px!important;font-weight:750!important;background:var(--jr-surface-2)!important;color:var(--jr-text)!important;border:1px solid var(--jr-border)!important}
-.days button.active{background:var(--jr-header-2)!important;color:#fff!important;border-color:var(--jr-header-2)!important;box-shadow:0 4px 10px rgba(0,0,0,.09)}
-.session{border-bottom:1px solid var(--jr-border)!important;padding:14px 0!important}
-.session-info{gap:12px!important}
-.time{min-width:56px;text-align:center;border-radius:10px!important;background:var(--jr-surface-2)!important;color:var(--jr-text)!important;font-size:12px!important}
-.session b{font-size:13px!important;font-weight:800!important;color:var(--jr-text)!important}
-.session small{font-size:11px!important;color:var(--jr-muted)!important;line-height:1.45}
-.session-actions{gap:8px!important;margin-top:11px!important}
-.session-actions button{font-size:11px!important;min-height:37px!important;padding:8px 12px!important;border-radius:10px!important}
+.days{gap:7px!important;padding:2px 1px 9px!important;margin:0 0 14px!important;scrollbar-width:none}
+.days button{min-width:49px!important;min-height:48px!important;padding:10px 8px!important;border:1px solid var(--jr-border)!important;border-radius:13px!important;background:var(--jr-surface-2)!important;color:var(--jr-text)!important;font-size:11px!important;font-weight:800!important}
+.days button.active{background:var(--jr-header-2)!important;border-color:var(--jr-header-2)!important;color:#fff!important;box-shadow:0 5px 13px #173b2b20}
+.session{display:block!important;padding:15px 0!important;border-bottom:1px solid var(--jr-border)!important}
+.session-info{display:flex;align-items:center;gap:12px!important;min-width:0}
+.time{display:grid;place-items:center;min-width:62px;min-height:43px;border-radius:12px!important;background:var(--jr-surface-2)!important;color:var(--jr-text)!important;font-size:13px!important;font-weight:850!important}
+.session-info b{font-size:14px!important;font-weight:800!important;color:var(--jr-text)!important}
+.session-info small{font-size:11px!important;line-height:1.5;color:var(--jr-muted)!important}
+.session-actions{display:flex;gap:8px!important;margin-top:11px!important}
+.session-actions button{min-height:38px!important;padding:8px 13px!important;border-radius:11px!important;font-size:11px!important;font-weight:750!important}
 .session-actions .edit-session{background:var(--jr-surface-2)!important;color:var(--jr-text)!important;border:1px solid var(--jr-border)!important}
 .session-actions .delete-session{background:var(--jr-accent-soft)!important;color:var(--jr-text)!important;border:1px solid transparent!important}
-.empty{padding:23px 12px!important;text-align:center!important;background:var(--jr-surface-2)!important;border:1px dashed var(--jr-border)!important;border-radius:13px;color:var(--jr-muted)!important}
-.notice{background:var(--jr-surface-2)!important;border:1px solid var(--jr-border);border-radius:12px;padding:12px 15px;color:var(--jr-muted)!important;line-height:1.5}
-.jrnav{background:var(--jr-surface-2)!important;border-color:var(--jr-border)!important}
-.jrnav a{background:var(--jr-surface)!important;color:var(--jr-text)!important;border-color:var(--jr-border)!important}
-.jrnav a.active{background:var(--jr-header-2)!important;color:#fff!important;border-color:var(--jr-header-2)!important}
-@media(max-width:800px){
- .jr-agenda-hero{align-items:flex-start;flex-direction:column;padding:21px 20px;gap:14px}
- .grid{grid-template-columns:1fr!important}
- .grid>.panel{padding:18px!important}
- .jr-agenda-hero p{font-size:13px}
-}
-@media(max-width:520px){
- .main{padding:16px 12px}
- .jr-agenda-hero{margin-bottom:16px;padding:19px 17px;border-radius:17px}
- .jr-agenda-hero h1{font-size:27px!important}
- .grid{gap:13px!important}
- .grid>.panel{padding:16px!important;border-radius:16px!important}
- .jr-agenda-status{font-size:10px;padding:9px 12px}
- .days button{min-width:43px!important;padding:10px 6px!important}
- .session-actions{gap:7px!important}
- .session-actions button{flex:1}
-}
+.empty{padding:26px 14px!important;text-align:center!important;background:var(--jr-surface-2)!important;border:1px dashed var(--jr-border)!important;border-radius:14px!important;color:var(--jr-muted)!important}
+.notice{margin:20px 0!important;padding:13px 16px!important;border:1px solid var(--jr-border)!important;border-radius:13px!important;background:var(--jr-surface-2)!important;color:var(--jr-muted)!important;font-size:11px!important;line-height:1.55}
+@media(min-width:900px){.jrnav{justify-content:center}}
+@media(max-width:800px){.main{padding:22px 14px 36px!important}.jr-agenda-hero{align-items:flex-start;flex-direction:column;gap:16px;padding:26px 24px!important}.grid{grid-template-columns:1fr!important;gap:14px!important}.grid>.panel{padding:20px!important}}
+@media(max-width:520px){.top{min-height:70px!important;padding:14px 15px!important}.top .brand{font-size:22px!important}.top>div>small{font-size:11px!important}.agenda-dashboard-link{min-height:38px;padding:8px 11px!important;font-size:10px!important}.jrnav{justify-content:flex-start;padding:9px 10px!important;gap:6px!important}.jrnav a{min-height:39px;padding:8px 11px!important;font-size:10px!important}.jrnav a>span{width:20px;height:20px;font-size:13px}.main{padding:18px 13px 30px!important}.jr-agenda-hero{min-height:0;margin-bottom:16px!important;padding:22px 19px!important;border-radius:19px!important}.jr-agenda-hero h1{font-size:30px!important}.jr-agenda-hero p{font-size:12px!important}.jr-agenda-status{font-size:10px!important}.grid>.panel{padding:17px!important;border-radius:17px!important}.grid>.panel h2{font-size:18px!important;margin-bottom:16px!important}.input{min-height:46px!important;font-size:14px!important}.days{gap:6px!important}.days button{min-width:43px!important;min-height:44px!important;padding:9px 6px!important;font-size:10px!important}.session-actions button{flex:1;min-width:0}.notice{font-size:10px!important}}
 @media(prefers-reduced-motion:reduce){.jr-agenda-hero,.session,.days button{transition:none!important}}
