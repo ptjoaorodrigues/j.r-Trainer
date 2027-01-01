@@ -42,3 +42,26 @@ body>header.top,body>header.hero{
 }
 body>header.top{min-height:70px!important}
 @media(max-width:700px){body>header.top{min-height:62px!important}}
+
+
+/* Mobile Safari: keep each navigation item self-contained and prevent inherited span positioning. */
+.jrnav{flex-wrap:nowrap!important;white-space:nowrap!important;isolation:isolate}
+.jrnav a{
+ position:relative!important;display:inline-flex!important;flex-direction:row!important;
+ flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 auto!important;gap:7px!important;white-space:nowrap!important;
+ width:max-content!important;min-width:max-content!important;max-width:none!important;
+ overflow:visible!important;
+}
+.jrnav a>span,.jrnav a>span:first-child,.jrnav a>span:last-child{
+ position:static!important;inset:auto!important;float:none!important;
+ transform:none!important;flex:0 0 auto!important;white-space:nowrap!important;
+ line-height:1.2!important;letter-spacing:normal!important;
+}
+.jrnav a>span:last-child{display:inline-flex!important;align-items:center!important}
+.jrnav .jrnav-icon{position:static!important;flex:0 0 17px!important}
+@media(max-width:700px){
+ .jrnav{overflow-x:auto!important;overscroll-behavior-x:contain!important;touch-action:pan-x!important}
+ .jrnav a{padding:8px 11px!important;gap:7px!important;font-size:11px!important}
+ .jrnav a>span:last-child{font-size:11px!important}
+}
