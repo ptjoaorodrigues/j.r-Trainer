@@ -387,3 +387,18 @@ body:has(#studentModuleNav) textarea:focus-visible{
   transition-duration:.01ms!important;
  }
 }
+
+
+/* V9 — ajuste tipográfico final: legibilidade em ecrãs compactos */
+@media(max-width:390px){
+ body:has(#studentModuleNav) #studentModuleNav>.module-card b{
+  font-size:9px!important;
+  line-height:1.2!important;
+ }
+ body:has(#studentModuleNav) .student-exercise-card .body>small{
+  font-size:10px!important;
+ }
+ body:has(#studentModuleNav) .student-exercise-card .demo-open{
+  font-size:11px!important;
+ }
+}
