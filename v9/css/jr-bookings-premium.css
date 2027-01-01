@@ -60,3 +60,25 @@
 @media(max-width:900px){.main{grid-template-columns:1fr;grid-template-areas:"hero" "selection" "composer";max-width:760px;padding:20px 16px 34px}#messageComposer{position:static}.booking-hero{min-height:150px;padding:24px}.hero-art{width:140px}.hero-orbit{width:120px;height:120px}.hero-chat{width:125px;padding:13px}}
 @media(max-width:560px){.main{padding:14px 11px 26px;gap:12px}.booking-hero{min-height:0;padding:21px 18px;border-radius:17px}.hero-art{display:none}.booking-hero h1{font-size:28px}.booking-hero p{font-size:12px}.hero-pills{gap:6px;margin-top:13px}.hero-pills span{padding:6px 8px;font-size:9px}.booking-main-panel,#messageComposer{padding:17px!important;border-radius:16px!important}.section-heading h2,#messageComposer h2{font-size:17px}.section-heading p{font-size:11px}.booking-main-panel>.row{gap:7px}.booking-main-panel>.row .btn{flex:1}.booking-main-panel>.row .btn:last-child{flex-basis:100%}.booking-main-panel .students{max-height:360px}.booking-main-panel .student{padding:11px 9px}.booking-main-panel .student label{font-size:11px}#messageComposer .message-actions{grid-template-columns:1fr 1fr}#messageComposer .preview{min-height:230px}}
 @media(max-width:360px){.booking-main-panel,#messageComposer{padding:14px!important}.booking-main-panel>.row .btn{font-size:10px;padding:9px 8px}}
+
+
+/* Cascade fix: Marcações owns its final visual layer; legacy page-level styles removed. */
+body:has(.booking-hero) .main{
+  display:grid!important;grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr)!important;
+  grid-template-areas:"hero hero" "selection composer"!important;
+  width:min(1240px,100%)!important;max-width:1240px!important;margin:0 auto!important;
+  padding:28px 22px 42px!important;gap:18px!important;align-items:start!important;
+}
+body:has(.booking-hero) .booking-hero{grid-area:hero!important}
+body:has(.booking-hero) .booking-main-panel{grid-area:selection!important;display:block!important;min-width:0!important}
+body:has(.booking-hero) #messageComposer{grid-area:composer!important;display:block!important;min-width:0!important}
+body:has(.booking-hero) .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:13px 0}
+body:has(.booking-hero) .field{display:block;margin:15px 0 7px;color:var(--jr-text);font-size:11px;font-weight:750}
+body:has(.booking-hero) .muted{color:var(--jr-muted);font-size:12px;line-height:1.55}
+body:has(.booking-hero) .hidden{display:none!important}
+body:has(.booking-hero) .input{width:100%;min-height:43px;padding:11px 12px;border:1px solid var(--jr-border);border-radius:11px;background:var(--jr-control);color:var(--jr-text)}
+body:has(.booking-hero) .btn{min-height:39px;padding:10px 13px;border:1px solid transparent;border-radius:10px;background:var(--jr-header-2);color:#fff;font-size:11px;font-weight:750;cursor:pointer}
+body:has(.booking-hero) .btn.alt{border-color:var(--jr-border);background:var(--jr-surface-2);color:var(--jr-text)}
+body:has(.booking-hero) .notice{padding:12px;border:1px solid var(--jr-border);border-radius:11px;background:var(--jr-surface-2);color:var(--jr-text);font-size:11px;line-height:1.55}
+@media(max-width:900px){body:has(.booking-hero) .main{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"hero" "selection" "composer"!important;max-width:760px!important;padding:20px 16px 34px!important}body:has(.booking-hero) #messageComposer{position:static!important}}
+@media(max-width:560px){body:has(.booking-hero) .main{padding:14px 11px 26px!important;gap:12px!important}body:has(.booking-hero) .booking-main-panel,body:has(.booking-hero) #messageComposer{padding:17px!important;border-radius:16px!important}}
