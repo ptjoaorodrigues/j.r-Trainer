@@ -83,7 +83,7 @@ jobs:
                   if tag == "script":
                       self.active=True; self.external=any(k=="src" for k,_ in attrs); self.parts=[]
                       src=next((v.split("?")[0] for k,v in attrs if k=="src"),None)
-                      if src: self.scripts.append(("external",src))
+                      if src and not src.startswith(("http://","https://","//")): self.scripts.append(("external",src))
               def handle_data(self,data):
                   if self.active and not self.external: self.parts.append(data)
               def handle_endtag(self,tag):
