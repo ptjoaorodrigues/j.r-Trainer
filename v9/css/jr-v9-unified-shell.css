@@ -65,3 +65,20 @@ body>header.top{min-height:70px!important}
  .jrnav a{padding:8px 11px!important;gap:7px!important;font-size:11px!important}
  .jrnav a>span:last-child{font-size:11px!important}
 }
+
+
+/* Final nav span reset: foundation styles previously treated BOTH icon and label spans as icons. */
+#app>.jrnav a>span{display:inline-flex!important;position:static!important;float:none!important;transform:none!important;flex:0 0 auto!important;white-space:nowrap!important;line-height:1.2!important;letter-spacing:normal!important}
+#app>.jrnav a>span.jrnav-icon{
+ width:22px!important;min-width:22px!important;height:22px!important;
+ align-items:center!important;justify-content:center!important;
+ border-radius:7px!important;background:rgba(255,255,255,.11)!important;
+ color:#e6d4ad!important;font-size:14px!important;
+}
+#app>.jrnav a>span:last-child{
+ width:auto!important;min-width:0!important;height:auto!important;
+ padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;color:inherit!important;
+ font-size:inherit!important;font-weight:inherit!important;
+}
+#app>.jrnav a.active>span:last-child{background:transparent!important;color:inherit!important}
