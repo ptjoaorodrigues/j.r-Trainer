@@ -128,6 +128,7 @@ body:has(#studentModuleNav) .exercise-name-btn span{flex:0 0 auto;float:none;col
  body:has(#studentModuleNav) #studentModuleNav>.module-card b{display:block!important;width:100%!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;word-break:normal!important;overflow-wrap:break-word!important;hyphens:none!important;text-align:center!important;font-size:12px!important;line-height:1.25!important}
 }
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/supabase-config.js"></script><script src="js/supabase-client.js"></script><link rel="stylesheet" href="css/jr-premium-theme.css">
+<link rel="stylesheet" href="css/jr-v9-premium-tokens.css?v=1">
 </head><body>
 <header class="top"><div><div class="brand">j<span>•</span>r Trainer</div><small>Área do Aluno</small></div><button id="logoutBtn" class="btn light hide" onclick="logout()">Terminar sessão</button></header>
 <main class="wrap">
@@ -282,4 +283,5 @@ async function p2LoadHistory(){try{const r=await client.from("student_portal_mea
 /* Fase 3: inbox e pedidos de alteração com RLS Supabase */
 
 const p2old=loadWorkoutHistory;loadWorkoutHistory=async function(){await p2old();if(currentStudent){document.getElementById("p2Date").value=new Date().toISOString().slice(0,10);p2LoadHistory();const r=await client.from("student_portal_profiles").select("*").eq("student_id",currentStudent.student_id).maybeSingle();if(r.data){document.getElementById("p2Occupation").value=r.data.occupation||"";document.getElementById("p2Goal").value=r.data.personal_goal||"";document.getElementById("p2Availability").value=r.data.availability||""}}};window.signIn=signIn;window.signUp=signUp;window.resetPassword=resetPassword;window.saveNewPassword=saveNewPassword;
-</script></body></html>
+</script><script src="js/jr-theme-runtime.js?v=1"></script>
+</body></html>
