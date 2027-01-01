@@ -128,14 +128,26 @@ async function paymentDetailsFor(student){
  if(/^\d{4}-\d{2}/.test(raw)){const [year,month]=raw.slice(0,7).split("-").map(Number);monthLabel=new Date(year,month-1,1).toLocaleDateString("pt-PT",{month:"long",year:"numeric"});}
  return {monthLabel,amount:p?.amount,sessions:p?.sessions_count};
 }
+function normalizedSex(student){
+ const raw=String(student?.sex??student?.gender??student?.genero??"").trim().toLocaleLowerCase("pt-PT");
+ const value=raw.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+ if(["feminino","female","woman","mulher","f"].includes(value))return "feminino";
+ if(["masculino","male","man","homem","m"].includes(value))return "masculino";
+ return "";
+}
 function birthdaySignoff(m){
- const recipients=m.duo||[m.student];
- const sexes=recipients.map(s=>String(s.sex||"").trim().toLocaleLowerCase("pt-PT"));
- if(sexes.length===1)return sexes[0]==="feminino"?"Aproveita muito o teu dia! Muitos beijinhos! 😊":"Aproveita muito o teu dia! Um grande abraço! 😊";
- if(sexes.every(x=>x==="feminino"))return "Aproveitem muito o vosso dia! Muitos beijinhos para as duas! 😊";
- if(sexes.every(x=>x==="masculino"))return "Aproveitem muito o vosso dia! Um grande abraço para os dois! 😊";
+ const recipients=m.duo||[m.student],sexes=recipients.map(normalizedSex);
+ if(sexes.length===1){
+  if(sexes[0]==="feminino")return "Aproveita muito o teu dia! Muitos beijinhos! 😊";
+  if(sexes[0]==="masculino")return "Aproveita muito o teu dia! Um grande abraço! 😊";
+  return "Aproveita muito o teu dia! Que seja muito especial! 😊";
+ }
+ if(sexes.length>1&&sexes.every(x=>x==="feminino"))return "Aproveitem muito o vosso dia! Muitos beijinhos para as duas! 😊";
+ if(sexes.length>1&&sexes.every(x=>x==="masculino"))return "Aproveitem muito o vosso dia! Um grande abraço para os dois! 😊";
  if(sexes.includes("feminino")&&sexes.includes("masculino"))return "Aproveitem muito o vosso dia! Um beijinho e um abraço para os dois! 😊";
- return "Aproveitem muito o vosso dia! Um grande abraço! 😊";
+ if(sexes.includes("feminino"))return "Aproveitem muito o vosso dia! Muitos beijinhos! 😊";
+ if(sexes.includes("masculino"))return "Aproveitem muito o vosso dia! Um grande abraço! 😊";
+ return "Aproveitem muito o vosso dia! Que seja muito especial! 😊";
 }
 async function showMessage(){
  const m=messages[Number(el("recipient").value)];if(!m){el("message").value="";current=null;return}
