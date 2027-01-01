@@ -138,14 +138,14 @@ function normalizedSex(student){
 function birthdaySignoff(m){
  const recipients=m.duo||[m.student],sexes=recipients.map(normalizedSex);
  if(sexes.length===1){
-  if(sexes[0]==="feminino")return "Aproveita muito o teu dia! Muitos beijinhos! 😊";
+  if(sexes[0]==="feminino")return "Aproveita muito o teu dia! Muitos beijinhos! 😘";
   if(sexes[0]==="masculino")return "Aproveita muito o teu dia! Um grande abraço! 😊";
   return "Aproveita muito o teu dia! Que seja muito especial! 😊";
  }
- if(sexes.length>1&&sexes.every(x=>x==="feminino"))return "Aproveitem muito o vosso dia! Muitos beijinhos para as duas! 😊";
+ if(sexes.length>1&&sexes.every(x=>x==="feminino"))return "Aproveitem muito o vosso dia! Muitos beijinhos para as duas! 😘";
  if(sexes.length>1&&sexes.every(x=>x==="masculino"))return "Aproveitem muito o vosso dia! Um grande abraço para os dois! 😊";
- if(sexes.includes("feminino")&&sexes.includes("masculino"))return "Aproveitem muito o vosso dia! Um beijinho e um abraço para os dois! 😊";
- if(sexes.includes("feminino"))return "Aproveitem muito o vosso dia! Muitos beijinhos! 😊";
+ if(sexes.includes("feminino")&&sexes.includes("masculino"))return "Aproveitem muito o vosso dia! Um beijinho e um abraço para os dois! 😘";
+ if(sexes.includes("feminino"))return "Aproveitem muito o vosso dia! Muitos beijinhos! 😘";
  if(sexes.includes("masculino"))return "Aproveitem muito o vosso dia! Um grande abraço! 😊";
  return "Aproveitem muito o vosso dia! Que seja muito especial! 😊";
 }
