@@ -1,0 +1,44 @@
+/* J.R Trainer V9 — minimal shared visual system. Visual-only overrides. */
+:root{--jr-min-radius:12px}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+body>header.top,body>header.hero,body>header:not(.booking-hero){
+ min-height:64px!important;padding:12px clamp(14px,2.6vw,30px)!important;
+ box-shadow:none!important;
+}
+body>header .brand{font-size:22px!important;letter-spacing:-.7px!important}
+body>header a,body>header button{min-height:36px!important;border-radius:9px!important;padding:8px 11px!important;box-shadow:none!important}
+.jrnav{
+ gap:4px!important;padding:7px clamp(10px,2vw,20px)!important;
+ box-shadow:none!important;border-bottom:1px solid #ffffff12!important;
+}
+.jrnav>a{
+ min-height:35px!important;padding:7px 10px!important;border-radius:9px!important;
+ border-color:transparent!important;background:transparent!important;
+ font-size:11px!important;font-weight:650!important;gap:7px!important;
+}
+.jrnav>a.active,.jrnav>a[aria-current="page"]{box-shadow:none!important}
+.jrnav .jrnav-icon{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:18px!important;min-width:18px!important;height:18px!important;
+ border-radius:0!important;background:transparent!important;color:currentColor!important;
+}
+.jrnav .jrnav-icon svg{display:block!important;width:16px!important;height:16px!important;stroke:currentColor!important;fill:none!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+main,.main,.wrap,.container{box-sizing:border-box}
+.panel,.card,.settings-panel,.booking-main-panel,.form-card,.student-card,.exercise-card,.plan-card,.payment-card,.session-card{
+ border-radius:var(--jr-min-radius)!important;box-shadow:none!important;
+}
+input:not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea,.input{
+ min-height:40px;max-width:100%;border-radius:9px!important;box-shadow:none!important;
+}
+button,.btn{border-radius:9px!important;box-shadow:none!important}
+button:not(:disabled):hover,.btn:hover{transform:none!important}
+@media(max-width:700px){
+ body>header.top,body>header.hero,body>header:not(.booking-hero){min-height:58px!important;padding:10px 12px!important;gap:8px!important}
+ body>header .brand{font-size:20px!important}
+ .jrnav{gap:3px!important;padding:7px 8px!important}
+ .jrnav>a{min-height:34px!important;padding:7px 9px!important;font-size:10px!important}
+ .jrnav .jrnav-icon{width:16px!important;min-width:16px!important;height:16px!important}
+ .jrnav .jrnav-icon svg{width:15px!important;height:15px!important}
+ input:not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea,.input{min-height:39px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
