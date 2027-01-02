@@ -1,0 +1,111 @@
+/* J.R Trainer V9 — unified simple page layout.
+   Shared visual layer only. Keeps each module's forms, data and actions intact. */
+:root{
+ --jr-page-bg:#f5f4ee;--jr-page-card:#fffefa;--jr-page-ink:#203b30;
+ --jr-page-muted:#77847a;--jr-page-line:#e2e7df;--jr-page-green:#12382b;
+ --jr-page-green-2:#1d4938;--jr-page-cream:#e9dfc7;
+}
+html,body{background:var(--jr-page-bg)!important}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;color:var(--jr-page-ink)!important}
+header.top{
+ min-height:76px!important;display:flex!important;align-items:center!important;
+ justify-content:space-between!important;gap:16px!important;
+ padding:13px clamp(16px,3vw,34px)!important;
+ background:var(--jr-page-green)!important;color:#fff!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+header.top>div:first-child{min-width:0!important}
+header.top .brand{font-size:23px!important;line-height:1.1!important;letter-spacing:-.7px!important;color:#fff!important;white-space:nowrap!important}
+header.top .brand small{font-size:11px!important;letter-spacing:1px!important}
+header.top>div:first-child>small{display:block!important;margin-top:5px!important;color:#d0ddd3!important;font-size:12px!important;line-height:1.25!important}
+header.top a,header.top button{
+ min-height:38px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ padding:8px 13px!important;border:1px solid #ffffff2b!important;border-radius:10px!important;
+ background:#ffffff0b!important;color:#fff!important;text-decoration:none!important;
+ font-size:12px!important;font-weight:650!important;box-shadow:none!important;white-space:nowrap!important;
+}
+header.top a:hover,header.top button:hover{background:#ffffff16!important;transform:none!important}
+.jrnav{
+ min-height:54px!important;display:flex!important;align-items:center!important;gap:5px!important;
+ padding:7px clamp(10px,2.4vw,28px)!important;background:#0d3025!important;
+ border:0!important;border-bottom:1px solid #ffffff12!important;box-shadow:none!important;
+ overflow-x:auto!important;overscroll-behavior-x:contain!important;scrollbar-width:none!important;
+}
+.jrnav::-webkit-scrollbar{display:none!important}
+.jrnav>a{
+ flex:0 0 auto!important;min-height:38px!important;display:inline-flex!important;align-items:center!important;
+ justify-content:center!important;gap:8px!important;padding:8px 12px!important;
+ border:1px solid transparent!important;border-radius:10px!important;background:transparent!important;
+ color:#e7eee8!important;text-decoration:none!important;font-size:12px!important;font-weight:600!important;
+ line-height:1!important;white-space:nowrap!important;box-shadow:none!important;
+}
+.jrnav>a.active,.jrnav>a[aria-current="page"]{background:var(--jr-page-cream)!important;color:#183b2c!important}
+.jrnav .jrnav-icon{width:18px!important;min-width:18px!important;height:18px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;background:transparent!important;color:currentColor!important}
+.jrnav .jrnav-icon svg{width:17px!important;height:17px!important;display:block!important;fill:none!important;stroke:currentColor!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+main.main,main.wrap,.main.dashboard,.wrap{
+ width:100%!important;max-width:1160px!important;margin:0 auto!important;
+ padding:25px clamp(15px,2.5vw,28px) 42px!important;box-sizing:border-box!important;
+}
+/* One restrained title treatment replaces the oversized decorative hero panels. */
+.dash-hero,.jr-students-hero,.jr-agenda-hero,.jr-payments-hero,.booking-hero,
+.sessions-hero,.assessment-hero,.settings-hero,body .hero{
+ min-height:0!important;position:relative!important;display:flex!important;align-items:center!important;
+ justify-content:space-between!important;gap:18px!important;
+ margin:0 0 23px!important;padding:0 0 17px!important;
+ border:0!important;border-bottom:1px solid var(--jr-page-line)!important;border-radius:0!important;
+ background:transparent!important;color:var(--jr-page-ink)!important;box-shadow:none!important;overflow:visible!important;
+}
+.dash-hero:before,.dash-hero:after,.jr-agenda-hero:before,.jr-payments-hero:before,.jr-payments-hero:after,
+.booking-hero:before,.booking-hero:after,.sessions-hero:before,.sessions-hero:after,
+.assessment-hero:before,.assessment-hero:after,.settings-hero:before,.settings-hero:after,
+body .hero:before,body .hero:after{display:none!important;content:none!important}
+.dash-hero h1,.jr-students-hero h1,.jr-agenda-hero h1,.jr-payments-hero h1,.booking-hero h1,
+.sessions-hero h1,.assessment-hero h1,.settings-hero h1,body .hero h1{
+ margin:5px 0 5px!important;font-size:clamp(25px,3vw,32px)!important;line-height:1.15!important;
+ letter-spacing:-.9px!important;font-weight:720!important;color:var(--jr-page-ink)!important;
+}
+.dash-hero h1 em,.jr-payments-hero h1 em,.booking-hero h1 span,.sessions-hero h1 em,
+.assessment-hero h1 em,.settings-hero h1 em{font-style:normal!important;color:var(--jr-page-ink)!important}
+.dash-hero p,.jr-students-hero p,.jr-agenda-hero p,.jr-payments-hero p,.booking-hero p,
+.sessions-hero p,.assessment-hero p,.settings-hero p,body .hero p{
+ max-width:720px!important;margin:0!important;color:var(--jr-page-muted)!important;
+ font-size:13px!important;line-height:1.55!important;
+}
+.dash-hero .eyebrow,.jr-eyebrow,.jr-students-hero .jr-eyebrow,.jr-agenda-hero .jr-eyebrow,
+.jr-payments-hero .jr-eyebrow,.booking-hero .hero-kicker,.sessions-hero .session-kicker,
+.assessment-hero .assessment-kicker,.settings-hero .settings-kicker,body .hero .eyebrow{
+ display:block!important;margin:0 0 5px!important;color:#78877b!important;
+ font-size:9px!important;letter-spacing:1.5px!important;font-weight:700!important;
+}
+.dash-hero .hero-mark,.jr-agenda-status,.booking-hero .hero-art,.sessions-hero .session-hero-art,
+.assessment-hero .assessment-art,.settings-hero .settings-mark{display:none!important}
+.dash-hero .hero-status,.jr-payments-hero .badge{display:inline-flex!important;margin-top:9px!important;padding:4px 8px!important;border:0!important;border-radius:6px!important;background:#edf1e9!important;color:#52675a!important;font-size:10px!important}
+.booking-hero .hero-pills,.sessions-hero .session-pills,.assessment-hero .assessment-pills,.settings-hero .settings-tags{display:none!important}
+.jr-students-hero .jr-students-copy,.dash-hero .hero-copy{flex:1 1 auto!important;min-width:0!important}
+.jr-students-hero .jr-add-student{flex:0 0 auto!important;align-self:center!important}
+.stat,.panel,.card,.settings-panel,.booking-main-panel,.form-card,.student-card,.exercise-card,.plan-card,.payment-card,.session-card{
+ border-radius:12px!important;box-shadow:none!important;
+}
+.panel,.card,.settings-panel,.booking-main-panel,.form-card{border:1px solid var(--jr-page-line)!important}
+button,.btn,input,select,textarea{box-shadow:none!important}
+button,.btn{border-radius:9px!important}
+input:not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea{
+ border-radius:9px!important;max-width:100%!important;
+}
+@media(max-width:700px){
+ header.top{min-height:68px!important;padding:11px 14px!important;gap:8px!important}
+ header.top .brand{font-size:20px!important}
+ header.top>div:first-child>small{font-size:11px!important}
+ header.top a,header.top button{min-height:35px!important;padding:7px 9px!important;font-size:11px!important}
+ .jrnav{min-height:49px!important;padding:6px 8px!important;gap:3px!important}
+ .jrnav>a{min-height:35px!important;padding:7px 9px!important;font-size:11px!important;gap:6px!important}
+ main.main,main.wrap,.main.dashboard,.wrap{padding:19px 14px 32px!important}
+ .dash-hero,.jr-students-hero,.jr-agenda-hero,.jr-payments-hero,.booking-hero,
+ .sessions-hero,.assessment-hero,.settings-hero,body .hero{
+  display:flex!important;align-items:flex-start!important;flex-direction:column!important;
+  gap:10px!important;margin-bottom:18px!important;padding-bottom:14px!important;
+ }
+ .dash-hero h1,.jr-students-hero h1,.jr-agenda-hero h1,.jr-payments-hero h1,.booking-hero h1,
+ .sessions-hero h1,.assessment-hero h1,.settings-hero h1,body .hero h1{font-size:25px!important}
+ .jr-students-hero .jr-add-student{width:100%!important;align-self:stretch!important}
+}
